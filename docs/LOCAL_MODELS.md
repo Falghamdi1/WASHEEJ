@@ -150,7 +150,7 @@ Raw per-case results: `data/processed/analysis_results/local_llm_eval/*.json`; r
 
 ### What this does and does not show
 - These are 18 SYNTHETIC cases with one prompt version and a single run per model at temperature 0 and a fixed seed. There are no confidence intervals: 1 case is 5.6 percentage points.
-- The gate, not the model, guarantees that every number is traceable. The model choice affects how often a report survives the gate, the wording quality, and Arabic support.
+- The gate, not the model, checks that every number and date is traceable to cited evidence (with the limits listed in docs/VALIDATION.md). The model choice affects how often a report survives the gate, the wording quality, and Arabic support.
 - Qwen3-8B's Arabic is not named in its model card; it was measured here on 3 cases only.
 - **Not tested** because of disk space: Ministral 3 8B, Granite 4, Gemma 4 E4B, Qwen3.5-9B, and the non-thinking `qwen3:4b-instruct-2507` tag. These are the next candidates if more disk becomes available.
 

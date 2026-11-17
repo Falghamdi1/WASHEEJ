@@ -155,3 +155,32 @@ def test_gate_accepts_alert_window_dates(det):
     r = _report(dx, [Statement(text="Collections fell 38% between 2024-11-10 and 2025-01-04.", kind="fact", evidence_ids=["INF-1"])],
                 headline="Possible deterioration from 2024-11-10")
     assert check(r, dx, a) == []
+
+
+def test_gate_blocks_wrong_direction(det):
+    a, dx = det
+    up = _report(dx, [Statement(text="Collections rose 38% in the window.", kind="fact", evidence_ids=["INF-1"])])
+    assert any("opposite direction" in f for f in check(up, dx, a))
+    down = _report(dx, [Statement(text="Collections fell 38% in the window.", kind="fact", evidence_ids=["INF-1"])])
+    assert check(down, dx, a) == []
+
+
+def test_gate_other_bank_needs_transfer_evidence_in_any_text():
+    a = _alert()
+    dx = diagnose(a, B_CONTRACTION)                                  # no transfer-destination evidence at all
+    r = Report(alert_id=a.alert_id, customer_id=a.customer_id, verdict=dx.verdict, confidence=dx.confidence,
+               headline="Business moving to another bank",
+               statements=[Statement(text="The customer may be moving to another bank.", kind="assumption", evidence_ids=["INF-1"])],
+               missing_evidence=[], recommended_action_id="PB-CON-01", next_investigation="Check activity at the other bank",
+               generated_by="llm")
+    f = check(r, dx, a)
+    assert any(x.startswith("headline: mentions another bank") for x in f)
+    assert any(x.startswith("statement 0: mentions another bank") for x in f)
+    assert any(x.startswith("next investigation: mentions another bank") for x in f)
+
+
+@pytest.mark.parametrize("text", ["The customer moved to a rival bank.", "The customer is leaving.", "High churn risk."])
+def test_gate_blocks_more_forbidden_claims(det, text):
+    a, dx = det
+    r = _report(dx, [Statement(text=text, kind="assumption", evidence_ids=["INF-1"])])
+    assert any("forbidden claim" in x for x in check(r, dx, a))

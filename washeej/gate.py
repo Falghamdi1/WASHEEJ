@@ -25,8 +25,13 @@ _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _NUM = re.compile(r"(?<![A-Za-z0-9_.])-?\d[\d,]*(?:\.\d+)?")   # ASCII-only lookbehind: catches "و15" in Arabic
 _RAW_IDS = [re.compile(p) for p in (r"\bA-\d{4}-\d{2}\b", r"\bT\d{4}-\d{7}", r"\b[PS]-\d{4}-\d{3}\b", r"\bOWN-\d{4}\b",
                                      r"\bSA\d{2}[A-Z0-9]{18,22}\b", r"\bF-\d{4}-")]
-_FORBIDDEN = ["competitor", "has left the bank", "confirmed attrition", "churned", "will leave", "probability", "guaranteed",
+_FORBIDDEN = ["competitor", "rival", "has left the bank", "left the bank", "is leaving", "confirmed attrition", "churn",
+              "will leave", "will switch", "probability", "guaranteed",
               "منافس", "احتمال", "غادر البنك", "سيغادر", "مؤكد"]
+# direction words for percentage claims (sign check): a stated rise must not cite a negative change, and vice versa
+_UP = re.compile(r"\b(rose|rise|rises|risen|increase[ds]?|grew|grow|grown|higher)\b|ارتفع|ارتفعت|زاد|زادت|نما|نمت", re.I)
+_DOWN = re.compile(r"\b(fell|fall|falls|fallen|drop(?:ped|s)?|declin\w*|decrease[ds]?|lower|shr[ai]nk\w*)\b|انخفض|انخفضت|تراجع|تراجعت|هبط|هبطت", re.I)
+_PCT = re.compile(r"(?<![A-Za-z0-9_.])(-?\d[\d,]*(?:\.\d+)?)\s*%|%\s*(-?\d[\d,]*(?:\.\d+)?)")
 _OTHER_BANK = re.compile(r"\b(another|other) bank|بنك آخر|بنوك أخرى", re.I)
 _AR_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫٬", "01234567890123456789.,")
 
@@ -66,9 +71,29 @@ def _matches(x: float, vals: list[float]) -> bool:
     return any(abs(abs(x) - abs(v)) <= max(0.051, 0.005 * abs(v)) for v in vals)
 
 
+def _direction_conflicts(text: str, nums: list[float]) -> list[float]:
+    """Percentages stated with a direction word right before them ("fell 38%", "rose by 25%") whose cited
+    values all have the opposite sign. Only the ~30 characters before each number are read, so a
+    direction word elsewhere in the sentence does not count."""
+    bad = []
+    for m in _PCT.finditer(text):
+        a, b = m.groups()
+        before = text[max(0, m.start() - 30):m.start()]
+        up, down = bool(_UP.search(before)), bool(_DOWN.search(before))
+        if up == down:                  # no direction word next to this number, or both
+            continue
+        x = abs(float((a or b).replace(",", "")))
+        signs = {v > 0 for v in nums if abs(abs(v) - x) <= max(0.051, 0.005 * abs(v)) and v != 0}
+        if (signs == {False} and up) or (signs == {True} and down):
+            bad.append(x)
+    return bad
+
+
 def _check_text(text: str, evs, label: str, failures: list[str], alert_dates: frozenset = frozenset()) -> None:
     text = normalise_digits(text)
     nums, strs = _values(evs)
+    for x in _direction_conflicts(text, nums):
+        failures.append(f"{label}: {x:g}% is stated in the opposite direction to the cited evidence")
     for d in _DATE.findall(text):
         if d not in alert_dates and not any(d in s for s in strs):
             failures.append(f"{label}: date {d} not found in cited evidence")
@@ -92,6 +117,10 @@ def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = Dia
     # the alert window and as-of dates come from the detector (deterministic), so they are traceable too
     ad = frozenset(str(x) for x in (alert.window.start, alert.window.end, alert.as_of))
     _check_text(report.headline, list(ev.values()), "headline", failures, ad)
+    transfer_support = any(e.tool == "transfer_destination_check" and e.direction == "for" and e.available for e in dx.evidence)
+    for label, text in (("headline", report.headline), ("next investigation", report.next_investigation)):
+        if _OTHER_BANK.search(text) and not transfer_support:
+            failures.append(f"{label}: mentions another bank without transfer-destination evidence")
     for i, s in enumerate(report.statements):
         unknown = [x for x in s.evidence_ids if x not in ev]
         if unknown:
@@ -100,7 +129,7 @@ def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = Dia
             failures.append(f"statement {i}: fact without evidence")
         cited = [ev[x] for x in s.evidence_ids if x in ev]
         _check_text(s.text, cited, f"statement {i}", failures, ad)
-        if s.kind == "fact" and _OTHER_BANK.search(s.text) and not any(e.tool == "transfer_destination_check" for e in cited):
+        if s.kind != "unknown" and _OTHER_BANK.search(s.text) and not any(e.tool == "transfer_destination_check" for e in cited):
             failures.append(f"statement {i}: mentions another bank without transfer-destination evidence")
     for i, t in enumerate([report.next_investigation] + list(report.missing_evidence)):
         _check_text(t, list(ev.values()), f"free text {i}", failures, ad)

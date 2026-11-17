@@ -21,7 +21,7 @@ Read `README.md`, then `PRODUCT_REQUIREMENTS.md`, `TECHNICAL_ARCHITECTURE.md` an
 - Pass only pseudonymous IDs and aggregates to the LLM.
 
 ## Build defaults
-- Python; Parquet + DuckDB; statsmodels/scikit-learn; Streamlit UI; Anthropic API for the agent with `LLM_MODE=template` offline fallback. No deep learning.
+- Python; Parquet + DuckDB; statsmodels/scikit-learn; Streamlit UI; a LOCAL open-weight model for the agent (qwen3:8b on Ollama, see docs/LOCAL_MODELS.md; no cloud model APIs, decided 17 Nov 2026) with `LLM_MODE=template` offline fallback. No deep learning.
 - The demo must run offline end to end.
 - Every phase in `ROADMAP.md` §10 has an acceptance test. Write the test first, and do not move on until it passes.
 

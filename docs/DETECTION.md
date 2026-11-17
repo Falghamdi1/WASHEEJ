@@ -15,7 +15,7 @@ Output: `data/processed/analysis_results/sector_baseline_retest_output.txt`. Tes
   - Clothing 55.8 to 28.9
   - Gas 6.4 to 4.7
   - Hotels is the exception: 33.7 to 37.7
-- **The earlier finding "Hijri raises false decline alerts" does not hold after the fix.** At the fixed 15% threshold, the Hijri model raises equal or fewer alerts than the Gregorian-only model in all 5 series (Total 11 vs 11, Restaurants 20 vs 21, Hotels 44 vs 46, Clothing 24 vs 30, Gas 1 vs 2).
+- **The earlier finding "Hijri raises false decline alerts" is weaker after the fix, but not gone.** Two things changed together (training from 2021 and one fixed 15% threshold instead of -2 x in-sample SD), so the change cannot be credited to the trend alone. At the fixed 15% threshold, the Hijri model raises equal or fewer alerts than the Gregorian-only model in all 5 series (Total 11 vs 11, Restaurants 20 vs 21, Hotels 44 vs 46, Clothing 24 vs 30, Gas 1 vs 2). Over all weeks the Hijri model raises equal or fewer alerts than the Gregorian-only model in all 5 series; in non-event weeks it raises slightly more in 2 of 5 (Total 7 vs 8, Restaurants 13 vs 15) and its non-event error is slightly higher (Total 7.5% vs 8.2%, Restaurants 9.5% vs 10.3%).
 - **Same-week-last-year is still strong.** It has the lowest error in non-event weeks for Total and Gas, and the fewest 15% alerts in 4 of 5 series. Its weakness is event weeks: Clothing 81.7% event-week MAPE vs 28.9% for the Hijri regression.
 - `lag52_hijri` beats `lag52` in event weeks for Total (+0.089 log points, 95% CI +0.024 to +0.164) and Clothing (+0.203, CI +0.061 to +0.387). It is worse for Gas (-0.062, CI -0.124 to -0.009).
 
@@ -58,7 +58,7 @@ Detection watches the collections measures (`collections_total`, `pos_collection
 **Reading this honestly:**
 - **Hijri features matter most against Gregorian-only models.** Adding them cuts false alerts inside Hijri windows from 47 to 15 (pooled) and the false-alert rate from 20.6% to 8.5%.
 - **Same-week-last-year is the best single method on precision.** The calendar-aware model has higher recall (0.941 vs 0.907) and a shorter delay.
-- **Requiring both to agree gives the best precision.** It costs one true positive against lag52 and three against pooled_hijri.
+- **Requiring both to agree gives the best precision.** It costs one true positive against lag52 and five against pooled_hijri.
 - **Recall is lowest for partial migration (0.73) and contraction (0.84).** These are the smaller, slower changes.
 - **Temporary disruptions lasting 4+ weeks are sometimes alerted** (11% at tier "alert"). At detection time they look identical to a lasting drop; diagnosis has to separate them.
 - **Precision depends on the share of declining customers.** The dev set is enriched to 29.5% positives; real portfolios have far fewer, so precision on a real portfolio would be lower.

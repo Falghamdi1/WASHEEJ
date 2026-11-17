@@ -7,7 +7,7 @@ from washeej.schemas import Alert, Diagnosis, Report, Statement, Verdict
 
 _ASSUMPTION = {
     Verdict.SEASONAL: "The movement reflects the customer's normal calendar pattern rather than a change in the relationship.",
-    Verdict.CONTRACTION: "The customer's own business activity appears to be shrinking; this is not evidence that it is leaving the bank.",
+    Verdict.CONTRACTION: "The customer's own business activity appears to be shrinking; this does not indicate a move away from the bank.",
     Verdict.DETERIORATION: "The business appears active while part of its activity no longer runs through this bank; the cause is not known.",
     Verdict.INCONCLUSIVE: "The evidence does not clearly favour one explanation.",
 }

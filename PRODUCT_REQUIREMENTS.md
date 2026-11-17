@@ -181,7 +181,7 @@ Priority follows the MUST/SHOULD/NICE split agreed in doc 03 §2.9, extended. **
 
 ### 2.7 Integrations
 - **[D] MVP:** none with real banks. An LLM API for the agent. Real bank integrations are cut from the MVP.
-- **[P] LLM provider:** not chosen. The Anthropic API (Claude) is the natural choice given the toolchain. A deterministic template fallback must exist for the demo.
+- **[D, 17 Nov 2026] LLM provider:** local open-weight model only (qwen3:8b on Ollama, docs/LOCAL_MODELS.md); no proprietary or cloud model API. *Superseded text: the Anthropic API was proposed earlier.* A deterministic template fallback must exist for the demo.
 - **[F] Vision only:** SAMA's open-banking framework covers account-information services with customer consent. With consent, a client's activity at other banks could be seen directly. Not MVP.
 - **[A] Production:** runs inside the bank's environment, with in-Kingdom hosting of the LLM or a local model. This is an assumption about Saudi data rules that has not been checked.
 

@@ -1,5 +1,7 @@
 # WASHEEJ — Implementation status
 
+> **Current status (17 Nov 2026): phases 0 to 7 complete; see the dated updates at the end of this file and docs/VALIDATION.md.** Sections 6.1 to 6.5 below are the 16 Nov handover snapshot, kept for the record; their "not started" items have since been built.
+
 What is done, partial, not started, known issues, and what was deliberately rejected. Status as of 16 Nov 2026.
 
 Labels: **[F]** verified fact · **[D]** decision already made · **[P]** proposal written for the handover, not yet approved · **[A]** untested assumption · **[U]** unknown.
@@ -67,7 +69,7 @@ All of F1–F17: simulator, baselines, detection, diagnosis, agent, gate, report
 
 ## Update 17 Nov 2026 (phase 2: detection)
 - Calendar module, five customer baselines (lag52, Gregorian-only, lag52+Hijri, pooled sector Gregorian, pooled sector Hijri), persistent-breach and product-dormancy detectors, two-tier alerts. 31 tests pass. Details and results: `docs/DETECTION.md`.
-- Real-data re-test with a post-COVID trend: the Hijri layer helps in event weeks in 4 of 5 series and no longer raises more false decline alerts than the Gregorian-only model. The 15 Nov "more false alerts" finding was an artefact of the 2020 trend.
+- Real-data re-test with a post-COVID trend: the Hijri layer helps in event weeks in 4 of 5 series; over all weeks it raises equal or fewer false decline alerts than the Gregorian-only model, but in non-event weeks slightly more in 2 of 5 series (corrected 17 Nov after review). Previously this read: no longer raises more false decline alerts than the Gregorian-only model. The 15 Nov "more false alerts" finding was an artefact of the 2020 trend.
 - SYNTHETIC dev set (tuned on it): tier "alert" precision 0.938, recall 0.898, false-alert rate 2.5%; lag52 alone 0.877 / 0.907 / 5.3%. Holdout not yet scored.
 
 ## Update 17 Nov 2026 (phase 3: diagnosis and gate)
@@ -91,3 +93,9 @@ All of F1–F17: simulator, baselines, detection, diagnosis, agent, gate, report
 - Gate fix: alert window and as-of dates are now accepted as traceable (they come from the detector).
 - RM workstation built (`app/app.py`): queue + case dossier, Hijri-aware chart, evidence ledger with IDs, gate stamp, playbook, decision log, EN/AR with RTL. Details: `docs/WORKSTATION.md`.
 - Remaining: phase 7 (holdout benchmark run once, offline end-to-end demo runs, red-team review, final docs); git commit not yet made.
+
+## Update 17 Nov 2026 (phase 7: end-to-end validation)
+- Holdout benchmark run once at commit a78439c (SYNTHETIC): alert tier precision 0.907, recall 0.831, false-alert rate 3.5% (same-week-last-year alone 0.829 / 0.864 / 7.4%; Gregorian-only 19.5% false alerts); diagnosis 56.5% correct on corroborated alerts (dev 64.6%).
+- Two offline end-to-end runs behind a socket guard: zero non-loopback connections, identical template reports, workstation runs headless without exceptions; local model 9 of 10 live cases passed the gate, 1 safely downgraded.
+- Red-team review (fresh-context reviewer): 9 must-fix findings fixed (gate sign check, other-bank check on all text, more forbidden phrases, stale docs, overclaims, video hook and labels, McKinsey wording); local-model traffic now bypasses proxies. 91 tests pass.
+- Details: `docs/VALIDATION.md`. Decks and video updated with holdout results and the review fixes.

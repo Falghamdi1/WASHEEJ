@@ -24,13 +24,23 @@
 3. **Investigate.** One AI agent calls fixed evidence tools and weighs the three explanations, or answers INCONCLUSIVE.
 4. **Evidence gate.** Deterministic rules: every number must trace to a tool result. Then a person decides.
 
-## Status (16 Nov 2026)
-**Done:**
-- Competition research, idea selection and data audit.
-- Hijri-calendar tests on real data (reproducible).
-- Bilingual decks (PPTX/PDF) and narrated videos.
+## Status (17 Nov 2026)
+Working prototype on SYNTHETIC data. Phases 0 to 7 are complete; validation results are in `docs/VALIDATION.md`.
+- Synthetic ledger, validation, Hijri-aware baselines, two-tier detection, seven evidence tools, diagnosis with INCONCLUSIVE, evidence gate.
+- Local open-weight investigation agent (qwen3:8b on Ollama; no cloud model APIs) with a deterministic template fallback.
+- Playbook, weekly RM queue, decision log, outcome tracking; Streamlit RM workstation in English and Arabic.
+- 91 automated tests; one-time holdout benchmark; two offline end-to-end runs; red-team review.
+- Deliverables: `deliverables/presentation/` (EN and AR decks, PPTX and PDF) and `deliverables/launch_video/`.
+Not production software: no real bank data, no bank integration, no model approval.
 
-**Not started:** all product code (simulator, models, agent, gate, dashboard). See `IMPLEMENTATION_STATUS.md` and `ROADMAP.md`.
+### Quick start
+```bash
+python -m venv .venv && .venv/Scripts/pip install -e . pytest      # Windows paths; use .venv/bin on macOS/Linux
+python -m washeej.sim.generator dev && python -m washeej.pipeline dev
+python -m pytest -q
+.venv/Scripts/streamlit run app/app.py                              # RM workstation on http://127.0.0.1:8501
+```
+Optional local model: install Ollama, `ollama pull qwen3:8b`, set `OLLAMA_NO_CLOUD=1`, then choose "Local open-weight model" in the workstation.
 
 ## Read in this order
 | File | What it covers |

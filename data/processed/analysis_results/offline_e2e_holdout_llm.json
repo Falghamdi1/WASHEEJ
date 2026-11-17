@@ -1,0 +1,72 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "dataset": "holdout",
+ "tag": "llm",
+ "load_and_detect_s": 34.2,
+ "alerts": 324,
+ "rm": "RM-05",
+ "week": "2025-05-10",
+ "queue_len": 6,
+ "in_budget": 5,
+ "template_gate_pass": "6/6",
+ "recommendations": 6,
+ "decisions_logged": 6,
+ "template_report_digest": "2434a3f82c914dd7",
+ "local_model_runs": [
+  {
+   "alert": "AL-00236",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 14.5,
+   "error": null
+  },
+  {
+   "alert": "AL-00226",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 13.5,
+   "error": null
+  },
+  {
+   "alert": "AL-00229",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 12.9,
+   "error": null
+  },
+  {
+   "alert": "AL-00242",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 15.0,
+   "error": null
+  },
+  {
+   "alert": "AL-00228",
+   "mode": "local",
+   "gate": false,
+   "attempts": 2,
+   "seconds": 11.4,
+   "error": null
+  },
+  {
+   "alert": "AL-00231",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 16.7,
+   "error": null
+  }
+ ],
+ "ui_headless": {
+  "exceptions": [],
+  "seconds": 47.7,
+  "markdown_blocks": 16
+ },
+ "blocked_non_loopback_connections": [],
+ "total_s": 168.6
+}

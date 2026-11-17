@@ -1,0 +1,132 @@
+SYNTHETIC benchmark, dataset=holdout, diagnosis stage (template reports)
+alert {
+ "n": 108,
+ "correct_rate": 0.565,
+ "correct_rate_positives": 0.592,
+ "acceptable_rate_negatives": 0.3,
+ "gate_pass_rate": 1.0,
+ "confusion": {
+  "ambiguous_mixed": {
+   "contraction": 1,
+   "deterioration": 9,
+   "inconclusive": 1
+  },
+  "contraction": {
+   "contraction": 16,
+   "deterioration": 1,
+   "inconclusive": 8
+  },
+  "migration_abrupt": {
+   "contraction": 2,
+   "deterioration": 12,
+   "inconclusive": 1
+  },
+  "migration_gradual": {
+   "contraction": 0,
+   "deterioration": 16,
+   "inconclusive": 5
+  },
+  "migration_partial": {
+   "contraction": 1,
+   "deterioration": 5,
+   "inconclusive": 1
+  },
+  "none": {
+   "contraction": 4,
+   "deterioration": 0,
+   "inconclusive": 3
+  },
+  "operational_disruption": {
+   "contraction": 2,
+   "deterioration": 0,
+   "inconclusive": 0
+  },
+  "product_decline": {
+   "contraction": 4,
+   "deterioration": 8,
+   "inconclusive": 7
+  },
+  "seasonal_amplified": {
+   "contraction": 1,
+   "deterioration": 0,
+   "inconclusive": 0
+  }
+ },
+ "scope_match_on_correct_deterioration": 0.585
+}
+watch {
+ "n": 123,
+ "correct_rate": 0.528,
+ "correct_rate_positives": 0.512,
+ "acceptable_rate_negatives": 0.564,
+ "gate_pass_rate": 1.0,
+ "confusion": {
+  "ambiguous_mixed": {
+   "contraction": 1,
+   "deterioration": 10,
+   "inconclusive": 2,
+   "seasonal": 0
+  },
+  "contraction": {
+   "contraction": 13,
+   "deterioration": 0,
+   "inconclusive": 8,
+   "seasonal": 1
+  },
+  "growth": {
+   "contraction": 1,
+   "deterioration": 0,
+   "inconclusive": 0,
+   "seasonal": 0
+  },
+  "migration_abrupt": {
+   "contraction": 1,
+   "deterioration": 5,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "migration_gradual": {
+   "contraction": 1,
+   "deterioration": 13,
+   "inconclusive": 2,
+   "seasonal": 1
+  },
+  "migration_partial": {
+   "contraction": 1,
+   "deterioration": 8,
+   "inconclusive": 3,
+   "seasonal": 0
+  },
+  "none": {
+   "contraction": 9,
+   "deterioration": 0,
+   "inconclusive": 14,
+   "seasonal": 1
+  },
+  "one_off_shock": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 1
+  },
+  "operational_disruption": {
+   "contraction": 3,
+   "deterioration": 0,
+   "inconclusive": 2,
+   "seasonal": 1
+  },
+  "product_decline": {
+   "contraction": 4,
+   "deterioration": 2,
+   "inconclusive": 6,
+   "seasonal": 1
+  },
+  "seasonal_amplified": {
+   "contraction": 4,
+   "deterioration": 0,
+   "inconclusive": 2,
+   "seasonal": 0
+  }
+ },
+ "scope_match_on_correct_deterioration": 0.571
+}

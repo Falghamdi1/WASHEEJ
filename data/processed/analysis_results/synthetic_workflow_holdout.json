@@ -1,0 +1,84 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "weekly_budget_per_rm": 5,
+ "rm_weeks_with_items": 190,
+ "median_items_per_rm_week": 1.0,
+ "max_items_per_rm_week": 6,
+ "rm_weeks_over_budget": 1,
+ "outcome_8w_after_alert_by_verdict": {
+  "contraction": {
+   "continued_decline": 37,
+   "insufficient_follow_up": 7,
+   "recovered": 2,
+   "stabilised": 4
+  },
+  "deterioration": {
+   "continued_decline": 72,
+   "insufficient_follow_up": 20,
+   "recovered": 2,
+   "stabilised": 0
+  },
+  "inconclusive": {
+   "continued_decline": 29,
+   "insufficient_follow_up": 4,
+   "recovered": 2,
+   "stabilised": 1
+  }
+ },
+ "outcome_8w_after_alert_by_scenario": {
+  "ambiguous_mixed": {
+   "continued_decline": 11,
+   "insufficient_follow_up": 3,
+   "recovered": 1,
+   "stabilised": 0
+  },
+  "contraction": {
+   "continued_decline": 36,
+   "insufficient_follow_up": 7,
+   "recovered": 0,
+   "stabilised": 1
+  },
+  "migration_abrupt": {
+   "continued_decline": 26,
+   "insufficient_follow_up": 4,
+   "recovered": 0,
+   "stabilised": 0
+  },
+  "migration_gradual": {
+   "continued_decline": 32,
+   "insufficient_follow_up": 8,
+   "recovered": 0,
+   "stabilised": 0
+  },
+  "migration_partial": {
+   "continued_decline": 9,
+   "insufficient_follow_up": 2,
+   "recovered": 0,
+   "stabilised": 1
+  },
+  "none": {
+   "continued_decline": 3,
+   "insufficient_follow_up": 2,
+   "recovered": 0,
+   "stabilised": 2
+  },
+  "operational_disruption": {
+   "continued_decline": 0,
+   "insufficient_follow_up": 0,
+   "recovered": 2,
+   "stabilised": 0
+  },
+  "product_decline": {
+   "continued_decline": 21,
+   "insufficient_follow_up": 5,
+   "recovered": 3,
+   "stabilised": 0
+  },
+  "seasonal_amplified": {
+   "continued_decline": 0,
+   "insufficient_follow_up": 0,
+   "recovered": 0,
+   "stabilised": 1
+  }
+ }
+}

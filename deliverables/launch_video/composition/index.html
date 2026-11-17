@@ -34,7 +34,7 @@
       <section id="s1" class="clip navy" data-start="0" data-duration="7.6" data-track-index="1">
         <div id="s1-in" class="fill">
           <img id="s1-chart" src="assets/ui/chart.png" style="position:absolute;left:0;top:300px;width:1920px;height:644px;opacity:0.42;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;clip-path:inset(9% 0 0 0)" />
-          <div id="s1-a" class="hook-line" style="top:250px">Every <span class="gold">Ramadan</span>, collections fall.</div>
+          <div id="s1-a" class="hook-line" style="top:250px">Every <span class="gold">Ramadan</span>, activity shifts.</div>
           <div id="s1-b" class="hook-line soft" style="top:470px">Most of the time, it's the calendar.</div>
           <div id="s1-c" class="hook-line soft" style="top:590px">Sometimes, it's a customer quietly moving away.</div>
         </div>
@@ -85,7 +85,7 @@
         <div id="s6-in" class="fill">
           <div id="s6-c1" class="cap" style="top:110px">Every number is checked against the evidence before anyone sees it.</div>
           <img id="s6-gate" class="card" src="assets/ui/gate_local.png" style="left:383px;top:360px;width:1155px;height:330px" />
-          <div id="s6-c2" class="cap sub" style="top:780px">The AI runs on a local open-weight model. Customer data stays in the bank.</div>
+          <div id="s6-c2" class="cap sub" style="top:780px">The AI runs on a local open-weight model, so customer data can stay inside the bank.</div>
         </div>
       </section>
 
@@ -113,7 +113,7 @@
       </section>
 
       <!-- persistent synthetic-data tag on UI scenes -->
-      <div id="synth-tag" class="clip" data-start="13" data-duration="43.2" data-track-index="2" style="pointer-events:none">
+      <div id="synth-tag" class="clip" data-start="0" data-duration="56.2" data-track-index="2" style="pointer-events:none">
         <div id="synth-in" class="synth">Synthetic data · fictional customers</div>
       </div>
 
@@ -155,7 +155,7 @@
       card("#s3-queue", 14.2, { x: 80, scale: 0.98 });
       up("#s3-c2", 15.84, 0.6);
       tl.fromTo("#s3-hl", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: E }, 18.56);
-      up("#synth-in", 14.2, 0.6, 12);
+      // synthetic-data tag visible from frame 0 (review fix: the hook chart is a synthetic customer)
       out("#s3-in", 21.1, 0.45);
 
       // 4. Case (21.6-31)

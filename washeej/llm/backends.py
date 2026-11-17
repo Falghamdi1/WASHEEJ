@@ -22,6 +22,8 @@ from dataclasses import dataclass, field
 from urllib.parse import urlparse
 
 LOOPBACK = {"127.0.0.1", "localhost", "::1"}
+# ignore HTTP(S)_PROXY: evidence for the model must never be routed through a proxy
+_OPENER = urllib.request.build_opener(urllib.request.ProxyHandler({}))
 
 
 class BackendError(RuntimeError):
@@ -82,7 +84,7 @@ class OllamaBackend:
         req = urllib.request.Request(self.base_url.rstrip("/") + path, data=json.dumps(payload).encode("utf-8"),
                                      headers={"Content-Type": "application/json"}, method="POST")
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            with _OPENER.open(req, timeout=self.timeout) as r:
                 return json.loads(r.read().decode("utf-8"))
         except urllib.error.HTTPError as e:
             raise BackendError(f"HTTP {e.code}: {e.read().decode('utf-8', 'replace')[:300]}") from e
@@ -158,7 +160,7 @@ class OpenAICompatBackend:
                                      headers={"Content-Type": "application/json"}, method="POST")
         t0 = time.time()
         try:
-            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+            with _OPENER.open(req, timeout=self.timeout) as r:
                 body = json.loads(r.read().decode("utf-8"))
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             raise BackendError(f"local inference server unreachable at {self.base_url}: {e}") from e

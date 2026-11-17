@@ -1,0 +1,32 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "dataset": "dev",
+ "tag": "final",
+ "load_and_detect_s": 20.8,
+ "alerts": 324,
+ "rm": "RM-08",
+ "week": "2025-03-29",
+ "queue_len": 5,
+ "in_budget": 5,
+ "template_gate_pass": "5/5",
+ "recommendations": 5,
+ "decisions_logged": 5,
+ "template_report_digest": "fb673e02e1a7e1d3",
+ "local_model_runs": [
+  {
+   "alert": "AL-00145",
+   "mode": "local",
+   "gate": true,
+   "attempts": 1,
+   "seconds": 13.5,
+   "error": null
+  }
+ ],
+ "ui_headless": {
+  "exceptions": [],
+  "seconds": 25.7,
+  "markdown_blocks": 16
+ },
+ "blocked_non_loopback_connections": [],
+ "total_s": 62.0
+}

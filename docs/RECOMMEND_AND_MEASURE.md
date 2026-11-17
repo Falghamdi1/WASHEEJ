@@ -46,7 +46,7 @@ Eligibility is the bank's recorded eligibility only. Any product, pricing or fin
 | normal customer (false alert) | 1 | 2 | 2 |
 
 **Reading:**
-- Real declines keep declining when nothing is done. That is the baseline any future intervention has to beat.
+- Simulated declines keep declining when nothing is done; the simulator models no recovery, so this is a property of the synthetic data, not evidence about real customers. It is the baseline any future intervention would have to beat.
 - Temporary disruptions and most false alerts recover. A weekly re-check with `outcome_after` therefore gives the bank a deterministic way to close such alerts. This is not yet automated.
 
 ## 6. Not built

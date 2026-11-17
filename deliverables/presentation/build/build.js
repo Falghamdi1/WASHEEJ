@@ -109,11 +109,12 @@ const SEC = {
 {
   const s = content(SEC.why, t("Corporate customers rarely leave. They drift", "عملاء الشركات نادراً ما يغادرون فجأة، بل يبتعدون تدريجياً"));
   card(s, M, 1.55, 4.3, 4.9, NAVY, "stat");
-  s.addText(t("1 in 5", "1 من كل 5"), txt({ x: X(M + 0.35, 3.6), y: 2.0, w: 3.6, h: 1.1, fontSize: 60, bold: true, color: GOLD, align: AL(), rtlMode: false }));
+  s.addText(t("Up to", "حتى"), txt({ x: X(M + 0.35, 3.6), y: 1.75, w: 3.6, h: 0.4, fontSize: 20, bold: true, color: GOLD, align: AL() }));
+  s.addText(t("1 in 5", "1 من كل 5"), txt({ x: X(M + 0.35, 3.6), y: 2.15, w: 3.6, h: 1.1, fontSize: 60, bold: true, color: GOLD, align: AL(), rtlMode: false }));
   s.addText(t("companies switch their primary bank for operating deposits in a given year",
               "شركات تغيّر بنكها الرئيسي لإيداعات التشغيل خلال عام واحد"),
     txt({ x: X(M + 0.35, 3.6), y: 3.25, w: 3.6, h: 1.3, fontSize: 18, color: WHITE, align: AL() }));
-  s.addText(t("Source: McKinsey, Corporate and Commercial Deposits Survey, Sep 2025", "المصدر: ماكنزي، استبيان ودائع الشركات، سبتمبر 2025"),
+  s.addText(t("Source: McKinsey, 'Charting a path to increasing transaction banking value by 50 percent', Sep 2025. Global survey, not Saudi-specific.", "المصدر: ماكنزي، تقرير زيادة قيمة الخدمات المصرفية للمعاملات، سبتمبر 2025. استبيان عالمي وليس خاصاً بالسعودية."),
     txt({ x: X(M + 0.35, 3.6), y: 5.6, w: 3.6, h: 0.6, fontSize: 11, color: ICE, align: AL() }));
   const rows = [
     [t("The account stays open", "الحساب يبقى مفتوحاً"),
@@ -133,7 +134,7 @@ const SEC = {
     s.addText(b, txt({ x: X(6.1, 6.6), y: y + 0.5, w: 6.6, h: 0.9, fontSize: 15, color: SLATE, align: AL() }));
   });
   notes(s, "The challenge text from STC Bank: a corporate customer can remain on the books while moving its day-to-day activity elsewhere, and the change is hard to tell from seasonality. Source for 1 in 5: McKinsey, 'Charting a path to increasing transaction banking value by 50 percent', 10 Sep 2025.",
-           "نص التحدي من بنك STC: قد يبقى العميل مسجلاً لدى البنك بينما ينقل نشاطه اليومي إلى مكان آخر، ويصعب تمييز ذلك عن الموسمية. مصدر رقم 1 من كل 5: تقرير ماكنزي، 10 سبتمبر 2025.");
+           "نص التحدي من بنك STC: قد يبقى العميل مسجلاً لدى البنك بينما ينقل نشاطه اليومي إلى مكان آخر، ويصعب تمييز ذلك عن الموسمية. مصدر عبارة «حتى 1 من كل 5»: ماكنزي، مقال Charting a path to increasing transaction banking value by 50 percent، بتاريخ 10 سبتمبر 2025، ونطاقه الجغرافي غير محدد.");
 }
 
 // ================================================================ 3. Core insight (real SAMA chart + four answers)
@@ -179,7 +180,7 @@ const SEC = {
       txt({ x: X(x + 0.7, 3.9), y: y + 0.85, w: 3.9, h: 0.3, fontSize: 12, color: SLATE, align: AL() }));
   });
   notes(s, "Real data: in Ramadan 2024 restaurant card spending fell to about 65 to 79 on this index while clothing rose to 234 to 319 before Eid. The full-sample regression on 2020 to 2025 data gives roughly -36% for restaurants and +50% for clothing in Ramadan weeks (code/analysis/run_sector_hijri.py, reproduced 17 Nov 2026). One generic seasonal rule would be wrong for both sectors.",
-           "بيانات حقيقية: في رمضان 2024 انخفض الإنفاق في المطاعم إلى نحو 65 إلى 79 على هذا المؤشر، وارتفع في الملابس إلى 234 حتى 319 قبل العيد. ويقدّر الانحدار على بيانات 2020 إلى 2025 الأثر بنحو 36% انخفاضاً للمطاعم و50% ارتفاعاً للملابس في أسابيع رمضان.");
+           "بيانات حقيقية: في رمضان 2024 انخفض الإنفاق في المطاعم إلى نحو 65 إلى 79 على هذا المؤشر، وارتفع في الملابس إلى 234 حتى 319 قبل العيد. ويقدّر الانحدار على بيانات 2020 إلى 2025 الأثر بنحو 36% انخفاضاً للمطاعم و50% ارتفاعاً للملابس في أسابيع رمضان. لذلك فإن قاعدة موسمية واحدة ستخطئ في القطاعين معاً.");
 }
 
 // ================================================================ 4. Solution
@@ -188,8 +189,8 @@ const SEC = {
   const s = content(SEC.what, t("WASHEEJ investigates why, then the RM decides", "وَشيج يبحث في الأسباب، ثم يقرر مدير العلاقة"));
   s.addImage({ path: path.join(MEDIA, AR ? "ui_case_ar.png" : "ui_case_en.png"), x: X(M, 6.9), y: 1.7, w: 6.9, h: 1.99,
                shadow: { type: "outer", color: "0B1F3A", opacity: 0.18, blur: 10, offset: 3, angle: 90 } });
-  s.addText(t("A real case from the workstation (synthetic customer C-0264): verdict, competing explanations and the evidence gate.",
-              "حالة فعلية لعميل اصطناعي من محطة العمل: التقييم، والتفسيرات المتنافسة، وبوابة الأدلة."),
+  s.addText(t("A live case from the workstation (synthetic customer C-0264): verdict, competing explanations and the evidence gate.",
+              "حالة حية لعميل اصطناعي من محطة العمل: التقييم، والتفسيرات المتنافسة، وبوابة الأدلة."),
     txt({ x: X(M, 6.9), y: 3.85, w: 6.9, h: 0.5, fontSize: 12, color: SLATE, align: AL() }));
   card(s, M, 4.55, 6.9, 2.15, NAVY, "who");
   s.addText(t("Built for the relationship manager", "مصمم لمدير العلاقة"),
@@ -234,8 +235,8 @@ const SEC = {
     s.addText(tag, txt({ x: X(x + 0.22, cw - 0.44), y: y + 3.95, w: cw - 0.44, h: 0.45, fontSize: 11, bold: true, color: dark ? GOLD : SLATE, align: AL() }));
     if (i < steps.length - 1) s.addShape(pres.ShapeType.rightArrow, { x: X(x + cw + 0.02, 0.17), y: y + 2.2, w: 0.17, h: 0.24, fill: { color: SLATE }, line: { color: SLATE, width: 0 }, flipH: AR });
   });
-  s.addText(t("Numbers, detection and the verdict are computed by deterministic code. The language model explains them; it never calculates them.",
-              "الأرقام والرصد والتقييم تحسبها شيفرة حتمية. النموذج اللغوي يشرحها ولا يحسبها أبداً."),
+  s.addText(t("Numbers, detection and the verdict come from deterministic code. The language model explains them and may only abstain to INCONCLUSIVE; it never calculates them.",
+              "الأرقام والرصد والتقييم تحسبها شيفرة حتمية. النموذج اللغوي يشرحها، ويحق له فقط الامتناع بإعلان «غير حاسم»، ولا يحسبها أبداً."),
     txt({ x: X(M, W - 2 * M), y: 6.45, w: W - 2 * M, h: 0.4, fontSize: 14, bold: true, color: NAVY, align: AL() }));
   notes(s, "Implemented in washeej/baselines.py, detect.py, tools.py, diagnose.py, agent.py, gate.py, playbook.py, workflow.py.",
            "منفذ في ملفات washeej/baselines.py وdetect.py وtools.py وdiagnose.py وagent.py وgate.py وplaybook.py وworkflow.py.");
@@ -266,7 +267,7 @@ const SEC = {
     ["det", t("Evidence tools", "أدوات الأدلة"), t("Seven deterministic checks, each item with an ID and strength", "سبعة فحوص حتمية، لكل دليل رقم تعريف وقوة")],
     ["det", t("Diagnosis rule", "قاعدة التشخيص"), t("Seasonal, contraction, deterioration, or INCONCLUSIVE", "موسمي، أو انكماش، أو تراجع علاقة، أو غير حاسم")],
     ["ai", t("Local AI investigation", "تحقيق بنموذج محلي"), t("Selects the evidence to read and writes the report", "يختار النموذج المحلي الأدلة ويكتب التقرير"), "qwen3:8b on Ollama"],
-    ["det", t("Evidence gate", "بوابة الأدلة"), t("Blocks untraced numbers and verdict changes; one retry, then INCONCLUSIVE", "تمنع الأرقام غير الموثقة وتغيير التقييم؛ محاولة واحدة ثم «غير حاسم»")],
+    ["det", t("Evidence gate", "بوابة الأدلة"), t("Blocks untraced numbers and any verdict change other than abstaining; one retry, then INCONCLUSIVE", "تمنع الأرقام غير الموثقة وتغيير التقييم؛ محاولة واحدة ثم «غير حاسم»")],
   ];
   r1.forEach((b, i) => { const x = M + i * (bw + g); box(x, 1.55, bw, bh, ...b); if (i < 3) arrow(x + bw + 0.08, 2.15); });
   arrow(M + 3 * (bw + g) + bw / 2 - 0.12, 3.08, true);
@@ -284,8 +285,8 @@ const SEC = {
   s.addText(t("Runs offline on a laptop with an 8 GB GPU; no cloud model APIs. A bank deployment would still need its own approval, infrastructure and real-data evaluation.",
               "يعمل دون اتصال على حاسوب محمول ببطاقة رسومية 8 جيجابايت، دون واجهات نماذج سحابية. ويتطلب التشغيل في بنك موافقاته وبنيته التحتية وتقييماً على بيانات حقيقية."),
     txt({ x: X(lx, 4.95), y: 6.38, w: 4.95, h: 0.55, fontSize: 11, color: SLATE, align: AL() }));
-  notes(s, "Local model: qwen3:8b (Qwen3-8B, Apache-2.0, 4-bit Q4_K_M, about 5.9 GB on GPU) served by Ollama on 127.0.0.1 with OLLAMA_NO_CLOUD=1. The code refuses non-local endpoints and cloud model tags. Template mode works with no model at all.",
-           "النموذج المحلي: qwen3:8b (رخصة Apache-2.0، تكميم 4 بت، نحو 5.9 جيجابايت على البطاقة الرسومية) عبر Ollama على 127.0.0.1. ترفض الشيفرة أي عنوان غير محلي. ويعمل وضع القالب دون أي نموذج.");
+  notes(s, "Local model: qwen3:8b (Qwen3-8B, Apache-2.0, 4-bit Q4_K_M, about 5.9 GB on GPU) served by Ollama on 127.0.0.1 with OLLAMA_NO_CLOUD=1. The code refuses non-local endpoints and cloud model tags and ignores proxy settings. Template mode works with no model at all. Assumption: the transfer tool assumes the bank can tell which outgoing transfers go to the customer's own accounts at other banks (beneficiary matching); not verified with STC Bank.",
+           "النموذج المحلي: qwen3:8b (رخصة Apache-2.0، تكميم 4 بت، نحو 5.9 جيجابايت على البطاقة الرسومية) عبر Ollama على 127.0.0.1 مع تفعيل OLLAMA_NO_CLOUD=1. ترفض الشيفرة أي عنوان غير محلي وأي نموذج سحابي من Ollama، وتتجاهل إعدادات الوكيل (البروكسي). ويعمل وضع القالب دون أي نموذج. افتراض: تفترض أداة التحويلات أن البنك يستطيع تمييز التحويلات إلى حسابات العميل نفسه في بنوك أخرى، وهذا لم يُتحقق منه مع بنك STC.");
 }
 
 // ================================================================ 7. What we have built
@@ -296,7 +297,7 @@ const SEC = {
     [t("Data foundation", "أساس البيانات"), t("Banking schema and product taxonomy. 400 synthetic customers over 4 years, about 2.3 million transactions; validation removes every injected defect.", "مخطط بيانات مصرفي وتصنيف للمنتجات. 400 عميل اصطناعي على مدى 4 سنوات ونحو 2.3 مليون معاملة؛ ويزيل التحقق كل خلل مُدرَج عمداً.")],
     [t("Detection", "الرصد"), t("Customer baselines with Hijri features, persistent-breach and product-dormancy rules, alert and watch tiers.", "خطوط أساس للعملاء بخصائص هجرية، وقواعد للتراجع المستمر وخمول المنتجات، ومستويا تنبيه ومراقبة.")],
     [t("Diagnosis and evidence gate", "التشخيص وبوابة الأدلة"), t("Seven evidence tools, four possible verdicts including INCONCLUSIVE, and a gate that blocks untraced numbers and forbidden claims.", "سبع أدوات للأدلة، وأربعة تقييمات ممكنة منها «غير حاسم»، وبوابة تمنع الأرقام غير الموثقة والادعاءات المحظورة.")],
-    [t("AI investigation", "التحقيق بالذكاء الاصطناعي"), t("Local open-weight model, chosen by a fixed-rule test of 4 local models; offline template fallback.", "نموذج محلي مفتوح الأوزان اختير باختبار ثابت المعايير لأربعة نماذج محلية، مع قالب بديل يعمل دون اتصال.")],
+    [t("AI investigation", "التحقيق بالذكاء الاصطناعي"), t("Local open-weight model, chosen by fixed rules after testing local models on 18 frozen cases; offline template fallback.", "نموذج محلي مفتوح الأوزان اختير بمعايير ثابتة بعد اختبار نماذج محلية على 18 حالة ثابتة، مع قالب بديل يعمل دون اتصال.")],
     [t("Recommendations and measurement", "التوصيات والقياس"), t("Fixed playbook, weekly queue ranked by revenue at risk, decision log, and outcome tracking after an action (module; not yet shown in the UI).", "دليل إجراءات ثابت، وقائمة أسبوعية حسب الإيراد المعرّض للخطر، وسجل قرارات، ومتابعة النتائج بعد الإجراء (وحدة برمجية لم تُعرض بعد في الواجهة).")],
     [t("RM workstation", "محطة عمل مدير العلاقة"), t("Queue and case dossier, Hijri-aware chart, evidence ledger with IDs, gate status, approve / edit / dismiss, English and Arabic.", "القائمة وملف الحالة، ورسم بياني يراعي التقويم الهجري، وسجل أدلة بأرقام تعريف، وحالة البوابة، والاعتماد أو التعديل أو الرفض، بالعربية والإنجليزية.")],
   ];
@@ -310,11 +311,11 @@ const SEC = {
     s.addText(b, txt({ x: X(x + 0.25, cw - 0.5), y: y + 0.92, w: cw - 0.5, h: 1.3, fontSize: 13, color: INK, align: AL() }));
     if (i === 3) s.addText("qwen3:8b (Apache-2.0) on Ollama", txt({ x: X(x + 0.25, cw - 0.5), y: y + ch - 0.45, w: cw - 0.5, h: 0.3, fontSize: 13, bold: true, color: TEAL, align: AL(), rtlMode: false, lang: "en-US" }));
   });
-  s.addText(t("86 automated tests pass: customer isolation, duplicates, reversals, detection, gate blocking, agent fallback, workflow.",
-              "تنجح 86 اختباراً آلياً: فصل العملاء، والتكرار، والمعاملات المعكوسة، والرصد، ومنع البوابة، وبديل الوكيل، وسير العمل."),
+  s.addText(t("91 automated tests pass: customer isolation, duplicates, reversals, detection, gate blocking, agent fallback, workflow.",
+              "تنجح 91 اختباراً آلياً: فصل العملاء، والتكرار، والمعاملات المعكوسة، والرصد، ومنع البوابة، وبديل الوكيل، وسير العمل."),
     txt({ x: X(M, W - 2 * M), y: 6.6, w: W - 2 * M, h: 0.32, fontSize: 13, bold: true, color: NAVY, align: AL() }));
-  notes(s, "Verified 17 Nov 2026: pytest 86 passed. Code: washeej/ (sim, ingest, metrics, baselines, detect, tools, diagnose, agent, llm/backends, gate, playbook, workflow), app/app.py. Outcome tracking exists in washeej/workflow.py and eval/workflow_eval.py but is not yet displayed in the workstation.",
-           "تم التحقق في 17 نوفمبر 2026: نجاح 86 اختباراً. متابعة النتائج موجودة في washeej/workflow.py لكنها لا تظهر بعد في واجهة محطة العمل.");
+  notes(s, "Verified 17 Nov 2026: pytest 91 passed. Code: washeej/ (sim, ingest, metrics, baselines, detect, tools, diagnose, agent, llm/backends, gate, playbook, workflow), app/app.py. Outcome tracking exists in washeej/workflow.py and eval/workflow_eval.py but is not yet displayed in the workstation.",
+           "تم التحقق في 17 نوفمبر 2026: نجاح 91 اختباراً. متابعة النتائج موجودة في washeej/workflow.py لكنها لا تظهر بعد في واجهة محطة العمل.");
 }
 
 // ================================================================ 8. Video
@@ -332,15 +333,15 @@ const SEC = {
 
 // ================================================================ 9. Evaluation
 {
-  const s = content(SEC.built, t("What the evaluation shows so far", "ما تُظهره نتائج التقييم حتى الآن"));
-  s.addText(t("Synthetic data, thresholds tuned on the same development set. Not real banking accuracy. The one-time holdout benchmark is part of Phase 7.",
-              "بيانات اصطناعية، والعتبات مضبوطة على مجموعة التطوير نفسها. ليست دقة مصرفية حقيقية. ويُجرى اختبار البيانات المستقلة مرة واحدة ضمن المرحلة 7."),
+  const s = content(SEC.built, t("What the validation shows", "ما تُظهره نتائج التحقق"));
+  s.addText(t("SYNTHETIC holdout set never used for tuning: 400 fictional customers, 29.5% of them declining. Not real banking accuracy.",
+              "بيانات اختبار اصطناعية مستقلة لم تُستخدم في الضبط: 400 عميل وهمي، %29.5 منهم متراجعون. ليست دقة مصرفية حقيقية."),
     txt({ x: X(M, W - 2 * M), y: 1.25, w: W - 2 * M, h: 0.5, fontSize: 14, bold: true, color: AMBER, align: AL() }));
   const stats = [
-    ["2.5%", t("false-alert rate at the alert tier, against 24.8% for a Gregorian-only baseline", "نسبة التنبيهات الخاطئة في مستوى التنبيه، مقابل %24.8 لخط أساس ميلادي فقط"), t("Detection · 400 synthetic customers", "الرصد · 400 عميل اصطناعي")],
-    ["90%", t("of declining synthetic customers caught (recall 0.898, precision 0.938); median delay about 10 weeks", "من العملاء الاصطناعيين المتراجعين رُصدوا (الاستدعاء 0.898، والدقة 0.938)؛ وبتأخير وسيط نحو 10 أسابيع"), t("Detection", "الرصد")],
-    ["65%", t("correct verdicts on corroborated alerts; about 20% are confidently wrong, which is why the RM decides", "تقييمات صحيحة في التنبيهات المؤكدة؛ ونحو %20 خاطئة بثقة، ولذلك يبقى القرار لمدير العلاقة"), t("Diagnosis", "التشخيص")],
-    ["18/18", t("local-model reports pass the evidence gate after at most one retry; 3/3 in Arabic; median 17 s per case", "تقريراً من النموذج المحلي اجتازت بوابة الأدلة بعد محاولة إعادة واحدة على الأكثر؛ و3/3 بالعربية؛ وبزمن وسيط 17 ثانية"), t("qwen3:8b · 18 synthetic cases", "النموذج المحلي · 18 حالة اصطناعية")],
+    ["3.5%", t("false-alert rate when both baselines agree; same-week-last-year alone 7.4%, Gregorian-only 19.5%", "نسبة التنبيهات الخاطئة عند اتفاق خطَّي الأساس؛ مقابل %7.4 لأسلوب الأسبوع نفسه من العام الماضي وحده، و%19.5 للخط الميلادي"), t("Detection · holdout", "الرصد · بيانات مستقلة")],
+    ["83%", t("of declining customers caught (recall 0.831; same-week-last-year alone 0.864); precision 0.907; median delay about 10 weeks", "من العملاء المتراجعين رُصدوا (الاستدعاء 0.831، مقابل 0.864 للأسلوب البسيط)؛ والدقة 0.907؛ وبتأخير وسيط نحو 10 أسابيع"), t("Detection · holdout", "الرصد · بيانات مستقلة")],
+    ["57%", t("correct verdicts on corroborated alerts (65% on the tuning set); about 23% are confidently wrong, so the RM decides", "تقييمات صحيحة في التنبيهات المؤكدة (%65 على بيانات الضبط)؛ ونحو %23 خاطئة بثقة، ولذلك يقرر مدير العلاقة"), t("Diagnosis · holdout", "التشخيص · بيانات مستقلة")],
+    ["18/18", t("local-model reports pass the gate after at most one retry; 3/3 in Arabic; in live offline runs 9 of 10 passed and 1 was safely downgraded", "تقريراً من النموذج المحلي اجتازت البوابة بعد محاولة إعادة واحدة على الأكثر؛ و3/3 بالعربية؛ وفي التشغيل الحي دون اتصال اجتاز 9 من 10 وخُفّض واحد بأمان"), t("Local model · qwen3:8b", "النموذج المحلي")],
   ];
   const cw = 2.85, gx = 0.233;
   stats.forEach(([big, body, tag], i) => {
@@ -351,17 +352,17 @@ const SEC = {
     s.addText(tag, txt({ x: X(x + 0.25, cw - 0.5), y: y + 3.0, w: cw - 0.5, h: 0.4, fontSize: 11, bold: true, color: SLATE, align: AL() }));
   });
   card(s, M, 5.75, W - 2 * M, 1.0, NAVY, "real");
-  s.addText(t("On real SAMA data, a Hijri-aware baseline cut error in Ramadan and Eid weeks in 4 of 5 series (clothing: 55.8% to 28.9% mean error). Simple same-week-last-year stays strong in ordinary weeks, and we report that too.",
-              "على بيانات البنك المركزي السعودي الحقيقية، خفّض خط الأساس الهجري الخطأ في أسابيع رمضان والعيد في 4 من 5 سلاسل (الملابس: من %55.8 إلى %28.9). ويبقى أسلوب «الأسبوع نفسه من العام الماضي» قوياً في الأسابيع العادية، ونذكر ذلك بوضوح."),
+  s.addText(t("On real SAMA data, a Hijri-aware baseline cut error in Ramadan and Eid weeks in 4 of 5 series (clothing: 55.8% to 28.9% mean error). In ordinary weeks same-week-last-year stays strong, and the Hijri model raises slightly more alerts in 2 of 5 series.",
+              "على بيانات البنك المركزي السعودي الحقيقية، خفّض خط الأساس الهجري الخطأ في أسابيع رمضان والعيد في 4 من 5 سلاسل (الملابس: من %55.8 إلى %28.9). وفي الأسابيع العادية يبقى أسلوب «الأسبوع نفسه من العام الماضي» قوياً، ويطلق النموذج الهجري تنبيهات أكثر قليلاً في 2 من 5 سلاسل."),
     txt({ x: X(M + 0.3, W - 2 * M - 0.6), y: 5.9, w: W - 2 * M - 0.6, h: 0.75, fontSize: 13.5, color: WHITE, align: AL(), valign: "middle" }));
-  notes(s, "Sources: docs/DETECTION.md and data/processed/analysis_results/synthetic_detection_dev.json.txt (dev set, tuned); docs/DIAGNOSIS.md; docs/LOCAL_MODELS.md and analysis_results/local_llm_eval/qwen3_8b.json; analysis_results/sector_baseline_retest_output.txt (real SAMA data, test years from Jul 2023 and Jul 2024). Same-week-last-year alone had precision 0.877 and a 5.3% false-alert rate.",
-           "المصادر: docs/DETECTION.md وdocs/DIAGNOSIS.md وdocs/LOCAL_MODELS.md وملفات analysis_results. أسلوب «الأسبوع نفسه من العام الماضي» وحده حقق دقة 0.877 ونسبة تنبيهات خاطئة %5.3.");
+  notes(s, "Sources: docs/VALIDATION.md; data/processed/analysis_results/synthetic_detection_holdout.json.txt and synthetic_diagnosis_holdout.txt (holdout, run once at commit a78439c); dev (tuned) results in docs/DETECTION.md and docs/DIAGNOSIS.md; docs/LOCAL_MODELS.md; offline_e2e_*.json; sector_baseline_retest_output.txt (real SAMA data). Precision depends on prevalence: at about 8% declining customers instead of 29.5%, the same recall and false-alert rate would give precision near 0.7. Migration evidence is partly by construction: the simulator plants own-account sweeps that one tool detects.",
+           "المصادر: docs/VALIDATION.md وملفات analysis_results للبيانات المستقلة (تشغيل واحد عند الإيداع a78439c)، ونتائج بيانات الضبط في docs/DETECTION.md وdocs/DIAGNOSIS.md، وdocs/LOCAL_MODELS.md، وبيانات البنك المركزي الحقيقية. تعتمد الدقة على نسبة المتراجعين: عند نحو %8 بدلاً من %29.5 تنخفض الدقة إلى قرابة 0.7. وأدلة انتقال النشاط مبنية جزئياً في المحاكي نفسه، إذ يزرع تحويلات إلى حسابات العميل في بنوك أخرى ترصدها إحدى الأدوات.");
 }
 
 // ================================================================ 10. Progress and next
 {
   pres.addSection({ title: SEC.next });
-  const s = content(SEC.next, t("Phases 0 to 6 complete; final validation remains", "المراحل من 0 إلى 6 مكتملة، والتحقق النهائي متبقٍّ"));
+  const s = content(SEC.next, t("All eight phases complete; validated on synthetic data", "اكتملت المراحل الثماني، مع تحقق على بيانات اصطناعية"));
   const phases = [
     t("Project audit", "تدقيق المشروع"), t("Data foundation", "أساس البيانات"), t("Detection", "الرصد"), t("Diagnosis and gate", "التشخيص والبوابة"),
     t("AI investigation and local model", "التحقيق والنموذج المحلي"), t("Recommendations and measurement", "التوصيات والقياس"), t("RM workstation", "محطة العمل"), t("End-to-end validation", "التحقق الشامل"),
@@ -369,7 +370,7 @@ const SEC = {
   const step = (W - 2 * M) / 8;
   s.addShape(pres.ShapeType.line, { x: M + step / 2, y: 2.05, w: step * 7, h: 0, line: { color: RULE, width: 2 } });
   phases.forEach((p, i) => {
-    const xc = M + i * step + step / 2, done = i < 7;
+    const xc = M + i * step + step / 2, done = true;
     const xx = AR ? W - xc : xc;
     s.addShape(pres.ShapeType.ellipse, { x: xx - 0.3, y: 1.75, w: 0.6, h: 0.6, fill: { color: done ? NAVY : WHITE }, line: { color: done ? NAVY : AMBER, width: 2.5 } });
     s.addText(String(i), txt({ x: xx - 0.3, y: 1.75, w: 0.6, h: 0.6, fontSize: 16, bold: true, color: done ? WHITE : AMBER, align: "center", valign: "middle", rtlMode: false }));
@@ -377,14 +378,14 @@ const SEC = {
     s.addText(done ? t("Complete", "مكتملة") : t("Remaining", "متبقية"), txt({ x: xx - step / 2 + 0.05, y: 3.22, w: step - 0.1, h: 0.3, fontSize: 11, color: done ? TEAL : AMBER, align: "center", bold: true }));
   });
   card(s, M, 3.85, 7.3, 2.9, WHITE, "p7");
-  s.addText(t("Phase 7: what remains before submission", "المرحلة 7: ما تبقّى قبل التسليم"), txt({ x: X(M + 0.3, 6.7), y: 4.0, w: 6.7, h: 0.4, fontSize: 18, bold: true, color: AMBER, align: AL() }));
+  s.addText(t("Phase 7: what validation showed", "المرحلة 7: ما أظهره التحقق"), txt({ x: X(M + 0.3, 6.7), y: 4.0, w: 6.7, h: 0.4, fontSize: 18, bold: true, color: TEAL, align: AL() }));
   const rem = [
-    t("Run the untouched holdout benchmark once and report it as is", "تشغيل اختبار البيانات المستقلة مرة واحدة وعرض نتائجه كما هي"),
-    t("Two clean end-to-end demo runs with no network", "تشغيلان كاملان للعرض دون اتصال بالشبكة"),
-    t("Red-team review of claims, synthetic labels and the gate", "مراجعة نقدية للادعاءات وعلامات البيانات الاصطناعية والبوابة"),
-    t("Final documentation and the 21 Nov submission package", "التوثيق النهائي وحزمة التسليم في 21 نوفمبر"),
+    t("Holdout benchmark, run once: 3.5% false alerts, recall 0.83", "اختبار البيانات المستقلة مرة واحدة: تنبيهات خاطئة %3.5، واستدعاء 0.83"),
+    t("Two offline demo runs: zero network connections, identical results", "تشغيلان دون اتصال: صفر اتصالات بالشبكة ونتائج متطابقة"),
+    t("Red-team review: 9 must-fix findings fixed, gate hardened", "مراجعة نقدية: معالجة 9 ملاحظات جوهرية وتقوية البوابة"),
+    t("Before 21 Nov: submission package and demo rehearsal", "قبل 21 نوفمبر: حزمة التسليم والتدريب على العرض"),
   ];
-  markerList(s, rem, M + 0.3, 4.55, 6.7, AMBER, INK, 0.48);
+  markerList(s, rem, M + 0.3, 4.55, 6.7, TEAL, INK, 0.48);
   card(s, M + 7.6, 3.85, W - 2 * M - 7.6, 2.9, NAVY, "later");
   s.addText(t("Later, with a bank", "لاحقاً، مع البنك"), txt({ x: X(M + 7.9, 4.2), y: 4.0, w: 4.2, h: 0.4, fontSize: 18, bold: true, color: GOLD, align: AL() }));
   const later = [
@@ -393,8 +394,8 @@ const SEC = {
     t("Model approval, security and governance review", "اعتماد النموذج ومراجعة الأمن والحوكمة"),
   ];
   markerList(s, later, M + 7.9, 4.55, 4.25, GOLD, WHITE, 0.62, 14);
-  notes(s, "Status from IMPLEMENTATION_STATUS.md, 17 Nov 2026. Not production-ready: no real bank data, no bank integration.",
-           "الحالة من IMPLEMENTATION_STATUS.md بتاريخ 17 نوفمبر 2026. ليس جاهزاً للإنتاج: لا بيانات بنكية حقيقية ولا تكامل مع أنظمة البنك.");
+  notes(s, "Status from IMPLEMENTATION_STATUS.md and docs/VALIDATION.md, 17 Nov 2026. Validated on synthetic data only. Not production-ready: no real bank data, no bank integration, no model approval.",
+           "الحالة من IMPLEMENTATION_STATUS.md وdocs/VALIDATION.md بتاريخ 17 نوفمبر 2026. التحقق على بيانات اصطناعية فقط. ليس جاهزاً للإنتاج: لا بيانات بنكية حقيقية ولا تكامل مع أنظمة البنك ولا اعتماد للنموذج.");
 }
 
 // ================================================================ 11. Team

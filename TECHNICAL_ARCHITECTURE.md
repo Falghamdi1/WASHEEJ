@@ -33,7 +33,7 @@ Section numbers (§) match the master handover in `docs/project_record/05_Handov
 | Storage | [D] Parquet / [P] DuckDB | Parquet files; DuckDB for queries from tools |
 | Backend API | [P] | FastAPI (`/clients`, `/alerts`, `/investigations/{id}`, `/feedback`, `/scenarios/inject`, `/benchmark`) |
 | UI | [D] Streamlit fallback / [P] Streamlit first | Streamlit gets a working demo today. A front-end teammate may later build React/Next.js against the same API |
-| LLM / agent | [D] one agent with tools / [P] Anthropic API, tool use | Template fallback when the API is unavailable |
+| LLM / agent | [D] one agent with tools / [D, 17 Nov] local open-weight model only (qwen3:8b on Ollama; superseded the earlier Anthropic API proposal) | Template fallback when the local model is unavailable; see docs/LOCAL_MODELS.md |
 | Gate | [D] | Pure Python, no AI |
 | Evaluation | [D] | Benchmark harness vs lag-52 and Gregorian-only baselines |
 

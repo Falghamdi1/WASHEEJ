@@ -7,7 +7,7 @@ A relationship-manager workstation that spots when a business customer's activit
 Polished product film for a bank audience: the Ramadan dip problem. Every Ramadan, collections fall, and a naive alert would call every customer. WASHEEJ knows the calendar, so the alerts that remain are the ones worth a call, and every claim on screen traces to evidence.
 
 ## Hook (first 2-3 seconds)
-"Every Ramadan, collections fall." over the real activity chart with its gold Ramadan bands, then "Most of the time, it's the calendar." / "Sometimes, it's a customer quietly moving away."
+"Every Ramadan, activity shifts." over a synthetic customer's activity chart (with the synthetic-data tag) and its gold Ramadan bands, then "Most of the time, it's the calendar." / "Sometimes, it's a customer quietly moving away."
 
 ## Key moments
 - The real weekly queue: three ranked cases within a budget of five.
