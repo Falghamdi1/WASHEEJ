@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>WASHEEJ | وشيج brag</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      body { margin: 0; background: #0b1f3a; font-family: sans-serif; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0b1f3a; }
+      .clip { position: absolute; inset: 0; }
+      .navy { background: #0b1f3a; }
+      .light { background: #f3f5f8; }
+      .fill { position: absolute; inset: 0; }
+      .cap { position: absolute; left: 140px; right: 140px; color: #0f172a; font-weight: 700; font-size: 56px; line-height: 1.18; letter-spacing: -0.01em; }
+      .cap.sub { color: #5b6b80; font-weight: 600; font-size: 40px; }
+      .card { position: absolute; display: block; border-radius: 10px; box-shadow: 0 18px 50px rgba(11, 31, 58, 0.16), 0 2px 6px rgba(11, 31, 58, 0.08); background: #fff; }
+      .hook-line { position: absolute; left: 160px; right: 160px; color: #ffffff; font-weight: 700; font-size: 84px; line-height: 1.12; letter-spacing: -0.02em; }
+      .hook-line.soft { color: #d6e4fb; font-weight: 600; font-size: 64px; }
+      .gold { color: #f1c27d; }
+      .mark { position: absolute; left: 0; right: 0; text-align: center; color: #fff; font-weight: 800; font-size: 150px; letter-spacing: 0.02em; }
+      .mark .bar { color: #2f6fde; padding: 0 28px; }
+      .tag-ar { position: absolute; left: 0; right: 0; text-align: center; color: #f1c27d; font-weight: 700; font-size: 70px; direction: rtl; }
+      .tag-en { position: absolute; left: 0; right: 0; text-align: center; color: #d6e4fb; font-weight: 500; font-size: 46px; }
+      .synth { position: absolute; left: 140px; bottom: 44px; color: #5c3a00; background: #fff4e0; border: 1px solid #e8c98e; border-radius: 999px; padding: 10px 22px; font-size: 28px; font-weight: 700; }
+      .hl { position: absolute; border: 4px solid #2f6fde; border-radius: 8px; background: rgba(47, 111, 222, 0.08); }
+      .foot { position: absolute; left: 0; right: 0; text-align: center; color: #9fb3cf; font-size: 30px; font-weight: 500; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1920" data-height="1080" data-duration="60">
+
+      <!-- 1. Hook -->
+      <section id="s1" class="clip navy" data-start="0" data-duration="7.6" data-track-index="1">
+        <div id="s1-in" class="fill">
+          <img id="s1-chart" src="assets/ui/chart.png" style="position:absolute;left:0;top:300px;width:1920px;height:644px;opacity:0.42;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;clip-path:inset(9% 0 0 0)" />
+          <div id="s1-a" class="hook-line" style="top:250px">Every <span class="gold">Ramadan</span>, collections fall.</div>
+          <div id="s1-b" class="hook-line soft" style="top:470px">Most of the time, it's the calendar.</div>
+          <div id="s1-c" class="hook-line soft" style="top:590px">Sometimes, it's a customer quietly moving away.</div>
+        </div>
+      </section>
+
+      <!-- 2. Reveal -->
+      <section id="s2" class="clip navy" data-start="7.6" data-duration="5.4" data-track-index="1">
+        <div id="s2-in" class="fill">
+          <div id="s2-mark" class="mark" style="top:300px">WASHEEJ<span class="bar">|</span>وشيج</div>
+          <div id="s2-ar" class="tag-ar" style="top:540px">نفهم العلاقة قبل أن تتراجع</div>
+          <div id="s2-en" class="tag-en" style="top:650px">Understand the relationship before it weakens</div>
+        </div>
+      </section>
+
+      <!-- 3. Queue -->
+      <section id="s3" class="clip light" data-start="13" data-duration="8.6" data-track-index="1">
+        <div id="s3-in" class="fill">
+          <img id="s3-head" class="card" src="assets/ui/header.png" style="left:118px;top:96px;width:1685px;height:118px;border-radius:6px" />
+          <div id="s3-c1" class="cap" style="top:300px;right:1020px">Each relationship manager gets a short weekly queue.</div>
+          <div id="s3-c2" class="cap sub" style="top:560px;right:1020px">Ranked by revenue at risk, within a budget of five a week.</div>
+          <img id="s3-queue" class="card" src="assets/ui/queue.png" style="left:920px;top:300px;width:867px;height:330px" />
+          <div id="s3-hl" class="hl" style="left:914px;top:452px;width:879px;height:54px"></div>
+        </div>
+      </section>
+
+      <!-- 4. Case -->
+      <section id="s4" class="clip light" data-start="21.6" data-duration="9.4" data-track-index="1">
+        <div id="s4-in" class="fill">
+          <div id="s4-c1" class="cap" style="top:64px">Each case is judged against a Hijri-aware expected range.</div>
+          <div id="s4-c2" class="cap" style="top:64px">A drop the calendar explains raises no alert.</div>
+          <img id="s4-verdict" class="card" src="assets/ui/verdict.png" style="left:217px;top:190px;width:1486px;height:179px" />
+          <img id="s4-chart" class="card" src="assets/ui/chart.png" style="left:217px;top:392px;width:1486px;height:499px" />
+        </div>
+      </section>
+
+      <!-- 5. Explanations + evidence -->
+      <section id="s5" class="clip light" data-start="31" data-duration="9" data-track-index="1">
+        <div id="s5-in" class="fill">
+          <div id="s5-c1" class="cap" style="top:64px">Three explanations, weighed openly.</div>
+          <div id="s5-c2" class="cap" style="top:64px">Evidence for, against and missing, each with its evidence ID.</div>
+          <img id="s5-hyp" class="card" src="assets/ui/hyp.png" style="left:357px;top:250px;width:1206px;height:330px" />
+          <img id="s5-ledger" class="card" src="assets/ui/ledger.png" style="left:156px;top:200px;width:1607px;height:598px" />
+        </div>
+      </section>
+
+      <!-- 6. Gate + local model -->
+      <section id="s6" class="clip light" data-start="40" data-duration="7.6" data-track-index="1">
+        <div id="s6-in" class="fill">
+          <div id="s6-c1" class="cap" style="top:110px">Every number is checked against the evidence before anyone sees it.</div>
+          <img id="s6-gate" class="card" src="assets/ui/gate_local.png" style="left:383px;top:360px;width:1155px;height:330px" />
+          <div id="s6-c2" class="cap sub" style="top:780px">The AI runs on a local open-weight model. Customer data stays in the bank.</div>
+        </div>
+      </section>
+
+      <!-- 7. Arabic -->
+      <section id="s7" class="clip light" data-start="47.6" data-duration="5.2" data-track-index="1">
+        <div id="s7-in" class="fill">
+          <div id="s7-c1" class="cap" style="top:110px">English · <span dir="rtl">العربية</span></div>
+          <img id="s7-ar" class="card" src="assets/ui/ar_case.png" style="left:131px;top:250px;width:1658px;height:478px" />
+        </div>
+      </section>
+
+      <!-- 8. Outro -->
+      <section id="s8" class="clip light" data-start="52.8" data-duration="3.4" data-track-index="1">
+        <div id="s8-in" class="fill">
+          <div id="s8-c1" class="cap" style="top:110px">The relationship manager decides.</div>
+          <img id="s8-form" class="card" src="assets/ui/decision.png" style="left:183px;top:280px;width:1555px;height:498px" />
+        </div>
+      </section>
+      <section id="s9" class="clip navy" data-start="56.2" data-duration="3.8" data-track-index="1">
+        <div id="s9-in" class="fill">
+          <div id="s9-mark" class="mark" style="top:300px">WASHEEJ<span class="bar">|</span>وشيج</div>
+          <div id="s9-ar" class="tag-ar" style="top:540px">نفهم العلاقة قبل أن تتراجع</div>
+          <div id="s9-foot" class="foot" style="top:720px">AgentX Riyadh · STC Bank challenge · Synthetic data, fictional customers</div>
+        </div>
+      </section>
+
+      <!-- persistent synthetic-data tag on UI scenes -->
+      <div id="synth-tag" class="clip" data-start="13" data-duration="43.2" data-track-index="2" style="pointer-events:none">
+        <div id="synth-in" class="synth">Synthetic data · fictional customers</div>
+      </div>
+
+      <!-- audio -->
+      <audio id="bg-music" data-start="0" data-duration="60" data-track-index="10" data-volume="0.3" src="assets/music/happy-beats-business-moves-vol-12-by-ende-dot-app.mp3"></audio>
+      <audio id="sfx-reveal" data-start="8.66" data-duration="0.18" data-track-index="11" data-volume="0.6" src="assets/sfx/impactSoft_medium_001.ogg"></audio>
+      <audio id="sfx-head" data-start="13.05" data-duration="0.11" data-track-index="12" data-volume="0.55" src="assets/sfx/drop_001.ogg"></audio>
+      <audio id="sfx-row" data-start="18.5" data-duration="0.05" data-track-index="13" data-volume="0.55" src="assets/sfx/select_008.ogg"></audio>
+      <audio id="sfx-verdict" data-start="22.87" data-duration="0.19" data-track-index="14" data-volume="0.55" src="assets/sfx/drop_002.ogg"></audio>
+      <audio id="sfx-ledger" data-start="34.1" data-duration="0.11" data-track-index="15" data-volume="0.5" src="assets/sfx/drop_001.ogg"></audio>
+      <audio id="sfx-gate" data-start="40.4" data-duration="0.12" data-track-index="16" data-volume="0.55" src="assets/sfx/bong_001.ogg"></audio>
+      <audio id="sfx-end" data-start="56.3" data-duration="1.48" data-track-index="17" data-volume="0.6" src="assets/sfx/impactBell_heavy_000.ogg"></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+      const up = (sel, t, d = 0.6, y = 36) => tl.fromTo(sel, { opacity: 0, y }, { opacity: 1, y: 0, duration: d, ease: E }, t);
+      const out = (sel, t, d = 0.4) => tl.to(sel, { opacity: 0, duration: d, ease: "power2.in" }, t);
+      const card = (sel, t, from = { y: 60, scale: 0.98 }) =>
+        tl.fromTo(sel, { opacity: 0, ...from }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.8, ease: E }, t);
+
+      // 1. Hook (0-7.6)
+      tl.fromTo("#s1-chart", { scale: 1.0 }, { scale: 1.06, duration: 7.6, ease: "none" }, 0);
+      tl.fromTo("#s1-a", { y: 0 }, { y: -6, duration: 2.4, ease: "none" }, 0);   // hook already on screen at frame 0
+      up("#s1-b", 2.73, 0.6);            // beat-grid: 2.73s
+      up("#s1-c", 4.39, 0.6);            // beat-grid: 4.39s
+      out("#s1-in", 7.15, 0.45);
+
+      // 2. Reveal (7.6-13)
+      tl.fromTo("#s2-mark", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.7, ease: E }, 8.7); // beat-locked: 8.74s
+      up("#s2-ar", 9.83, 0.6, 24);
+      up("#s2-en", 10.37, 0.6, 24);
+      out("#s2-in", 12.55, 0.45);
+
+      // 3. Queue (13-21.6)
+      card("#s3-head", 13.11, { y: -30, scale: 1 });   // beat-locked: 13.11s
+      up("#s3-c1", 13.64, 0.6);
+      card("#s3-queue", 14.2, { x: 80, scale: 0.98 });
+      up("#s3-c2", 15.84, 0.6);
+      tl.fromTo("#s3-hl", { opacity: 0, scale: 1.04 }, { opacity: 1, scale: 1, duration: 0.4, ease: E }, 18.56);
+      up("#synth-in", 14.2, 0.6, 12);
+      out("#s3-in", 21.1, 0.45);
+
+      // 4. Case (21.6-31)
+      up("#s4-c1", 21.84, 0.6);
+      card("#s4-verdict", 22.93);       // beat-locked: 22.93s
+      card("#s4-chart", 23.46);
+      out("#s4-c1", 26.8, 0.35);
+      up("#s4-c2", 27.2, 0.55, 20);
+      out("#s4-in", 30.5, 0.45);
+
+      // 5. Explanations (31-40)
+      up("#s5-c1", 31.2, 0.6);
+      card("#s5-hyp", 31.6);
+      out("#s5-c1", 33.6, 0.3);
+      out("#s5-hyp", 33.6, 0.35);
+      up("#s5-c2", 34.0, 0.55, 20);
+      card("#s5-ledger", 34.1);
+      tl.to("#s5-ledger", { scale: 1.035, duration: 4.6, ease: "sine.inOut" }, 34.9);
+      out("#s5-in", 39.5, 0.45);
+
+      // 6. Gate + local model (40-47.6)
+      up("#s6-c1", 40.2, 0.6);
+      card("#s6-gate", 40.4, { y: 40, scale: 0.96 });
+      up("#s6-c2", 43.2, 0.6);
+      tl.to("#s6-gate", { scale: 1.04, duration: 6.0, ease: "sine.inOut" }, 41.2);
+      out("#s6-in", 47.1, 0.45);
+
+      // 7. Arabic (47.6-52.8)
+      up("#s7-c1", 47.8, 0.55);
+      card("#s7-ar", 48.2, { x: -80, scale: 0.98 });
+      tl.to("#s7-ar", { scale: 1.03, duration: 3.3, ease: "sine.inOut" }, 49.0);
+      out("#s7-in", 52.3, 0.45);
+
+      // 8. Outro (52.8-56.2) and end card (56.2-60)
+      up("#s8-c1", 53.0, 0.55);
+      card("#s8-form", 53.3);
+      out("#s8-in", 55.75, 0.4);
+      out("#synth-in", 55.75, 0.4);
+      tl.fromTo("#s9-mark", { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.8, ease: E }, 56.3);
+      up("#s9-ar", 56.9, 0.6, 20);
+      up("#s9-foot", 57.4, 0.6, 16);
+
+      // music fade-out over the last 3 seconds
+      tl.fromTo("#bg-music", { volume: 0.3 }, { volume: 0, duration: 3, ease: "none" }, 57);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

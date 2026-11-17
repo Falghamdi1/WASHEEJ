@@ -1,0 +1,40 @@
+"""Deterministic (template) investigation report built only from the diagnosis and its evidence.
+Used when LLM_MODE=template, as the offline fallback, and as the reference the gate is tested on."""
+from __future__ import annotations
+
+from washeej.playbook import PLAYBOOK, default_action
+from washeej.schemas import Alert, Diagnosis, Report, Statement, Verdict
+
+_ASSUMPTION = {
+    Verdict.SEASONAL: "The movement reflects the customer's normal calendar pattern rather than a change in the relationship.",
+    Verdict.CONTRACTION: "The customer's own business activity appears to be shrinking; this is not evidence that it is leaving the bank.",
+    Verdict.DETERIORATION: "The business appears active while part of its activity no longer runs through this bank; the cause is not known.",
+    Verdict.INCONCLUSIVE: "The evidence does not clearly favour one explanation.",
+}
+_HEAD = {
+    Verdict.SEASONAL: "Seasonal movement, no action needed",
+    Verdict.CONTRACTION: "Likely business contraction",
+    Verdict.DETERIORATION: "Possible relationship deterioration",
+    Verdict.INCONCLUSIVE: "Inconclusive: more evidence needed",
+}
+
+
+def template_report(alert: Alert, dx: Diagnosis) -> Report:
+    v = dx.verdict
+    top = {h.name for h in sorted(dx.hypotheses, key=lambda h: h.score, reverse=True)[:2]}
+    statements = []
+    for e in sorted(dx.evidence, key=lambda e: e.strength, reverse=True):
+        if not e.available or e.direction == "neutral" and e.hypothesis != "none":
+            continue
+        if e.direction == "neutral" or e.hypothesis in top or e.strength >= 0.4:
+            statements.append(Statement(text=e.text, kind="fact", evidence_ids=[e.evidence_id]))
+    support_ids = [e.evidence_id for e in dx.evidence if e.direction == "for" and e.hypothesis == v.value][:3]
+    statements.append(Statement(text=_ASSUMPTION[v], kind="assumption", evidence_ids=support_ids))
+    for m in dx.missing_evidence[:4]:
+        statements.append(Statement(text=m, kind="unknown"))
+    action = default_action(v, dx.scope)
+    scope_txt = {"single_product": " (single product)", "multi_product": " (several products)",
+                 "relationship_wide": " (relationship-wide)"}.get(dx.scope, "")
+    return Report(alert_id=alert.alert_id, customer_id=alert.customer_id, verdict=v, confidence=dx.confidence,
+                  headline=_HEAD[v] + scope_txt, statements=statements, missing_evidence=dx.missing_evidence,
+                  recommended_action_id=action, next_investigation=PLAYBOOK[action].steps[0], generated_by="template")

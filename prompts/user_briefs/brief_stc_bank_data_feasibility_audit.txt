@@ -1,0 +1,398 @@
+STC BANK — DATA FEASIBILITY, VALIDATION & COMMITMENT AUDIT
+
+Claude Fable 5.2 | Independent Research Assignment
+
+You are conducting a critical, evidence-driven technical feasibility audit for our AgentX AI Hackathon project.
+
+Your job is NOT to defend STC Bank as our selected idea. Your job is to determine whether its data foundation is genuinely strong enough to justify committing to it.
+
+I want an honest verdict, even if that means recommending that we abandon the idea.
+
+Think like a combination of:
+
+* Senior data scientist specializing in time-series modelling.
+* Banking analytics and corporate relationship-management expert.
+* Data engineer responsible for sourcing and extracting datasets.
+* AI research scientist evaluating model validity.
+* Hackathon judge looking for weaknesses in technical credibility.
+* Hostile technical reviewer trying to disprove our claims.
+
+Use your highest appropriate reasoning effort. Conduct actual web research, inspect primary sources, locate downloadable datasets, and test data accessibility wherever possible.
+
+⸻
+
+1. THE PROJECT WE ARE EVALUATING
+
+The proposed solution addresses STC Bank’s corporate relationship decline challenge.
+
+The system should distinguish between three explanations when a corporate customer’s banking activity decreases:
+
+1. CALENDAR EFFECT:
+    Ramadan, Eid, salary cycles, holidays, and other predictable seasonal effects explain the decline. No retention alert should be generated.
+2. CUSTOMER BUSINESS CONTRACTION:
+    The customer’s underlying business activity is declining. This is a business-health issue, not necessarily a bank-retention issue.
+3. BANK RELATIONSHIP DETERIORATION:
+    The customer is increasingly routing activity away from the bank. This is a potential silent-defection signal requiring investigation and intervention.
+
+The system should ultimately produce:
+
+* An early-warning signal.
+* An explanation supported by observable evidence.
+* An assessment of the likely cause.
+* An estimate of potential business exposure, where defensible.
+* A recommended relationship-manager action.
+* Traceable evidence for every reported number.
+
+The project should demonstrate the difference between seasonal activity changes, customer-business contraction, and genuine bank relationship deterioration.
+
+Important distinction
+
+We do NOT have STC Bank’s private customer transaction records.
+
+We must not pretend that public Saudi consumer spending data is equivalent to corporate banking transaction data.
+
+We need to establish what real public data can actually support, what requires assumptions, and what must be simulated.
+
+⸻
+
+2. INVESTIGATE THE ACTUAL DATA SOURCES
+
+Start with these candidates, but do not limit your investigation to them.
+
+A. Saudi Central Bank (SAMA)
+
+* Weekly point-of-sale transaction reports.
+* Spending by activity or sector.
+* Spending by city or region.
+* Historical time-series availability.
+* Any downloadable Excel, CSV, PDF, API, or other machine-readable formats.
+* Historical data covering Ramadan, Eid, and other seasonal periods.
+
+B. KAPSARC Data Portal
+
+* Point-of-sale transactions by sector and city.
+* Historical coverage.
+* Underlying data source.
+* Download formats and metadata.
+* Whether it offers more convenient structured access than SAMA.
+
+C. Other Saudi public data sources
+Investigate whether relevant datasets exist through:
+
+* Open Data Saudi Arabia.
+* General Authority for Statistics (GASTAT).
+* Ministry of Commerce.
+* Saudi Central Bank.
+* Saudi Exchange, where relevant.
+* Any other credible Saudi government or institutional data portal.
+
+D. International benchmark datasets
+Investigate whether useful public datasets exist for:
+
+* Corporate banking transaction behaviour.
+* Commercial customer churn.
+* Banking customer attrition.
+* Business payment patterns.
+* Payroll and cash-flow behaviour.
+* Time-series anomaly detection.
+* Customer relationship deterioration.
+
+International datasets can support methodology testing, but clearly explain how transferable they are to Saudi corporate banking.
+
+Do not use irrelevant datasets simply because they are available.
+
+⸻
+
+3. VERIFY THAT THE DATA ACTUALLY EXISTS AND CAN BE EXTRACTED
+
+This is the most important part of the assignment.
+
+For every promising dataset, establish:
+
+1. Exact dataset name.
+2. Official source and direct URL.
+3. Publisher and original data owner.
+4. Whether the dataset is currently accessible.
+5. Whether the actual data can be downloaded.
+6. Exact file format: CSV, XLSX, JSON, PDF, API, etc.
+7. Whether access requires registration, authentication, or payment.
+8. Whether automated extraction is possible.
+9. Whether the data can be processed using Python.
+10. Number of observations, where verifiable.
+11. Date range and historical coverage.
+12. Frequency: daily, weekly, monthly, quarterly, etc.
+13. Available columns and their meanings.
+14. Geographic granularity.
+15. Sector or activity granularity.
+16. Missing values and data-quality concerns.
+17. Licensing and reuse restrictions.
+18. Whether the dataset can realistically be used during a short hackathon.
+
+Do not mark a dataset as downloadable merely because a webpage displays charts or mentions downloadable information.
+
+If possible, actually download a sample file and inspect its columns, rows, dates, and missing values.
+
+If a download fails, report the exact reason.
+
+For PDFs, determine whether the information is structured enough for reliable extraction or would require OCR and manual processing.
+
+If you cannot execute code or download a file in your environment, explicitly state that the extraction was not tested. Do not pretend that you inspected data you only saw described on a webpage.
+
+⸻
+
+4. DETERMINE WHAT WE CAN ACTUALLY BUILD WITH REAL DATA
+
+For each dataset, identify which parts of the proposed system it can support.
+
+Evaluate:
+
+* Ramadan and Eid seasonal pattern modelling.
+* Gregorian calendar effects.
+* Hijri calendar effects.
+* Salary-week and public-holiday effects.
+* Sector-level activity changes.
+* City-level activity changes.
+* Baseline forecasting.
+* Seasonal anomaly detection.
+* Customer-level behavioural changes.
+* Business contraction detection.
+* Bank-specific relationship deterioration detection.
+
+For each capability, classify the evidence:
+
+A. Directly supported by real public data.
+
+B. Indirectly supported by real public data.
+
+C. Requires synthetic data.
+
+D. Cannot be credibly demonstrated with available data.
+
+Be particularly strict about the distinction between aggregate consumer spending and individual corporate banking relationships.
+
+For example, SAMA POS data may help calibrate aggregate sector-level seasonal behaviour. It does not automatically establish how a corporate STC Bank customer behaves.
+
+Explain exactly where that boundary lies.
+
+⸻
+
+5. THE MOST IMPORTANT TECHNICAL QUESTION: CAN WE VALIDATE THE MODEL?
+
+We need a credible experimental design.
+
+Determine whether we can use real public data to create realistic seasonal benchmarks and then use controlled synthetic corporate customer records to test the three types of decline.
+
+Consider this experimental structure:
+
+* Real public data establishes observed sector-level seasonal patterns.
+* Synthetic customer profiles incorporate those patterns.
+* Synthetic scenarios introduce different underlying causes of activity decline.
+* The model attempts to distinguish the three causes.
+* The simulator retains known ground truth.
+* We measure performance against that ground truth.
+
+Assess whether this is scientifically defensible.
+
+Explain what we can claim and what we cannot claim.
+
+We must never present synthetic benchmark results as real-world banking performance.
+
+Also investigate whether a better approach exists that relies less heavily on synthetic data.
+
+⸻
+
+6. TEST THE HIJRI CALENDAR ADVANTAGE
+
+This is a proposed Saudi-specific differentiator.
+
+Investigate whether the available historical data is sufficient to compare:
+
+Model A:
+Gregorian-calendar-aware seasonal modelling.
+
+Model B:
+Gregorian plus Hijri-calendar-aware seasonal modelling.
+
+Determine:
+
+* Whether enough historical Ramadan and Eid periods are available.
+* Whether weekly data provides sufficient temporal resolution.
+* Whether Ramadan shifts across Gregorian months create a measurable modelling problem.
+* Whether Eid effects can be distinguished from Ramadan effects.
+* Whether salary-cycle effects can be observed or must be simulated.
+* Whether sector-specific patterns differ meaningfully.
+* Whether the improvement can be measured through out-of-sample testing.
+
+Recommend suitable evaluation metrics.
+
+Do not assume the Hijri layer improves performance. It must earn its place through testing.
+
+If the available data cannot establish a meaningful improvement, say so.
+
+⸻
+
+7. IDENTIFY THE MINIMUM VIABLE DATA FOUNDATION
+
+I want you to propose the strongest feasible data architecture for a hackathon.
+
+Separate it into:
+
+A. REAL DATA
+What actual publicly available data should we use?
+
+B. SYNTHETIC DATA
+What information must be generated, and why?
+
+C. EXTERNAL CALENDAR DATA
+What calendar information is required, and where can we obtain it?
+
+D. OPTIONAL DATA
+What would improve the project but is not essential?
+
+E. UNAVAILABLE DATA
+What important information cannot realistically be obtained?
+
+Then specify:
+
+* Minimum dataset size.
+* Minimum historical time span.
+* Required columns.
+* Required temporal frequency.
+* Required sector coverage.
+* Data preprocessing requirements.
+* Data extraction approach.
+* Storage format.
+* Python libraries.
+* Estimated implementation difficulty.
+
+Be realistic about hackathon time constraints.
+
+⸻
+
+8. FIND THE STRONGEST ALTERNATIVE DATA STRATEGY
+
+If SAMA and KAPSARC data are insufficient, do not immediately abandon the idea.
+
+Investigate alternative approaches, including:
+
+* Combining multiple public Saudi datasets.
+* Using international real-world banking datasets for methodological validation.
+* Using public economic indicators to calibrate simulated corporate profiles.
+* Creating a transparent scenario-based simulator.
+* Using statistical seasonal decomposition rather than training a complex model.
+* Designing a hybrid model that combines real aggregate observations with controlled synthetic customer-level records.
+
+Rank the alternatives by credibility, feasibility, and technical value.
+
+Do not recommend a complicated architecture just to make the project look sophisticated.
+
+⸻
+
+9. RED-TEAM THE DATA FOUNDATION
+
+Act as a hostile hackathon judge.
+
+Try to disprove our data strategy.
+
+Ask:
+
+1. Is this really banking data?
+2. Are we confusing consumer spending with corporate transactions?
+3. Are we manufacturing the patterns that our model supposedly discovers?
+4. Could a simple seasonal baseline perform just as well?
+5. Is the Hijri calendar contribution genuinely measurable?
+6. Does our simulator contain unrealistic assumptions?
+7. Are we using aggregate data to make unsupported customer-level claims?
+8. Can the model distinguish business contraction from bank defection?
+9. Can we prove that the agent’s recommended action follows from the evidence?
+10. What would make an experienced banking judge reject this solution?
+
+For every weakness, propose a concrete mitigation.
+
+Identify which weaknesses are manageable and which are fatal.
+
+⸻
+
+10. FINAL DATA SCORECARD
+
+Score each relevant dataset individually out of 10.
+
+Use these dimensions:
+
+Dimension	What it measures
+Authenticity	Is this real data from a credible source?
+Relevance	Does it relate to our actual problem?
+Accessibility	Can we obtain it without unreasonable barriers?
+Extractability	Can we process it reliably in Python?
+Historical depth	Does it cover enough time and seasonal cycles?
+Granularity	Does it have useful sector, geographic, or behavioural detail?
+Quality	Is it consistent, complete, and documented?
+Validation value	Can it support meaningful experiments?
+Saudi relevance	Does it reflect Saudi economic and calendar conditions?
+Hackathon readiness	Can we use it quickly and reliably?
+
+Give each dataset an overall score out of 10, but explain the weighting.
+
+Then score the COMPLETE DATA STRATEGY out of 10.
+
+Do not confuse a high-quality dataset with a dataset that is suitable for this specific problem.
+
+⸻
+
+11. FINAL PROJECT COMMITMENT VERDICT
+
+Give me an explicit recommendation:
+
+A. COMMIT:
+The data foundation is sufficiently credible and feasible.
+
+B. COMMIT WITH CONDITIONS:
+The concept is viable, but specific data and validation conditions must be met.
+
+C. PIVOT:
+The original concept is too dependent on unsupported assumptions, but a modified version is viable.
+
+D. ABANDON:
+The data foundation is too weak to justify this challenge.
+
+Also answer:
+
+1. How strong is the data foundation out of 10?
+2. How feasible is the complete project out of 10?
+3. How competitive is the data strategy for a hackathon out of 10?
+4. How much of the system can realistically be built using real data?
+5. What percentage of the experimental customer-level data would need to be synthetic? Explain that this is an estimate, not a measured fact.
+6. What is the single biggest remaining risk?
+7. What exact action should we take next?
+8. What evidence would change your recommendation?
+
+Finally, compare the data foundation against the requirements of a top-three hackathon entry.
+
+I want a direct answer, not encouragement.
+
+⸻
+
+12. REQUIRED RESEARCH STANDARDS
+
+* Prioritize official primary sources.
+* Provide direct links to actual datasets, not just homepage links.
+* Cite every important factual claim.
+* Distinguish VERIFIED FACT, INFERENCE, HYPOTHESIS, and UNKNOWN.
+* Include publication dates and data coverage dates.
+* Never invent dataset sizes, columns, download links, or extraction results.
+* Do not claim to have tested downloads unless you actually did.
+* Do not treat a dataset description as proof of access.
+* Do not treat aggregate consumer data as corporate banking data.
+* Explicitly document failed attempts and inaccessible sources.
+* If sources disagree, explain the disagreement.
+* Prefer evidence over assumptions.
+
+FINAL INSTRUCTION
+
+Do not start designing the product or writing code.
+
+First establish whether the data exists, whether we can access it, whether it is technically useful, and whether it gives us a credible way to validate the solution.
+
+The goal is to make a confident GO / NO-GO decision before we commit our team, registration choice, and hackathon development time.
+
+If the data is not good enough, I would rather discover that now than build an impressive-looking prototype that cannot survive a serious technical judge.

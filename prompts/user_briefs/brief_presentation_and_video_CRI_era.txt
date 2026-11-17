@@ -1,0 +1,275 @@
+AGENTX — CORPORATE RELATIONSHIP INTELLIGENCE
+
+Bilingual Product Presentation & Explainer Video Production
+
+Act as a world-class fintech product strategist, senior presentation designer, motion graphics director, AI solutions architect, and technical storyteller.
+
+Your assignment is to create a complete, polished bilingual product explanation for our AgentX Riyadh Hackathon project.
+
+This is NOT a generic hackathon pitch deck.
+
+The purpose is to communicate the product vision, problem, reasoning, solution, functionality, technical approach, business value, and intended implementation to potential teammates who need to understand exactly what we are building.
+
+The audience includes software engineers, AI engineers, frontend developers, finance graduates, business analysts, and people without deep technical knowledge.
+
+The material must be visually excellent, technically credible, easy to understand, and sufficiently detailed to answer the majority of reasonable questions about the project.
+
+⸻
+
+1. PROJECT CONTEXT
+
+Working product name:
+
+Corporate Relationship Intelligence (CRI)
+
+Selected hackathon:
+AgentX – Riyadh, Fourth Edition.
+
+Selected track:
+Finance & Business.
+
+Challenge:
+STC Bank – Declining relationships with corporate/business banking customers.
+
+Core concept:
+
+An AI-powered corporate banking relationship intelligence and investigation system that identifies unusual changes in corporate customer banking activity, investigates possible explanations, distinguishes genuine relationship deterioration from alternative causes, and provides evidence-backed recommendations to relationship managers.
+
+The product must not be presented as a generic customer churn prediction dashboard.
+
+Its central differentiation is investigating WHY activity is declining rather than simply detecting THAT activity has declined.
+
+2. THE PROBLEM
+
+Explain:
+
+* Why corporate banking relationships matter.
+* Why declining transaction activity can be an early warning signal.
+* Why activity reduction alone is insufficient to establish customer defection.
+* Why seasonal changes, Ramadan, Eid, salary cycles, and industry-specific patterns matter.
+* Why a customer’s overall business contraction must be distinguished from shifting banking activity to another institution.
+* Why incorrect alerts create unnecessary work and damage trust in the system.
+
+Make the problem understandable to someone without a banking background.
+
+3. THE SOLUTION
+
+Explain the complete proposed workflow:
+
+1. Establish a historical behavioral baseline for each corporate customer.
+2. Monitor changes in banking activity.
+3. Detect unusual patterns relative to the customer’s own history.
+4. Account for relevant calendar and sector effects.
+5. Generate competing explanations for observed changes.
+6. Investigate evidence supporting and contradicting each explanation.
+7. Assess confidence and identify missing information.
+8. Abstain or return INCONCLUSIVE when evidence is insufficient.
+9. Generate an explainable investigation report.
+10. Recommend a human-reviewed next action for the relationship manager.
+
+Show this as a clear visual process.
+
+4. THREE CORE SCENARIOS
+
+Create an illustrative demonstration featuring three fictional corporate customers.
+
+Scenario A — Seasonal effect:
+The customer’s activity declines during a seasonal period, but the pattern is consistent with historical behavior.
+
+Expected outcome: No unnecessary retention alert.
+
+Scenario B — Business contraction:
+The customer’s overall business activity declines, including activity outside the bank.
+
+Expected outcome: Business-health investigation, not an unsupported bank-retention intervention.
+
+Scenario C — Potential relationship deterioration:
+The customer’s business appears active, but its activity through the bank declines while evidence suggests a possible shift in banking activity.
+
+Expected outcome: Evidence-backed warning and suggested relationship-manager investigation.
+
+For each scenario show:
+
+* Initial activity pattern.
+* Possible explanations.
+* Evidence gathered.
+* Evidence still missing.
+* Confidence or uncertainty.
+* System conclusion.
+* Recommended next action.
+
+All customers and numerical values must be clearly labelled illustrative or synthetic.
+
+Do not imply that the system has access to actual STC Bank customer records.
+
+5. THE AI INVESTIGATION AGENT
+
+Explain how the AI agent works.
+
+It should:
+
+* Receive a structured anomaly or alert.
+* Investigate competing hypotheses.
+* Retrieve relevant evidence using defined tools.
+* Compare evidence for and against each hypothesis.
+* Produce structured findings.
+* Clearly distinguish facts, assumptions, and unknowns.
+* Avoid making unsupported claims.
+* Abstain when evidence is insufficient.
+
+Explain the evidence integrity mechanism: deterministic validation should prevent unsupported conclusions from being presented as established facts.
+
+Do not turn the project into an unnecessarily complicated multi-agent system.
+
+6. PRODUCT INTERFACE
+
+Create high-quality conceptual product mockups showing:
+
+* Corporate customer overview.
+* Activity trends and historical baseline.
+* Anomaly detection.
+* Investigation timeline.
+* Competing hypotheses.
+* Evidence supporting and contradicting each hypothesis.
+* Confidence and uncertainty.
+* Investigation report.
+* Recommended actions for relationship managers.
+
+The interface must look like a realistic enterprise banking intelligence product, not a generic AI chatbot.
+
+7. WHY THIS PROJECT FITS FINANCE & BUSINESS
+
+Explain:
+
+* Its direct relevance to corporate banking.
+* Its connection to customer relationship management.
+* Its operational and commercial importance.
+* Its potential to support relationship managers.
+* Its combination of AI, data science, business analysis, and banking workflows.
+
+Explain the potential business value without inventing financial returns or claiming proven results.
+
+8. TECHNICAL APPROACH AND FEASIBILITY
+
+Show a simplified architecture:
+
+Data inputs → Data processing → Customer baselines → Anomaly detection → Investigation agent → Evidence validation → Investigation report → Human decision.
+
+Discuss:
+
+* Time-series analysis.
+* Customer-specific behavioral baselines.
+* Seasonal and sector-aware analysis.
+* Competing-hypothesis investigation.
+* Explainable evidence.
+* Evaluation against simple baselines.
+* Human-in-the-loop decisions.
+
+Clearly distinguish implemented components, proposed components, and future possibilities.
+
+The current experimental data foundation has limitations:
+
+* Customer-level relationship data is not publicly available to us.
+* Most customer-level experiments will use synthetic or simulated data.
+* Public aggregate datasets can provide contextual validation but cannot establish real customer-level performance.
+* Simulation results must never be presented as real banking performance.
+
+Do not conceal these limitations. Present them as an honest validation plan and explain what additional data or domain review would strengthen the project.
+
+9. COMPETITIVE DIFFERENTIATION
+
+Explain why the project is more than:
+
+* A basic churn prediction model.
+* A transaction dashboard.
+* A simple anomaly detector.
+* A generic LLM chatbot.
+
+Emphasize the combination of behavioral baselines, competing explanations, evidence-backed investigation, uncertainty, and actionable recommendations.
+
+Do not claim that the idea is unique in the global market without evidence.
+
+10. DELIVERABLES
+
+Create the following four primary deliverables:
+
+A. English slide presentation.
+B. Arabic slide presentation.
+C. English explainer video.
+D. Arabic explainer video.
+
+Presentation requirements:
+
+* Approximately 10 slides each.
+* Strong visual storytelling.
+* Concise wording.
+* Consistent visual identity.
+* Excellent typography and spacing.
+* Clear charts, architecture diagrams, workflows, and product mockups.
+* Editable PowerPoint files.
+* PDF exports.
+
+Video requirements:
+
+* Approximately 2–3 minutes each.
+* Matching the slide narrative.
+* Professional narration.
+* Motion graphics and animated workflows.
+* Clear explanation without excessive technical terminology.
+* English narration for the English version.
+* Natural, professional Arabic narration for the Arabic version.
+* Proper Arabic RTL typography and layout.
+
+If actual video rendering is not supported, produce a complete production-ready storyboard, narration script, scene descriptions, timing, animation instructions, and all visual assets needed to render the videos.
+
+11. DESIGN DIRECTION
+
+Use a premium enterprise fintech identity.
+
+Suggested visual direction:
+
+* Deep navy and restrained blue accents.
+* White and light neutral backgrounds where appropriate.
+* Sophisticated financial data visualizations.
+* Subtle motion and transitions.
+* Clear typography.
+* Realistic software interfaces.
+* Consistent iconography.
+* High-quality diagrams.
+
+Avoid:
+
+* Generic AI stock imagery.
+* Glowing robot heads.
+* Excessive gradients.
+* Unnecessary 3D elements.
+* Text-heavy slides.
+* Overly complicated architecture diagrams.
+* Marketing buzzwords.
+* Unsupported claims.
+
+The English and Arabic versions must be equivalent in substance, not merely translated word-for-word.
+
+12. FINAL QUALITY CONTROL
+
+Before delivering:
+
+* Verify that the problem is explained clearly.
+* Verify that the distinction between seasonal decline, business contraction, and relationship deterioration is unmistakable.
+* Verify that the proposed product is technically coherent.
+* Verify that the AI agent’s responsibilities are realistic.
+* Verify that the evidence validation mechanism is understandable.
+* Verify that no synthetic data is presented as real.
+* Verify that the solution fits the Finance & Business track.
+* Verify that a frontend developer understands what needs to be built.
+* Verify that an AI engineer understands the proposed technical work.
+* Verify that a finance/business teammate understands the business problem.
+* Verify that the presentation is understandable without a live explanation.
+
+Do not start implementing the actual hackathon product. This assignment is to explain and communicate the product vision.
+
+First inspect the available project documents and existing research. Reuse the established decisions and terminology. Do not silently replace the agreed concept or invent missing research.
+
+The final result should make a potential teammate think:
+
+“I understand the problem, I understand why this matters, I understand what we are building, I understand how it works, and I can see exactly where I would contribute.”

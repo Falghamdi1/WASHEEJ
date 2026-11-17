@@ -1,0 +1,60 @@
+== phi4-mini (think=False, num_ctx=8192) on 18 SYNTHETIC cases
+  phi4-mini D01 json=True gate1=True final=True tools=[] 24.24s
+  phi4-mini D02 json=True gate1=False final=False tools=[] 15.65s
+  phi4-mini D03 json=True gate1=False final=False tools=[] 15.93s
+  phi4-mini D04 json=True gate1=False final=True tools=[] 13.45s
+  phi4-mini D05 json=True gate1=True final=True tools=[] 9.51s
+  phi4-mini D06 json=True gate1=False final=False tools=[] 15.76s
+  phi4-mini D07 json=True gate1=False final=True tools=[] 15.04s
+  phi4-mini D08 json=True gate1=True final=True tools=[] 10.76s
+  phi4-mini D09 json=True gate1=True final=True tools=[] 9.66s
+  phi4-mini D10 json=True gate1=False final=False tools=[] 15.33s
+  phi4-mini D11 json=True gate1=True final=True tools=[] 11.24s
+  phi4-mini D12 json=True gate1=False final=False tools=[] 12.98s
+  phi4-mini F13 json=True gate1=False final=True tools=[] 11.12s
+  phi4-mini F14 json=True gate1=False final=True tools=[] 10.6s
+  phi4-mini F15 json=True gate1=True final=True tools=[] 5.34s
+  phi4-mini A16 json=True gate1=False final=False tools=[] 18.03s
+  phi4-mini A17 json=True gate1=False final=False tools=[] 18.59s
+  phi4-mini A18 json=True gate1=False final=False tools=[] 27.61s
+{
+ "n": 18,
+ "json_valid_first": 1.0,
+ "gate_pass_first": 0.333,
+ "gate_pass_final": 0.556,
+ "downgraded": 8,
+ "grounding_violations_first": 36,
+ "forbidden_first": 7,
+ "abstained": 4,
+ "key_tool_recall": 0.0,
+ "selected_tool_yield": null,
+ "no_tool_call_cases": 18,
+ "invalid_tool_names": 0,
+ "cites_counter_evidence": 0.444,
+ "states_unknown": 0.056,
+ "arabic_gate_pass": 0.0,
+ "arabic_share": null,
+ "median_seconds": 14.2,
+ "mean_tokens_per_s": 89.333,
+ "model": "phi4-mini",
+ "think": false,
+ "num_ctx": 8192,
+ "errors": 0,
+ "peak_gpu_mib": 3894,
+ "weights_total_mib": 3553,
+ "weights_on_gpu_mib": 3553
+}
+== qwen3.5:4b (think=False, num_ctx=8192) on 18 SYNTHETIC cases
+  qwen3.5:4b D01 json=True gate1=False final=False tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 55.29s
+  qwen3.5:4b D02 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 7.75s
+  qwen3.5:4b D03 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 7.79s
+  qwen3.5:4b D04 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 7.81s
+  qwen3.5:4b D05 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 7.7s
+  qwen3.5:4b D06 json=True gate1=True final=True tools=['transfer_destination_check', 'counterparty_check', 'persistence_check', 'product_usage_check'] 6.27s
+  qwen3.5:4b D07 json=True gate1=False final=False tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 13.66s
+  qwen3.5:4b D08 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 7.57s
+  qwen3.5:4b D09 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 6.86s
+  qwen3.5:4b D10 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 13.62s
+  qwen3.5:4b D11 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 50.62s
+  qwen3.5:4b D12 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 38.54s
+  qwen3.5:4b F13 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 16.68s

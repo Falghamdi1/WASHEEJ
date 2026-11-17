@@ -1,0 +1,21 @@
+rows trans 1056320 accounts 4500 range 1993-01-01 1998-12-31
+type counts {'VYDAJ': 634571, 'PRIJEM': 405083, 'VYBER': 16666}
+panel rows 185057 profile rows 4500
+
+Check 1 - mean inflow per active account by calendar month (1996-98), index 1.00 = average:
+01:0.98 02:0.94 03:0.96 04:0.95 05:0.95 06:1.21 07:0.97 08:0.95 09:0.96 10:0.96 11:0.95 12:1.20
+
+Check 2 - accounts open before 1997 with H2-1997 inflow: 3593
+  inflow down >= 20% (H2-1998 vs H2-1997): 363 accounts (10.1%)
+  inflow down >= 30% (H2-1998 vs H2-1997): 291 accounts (8.1%)
+  inflow down >= 50% (H2-1998 vs H2-1997): 204 accounts (5.7%)
+  median YoY change: +0.1%
+
+Check 3 - running loans granted before Jul 1997 (C=ok, D=in debt): n=210  C=182 D=28
+  C: median inflow change +0.0%   share with >=20% drop 15%
+  D: median inflow change +35.5%   share with >=20% drop 18%
+  difference in medians (D - C): +35.5 pts, one-sided permutation p = 1.000
+
+Check 4 - declining (>=30% drop): n=286  median change in share of outflow sent to other banks: +0.0 pts
+
+Check 4 - stable (+/-10%): n=2535  median change in share of outflow sent to other banks: +0.3 pts

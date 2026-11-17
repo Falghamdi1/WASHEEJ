@@ -1,0 +1,99 @@
+# وشيج | WASHEEJ — Project handover
+
+**Why is a business client's banking activity dropping?** Washeej answers that for a bank's relationship managers (RMs). For each material drop it returns one of four answers, each with evidence and a recommended next action that a person approves.
+
+| Answer | Right response |
+|---|---|
+| Seasonal effect (Ramadan, Eid, Hajj, salary cycle, sector season) | No alert |
+| Business contraction (money in and out fall together) | Business-health conversation |
+| Relationship deterioration (business active, activity moving to another bank) | Evidence-backed RM warning |
+| INCONCLUSIVE | List what is missing; re-check |
+
+- **Competition:** AgentX Riyadh, 4th edition (MCIT).
+- **Track:** Finance and Business.
+- **Challenge:** STC Bank, *Early Detection of Corporate Relationship Decline*.
+- **Next dates:** bootcamp 18–20 Nov 2026; first delivery 21 Nov; onsite 28–30 Nov.
+
+> **Data notice.** All client-level data is **synthetic**. One real public dataset (SAMA weekly point-of-sale totals via KAPSARC) is used only to calibrate seasonality. No result in this project describes real banking performance.
+
+![Pipeline](assets/diagrams/washeej_pipeline.png)
+
+## How it works
+1. **Learn normal.** For each client and money flow, an expected range from regression with Hijri, salary-cycle and Gregorian features.
+2. **Spot a real change.** Activity below the range that persists, not a one-week blip.
+3. **Investigate.** One AI agent calls fixed evidence tools and weighs the three explanations, or answers INCONCLUSIVE.
+4. **Evidence gate.** Deterministic rules: every number must trace to a tool result. Then a person decides.
+
+## Status (16 Nov 2026)
+**Done:**
+- Competition research, idea selection and data audit.
+- Hijri-calendar tests on real data (reproducible).
+- Bilingual decks (PPTX/PDF) and narrated videos.
+
+**Not started:** all product code (simulator, models, agent, gate, dashboard). See `IMPLEMENTATION_STATUS.md` and `ROADMAP.md`.
+
+## Read in this order
+| File | What it covers |
+|---|---|
+| `HACKATHON_CRITERIA.md` | Official challenge text (verbatim), the four criteria, timeline, rules |
+| `PRODUCT_REQUIREMENTS.md` | Concept, users, features F1–F17, workflows, decision logic, brand and screens |
+| `TECHNICAL_ARCHITECTURE.md` | Stack, components, agent tools, data contracts, gate rules, existing code |
+| `DATA_DICTIONARY.md` | Every field in every data file; calendar features; planned ledger schema |
+| `DATA_SOURCES.md` | Provenance, real vs synthetic, unsaved data and recovery, analysis results, limits |
+| `RESEARCH_AND_REFERENCES.md` | Research summary and the consolidated source register |
+| `IMPLEMENTATION_STATUS.md` | Done, partial, not started, known issues, rejected options |
+| `ROADMAP.md` | Prioritized build plan for Claude Code, with acceptance tests |
+| `CLAUDE.md` | Rules Claude Code must follow in this repo |
+| `INVENTORY.md` | Every file, checksums, verification results, what is missing |
+
+## Folder map
+```
+WASHEEJ_HANDOVER/
+├── *.md                      handover documents (above)
+├── data/
+│   ├── original/             real dataset, byte-identical, read-only
+│   └── processed/            derived_from_real/ · synthetic_illustrative/ · analysis_results/
+├── assets/                   presentations (PPTX/PDF), slide renders, videos, narration audio,
+│                             subtitles, diagrams, reference screenshot, logos note, CRI-era archive
+├── prompts/                  project master instructions, user briefs, narration/TTS scripts,
+│                             DRAFT agent system prompt
+├── code/                     analysis/ · presentation/ · presentation_fonts/ · video/ · synthetic_series/
+└── docs/project_record/      research and decision documents 00–05 (verbatim)
+```
+`docs/project_record/05_Handover_to_Claude_Code.md` is the earlier single-file handover. It uses the previous folder layout: `data/real/` is now `data/original/`, `data/derived/` is now `data/processed/derived_from_real/`, `analysis/` is now `code/analysis/`, `presentation/source/` is now `code/presentation/` and `video/scripts/` is now `code/video/`.
+
+## Setup
+
+### 1. Reproduce the real-data calendar test (Python 3.11+)
+```bash
+pip install pandas numpy hijridate
+python3 -I code/analysis/hijri_test.py  data/original/pos_total_value_weekly.csv
+python3 -I code/analysis/hijri_test2.py data/original/pos_total_value_weekly.csv
+```
+Compare with `data/processed/analysis_results/`. They matched exactly on 16 Nov 2026.
+
+### 2. Rebuild the decks (optional)
+Needs Node 18+, `npm i pptxgenjs@4.0.1`, LibreOffice for PDF, and the IBM Plex Sans Arabic font (see `code/presentation_fonts/`).
+```bash
+mkdir -p /tmp/deck && cp code/presentation/* data/processed/derived_from_real/pos_chart.json /tmp/deck/
+cd /tmp/deck && node build.js en WASHEEJ_Explainer_EN.pptx && node build.js ar WASHEEJ_Explainer_AR.pptx
+python3 -I post_ar.py WASHEEJ_Explainer_AR.pptx
+```
+`build.js` reads its inputs from its own folder, which is why the files are copied first.
+
+### 3. Rebuild the videos (optional)
+- Needs `ffmpeg`, `pip install sherpa-onnx==1.13.8 piper-tts soundfile numpy`, and the three models listed in `INVENTORY.md` §9.3.
+- The scripts in `code/video/` use hard-coded paths from the original workspace (`/home/claude/...`). Copy them and edit the paths first.
+
+### 4. Start building the product
+Open this folder in Claude Code and follow `ROADMAP.md`, starting with Phase 0 (repo layout and data contracts). `CLAUDE.md` holds the non-negotiable rules: synthetic data is always labelled, the AI never invents numbers, there is one agent, and the simulator and detector stay separate.
+
+## Data source
+SAMA weekly point-of-sale transactions via KAPSARC: https://datasource.kapsarc.org/explore/dataset/point-of-sale-transactions-by-sector-and-city/
+
+## Added 17 Nov 2026: extra real data
+- `data/original/pos_selected_sectors_weekly.csv`: 4 SAMA sectors (Restaurants & Café, Hotels, Clothing and Footwear, Gas Stations) plus the national total, same 270 weeks. Per-sector Hijri test output: `data/processed/analysis_results/sector_hijri_test_output.txt`. Run `python3 -I code/analysis/run_sector_hijri.py data/original/pos_selected_sectors_weekly.csv`.
+- `data/external/berka_pkdd99/`: real anonymized Czech bank (1993–98), original 8 tables plus monthly per-account panel. Licence not stated.
+- `data/external/uci_online_retail_ii/`: real UK wholesaler (2009–11), original workbook plus monthly per-customer panel. CC BY 4.0, cite Chen (2012).
+- Read first: `docs/data_assessments/SECTOR_DATA_USEFULNESS.md` and `docs/data_assessments/FOREIGN_DATA_USEFULNESS.md` (what each dataset shows, and its limits). Data readiness today: about 4/10.
+- `data/external/` is also read-only; never edit the originals.

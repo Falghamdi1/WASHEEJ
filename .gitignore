@@ -1,0 +1,22 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# large media, not part of the product (checksummed in MANIFEST.sha256)
+assets/videos/
+assets/audio/
+assets/archive_CRI_superseded/*.zip
+assets/archive_CRI_superseded/*.mp4
+# large external originals (read-only, checksummed in MANIFEST.sha256)
+data/external/berka_pkdd99/original/trans.asc
+data/external/uci_online_retail_ii/original/*.xlsx
+data/external/berka_pkdd99/processed/berka_account_month_panel.csv
+# generated synthetic data (reproducible from seed)
+data/processed/synthetic/
+.env
+*.egg-info/
+
+# build tooling and render caches
+node_modules/
+.hyperframes/
+renders/

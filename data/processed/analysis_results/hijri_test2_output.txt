@@ -1,0 +1,16 @@
+2022-07-03 train n 60 test n 52
+2023-07-02 train n 112 test n 52
+2024-07-07 train n 165 test n 52
+all weeks              n=156 MAPE lag52= 10.4 +salary= 10.4 +salary+Hijri=  9.0 | false-decline alerts 7/7/13
+Hijri-affected weeks   n= 34 MAPE lag52= 23.0 +salary= 23.1 +salary+Hijri= 16.7 | false-decline alerts 7/7/11
+other weeks            n=122 MAPE lag52=  6.9 +salary=  6.9 +salary+Hijri=  6.9 | false-decline alerts 0/0/2
+year from 2022-07-03   n= 52 MAPE lag52= 10.3 +salary= 10.4 +salary+Hijri=  8.1 | false-decline alerts 2/2/4
+year from 2023-07-02   n= 52 MAPE lag52= 10.6 +salary= 10.7 +salary+Hijri= 10.8 | false-decline alerts 3/3/6
+year from 2024-07-07   n= 52 MAPE lag52= 10.3 +salary= 10.2 +salary+Hijri=  8.2 | false-decline alerts 2/2/3
+all: mean |err salary-only|-|err +Hijri| = 0.0106 log pts, 95% CI [-0.0005,0.0234]
+Hijri-affected: mean |err salary-only|-|err +Hijri| = 0.0482 log pts, 95% CI [-0.0031,0.1009]
+
+Fixed materiality threshold: weeks where actual is below expected by more than X%
+  >10% below expected: lag52=37 +salary=37 +salary+Hijri=39  (of 156 weeks; in Hijri-affected weeks: 16/16/14)
+  >15% below expected: lag52=18 +salary=19 +salary+Hijri=17  (of 156 weeks; in Hijri-affected weeks: 12/12/11)
+  >20% below expected: lag52=13 +salary=13 +salary+Hijri=13  (of 156 weeks; in Hijri-affected weeks: 11/11/11)

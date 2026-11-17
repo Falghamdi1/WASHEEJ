@@ -1,0 +1,33 @@
+# CLAUDE.md — working rules for Washeej
+
+Read `README.md`, then `PRODUCT_REQUIREMENTS.md`, `TECHNICAL_ARCHITECTURE.md` and `ROADMAP.md`. Together with `docs/project_record/05_Handover_to_Claude_Code.md` they are the source of truth for decisions (marked [D]) and proposals (marked [P]). Proposals may be changed; decisions need the user's approval to change.
+
+## Non-negotiables
+1. **Synthetic means labelled.** Every chart, table, screen, report and benchmark built on simulated data says "synthetic" visibly. Never describe simulated results as real banking accuracy, lead time or revenue.
+2. **No invented numbers.** The LLM never produces a figure. Every number in a report must come from a tool result. The evidence gate enforces this; never weaken or bypass the gate to make a demo pass.
+3. **One investigation agent.** Do not turn it into a multi-agent product. Subagents are for *building* the repo, not part of the product.
+4. **INCONCLUSIVE is a valid answer.** Never force a verdict.
+5. **Human decides.** No automatic client contact. Actions come only from the fixed playbook.
+6. **Simulator and detector stay separate.** Modelling, diagnosis and agent code must not read `scenarios_hidden.parquet` or simulator parameters. Only `eval/` joins hidden labels, and only after prediction.
+7. **Report baselines honestly.** Always include lag-52 and Gregorian-only baselines, including where they win.
+8. **No ROI claims** and no claim that the idea is globally novel (C3 AI and others exist).
+
+## Data
+- `data/external/*/original/` (Berka, UCI Online Retail II) is read-only too. Foreign data is real but not Saudi and not corporate banking: use it to calibrate the synthetic ledger (structure, noise, decline base rate) and for honest side checks. Never present it as STC Bank or Saudi data. Cite UCI (Chen, 2012, CC BY 4.0); Berka licence is not stated, so call it a public research dataset.
+- Sector series (`pos_selected_sectors_weekly.csv`) show the calendar effect is sector-specific (Ramadan: restaurants about −36%, clothing about +50%). The synthetic ledger must give each client its sector's seasonal profile. The regression baseline in `hijri_test.py` is weak on sector series (same-week-last-year beats it); fix before relying on sector numbers.
+- `data/original/` is read-only. Do not edit, clean or overwrite it. Write derived data to `data/processed/derived_from_real/` and new synthetic data to `data/processed/synthetic/` (create it; keep it separate from `synthetic_illustrative/`).
+- `data/original/pos_total_value_weekly.csv`: `d` = week start, `v` = POS value in **thousand SAR** (national total). Drop 2020 weeks for training.
+- Calendar features: copy the definitions in `code/analysis/hijri_test.py` (Umm al-Qura via `hijridate`; salary day = 27th is an assumption).
+- Pass only pseudonymous IDs and aggregates to the LLM.
+
+## Build defaults
+- Python; Parquet + DuckDB; statsmodels/scikit-learn; Streamlit UI; Anthropic API for the agent with `LLM_MODE=template` offline fallback. No deep learning.
+- The demo must run offline end to end.
+- Every phase in `ROADMAP.md` §10 has an acceptance test. Write the test first, and do not move on until it passes.
+
+## Style
+- Brand colours and verdict colours: `PRODUCT_REQUIREMENTS.md` §7.1. Wordmark "WASHEEJ | وشيج"; there is no logo image.
+- Arabic text: avoid en-dash ranges (write «من X إلى Y»), and keep "%" placement consistent ("%15").
+
+## Legacy scripts
+`code/analysis/`, `code/presentation/` and `code/video/` are originals kept unmodified. Some use hard-coded `/home/claude/...` paths. Copy them before adapting, and do not edit them in place.

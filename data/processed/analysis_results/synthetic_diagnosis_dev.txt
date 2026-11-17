@@ -1,0 +1,126 @@
+SYNTHETIC benchmark, dataset=dev, diagnosis stage (template reports)
+alert {
+ "n": 113,
+ "correct_rate": 0.646,
+ "correct_rate_positives": 0.67,
+ "acceptable_rate_negatives": 0.286,
+ "gate_pass_rate": 1.0,
+ "confusion": {
+  "ambiguous_mixed": {
+   "contraction": 3,
+   "deterioration": 8,
+   "inconclusive": 2
+  },
+  "contraction": {
+   "contraction": 21,
+   "deterioration": 3,
+   "inconclusive": 2
+  },
+  "migration_abrupt": {
+   "contraction": 0,
+   "deterioration": 12,
+   "inconclusive": 3
+  },
+  "migration_gradual": {
+   "contraction": 2,
+   "deterioration": 19,
+   "inconclusive": 2
+  },
+  "migration_partial": {
+   "contraction": 1,
+   "deterioration": 9,
+   "inconclusive": 1
+  },
+  "none": {
+   "contraction": 2,
+   "deterioration": 0,
+   "inconclusive": 2
+  },
+  "operational_disruption": {
+   "contraction": 2,
+   "deterioration": 0,
+   "inconclusive": 0
+  },
+  "product_decline": {
+   "contraction": 1,
+   "deterioration": 8,
+   "inconclusive": 9
+  },
+  "seasonal_amplified": {
+   "contraction": 1,
+   "deterioration": 0,
+   "inconclusive": 0
+  }
+ },
+ "scope_match_on_correct_deterioration": 0.562
+}
+watch {
+ "n": 113,
+ "correct_rate": 0.584,
+ "correct_rate_positives": 0.602,
+ "acceptable_rate_negatives": 0.533,
+ "gate_pass_rate": 1.0,
+ "confusion": {
+  "ambiguous_mixed": {
+   "contraction": 1,
+   "deterioration": 7,
+   "inconclusive": 6,
+   "seasonal": 0
+  },
+  "contraction": {
+   "contraction": 12,
+   "deterioration": 1,
+   "inconclusive": 7,
+   "seasonal": 1
+  },
+  "migration_abrupt": {
+   "contraction": 0,
+   "deterioration": 6,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "migration_gradual": {
+   "contraction": 1,
+   "deterioration": 14,
+   "inconclusive": 4,
+   "seasonal": 0
+  },
+  "migration_partial": {
+   "contraction": 0,
+   "deterioration": 9,
+   "inconclusive": 3,
+   "seasonal": 0
+  },
+  "none": {
+   "contraction": 5,
+   "deterioration": 0,
+   "inconclusive": 8,
+   "seasonal": 1
+  },
+  "one_off_shock": {
+   "contraction": 3,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "operational_disruption": {
+   "contraction": 6,
+   "deterioration": 0,
+   "inconclusive": 4,
+   "seasonal": 0
+  },
+  "product_decline": {
+   "contraction": 0,
+   "deterioration": 3,
+   "inconclusive": 6,
+   "seasonal": 1
+  },
+  "seasonal_amplified": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 2,
+   "seasonal": 0
+  }
+ },
+ "scope_match_on_correct_deterioration": 0.469
+}

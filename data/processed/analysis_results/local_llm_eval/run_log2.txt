@@ -1,0 +1,95 @@
+== qwen3.5:4b (think=False, num_ctx=8192) on 18 SYNTHETIC cases
+  qwen3.5:4b D01 json=True gate1=False final=False tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 45.69s
+  qwen3.5:4b D02 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.83s
+  qwen3.5:4b D03 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.71s
+  qwen3.5:4b D04 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.94s
+  qwen3.5:4b D05 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.0s
+  qwen3.5:4b D06 json=True gate1=True final=True tools=['transfer_destination_check', 'counterparty_check', 'persistence_check', 'product_usage_check'] 17.59s
+  qwen3.5:4b D07 json=True gate1=False final=False tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 38.34s
+  qwen3.5:4b D08 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 19.65s
+  qwen3.5:4b D09 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 17.9s
+  qwen3.5:4b D10 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.98s
+  qwen3.5:4b D11 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 39.85s
+  qwen3.5:4b D12 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 32.36s
+  qwen3.5:4b F13 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 14.45s
+  qwen3.5:4b F14 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 17.31s
+  qwen3.5:4b F15 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 14.28s
+  qwen3.5:4b A16 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 41.79s
+  qwen3.5:4b A17 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 22.16s
+  qwen3.5:4b A18 json=True gate1=False final=False tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 37.73s
+{
+ "n": 18,
+ "json_valid_first": 1.0,
+ "gate_pass_first": 0.667,
+ "gate_pass_final": 0.833,
+ "downgraded": 3,
+ "grounding_violations_first": 2,
+ "forbidden_first": 5,
+ "abstained": 0,
+ "key_tool_recall": 1.0,
+ "selected_tool_yield": 0.692,
+ "no_tool_call_cases": 0,
+ "invalid_tool_names": 0,
+ "cites_counter_evidence": 0.5,
+ "states_unknown": 0.056,
+ "arabic_gate_pass": 0.667,
+ "arabic_share": 0.98,
+ "median_seconds": 22.8,
+ "mean_tokens_per_s": 24.333,
+ "model": "qwen3.5:4b",
+ "think": false,
+ "num_ctx": 8192,
+ "errors": 0,
+ "peak_gpu_mib": 4276,
+ "weights_total_mib": 3209,
+ "weights_on_gpu_mib": 3209
+}
+== qwen3:8b (think=False, num_ctx=8192) on 18 SYNTHETIC cases
+  qwen3:8b D01 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 71.69s
+  qwen3:8b D02 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 50.93s
+  qwen3:8b D03 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 52.76s
+  qwen3:8b D04 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 54.46s
+  qwen3:8b D05 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 53.31s
+  qwen3:8b D06 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 59.19s
+  qwen3:8b D07 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 42.77s
+  qwen3:8b D08 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 14.43s
+  qwen3:8b D09 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 13.52s
+  qwen3:8b D10 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 15.65s
+  qwen3:8b D11 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 15.59s
+  qwen3:8b D12 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 14.96s
+  qwen3:8b F13 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 12.42s
+  qwen3:8b F14 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 11.21s
+  qwen3:8b F15 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 13.05s
+  qwen3:8b A16 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 15.68s
+  qwen3:8b A17 json=True gate1=True final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 17.46s
+  qwen3:8b A18 json=True gate1=False final=True tools=['baseline_calendar_check', 'inflow_outflow_compare', 'transfer_destination_check', 'counterparty_check', 'product_usage_check', 'sector_compare', 'persistence_check'] 33.48s
+{
+ "n": 18,
+ "json_valid_first": 1.0,
+ "gate_pass_first": 0.944,
+ "gate_pass_final": 1.0,
+ "downgraded": 0,
+ "grounding_violations_first": 0,
+ "forbidden_first": 1,
+ "abstained": 0,
+ "key_tool_recall": 1.0,
+ "selected_tool_yield": 0.698,
+ "no_tool_call_cases": 0,
+ "invalid_tool_names": 0,
+ "cites_counter_evidence": 0.5,
+ "states_unknown": 0.056,
+ "arabic_gate_pass": 1.0,
+ "arabic_share": 0.998,
+ "median_seconds": 16.6,
+ "mean_tokens_per_s": 38.806,
+ "model": "qwen3:8b",
+ "think": false,
+ "num_ctx": 8192,
+ "errors": 0,
+ "peak_gpu_mib": 6425,
+ "weights_total_mib": 5908,
+ "weights_on_gpu_mib": 5908
+}
+== qwen3:4b (think=True, num_ctx=8192) on 6 SYNTHETIC cases
+  qwen3:4b D01 json=False gate1=False final=False tools=[] 172.7s
+  qwen3:4b D04 json=False gate1=False final=False tools=['transfer_destination_check', 'product_usage_check', 'sector_compare', 'counterparty_check'] 187.62s

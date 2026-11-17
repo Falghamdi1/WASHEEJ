@@ -1,0 +1,40 @@
+Real SAMA weekly POS (thousand SAR). Test years from ['2023-07-02', '2024-07-07']; regression trained from 2021-07-04.
+Alert = actual more than 15% below expected (same threshold for every method).
+Alert columns in order: lag52, lag52_hijri, greg_from2020, greg, greg_hijri
+
+Total                  all       n=104 | MAPE lag52=  8.4 lag52_hijri=  7.1 greg_from2020= 12.3 greg=  9.1 greg_hijri=  8.7 | >15%-below alerts 8 9 22 11 11
+Total                  event     n= 16 | MAPE lag52= 23.8 lag52_hijri= 12.6 greg_from2020= 20.8 greg= 18.0 greg_hijri= 11.8 | >15%-below alerts 6 4 7 4 3
+Total                  non-event n= 88 | MAPE lag52=  5.5 lag52_hijri=  6.1 greg_from2020= 10.7 greg=  7.5 greg_hijri=  8.2 | >15%-below alerts 2 5 15 7 8
+                       event weeks |err lag52| - |err lag52_hijri| = +0.0887 log pts, 95% CI [+0.0241, +0.1635]
+
+Restaurants & Café     all       n=104 | MAPE lag52=  9.7 lag52_hijri=  8.4 greg_from2020= 27.5 greg= 11.5 greg_hijri= 10.6 | >15%-below alerts 12 12 84 21 20
+Restaurants & Café     event     n= 16 | MAPE lag52= 21.7 lag52_hijri= 14.8 greg_from2020= 37.9 greg= 22.6 greg_hijri= 12.4 | >15%-below alerts 5 5 12 8 5
+Restaurants & Café     non-event n= 88 | MAPE lag52=  7.5 lag52_hijri=  7.2 greg_from2020= 25.6 greg=  9.5 greg_hijri= 10.3 | >15%-below alerts 7 7 72 13 15
+                       event weeks |err lag52| - |err lag52_hijri| = +0.0547 log pts, 95% CI [-0.0307, +0.1517]
+
+Hotels                 all       n=104 | MAPE lag52= 16.3 lag52_hijri= 16.5 greg_from2020= 45.0 greg= 20.3 greg_hijri= 20.3 | >15%-below alerts 29 27 94 46 44
+Hotels                 event     n= 16 | MAPE lag52= 25.8 lag52_hijri= 28.6 greg_from2020= 55.4 greg= 33.7 greg_hijri= 37.7 | >15%-below alerts 8 7 15 12 14
+Hotels                 non-event n= 88 | MAPE lag52= 14.6 lag52_hijri= 14.3 greg_from2020= 43.1 greg= 17.9 greg_hijri= 17.1 | >15%-below alerts 21 20 79 34 30
+                       event weeks |err lag52| - |err lag52_hijri| = -0.0156 log pts, 95% CI [-0.0805, +0.0569]
+
+Clothing and Footwear  all       n=104 | MAPE lag52= 25.3 lag52_hijri= 18.7 greg_from2020= 25.7 greg= 24.0 greg_hijri= 17.6 | >15%-below alerts 12 14 35 30 24
+Clothing and Footwear  event     n= 16 | MAPE lag52= 81.7 lag52_hijri= 40.4 greg_from2020= 55.1 greg= 55.8 greg_hijri= 28.9 | >15%-below alerts 5 6 3 3 6
+Clothing and Footwear  non-event n= 88 | MAPE lag52= 15.0 lag52_hijri= 14.8 greg_from2020= 20.4 greg= 18.2 greg_hijri= 15.6 | >15%-below alerts 7 8 32 27 18
+                       event weeks |err lag52| - |err lag52_hijri| = +0.2031 log pts, 95% CI [+0.0613, +0.3870]
+
+Gas Stations           all       n=104 | MAPE lag52=  4.9 lag52_hijri=  6.9 greg_from2020= 47.9 greg=  5.2 greg_hijri=  5.0 | >15%-below alerts 2 5 103 2 1
+Gas Stations           event     n= 16 | MAPE lag52=  6.5 lag52_hijri= 13.8 greg_from2020= 63.7 greg=  6.4 greg_hijri=  4.7 | >15%-below alerts 2 2 16 1 0
+Gas Stations           non-event n= 88 | MAPE lag52=  4.6 lag52_hijri=  5.7 greg_from2020= 45.0 greg=  5.0 greg_hijri=  5.1 | >15%-below alerts 0 3 87 1 1
+                       event weeks |err lag52| - |err lag52_hijri| = -0.0622 log pts, 95% CI [-0.1238, -0.0088]
+
+Lowest-MAPE method per series and part:
+  Total                  event     greg_hijri
+  Total                  non-event lag52
+  Restaurants & Café     event     greg_hijri
+  Restaurants & Café     non-event lag52_hijri
+  Hotels                 event     lag52
+  Hotels                 non-event lag52_hijri
+  Clothing and Footwear  event     greg_hijri
+  Clothing and Footwear  non-event lag52_hijri
+  Gas Stations           event     greg_hijri
+  Gas Stations           non-event lag52

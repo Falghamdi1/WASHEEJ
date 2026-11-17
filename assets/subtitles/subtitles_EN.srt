@@ -1,0 +1,152 @@
+1
+00:00:00,450 --> 00:00:07,705
+Washeej is our project for AgentX Riyadh, built for STC Bank's challenge on declining corporate relationships.
+
+2
+00:00:07,755 --> 00:00:11,092
+The name is Arabic for a close, tightly woven bond.
+
+3
+00:00:11,142 --> 00:00:16,271
+It answers one question: when a business client's banking activity drops, why?
+
+4
+00:00:17,021 --> 00:00:19,881
+Business clients rarely close their accounts.
+
+5
+00:00:19,931 --> 00:00:25,505
+They keep them open and quietly move payments, collections and payroll to another bank.
+
+6
+00:00:25,555 --> 00:00:33,199
+McKinsey's 2025 survey found that as many as one in five companies switch their primary operating bank in a given year.
+
+7
+00:00:33,249 --> 00:00:39,147
+By the time balances fall, the revenue has gone and the bank has lost its chance to respond.
+
+8
+00:00:39,897 --> 00:00:43,845
+But a drop in activity is not proof that a client is leaving.
+
+9
+00:00:43,895 --> 00:00:46,533
+It may be Ramadan, Eid or a salary cycle.
+
+10
+00:00:46,583 --> 00:00:49,351
+The client's own business may be shrinking.
+
+11
+00:00:49,401 --> 00:00:51,973
+Or the client may really be moving away.
+
+12
+00:00:52,023 --> 00:00:54,071
+Each needs a different response.
+
+13
+00:00:54,121 --> 00:01:04,493
+Real Saudi spending data shows how strong the calendar is: a simple year-over-year comparison showed a false decline in about a third of Ramadan and Eid weeks.
+
+14
+00:01:05,243 --> 00:01:07,170
+Washeej works in four stages.
+
+15
+00:01:07,220 --> 00:01:09,964
+It learns each client's normal behaviour.
+
+16
+00:01:10,014 --> 00:01:14,940
+It detects unusual change after allowing for calendar and sector effects.
+
+17
+00:01:14,990 --> 00:01:19,234
+It investigates competing explanations and weighs the evidence.
+
+18
+00:01:19,284 --> 00:01:22,779
+Then it recommends an action for a person to review.
+
+19
+00:01:22,829 --> 00:01:26,050
+When the evidence is thin, it says inconclusive.
+
+20
+00:01:26,800 --> 00:01:29,612
+Take three fictional clients with the same drop.
+
+21
+00:01:29,662 --> 00:01:34,561
+For the restaurant group, the dip matches every past Ramadan, so there is no alert.
+
+22
+00:01:35,311 --> 00:01:42,649
+For the building-materials supplier, money in and money out shrink together, which points to a business problem, not a banking one.
+
+23
+00:01:42,699 --> 00:01:47,500
+For the logistics company, the business stays active while collections move elsewhere.
+
+24
+00:01:47,550 --> 00:01:50,489
+That is the case worth a relationship manager's call.
+
+25
+00:01:51,239 --> 00:01:53,665
+One investigation agent does this work.
+
+26
+00:01:53,715 --> 00:01:58,998
+It calls a fixed set of evidence tools, then a deterministic gate checks its report.
+
+27
+00:01:59,048 --> 00:02:05,538
+Every number must trace to a tool result, and every statement is marked as fact, assumption or unknown.
+
+28
+00:02:05,588 --> 00:02:07,824
+Unsupported conclusions are blocked.
+
+29
+00:02:08,574 --> 00:02:19,533
+The relationship manager sees the activity trend, the competing explanations, the evidence for and against, what is still missing, and a recommended action to approve, edit or dismiss.
+
+30
+00:02:20,283 --> 00:02:24,662
+The design is a simple pipeline, from data to a human decision.
+
+31
+00:02:24,712 --> 00:02:28,811
+Calendar features and first tests on real data exist today.
+
+32
+00:02:28,861 --> 00:02:31,834
+The rest is what we build in the hackathon.
+
+33
+00:02:32,584 --> 00:02:34,482
+We are open about the limits.
+
+34
+00:02:34,532 --> 00:02:42,476
+We have no real client data, so client-level tests use simulation, calibrated on public Saudi data and always labelled.
+
+35
+00:02:42,526 --> 00:02:46,641
+We compare against simple baselines and report where they win.
+
+36
+00:02:47,391 --> 00:02:53,888
+This is more than a churn score: it explains, weighs alternatives, shows evidence and admits uncertainty.
+
+37
+00:02:54,638 --> 00:02:58,947
+We need people in AI and data, backend, frontend, and finance.
+
+38
+00:02:58,997 --> 00:03:01,619
+If you can see where you fit, join us.
+

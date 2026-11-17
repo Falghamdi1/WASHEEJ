@@ -1,0 +1,21 @@
+[server]
+# local only: the workstation must not be reachable from the network in the demo
+address = "127.0.0.1"
+port = 8501
+headless = true
+
+[browser]
+# no usage telemetry leaves the machine
+gatherUsageStats = false
+serverAddress = "127.0.0.1"
+
+[client]
+toolbarMode = "minimal"
+
+[theme]
+base = "light"
+primaryColor = "#2F6FDE"
+backgroundColor = "#F3F5F8"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+font = "sans serif"

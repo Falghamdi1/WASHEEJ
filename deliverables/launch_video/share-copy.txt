@@ -1,0 +1,1 @@
+Introducing WASHEEJ | وشيج: a relationship-manager workstation that reads a Ramadan dip as a Ramadan dip and flags the business customers who are actually moving away, with every number traced to evidence and the RM making the call. Built for the AgentX Riyadh STC Bank challenge on synthetic data, with a local open-weight model so customer data stays in the bank.

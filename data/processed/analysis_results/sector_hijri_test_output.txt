@@ -1,0 +1,116 @@
+==================== Restaurants & Café
+rows 270 range 2020-05-10 2025-07-06 sum 408158604
+week-gap counts: {7.0: 267, 6.0: 1, 8.0: 1}
+event weeks: 43 of 270
+
+== Pooled over 3 test years (156 weeks) ==
+all weeks                    n=156  MAPE naive= 11.1  A(Greg)= 27.6  B(+Hijri)= 25.9  B better in   59% of weeks  false-decline alerts A=31 B=51
+Hijri-event weeks            n= 25  MAPE naive= 22.2  A(Greg)= 35.5  B(+Hijri)= 21.2  B better in   60% of weeks  false-decline alerts A=10 B=3
+non-event weeks              n=131  MAPE naive=  8.9  A(Greg)= 26.1  B(+Hijri)= 26.9  B better in   59% of weeks  false-decline alerts A=21 B=48
+
+== By test year ==
+from 2022-07-03 all          n= 52  MAPE naive= 13.8  A(Greg)= 28.1  B(+Hijri)= 26.0  B better in   63% of weeks  false-decline alerts A=10 B=16
+from 2022-07-03 event        n=  9  MAPE naive= 23.2  A(Greg)= 31.5  B(+Hijri)= 18.2  B better in   78% of weeks  false-decline alerts A=3 B=1
+from 2023-07-02 all          n= 52  MAPE naive= 10.8  A(Greg)= 27.4  B(+Hijri)= 25.5  B better in   58% of weeks  false-decline alerts A=11 B=17
+from 2023-07-02 event        n=  8  MAPE naive= 22.8  A(Greg)= 38.9  B(+Hijri)= 24.3  B better in   50% of weeks  false-decline alerts A=4 B=2
+from 2024-07-07 all          n= 52  MAPE naive=  8.5  A(Greg)= 27.3  B(+Hijri)= 26.3  B better in   56% of weeks  false-decline alerts A=10 B=18
+from 2024-07-07 event        n=  8  MAPE naive= 20.6  A(Greg)= 36.6  B(+Hijri)= 21.3  B better in   50% of weeks  false-decline alerts A=3 B=0
+
+Event weeks: mean |err_A|-|err_B| (log pts) = 0.0999, 95% bootstrap CI [0.0324, 0.1712]
+All weeks:   mean |err_A|-|err_B| (log pts) = 0.0112, 95% bootstrap CI [-0.0036, 0.0262]
+
+Full-sample coefficients (log points; full-week exposure):
+  sal       +0.116  (~+12%)
+  sal_next  +0.111  (~+12%)
+  ram       -0.444  (~-36%)
+  last10    +0.322  (~+38%)
+  fitr      -0.065  (~-6%)
+  adha      +0.112  (~+12%)
+
+==================== Hotels
+rows 270 range 2020-05-10 2025-07-06 sum 64057631
+week-gap counts: {7.0: 267, 6.0: 1, 8.0: 1}
+event weeks: 43 of 270
+
+== Pooled over 3 test years (156 weeks) ==
+all weeks                    n=156  MAPE naive= 16.4  A(Greg)= 45.9  B(+Hijri)= 45.2  B better in   67% of weeks  false-decline alerts A=21 B=25
+Hijri-event weeks            n= 25  MAPE naive= 25.9  A(Greg)= 51.9  B(+Hijri)= 45.2  B better in   80% of weeks  false-decline alerts A=6 B=5
+non-event weeks              n=131  MAPE naive= 14.6  A(Greg)= 44.8  B(+Hijri)= 45.3  B better in   65% of weeks  false-decline alerts A=15 B=20
+
+== By test year ==
+from 2022-07-03 all          n= 52  MAPE naive= 16.7  A(Greg)= 48.3  B(+Hijri)= 47.1  B better in   79% of weeks  false-decline alerts A=6 B=7
+from 2022-07-03 event        n=  9  MAPE naive= 26.1  A(Greg)= 46.1  B(+Hijri)= 42.6  B better in   56% of weeks  false-decline alerts A=1 B=1
+from 2023-07-02 all          n= 52  MAPE naive= 18.5  A(Greg)= 42.7  B(+Hijri)= 42.1  B better in   60% of weeks  false-decline alerts A=5 B=7
+from 2023-07-02 event        n=  8  MAPE naive= 30.7  A(Greg)= 58.5  B(+Hijri)= 49.5  B better in   88% of weeks  false-decline alerts A=2 B=2
+from 2024-07-07 all          n= 52  MAPE naive= 14.1  A(Greg)= 46.7  B(+Hijri)= 46.5  B better in   63% of weeks  false-decline alerts A=10 B=11
+from 2024-07-07 event        n=  8  MAPE naive= 20.8  A(Greg)= 51.9  B(+Hijri)= 43.7  B better in  100% of weeks  false-decline alerts A=3 B=2
+
+Event weeks: mean |err_A|-|err_B| (log pts) = 0.0504, 95% bootstrap CI [0.0221, 0.0768]
+All weeks:   mean |err_A|-|err_B| (log pts) = 0.0069, 95% bootstrap CI [-0.0007, 0.0143]
+
+Full-sample coefficients (log points; full-week exposure):
+  sal       +0.085  (~+9%)
+  sal_next  +0.110  (~+12%)
+  ram       -0.118  (~-11%)
+  last10    +0.064  (~+7%)
+  fitr      -0.115  (~-11%)
+  adha      -0.051  (~-5%)
+
+==================== Clothing and Footwear
+rows 270 range 2020-05-10 2025-07-06 sum 217060743
+week-gap counts: {7.0: 267, 6.0: 1, 8.0: 1}
+event weeks: 43 of 270
+
+== Pooled over 3 test years (156 weeks) ==
+all weeks                    n=156  MAPE naive= 24.8  A(Greg)= 25.4  B(+Hijri)= 20.4  B better in   47% of weeks  false-decline alerts A=8 B=8
+Hijri-event weeks            n= 25  MAPE naive= 81.6  A(Greg)= 52.3  B(+Hijri)= 27.7  B better in   64% of weeks  false-decline alerts A=3 B=2
+non-event weeks              n=131  MAPE naive= 13.9  A(Greg)= 20.3  B(+Hijri)= 19.0  B better in   44% of weeks  false-decline alerts A=5 B=6
+
+== By test year ==
+from 2022-07-03 all          n= 52  MAPE naive= 23.8  A(Greg)= 24.9  B(+Hijri)= 21.5  B better in   44% of weeks  false-decline alerts A=2 B=3
+from 2022-07-03 event        n=  9  MAPE naive= 81.5  A(Greg)= 47.1  B(+Hijri)= 25.7  B better in   67% of weeks  false-decline alerts A=1 B=0
+from 2023-07-02 all          n= 52  MAPE naive= 23.7  A(Greg)= 26.4  B(+Hijri)= 24.8  B better in   37% of weeks  false-decline alerts A=2 B=4
+from 2023-07-02 event        n=  8  MAPE naive= 76.3  A(Greg)= 50.0  B(+Hijri)= 40.9  B better in   50% of weeks  false-decline alerts A=1 B=2
+from 2024-07-07 all          n= 52  MAPE naive= 26.9  A(Greg)= 24.9  B(+Hijri)= 14.9  B better in   60% of weeks  false-decline alerts A=4 B=1
+from 2024-07-07 event        n=  8  MAPE naive= 87.1  A(Greg)= 60.5  B(+Hijri)= 16.7  B better in   75% of weeks  false-decline alerts A=1 B=0
+
+Event weeks: mean |err_A|-|err_B| (log pts) = 0.1531, 95% bootstrap CI [0.0483, 0.2700]
+All weeks:   mean |err_A|-|err_B| (log pts) = 0.0298, 95% bootstrap CI [0.0082, 0.0534]
+
+Full-sample coefficients (log points; full-week exposure):
+  sal       +0.226  (~+25%)
+  sal_next  +0.186  (~+20%)
+  ram       +0.403  (~+50%)
+  last10    +0.638  (~+89%)
+  fitr      -0.755  (~-53%)
+  adha      +0.242  (~+27%)
+
+==================== Gas Stations
+rows 270 range 2020-05-10 2025-07-06 sum 181175319
+week-gap counts: {7.0: 267, 6.0: 1, 8.0: 1}
+event weeks: 43 of 270
+
+== Pooled over 3 test years (156 weeks) ==
+all weeks                    n=156  MAPE naive= 20.9  A(Greg)= 61.1  B(+Hijri)= 58.7  B better in   72% of weeks  false-decline alerts A=74 B=79
+Hijri-event weeks            n= 25  MAPE naive= 26.9  A(Greg)= 79.3  B(+Hijri)= 62.4  B better in   88% of weeks  false-decline alerts A=18 B=12
+non-event weeks              n=131  MAPE naive= 19.7  A(Greg)= 57.6  B(+Hijri)= 58.0  B better in   69% of weeks  false-decline alerts A=56 B=67
+
+== By test year ==
+from 2022-07-03 all          n= 52  MAPE naive= 52.9  A(Greg)= 87.9  B(+Hijri)= 84.1  B better in   83% of weeks  false-decline alerts A=51 B=51
+from 2022-07-03 event        n=  9  MAPE naive= 63.2  A(Greg)=107.3  B(+Hijri)= 90.2  B better in  100% of weeks  false-decline alerts A=8 B=8
+from 2023-07-02 all          n= 52  MAPE naive=  4.8  A(Greg)= 56.8  B(+Hijri)= 54.6  B better in   67% of weeks  false-decline alerts A=20 B=24
+from 2023-07-02 event        n=  8  MAPE naive=  5.5  A(Greg)= 72.8  B(+Hijri)= 56.0  B better in   88% of weeks  false-decline alerts A=7 B=4
+from 2024-07-07 all          n= 52  MAPE naive=  5.0  A(Greg)= 38.7  B(+Hijri)= 37.4  B better in   67% of weeks  false-decline alerts A=3 B=4
+from 2024-07-07 event        n=  8  MAPE naive=  7.6  A(Greg)= 54.2  B(+Hijri)= 37.5  B better in   75% of weeks  false-decline alerts A=3 B=0
+
+Event weeks: mean |err_A|-|err_B| (log pts) = 0.1003, 95% bootstrap CI [0.0686, 0.1310]
+All weeks:   mean |err_A|-|err_B| (log pts) = 0.0146, 95% bootstrap CI [0.0041, 0.0255]
+
+Full-sample coefficients (log points; full-week exposure):
+  sal       +0.119  (~+13%)
+  sal_next  +0.103  (~+11%)
+  ram       -0.197  (~-18%)
+  last10    -0.075  (~-7%)
+  fitr      -0.451  (~-36%)
+  adha      +0.007  (~+1%)
+

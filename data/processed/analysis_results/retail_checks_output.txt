@@ -1,0 +1,19 @@
+raw rows 1067371
+customers 5942 panel rows 26993
+
+Check 1 - total gross sales by month, index vs average (Dec 2009 - Nov 2011):
+09-12:0.96 10-01:0.78 10-02:0.71 10-03:0.97 10-04:0.83 10-05:0.84 10-06:0.89 10-07:0.82 10-08:0.84 10-09:1.16 10-10:1.44 10-11:1.63 10-12:1.23 11-01:0.79 11-02:0.62 11-03:0.83 11-04:0.65 11-05:0.95 11-06:0.92 11-07:0.84 11-08:0.90 11-09:1.33 11-10:1.45 11-11:1.62
+
+Check 2 - customers buying in Jun-Nov 2010: 3497
+  down >= 30% in Jun-Nov 2011: 2227 (63.7%)
+  down >= 50% in Jun-Nov 2011: 1958 (56.0%)
+  stopped completely: 1439 (41.1%)
+
+Check 3 - customers still buying in Jan-May 2011; change vs Jan-May 2010 (YoY) -> share that buy nothing in Jun-Nov 2011:
+  fell >50%    n= 315  stopped=26%
+  fell 20-50%  n= 270  stopped=17%
+  flat +/-20%  n= 296  stopped=17%
+  grew >20%    n= 395  stopped=18%
+
+Check 4 - stable customers (+/-10% YoY): n=244, median month-to-month coefficient of variation = 1.72
+  'fell >50%' minus 'flat': +9 pts, one-sided permutation p = 0.0060
