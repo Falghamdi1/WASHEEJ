@@ -17,6 +17,7 @@ on GPU at num_ctx 8192, schema-valid >= 90%, final gate pass >= 90%, median case
 by final gate pass, then first-try gate pass, then key-tool recall, then counter-evidence rate, then speed.
 
 Usage: python -m eval.llm_eval qwen3:4b phi4-mini [--think] [--cases D01,F14] [--repeat 1]
+       python -m eval.llm_eval qwen3:8b --cases-file eval/cases/llm_cases_team_v1.json   # team (monthly) data
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ import subprocess
 import threading
 import time
 import urllib.request
+from pathlib import Path
 
 from washeej import config
 from washeej.agent import local_investigate
@@ -139,7 +141,8 @@ def run_model(model: str, cases: list[dict], think: bool, num_ctx: int, repeat: 
                 dx = Diagnosis.model_validate(c["diagnosis"])
                 t0 = time.time()
                 try:
-                    inv = local_investigate(a, dx, dx.evidence, c["sector"], c["size_band"], be, DiagnoseConfig(), c["language"])
+                    inv = local_investigate(a, dx, dx.evidence, c["sector"], c["size_band"], be, DiagnoseConfig(), c["language"],
+                                            tool_descriptions=c.get("tool_descriptions"), grain=c.get("grain", "week"))
                     r = score_case(c, inv) | {"repeat": rep_i}
                 except Exception as e:
                     r = dict(case_id=c["case_id"], language=c["language"], error=f"{type(e).__name__}: {str(e)[:200]}",
@@ -164,8 +167,11 @@ if __name__ == "__main__":
     ap.add_argument("--num-ctx", type=int, default=8192)
     ap.add_argument("--cases", default="")
     ap.add_argument("--repeat", type=int, default=1)
+    ap.add_argument("--cases-file", default=str(CASES))
     a = ap.parse_args()
-    cases = json.loads(CASES.read_text(encoding="utf-8"))["cases"]
+    cases_file = Path(a.cases_file)
+    cases = json.loads(cases_file.read_text(encoding="utf-8"))["cases"]
+    suffix = "" if cases_file.resolve() == CASES.resolve() else "_" + cases_file.stem.replace("llm_cases_", "")
     if a.cases:
         keep = set(a.cases.split(","))
         cases = [c for c in cases if c["case_id"] in keep]
@@ -174,7 +180,7 @@ if __name__ == "__main__":
     for m in a.models:
         print(f"== {m} (think={a.think}, num_ctx={a.num_ctx}) on {len(cases)} SYNTHETIC cases", flush=True)
         res = run_model(m, cases, a.think, a.num_ctx, a.repeat)
-        tag = m.replace(":", "_").replace("/", "_") + ("_think" if a.think else "")
+        tag = m.replace(":", "_").replace("/", "_") + ("_think" if a.think else "") + suffix
         (out_dir / f"{tag}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False, default=str), encoding="utf-8")
         print(json.dumps(res["summary"], indent=1))
         try:   # unload to free VRAM before the next model

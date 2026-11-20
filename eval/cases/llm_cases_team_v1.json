@@ -1,0 +1,5050 @@
+{
+ "version": 1,
+ "dataset": "team_gen_holdout2",
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "cases": [
+  {
+   "case_id": "T01",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "monitor",
+   "sector": "logistics",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00001",
+    "customer_id": "CL-97064",
+    "as_of": "2025-07-31",
+    "window": {
+     "start": "2025-05-01",
+     "end": "2025-07-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 21435109.0,
+      "expected_sar": 23214733.11,
+      "lower_band_sar": 22025583.02,
+      "change_pct": -7.7,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 4542224.0,
+      "expected_sar": 4496093.09,
+      "lower_band_sar": 4265889.74,
+      "change_pct": 1.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 10538575.0,
+      "expected_sar": 14910458.84,
+      "lower_band_sar": 13698995.93,
+      "change_pct": -29.3,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 381.0,
+      "expected_sar": 356.19,
+      "lower_band_sar": 332.65,
+      "change_pct": 7.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 4.154,
+    "history_weeks": 8,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 1779624.11,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00001",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.13,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.41,
+      "against": 0.2,
+      "score": 0.21,
+      "label": "Weak evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.58,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -26.6,
+       "change_vs_sector_adjusted_pct": -29.3,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Average balance is -29.3% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 8
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.55,
+      "values": {
+       "customer_change_pct": -26.6,
+       "sector_median_change_pct": 1.1,
+       "divergence_pts": -27.7,
+       "peers": 11
+      },
+      "text": "The customer is -26.6% against its own level while its sector median is 1.1% (11 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.41,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 164459.0,
+       "baseline_monthly_avg_sar": 76819.0,
+       "ratio_to_baseline": 2.14,
+       "share_of_usual_money_in_pct": 2.1
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 164,459 a month, 2.14 times the usual SAR 76,819 (2.1% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 8.9,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (8.9%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 0,
+       "window_days": 120
+      },
+      "text": "No recorded interactions in the last 120 days.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -5.87
+      },
+      "text": "Average balance was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     },
+     {
+      "evidence_id": "SER-1",
+      "tool": "service_quality_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "failed_txn_monthly_avg": 1.7,
+       "failed_txn_usual_monthly_avg": 1.3,
+       "failed_txn_ratio": 1.25,
+       "service_complaints_120d": 0,
+       "unresolved_complaints": 0,
+       "median_resolution_days": null,
+       "window_days": 120
+      },
+      "text": "Failed transactions are at their usual level (1.7 a month against 1.3).",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.21,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare",
+    "transfer_destination_check"
+   ],
+   "eval_only": {
+    "scenario": "S08",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T02",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "inconclusive",
+   "sector": "construction",
+   "size_band": "micro",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00002",
+    "customer_id": "CL-97078",
+    "as_of": "2025-07-31",
+    "window": {
+     "start": "2025-05-01",
+     "end": "2025-07-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 346020.0,
+      "expected_sar": 399554.23,
+      "lower_band_sar": 379020.68,
+      "change_pct": -13.4,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 108798.0,
+      "expected_sar": 108244.63,
+      "lower_band_sar": 102701.72,
+      "change_pct": 0.5,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 97418.0,
+      "expected_sar": 134028.91,
+      "lower_band_sar": 116951.63,
+      "change_pct": -27.3,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 102.0,
+      "expected_sar": 104.86,
+      "lower_band_sar": 94.96,
+      "change_pct": -2.7,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 2.541,
+    "history_weeks": 8,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 53534.23,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00002",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.08,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.17,
+      "against": 0.0,
+      "score": 0.17,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.52,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -32.6,
+       "change_vs_sector_adjusted_pct": -27.3,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Average balance is -27.3% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 8
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.56,
+      "values": {
+       "customer_change_pct": -32.6,
+       "sector_median_change_pct": -4.7,
+       "divergence_pts": -27.9,
+       "peers": 22
+      },
+      "text": "The customer is -32.6% against its own level while its sector median is -4.7% (22 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.17,
+      "values": {
+       "money_in_change_pct": -19.0,
+       "operating_payments_change_pct": -19.2
+      },
+      "text": "Money in changed -19.0% and operating payments changed -19.2%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 792.0,
+       "baseline_monthly_avg_sar": 1451.0,
+       "ratio_to_baseline": 0.55,
+       "share_of_usual_money_in_pct": 0.6
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 792 a month against a usual SAR 1,451).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": -5.1,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (-5.1%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 2,
+       "window_days": 120
+      },
+      "text": "2 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -3.9
+      },
+      "text": "Average balance was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.17,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S10",
+    "expected": "no_alert_or_seasonal"
+   }
+  },
+  {
+   "case_id": "T03",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "inconclusive",
+   "sector": "construction",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00003",
+    "customer_id": "CL-97081",
+    "as_of": "2025-07-31",
+    "window": {
+     "start": "2025-05-01",
+     "end": "2025-07-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 6250210.0,
+      "expected_sar": 7721898.12,
+      "lower_band_sar": 7098914.58,
+      "change_pct": -19.1,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 1899273.0,
+      "expected_sar": 1892618.04,
+      "lower_band_sar": 1795696.82,
+      "change_pct": 0.4,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 1907216.0,
+      "expected_sar": 2309385.39,
+      "lower_band_sar": 2134011.95,
+      "change_pct": -17.4,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 452.0,
+      "expected_sar": 474.43,
+      "lower_band_sar": 445.69,
+      "change_pct": -4.7,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "inflow_amount",
+    "anomaly_score": 2.54,
+    "history_weeks": 8,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 1471688.12,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00003",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.08,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.19,
+      "against": 0.2,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.08,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": -19.1,
+       "change_vs_sector_adjusted_pct": -12.7,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Money in is -12.7% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 8
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.19,
+      "values": {
+       "money_in_change_pct": -20.5,
+       "operating_payments_change_pct": -22.2
+      },
+      "text": "Money in changed -20.5% and operating payments changed -22.2%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 54206.0,
+       "baseline_monthly_avg_sar": 60880.0,
+       "ratio_to_baseline": 0.89,
+       "share_of_usual_money_in_pct": 2.1
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 54,206 a month against a usual SAR 60,880).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 4
+      },
+      "text": "No product drop-off detected across 4 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "DIS-1",
+      "tool": "distress_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.2,
+      "values": {
+       "max_days_past_due": 0,
+       "money_in_change_pct": -20.5
+      },
+      "text": "Money in changed -20.5% but repayments are on time (maximum 0 days past due) and credit use is not rising: no sign of financial strain.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": -3.6,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (-3.6%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 1,
+       "window_days": 120
+      },
+      "text": "1 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -1.81
+      },
+      "text": "Money in was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.0,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [],
+   "eval_only": {
+    "scenario": "S10",
+    "expected": "no_alert_or_seasonal"
+   }
+  },
+  {
+   "case_id": "T04",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "inconclusive",
+   "sector": "construction",
+   "size_band": "large",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00006",
+    "customer_id": "CL-97117",
+    "as_of": "2025-08-31",
+    "window": {
+     "start": "2025-06-01",
+     "end": "2025-08-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 71196466.0,
+      "expected_sar": 74499696.25,
+      "lower_band_sar": 69541719.25,
+      "change_pct": -4.4,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 33648578.0,
+      "expected_sar": 33664674.48,
+      "lower_band_sar": 31940765.12,
+      "change_pct": -0.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 28513761.0,
+      "expected_sar": 39576387.49,
+      "lower_band_sar": 33568198.13,
+      "change_pct": -28.0,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 564.0,
+      "expected_sar": 573.16,
+      "lower_band_sar": 516.65,
+      "change_pct": -1.6,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 2.078,
+    "history_weeks": 9,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 3303230.25,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00006",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.07,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.16,
+      "against": 0.0,
+      "score": 0.16,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.54,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -36.0,
+       "change_vs_sector_adjusted_pct": -28.0,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Average balance is -28.0% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 9
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.53,
+      "values": {
+       "customer_change_pct": -36.0,
+       "sector_median_change_pct": -9.5,
+       "divergence_pts": -26.6,
+       "peers": 22
+      },
+      "text": "The customer is -36.0% against its own level while its sector median is -9.5% (22 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.16,
+      "values": {
+       "money_in_change_pct": -17.1,
+       "operating_payments_change_pct": -18.6
+      },
+      "text": "Money in changed -17.1% and operating payments changed -18.6%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 179966.0,
+       "baseline_monthly_avg_sar": 355258.0,
+       "ratio_to_baseline": 0.51,
+       "share_of_usual_money_in_pct": 0.6
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 179,966 a month against a usual SAR 355,258).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 4
+      },
+      "text": "No product drop-off detected across 4 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 1.7,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (1.7%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 0,
+       "window_days": 120
+      },
+      "text": "No recorded interactions in the last 120 days.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -3.69
+      },
+      "text": "Average balance was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.16,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S11",
+    "expected": "no_alert"
+   }
+  },
+  {
+   "case_id": "T05",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "monitor",
+   "sector": "manufacturing",
+   "size_band": "small",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00007",
+    "customer_id": "CL-97139",
+    "as_of": "2025-08-31",
+    "window": {
+     "start": "2025-06-01",
+     "end": "2025-08-31"
+    },
+    "detector": "service_signal_v1",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 4059778.0,
+      "expected_sar": 3693020.71,
+      "lower_band_sar": 3502741.4,
+      "change_pct": 9.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 1070893.0,
+      "expected_sar": 1056219.58,
+      "lower_band_sar": 1002130.22,
+      "change_pct": 1.4,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 1839040.0,
+      "expected_sar": 1904405.18,
+      "lower_band_sar": 1787061.64,
+      "change_pct": -3.4,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 155.0,
+      "expected_sar": 156.13,
+      "lower_band_sar": 146.95,
+      "change_pct": -0.7,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "service_signal:FAILED_TXN",
+    "anomaly_score": 2.0,
+    "history_weeks": 9,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 0.0,
+    "tier": "watch",
+    "corroborated_by": [
+     "interaction_signal_v1"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00007",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "temporary",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.3,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.56,
+      "against": 0.75,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": 11.8,
+       "change_vs_sector_adjusted_pct": 9.9,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Money in is 11.8% against its own level: no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "customer_change_pct": 11.8,
+       "sector_median_change_pct": 1.4,
+       "divergence_pts": 10.4,
+       "peers": 12
+      },
+      "text": "The customer (11.8%) and its sector (median 1.4%) show no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.2,
+      "values": {
+       "money_in_change_pct": 12.6,
+       "operating_payments_change_pct": 9.7
+      },
+      "text": "Money in is steady (12.6%) against its recent level.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 24793.0,
+       "baseline_monthly_avg_sar": 24729.0,
+       "ratio_to_baseline": 1.0,
+       "share_of_usual_money_in_pct": 2.1
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 24,793 a month against a usual SAR 24,729).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 3.7,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (3.7%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 1,
+       "window_days": 120
+      },
+      "text": "1 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 0,
+       "months_in_window": 3,
+       "last_month_z": 1.49
+      },
+      "text": "Money in was below range for 0 months but the latest month is back within the expected range: possibly a temporary disruption.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-2",
+      "tool": "persistence_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 0,
+       "months_in_window": 3,
+       "last_month_z": 1.49
+      },
+      "text": "The latest month is back within the expected range.",
+      "available": true
+     },
+     {
+      "evidence_id": "SER-1",
+      "tool": "service_quality_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.56,
+      "values": {
+       "failed_txn_monthly_avg": 3.0,
+       "failed_txn_usual_monthly_avg": 0.6,
+       "failed_txn_ratio": 5.25,
+       "service_complaints_120d": 0,
+       "unresolved_complaints": 0,
+       "median_resolution_days": null,
+       "window_days": 120
+      },
+      "text": "Failed transactions average 3.0 a month, 5.25 times the usual 0.6; 0 service complaint(s) in the last 120 days, 0 unresolved. Repeated service problems often come before a customer moves activity.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.0,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [],
+   "eval_only": {
+    "scenario": "S13",
+    "expected": "inconclusive_or_no_alert"
+   }
+  },
+  {
+   "case_id": "T06",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "monitor",
+   "sector": "wholesale",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00008",
+    "customer_id": "CL-97037",
+    "as_of": "2025-09-30",
+    "window": {
+     "start": "2025-07-01",
+     "end": "2025-09-30"
+    },
+    "detector": "service_signal_v1",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 18182186.0,
+      "expected_sar": 17387276.84,
+      "lower_band_sar": 16409111.05,
+      "change_pct": 4.6,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 2710988.0,
+      "expected_sar": 2724717.03,
+      "lower_band_sar": 2585223.13,
+      "change_pct": -0.5,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 8976881.0,
+      "expected_sar": 9048590.96,
+      "lower_band_sar": 8462810.5,
+      "change_pct": -0.8,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 452.0,
+      "expected_sar": 422.53,
+      "lower_band_sar": 396.73,
+      "change_pct": 7.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "service_signal:FAILED_TXN",
+    "anomaly_score": 2.0,
+    "history_weeks": 10,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 0.0,
+    "tier": "watch",
+    "corroborated_by": [
+     "interaction_signal_v1"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00008",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "temporary",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.3,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.25,
+      "against": 0.75,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": 5.4,
+       "change_vs_sector_adjusted_pct": 4.6,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Money in is 5.4% against its own level: no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "customer_change_pct": 5.4,
+       "sector_median_change_pct": 0.8,
+       "divergence_pts": 4.6,
+       "peers": 12
+      },
+      "text": "The customer (5.4%) and its sector (median 0.8%) show no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.2,
+      "values": {
+       "money_in_change_pct": 3.6,
+       "operating_payments_change_pct": 4.4
+      },
+      "text": "Money in is steady (3.6%) against its recent level.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 126090.0,
+       "baseline_monthly_avg_sar": 131125.0,
+       "ratio_to_baseline": 0.96,
+       "share_of_usual_money_in_pct": 2.1
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 126,090 a month against a usual SAR 131,125).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 7.5,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (7.5%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.25,
+      "values": {
+       "service_complaints": 2,
+       "unresolved": 1,
+       "window_days": 120,
+       "event_ids": "EV-000294, EV-000346"
+      },
+      "text": "2 service complaints or failures in the last 120 days, 1 unresolved (EV-000294, EV-000346).",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 0,
+       "months_in_window": 3,
+       "last_month_z": 1.53
+      },
+      "text": "Money in was below range for 0 months but the latest month is back within the expected range: possibly a temporary disruption.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-2",
+      "tool": "persistence_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 0,
+       "months_in_window": 3,
+       "last_month_z": 1.53
+      },
+      "text": "The latest month is back within the expected range.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.0,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [],
+   "eval_only": {
+    "scenario": "S05",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T07",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "high_priority",
+   "sector": "food_restaurants",
+   "size_band": "micro",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00009",
+    "customer_id": "CL-97060",
+    "as_of": "2025-09-30",
+    "window": {
+     "start": "2025-07-01",
+     "end": "2025-09-30"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 160819.0,
+      "expected_sar": 162051.21,
+      "lower_band_sar": 149258.39,
+      "change_pct": -0.8,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 309554.0,
+      "expected_sar": 322448.68,
+      "lower_band_sar": 305964.79,
+      "change_pct": -4.0,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 73562.0,
+      "expected_sar": 94989.56,
+      "lower_band_sar": 90125.81,
+      "change_pct": -22.6,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 133451.0,
+      "expected_sar": 136226.55,
+      "lower_band_sar": 122089.05,
+      "change_pct": -2.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 84.0,
+      "expected_sar": 85.75,
+      "lower_band_sar": 75.92,
+      "change_pct": -2.0,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 160819.0,
+      "expected_sar": 162235.83,
+      "lower_band_sar": 149420.44,
+      "change_pct": -0.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "payroll_amount",
+    "anomaly_score": 5.542,
+    "history_weeks": 10,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 12894.68,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00009",
+    "verdict": "deterioration",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.84,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 1.63,
+      "against": 0.0,
+      "score": 1.0,
+      "label": "Strong evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.38,
+      "values": {
+       "measure": "payroll_amount",
+       "change_vs_own_level_pct": -22.2,
+       "change_vs_sector_adjusted_pct": -22.6,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Payroll through the bank is -22.6% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 10
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.46,
+      "values": {
+       "customer_change_pct": -22.2,
+       "sector_median_change_pct": 0.6,
+       "divergence_pts": -22.8,
+       "peers": 19
+      },
+      "text": "The customer is -22.2% against its own level while its sector median is 0.6% (19 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": -1.6,
+       "operating_payments_change_pct": -2.2
+      },
+      "text": "Money in is steady (-1.6%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.9,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 4074.0,
+       "baseline_monthly_avg_sar": 593.0,
+       "ratio_to_baseline": 6.87,
+       "share_of_usual_money_in_pct": 3.9
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 4,074 a month, 6.87 times the usual SAR 593 (3.9% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.58,
+      "values": {
+       "payroll_employees_now": 3,
+       "payroll_employees_usual": 6,
+       "payroll_headcount_change_pct": -50.0,
+       "recorded_employees": 7
+      },
+      "text": "Payroll through this bank now covers 3 employees against a usual 6 (-50.0%), while the company's recorded headcount is 7.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.25,
+      "values": {
+       "payroll_employees_now": 3,
+       "payroll_employees_usual": 6,
+       "payroll_headcount_change_pct": -50.0,
+       "recorded_employees": 7
+      },
+      "text": "A shrinking business usually still pays its remaining staff here; payroll leaving faster than the business points elsewhere.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.15,
+      "values": {
+       "management_changes": 2,
+       "event_ids": "EV-000259, EV-000290"
+      },
+      "text": "Management or signatory change recorded (EV-000259, EV-000290); new decision-makers may review banking relationships.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 2,
+       "months_in_window": 3,
+       "last_month_z": -13.05
+      },
+      "text": "Payroll through the bank was below the expected range in 2 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 1.0,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "product_usage_check",
+    "sector_compare",
+    "transfer_destination_check"
+   ],
+   "eval_only": {
+    "scenario": "S08",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T08",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "monitor",
+   "sector": "construction",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00010",
+    "customer_id": "CL-97068",
+    "as_of": "2025-09-30",
+    "window": {
+     "start": "2025-07-01",
+     "end": "2025-09-30"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 14053621.0,
+      "expected_sar": 16701902.95,
+      "lower_band_sar": 15531933.54,
+      "change_pct": -15.9,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 6163192.0,
+      "expected_sar": 7016928.0,
+      "lower_band_sar": 6463175.11,
+      "change_pct": -12.2,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 379.0,
+      "expected_sar": 381.52,
+      "lower_band_sar": 353.96,
+      "change_pct": -0.7,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "inflow_amount",
+    "anomaly_score": 2.529,
+    "history_weeks": 10,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 2648281.95,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00010",
+    "verdict": "contraction",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.49,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.64,
+      "against": 0.0,
+      "score": 0.64,
+      "label": "Strong evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.43,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.18,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": -21.5,
+       "change_vs_sector_adjusted_pct": -15.9,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Money in is -15.9% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 10
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.31,
+      "values": {
+       "customer_change_pct": -21.5,
+       "sector_median_change_pct": -6.1,
+       "divergence_pts": -15.3,
+       "peers": 22
+      },
+      "text": "The customer is -21.5% against its own level while its sector median is -6.1% (22 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.17,
+      "values": {
+       "money_in_change_pct": -20.5,
+       "operating_payments_change_pct": -19.3
+      },
+      "text": "Money in changed -20.5% and operating payments changed -19.3%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 2
+      },
+      "text": "No product drop-off detected across 2 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "DIS-1",
+      "tool": "distress_check",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.47,
+      "values": {
+       "max_days_past_due": 30,
+       "credit_limit_use_now_pct": 51.3,
+       "credit_limit_use_usual_pct": 40.7
+      },
+      "text": "Repayments are up to 30 days past due and the credit limit is 51.3% used (usually 40.7%): signs of financial strain.",
+      "available": true
+     },
+     {
+      "evidence_id": "DIS-2",
+      "tool": "distress_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.23,
+      "values": {
+       "max_days_past_due": 30,
+       "credit_limit_use_now_pct": 51.3,
+       "credit_limit_use_usual_pct": 40.7
+      },
+      "text": "Arrears point to the customer's own finances rather than a move of activity.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 4.3,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (4.3%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 1,
+       "window_days": 120
+      },
+      "text": "1 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -1.97
+      },
+      "text": "Money in was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     },
+     {
+      "evidence_id": "SER-1",
+      "tool": "service_quality_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "failed_txn_monthly_avg": 1.0,
+       "failed_txn_usual_monthly_avg": 1.1,
+       "failed_txn_ratio": 0.89,
+       "service_complaints_120d": 0,
+       "unresolved_complaints": 0,
+       "median_resolution_days": null,
+       "window_days": 120
+      },
+      "text": "Failed transactions are at their usual level (1.0 a month against 1.1).",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)",
+     "Recent financial statements or management accounts"
+    ],
+    "margin": 0.64,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "distress_check"
+   ],
+   "eval_only": {
+    "scenario": "S09",
+    "expected": "contraction"
+   }
+  },
+  {
+   "case_id": "T09",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "high_priority",
+   "sector": "construction",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00015",
+    "customer_id": "CL-97063",
+    "as_of": "2025-10-31",
+    "window": {
+     "start": "2025-08-01",
+     "end": "2025-10-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 9904292.0,
+      "expected_sar": 10139229.74,
+      "lower_band_sar": 9098169.01,
+      "change_pct": -2.3,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 18809057.0,
+      "expected_sar": 19054084.85,
+      "lower_band_sar": 17837739.93,
+      "change_pct": -1.3,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 2238576.0,
+      "expected_sar": 2896395.49,
+      "lower_band_sar": 2748060.39,
+      "change_pct": -22.7,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 8669581.0,
+      "expected_sar": 8926165.51,
+      "lower_band_sar": 7201898.98,
+      "change_pct": -2.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 394.0,
+      "expected_sar": 339.8,
+      "lower_band_sar": 321.37,
+      "change_pct": 16.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 9904292.0,
+      "expected_sar": 10139229.74,
+      "lower_band_sar": 9098169.01,
+      "change_pct": -2.3,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "payroll_amount",
+    "anomaly_score": 5.435,
+    "history_weeks": 11,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 245027.85,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00015",
+    "verdict": "deterioration",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.83,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 1.61,
+      "against": 0.0,
+      "score": 1.0,
+      "label": "Strong evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.38,
+      "values": {
+       "measure": "payroll_amount",
+       "change_vs_own_level_pct": -22.8,
+       "change_vs_sector_adjusted_pct": -22.7,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Payroll through the bank is -22.7% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 11
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.45,
+      "values": {
+       "customer_change_pct": -22.8,
+       "sector_median_change_pct": -0.1,
+       "divergence_pts": -22.7,
+       "peers": 19
+      },
+      "text": "The customer is -22.8% against its own level while its sector median is -0.1% (19 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": -1.0,
+       "operating_payments_change_pct": -2.0
+      },
+      "text": "Money in is steady (-1.0%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.9,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 256331.0,
+       "baseline_monthly_avg_sar": 50126.0,
+       "ratio_to_baseline": 5.11,
+       "share_of_usual_money_in_pct": 4.0
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 256,331 a month, 5.11 times the usual SAR 50,126 (4.0% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.56,
+      "values": {
+       "payroll_employees_now": 46,
+       "payroll_employees_usual": 88,
+       "payroll_headcount_change_pct": -47.7,
+       "recorded_employees": 90
+      },
+      "text": "Payroll through this bank now covers 46 employees against a usual 88 (-47.7%), while the company's recorded headcount is 90.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.25,
+      "values": {
+       "payroll_employees_now": 46,
+       "payroll_employees_usual": 88,
+       "payroll_headcount_change_pct": -47.7,
+       "recorded_employees": 90
+      },
+      "text": "A shrinking business usually still pays its remaining staff here; payroll leaving faster than the business points elsewhere.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.15,
+      "values": {
+       "management_changes": 1,
+       "event_ids": "EV-000303"
+      },
+      "text": "Management or signatory change recorded (EV-000303); new decision-makers may review banking relationships.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 2,
+       "months_in_window": 3,
+       "last_month_z": -11.55
+      },
+      "text": "Payroll through the bank was below the expected range in 2 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 1.0,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "product_usage_check",
+    "sector_compare",
+    "transfer_destination_check"
+   ],
+   "eval_only": {
+    "scenario": "S08",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T10",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "early_warning",
+   "sector": "healthcare",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00016",
+    "customer_id": "CL-97066",
+    "as_of": "2025-10-31",
+    "window": {
+     "start": "2025-08-01",
+     "end": "2025-10-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 8623009.0,
+      "expected_sar": 10793320.49,
+      "lower_band_sar": 10172347.81,
+      "change_pct": -20.1,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 15556072.0,
+      "expected_sar": 20191691.54,
+      "lower_band_sar": 19148467.46,
+      "change_pct": -23.0,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 5799787.0,
+      "expected_sar": 7307270.58,
+      "lower_band_sar": 6933345.01,
+      "change_pct": -20.6,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 409.0,
+      "expected_sar": 407.28,
+      "lower_band_sar": 374.6,
+      "change_pct": 0.4,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "ecom_volume",
+      "actual_sar": 1821956.0,
+      "expected_sar": 2323553.38,
+      "lower_band_sar": 2133368.04,
+      "change_pct": -21.6,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 6801053.0,
+      "expected_sar": 8506284.78,
+      "lower_band_sar": 7963021.09,
+      "change_pct": -20.0,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "inflow_amount",
+    "anomaly_score": 5.016,
+    "history_weeks": 11,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 4635619.54,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00016",
+    "verdict": "contraction",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.87,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 1.17,
+      "against": 0.0,
+      "score": 1.0,
+      "label": "Strong evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.65,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.39,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": -23.3,
+       "change_vs_sector_adjusted_pct": -23.0,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Money in is -23.0% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 11
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.48,
+      "values": {
+       "customer_change_pct": -23.3,
+       "sector_median_change_pct": 0.6,
+       "divergence_pts": -23.9,
+       "peers": 15
+      },
+      "text": "The customer is -23.3% against its own level while its sector median is 0.6% (15 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.21,
+      "values": {
+       "money_in_change_pct": -23.6,
+       "operating_payments_change_pct": -24.0
+      },
+      "text": "Money in changed -23.6% and operating payments changed -24.0%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 97069.0,
+       "baseline_monthly_avg_sar": 100795.0,
+       "ratio_to_baseline": 0.96,
+       "share_of_usual_money_in_pct": 1.4
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 97,069 a month against a usual SAR 100,795).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 4
+      },
+      "text": "No product drop-off detected across 4 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "DIS-1",
+      "tool": "distress_check",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.61,
+      "values": {
+       "max_days_past_due": 55,
+       "credit_limit_use_now_pct": 68.8,
+       "credit_limit_use_usual_pct": 57.7
+      },
+      "text": "Repayments are up to 55 days past due and the credit limit is 68.8% used (usually 57.7%): signs of financial strain.",
+      "available": true
+     },
+     {
+      "evidence_id": "DIS-2",
+      "tool": "distress_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "max_days_past_due": 55,
+       "credit_limit_use_now_pct": 68.8,
+       "credit_limit_use_usual_pct": 57.7
+      },
+      "text": "Arrears point to the customer's own finances rather than a move of activity.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 3.9,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (3.9%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.35,
+      "values": {
+       "distress_messages": 1,
+       "event_ids": "EV-000377"
+      },
+      "text": "1 interaction(s) describe pressure on the customer's own business (EV-000377).",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -6.82
+      },
+      "text": "Money in was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     },
+     {
+      "evidence_id": "SER-1",
+      "tool": "service_quality_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "failed_txn_monthly_avg": 1.7,
+       "failed_txn_usual_monthly_avg": 1.2,
+       "failed_txn_ratio": 1.36,
+       "service_complaints_120d": 0,
+       "unresolved_complaints": 0,
+       "median_resolution_days": null,
+       "window_days": 120
+      },
+      "text": "Failed transactions are at their usual level (1.7 a month against 1.2).",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)",
+     "Recent financial statements or management accounts"
+    ],
+    "margin": 1.0,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "distress_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S09",
+    "expected": "contraction"
+   }
+  },
+  {
+   "case_id": "T11",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "early_warning",
+   "sector": "construction",
+   "size_band": "micro",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00019",
+    "customer_id": "CL-97004",
+    "as_of": "2025-11-30",
+    "window": {
+     "start": "2025-09-01",
+     "end": "2025-11-30"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 516766.0,
+      "expected_sar": 510327.97,
+      "lower_band_sar": 482833.7,
+      "change_pct": 1.3,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 119299.0,
+      "expected_sar": 154354.44,
+      "lower_band_sar": 146450.14,
+      "change_pct": -22.7,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 206288.0,
+      "expected_sar": 163588.82,
+      "lower_band_sar": 131927.16,
+      "change_pct": 26.1,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 91.0,
+      "expected_sar": 97.2,
+      "lower_band_sar": 89.43,
+      "change_pct": -6.4,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "payroll_amount",
+    "anomaly_score": 5.359,
+    "history_weeks": 12,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 35055.44,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00019",
+    "verdict": "deterioration",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.19,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.72,
+      "against": 0.0,
+      "score": 0.72,
+      "label": "Strong evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.38,
+      "values": {
+       "measure": "payroll_amount",
+       "change_vs_own_level_pct": -22.9,
+       "change_vs_sector_adjusted_pct": -22.7,
+       "change_vs_same_months_last_year_pct": -22.8,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Payroll through the bank is -22.7% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.35,
+      "values": {
+       "change_vs_same_months_last_year_pct": -22.8
+      },
+      "text": "Payroll through the bank is also -22.8% against the same months last year: last year had no such dip.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.46,
+      "values": {
+       "customer_change_pct": -22.9,
+       "sector_median_change_pct": -0.1,
+       "divergence_pts": -22.8,
+       "peers": 19
+      },
+      "text": "The customer is -22.9% against its own level while its sector median is -0.1% (19 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": 11.9,
+       "operating_payments_change_pct": 9.6
+      },
+      "text": "Money in is steady (11.9%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.2,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 3184.0,
+       "baseline_monthly_avg_sar": 2064.0,
+       "ratio_to_baseline": 1.54,
+       "share_of_usual_money_in_pct": 2.0
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 3,184 a month, 1.54 times the usual SAR 2,064 (2.0% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.52,
+      "values": {
+       "payroll_employees_now": 5,
+       "payroll_employees_usual": 9,
+       "payroll_headcount_change_pct": -44.4,
+       "recorded_employees": 9
+      },
+      "text": "Payroll through this bank now covers 5 employees against a usual 9 (-44.4%), while the company's recorded headcount is 9.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.25,
+      "values": {
+       "payroll_employees_now": 5,
+       "payroll_employees_usual": 9,
+       "payroll_headcount_change_pct": -44.4,
+       "recorded_employees": 9
+      },
+      "text": "A shrinking business usually still pays its remaining staff here; payroll leaving faster than the business points elsewhere.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 0,
+       "window_days": 120
+      },
+      "text": "No recorded interactions in the last 120 days.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 2,
+       "months_in_window": 3,
+       "last_month_z": -11.18
+      },
+      "text": "Payroll through the bank was below the expected range in 2 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.72,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "product_usage_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S01",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T12",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "early_warning",
+   "sector": "technology",
+   "size_band": "small",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00020",
+    "customer_id": "CL-97009",
+    "as_of": "2025-11-30",
+    "window": {
+     "start": "2025-09-01",
+     "end": "2025-11-30"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 4220528.0,
+      "expected_sar": 4250551.28,
+      "lower_band_sar": 4033630.27,
+      "change_pct": -0.7,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 628598.0,
+      "expected_sar": 634187.27,
+      "lower_band_sar": 601710.33,
+      "change_pct": -0.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 1115397.0,
+      "expected_sar": 1498534.55,
+      "lower_band_sar": 1328932.91,
+      "change_pct": -25.6,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 214.0,
+      "expected_sar": 201.46,
+      "lower_band_sar": 188.19,
+      "change_pct": 6.2,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 2.434,
+    "history_weeks": 12,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 30023.28,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "interaction_signal_v1"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00020",
+    "verdict": "deterioration",
+    "confidence": "medium",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.45,
+      "against": 0.96,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.72,
+      "against": 0.3,
+      "score": 0.42,
+      "label": "Moderate evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.47,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -22.4,
+       "change_vs_sector_adjusted_pct": -25.6,
+       "change_vs_same_months_last_year_pct": 11.2,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Average balance is -25.6% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "for",
+      "strength": 0.45,
+      "values": {
+       "change_vs_same_months_last_year_pct": 11.2,
+       "change_vs_own_level_pct": -22.4
+      },
+      "text": "Against the same months last year average balance is 11.2%: last year showed the same dip.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.49,
+      "values": {
+       "customer_change_pct": -22.4,
+       "sector_median_change_pct": 1.9,
+       "divergence_pts": -24.3,
+       "peers": 14
+      },
+      "text": "The customer is -22.4% against its own level while its sector median is 1.9% (14 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.2,
+      "values": {
+       "money_in_change_pct": -0.9,
+       "operating_payments_change_pct": 0.8
+      },
+      "text": "Money in is steady (-0.9%) against its recent level.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.32,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 79770.0,
+       "baseline_monthly_avg_sar": 42033.0,
+       "ratio_to_baseline": 1.9,
+       "share_of_usual_money_in_pct": 5.8
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 79,770 a month, 1.9 times the usual SAR 42,033 (5.8% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 4
+      },
+      "text": "No product drop-off detected across 4 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 2.1,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (2.1%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.4,
+      "values": {
+       "messages_external_offer_or_exit": 1,
+       "interactions_last_120_days": 3,
+       "window_days": 120,
+       "event_ids": "EV-000438"
+      },
+      "text": "1 of 3 interactions in the last 120 days mention an external offer or moving business (EV-000438).",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 2,
+       "months_in_window": 3,
+       "last_month_z": -3.84
+      },
+      "text": "Average balance was below the expected range in 2 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.42,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "interactions_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S02",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T13",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "high_priority",
+   "sector": "retail",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00038",
+    "customer_id": "CL-97031",
+    "as_of": "2025-12-31",
+    "window": {
+     "start": "2025-10-01",
+     "end": "2025-12-31"
+    },
+    "detector": "product_stop_monthly_v1",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 4560185.0,
+      "expected_sar": 4761482.16,
+      "lower_band_sar": 4513947.9,
+      "change_pct": -4.2,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 9036937.0,
+      "expected_sar": 9147910.08,
+      "lower_band_sar": 8557341.25,
+      "change_pct": -1.2,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 5565771.0,
+      "expected_sar": 5508044.12,
+      "lower_band_sar": 5225937.27,
+      "change_pct": 1.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 5102709.0,
+      "expected_sar": 4889226.93,
+      "lower_band_sar": 4595668.77,
+      "change_pct": 4.4,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 272.0,
+      "expected_sar": 246.8,
+      "lower_band_sar": 217.17,
+      "change_pct": 10.2,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 4560185.0,
+      "expected_sar": 4650787.58,
+      "lower_band_sar": 4402667.86,
+      "change_pct": -1.9,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "product_dormancy:WCF",
+    "anomaly_score": 13.0,
+    "history_weeks": 13,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 110973.08,
+    "tier": "alert",
+    "corroborated_by": [
+     "product_stop_monthly_v1",
+     "interaction_signal_v1"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00038",
+    "verdict": "deterioration",
+    "confidence": "high",
+    "scope": "single_product",
+    "persistence": "temporary",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.3,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 1.15,
+      "against": 0.3,
+      "score": 0.85,
+      "label": "Strong evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "measure": "inflow_amount",
+       "change_vs_own_level_pct": -0.7,
+       "change_vs_sector_adjusted_pct": -1.2,
+       "change_vs_same_months_last_year_pct": -5.7,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Money in is -0.7% against its own level: no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "customer_change_pct": -0.7,
+       "sector_median_change_pct": -0.7,
+       "divergence_pts": -0.0,
+       "peers": 23
+      },
+      "text": "The customer (-0.7%) and its sector (median -0.7%) show no material drop.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": -1.9,
+       "operating_payments_change_pct": 2.3
+      },
+      "text": "Money in is steady (-1.9%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.5,
+      "values": {
+       "financing_outstanding_now_sar": 0.0,
+       "financing_outstanding_usual_sar": 1609392.0
+      },
+      "text": "Financing outstanding fell to SAR 0 from a usual SAR 1,609,392 with no arrears: an early full repayment, which can mean refinancing elsewhere.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.25,
+      "values": {
+       "products_closed_last_6_months": 1,
+       "lookback_months": 6,
+       "closed_products": "WCF"
+      },
+      "text": "1 operating product(s) closed in the last 6 months (WCF); the closure reason is not used by WASHEEJ.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.4,
+      "values": {
+       "messages_external_offer_or_exit": 1,
+       "interactions_last_120_days": 3,
+       "window_days": 120,
+       "event_ids": "EV-000475"
+      },
+      "text": "1 of 3 interactions in the last 120 days mention an external offer or moving business (EV-000475).",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 1,
+       "months_in_window": 3,
+       "last_month_z": -0.1
+      },
+      "text": "Money in was below range for 1 months but the latest month is back within the expected range: possibly a temporary disruption.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-2",
+      "tool": "persistence_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "months_below_range": 1,
+       "months_in_window": 3,
+       "last_month_z": -0.1
+      },
+      "text": "The latest month is back within the expected range.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.85,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "interactions_check",
+    "product_usage_check"
+   ],
+   "eval_only": {
+    "scenario": "S04",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "T14",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "contextual_change",
+   "sector": "retail",
+   "size_band": "large",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00046",
+    "customer_id": "CL-97131",
+    "as_of": "2025-12-31",
+    "window": {
+     "start": "2025-10-01",
+     "end": "2025-12-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 55888247.0,
+      "expected_sar": 54839549.8,
+      "lower_band_sar": 50202515.01,
+      "change_pct": 1.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 74489397.0,
+      "expected_sar": 79920280.78,
+      "lower_band_sar": 75578259.31,
+      "change_pct": -6.8,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 27119182.0,
+      "expected_sar": 27166650.65,
+      "lower_band_sar": 25774956.63,
+      "change_pct": -0.2,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 25336832.0,
+      "expected_sar": 27807285.43,
+      "lower_band_sar": 24607761.08,
+      "change_pct": -8.9,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 1079.0,
+      "expected_sar": 1093.77,
+      "lower_band_sar": 962.47,
+      "change_pct": -1.4,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "ecom_volume",
+      "actual_sar": 27621784.0,
+      "expected_sar": 4788228.34,
+      "lower_band_sar": 3901483.79,
+      "change_pct": 476.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 28266463.0,
+      "expected_sar": 49481281.4,
+      "lower_band_sar": 43041733.38,
+      "change_pct": -42.9,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "pos_volume",
+    "anomaly_score": 3.941,
+    "history_weeks": 13,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 5430883.78,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00046",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 2.05,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.3,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.55,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.9,
+      "values": {
+       "measure": "pos_volume",
+       "change_vs_own_level_pct": -43.4,
+       "change_vs_sector_adjusted_pct": -42.9,
+       "change_vs_same_months_last_year_pct": -43.9,
+       "hijri_events_in_window": "none"
+      },
+      "text": "POS sales is -42.9% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.35,
+      "values": {
+       "change_vs_same_months_last_year_pct": -43.9
+      },
+      "text": "POS sales is also -43.9% against the same months last year: last year had no such dip.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.8,
+      "values": {
+       "customer_change_pct": -43.4,
+       "sector_median_change_pct": -1.6,
+       "divergence_pts": -41.8,
+       "peers": 20
+      },
+      "text": "The customer is -43.4% against its own level while its sector median is -1.6% (20 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.55,
+      "values": {
+       "pos_change_pct": -45.9,
+       "ecom_change_pct": 465.5,
+       "card_sales_total_change_pct": -2.1,
+       "active_terminals_now": 55,
+       "active_terminals_usual": 110
+      },
+      "text": "POS sales changed -45.9% while e-commerce sales through this bank changed 465.5%; total card sales changed -2.1%: sales are shifting channel within this bank.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "pos_change_pct": -45.9,
+       "ecom_change_pct": 465.5,
+       "card_sales_total_change_pct": -2.1,
+       "active_terminals_now": 55,
+       "active_terminals_usual": 110
+      },
+      "text": "Total card sales held up (-2.1%), which does not fit a shrinking business.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 2,
+       "window_days": 120
+      },
+      "text": "2 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -5.17
+      },
+      "text": "POS sales was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.0,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S12",
+    "expected": "no_deterioration"
+   }
+  },
+  {
+   "case_id": "T15",
+   "language": "en",
+   "source": "team_gen_holdout2",
+   "concern": "contextual_change",
+   "sector": "healthcare",
+   "size_band": "small",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00064",
+    "customer_id": "CL-97128",
+    "as_of": "2026-01-31",
+    "window": {
+     "start": "2025-11-01",
+     "end": "2026-01-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 2977521.0,
+      "expected_sar": 2992985.25,
+      "lower_band_sar": 2703968.42,
+      "change_pct": -0.5,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 4135000.0,
+      "expected_sar": 4167189.44,
+      "lower_band_sar": 3916319.99,
+      "change_pct": -0.8,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 276638.0,
+      "expected_sar": 277465.38,
+      "lower_band_sar": 263260.11,
+      "change_pct": -0.3,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 1803104.0,
+      "expected_sar": 1830677.5,
+      "lower_band_sar": 1513921.93,
+      "change_pct": -1.5,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 219.0,
+      "expected_sar": 208.82,
+      "lower_band_sar": 191.07,
+      "change_pct": 4.9,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "ecom_volume",
+      "actual_sar": 1677850.0,
+      "expected_sar": 568360.7,
+      "lower_band_sar": 488451.22,
+      "change_pct": 195.2,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 1299671.0,
+      "expected_sar": 2258579.71,
+      "lower_band_sar": 2053874.27,
+      "change_pct": -42.5,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "pos_volume",
+    "anomaly_score": 5.683,
+    "history_weeks": 14,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 32189.44,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]",
+     "product_stop_monthly_v1"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00064",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 2.05,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.3,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.55,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.9,
+      "values": {
+       "measure": "pos_volume",
+       "change_vs_own_level_pct": -42.7,
+       "change_vs_sector_adjusted_pct": -42.5,
+       "change_vs_same_months_last_year_pct": -41.3,
+       "hijri_events_in_window": "none"
+      },
+      "text": "POS sales is -42.5% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.35,
+      "values": {
+       "change_vs_same_months_last_year_pct": -41.3
+      },
+      "text": "POS sales is also -41.3% against the same months last year: last year had no such dip.",
+      "available": true
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.8,
+      "values": {
+       "customer_change_pct": -42.7,
+       "sector_median_change_pct": 0.8,
+       "divergence_pts": -43.5,
+       "peers": 14
+      },
+      "text": "The customer is -42.7% against its own level while its sector median is 0.8% (14 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": 0.9,
+       "operating_payments_change_pct": 3.1
+      },
+      "text": "Money in is steady (0.9%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.55,
+      "values": {
+       "pos_change_pct": -43.1,
+       "ecom_change_pct": 125.3,
+       "card_sales_total_change_pct": -1.7,
+       "active_terminals_now": 0,
+       "active_terminals_usual": 1
+      },
+      "text": "POS sales changed -43.1% while e-commerce sales through this bank changed 125.3%; total card sales changed -1.7%: sales are shifting channel within this bank.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.3,
+      "values": {
+       "pos_change_pct": -43.1,
+       "ecom_change_pct": 125.3,
+       "card_sales_total_change_pct": -1.7,
+       "active_terminals_now": 0,
+       "active_terminals_usual": 1
+      },
+      "text": "Total card sales held up (-1.7%), which does not fit a shrinking business.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 1,
+       "window_days": 120
+      },
+      "text": "1 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -7.93
+      },
+      "text": "POS sales was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.0,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S12",
+    "expected": "no_deterioration"
+   }
+  },
+  {
+   "case_id": "TA16",
+   "language": "ar",
+   "source": "team_gen_holdout2",
+   "concern": "high_priority",
+   "sector": "food_restaurants",
+   "size_band": "micro",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00009",
+    "customer_id": "CL-97060",
+    "as_of": "2025-09-30",
+    "window": {
+     "start": "2025-07-01",
+     "end": "2025-09-30"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "card_sales",
+      "actual_sar": 160819.0,
+      "expected_sar": 162051.21,
+      "lower_band_sar": 149258.39,
+      "change_pct": -0.8,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 309554.0,
+      "expected_sar": 322448.68,
+      "lower_band_sar": 305964.79,
+      "change_pct": -4.0,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 73562.0,
+      "expected_sar": 94989.56,
+      "lower_band_sar": 90125.81,
+      "change_pct": -22.6,
+      "weeks_below_band": 2,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 133451.0,
+      "expected_sar": 136226.55,
+      "lower_band_sar": 122089.05,
+      "change_pct": -2.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 84.0,
+      "expected_sar": 85.75,
+      "lower_band_sar": 75.92,
+      "change_pct": -2.0,
+      "weeks_below_band": 1,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "pos_volume",
+      "actual_sar": 160819.0,
+      "expected_sar": 162235.83,
+      "lower_band_sar": 149420.44,
+      "change_pct": -0.9,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "payroll_amount",
+    "anomaly_score": 5.542,
+    "history_weeks": 10,
+    "calendar_overlap": [],
+    "revenue_at_risk_sar": 12894.68,
+    "tier": "alert",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00009",
+    "verdict": "deterioration",
+    "confidence": "high",
+    "scope": "multi_product",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 0.84,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "deterioration",
+      "support": 1.63,
+      "against": 0.0,
+      "score": 1.0,
+      "label": "Strong evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.38,
+      "values": {
+       "measure": "payroll_amount",
+       "change_vs_own_level_pct": -22.2,
+       "change_vs_sector_adjusted_pct": -22.6,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "none"
+      },
+      "text": "Payroll through the bank is -22.6% against the expectation that already allows for sector peers in the same months (Hijri events in window: none).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 10
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.46,
+      "values": {
+       "customer_change_pct": -22.2,
+       "sector_median_change_pct": 0.6,
+       "divergence_pts": -22.8,
+       "peers": 19
+      },
+      "text": "The customer is -22.2% against its own level while its sector median is 0.6% (19 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "money_in_change_pct": -1.6,
+       "operating_payments_change_pct": -2.2
+      },
+      "text": "Money in is steady (-1.6%): the change is confined to one product.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.9,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 4074.0,
+       "baseline_monthly_avg_sar": 593.0,
+       "ratio_to_baseline": 6.87,
+       "share_of_usual_money_in_pct": 3.9
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 4,074 a month, 6.87 times the usual SAR 593 (3.9% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.58,
+      "values": {
+       "payroll_employees_now": 3,
+       "payroll_employees_usual": 6,
+       "payroll_headcount_change_pct": -50.0,
+       "recorded_employees": 7
+      },
+      "text": "Payroll through this bank now covers 3 employees against a usual 6 (-50.0%), while the company's recorded headcount is 7.",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-2",
+      "tool": "product_usage_check",
+      "hypothesis": "contraction",
+      "direction": "against",
+      "strength": 0.25,
+      "values": {
+       "payroll_employees_now": 3,
+       "payroll_employees_usual": 6,
+       "payroll_headcount_change_pct": -50.0,
+       "recorded_employees": 7
+      },
+      "text": "A shrinking business usually still pays its remaining staff here; payroll leaving faster than the business points elsewhere.",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.15,
+      "values": {
+       "management_changes": 2,
+       "event_ids": "EV-000259, EV-000290"
+      },
+      "text": "Management or signatory change recorded (EV-000259, EV-000290); new decision-makers may review banking relationships.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 2,
+       "months_in_window": 3,
+       "last_month_z": -13.05
+      },
+      "text": "Payroll through the bank was below the expected range in 2 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 1.0,
+    "rule": "verdict if top score >= 0.3 and margin >= 0.2; else inconclusive"
+   },
+   "key_tools": [
+    "product_usage_check",
+    "sector_compare",
+    "transfer_destination_check"
+   ],
+   "eval_only": {
+    "scenario": "S08",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "TA17",
+   "language": "ar",
+   "source": "team_gen_holdout2",
+   "concern": "monitor",
+   "sector": "logistics",
+   "size_band": "medium",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00001",
+    "customer_id": "CL-97064",
+    "as_of": "2025-07-31",
+    "window": {
+     "start": "2025-05-01",
+     "end": "2025-07-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 21435109.0,
+      "expected_sar": 23214733.11,
+      "lower_band_sar": 22025583.02,
+      "change_pct": -7.7,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 4542224.0,
+      "expected_sar": 4496093.09,
+      "lower_band_sar": 4265889.74,
+      "change_pct": 1.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 10538575.0,
+      "expected_sar": 14910458.84,
+      "lower_band_sar": 13698995.93,
+      "change_pct": -29.3,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 381.0,
+      "expected_sar": 356.19,
+      "lower_band_sar": 332.65,
+      "change_pct": 7.0,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 4.154,
+    "history_weeks": 8,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 1779624.11,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00001",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.13,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.0,
+      "against": 0.0,
+      "score": 0.0,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.41,
+      "against": 0.2,
+      "score": 0.21,
+      "label": "Weak evidence"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.58,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -26.6,
+       "change_vs_sector_adjusted_pct": -29.3,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Average balance is -29.3% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 8
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.55,
+      "values": {
+       "customer_change_pct": -26.6,
+       "sector_median_change_pct": 1.1,
+       "divergence_pts": -27.7,
+       "peers": 11
+      },
+      "text": "The customer is -26.6% against its own level while its sector median is 1.1% (11 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "for",
+      "strength": 0.41,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 164459.0,
+       "baseline_monthly_avg_sar": 76819.0,
+       "ratio_to_baseline": 2.14,
+       "share_of_usual_money_in_pct": 2.1
+      },
+      "text": "Transfers to the customer's own accounts at other banks average SAR 164,459 a month, 2.14 times the usual SAR 76,819 (2.1% of usual monthly money in).",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-2",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {},
+      "text": "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+      "available": false
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": 8.9,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (8.9%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 0,
+       "window_days": 120
+      },
+      "text": "No recorded interactions in the last 120 days.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -5.87
+      },
+      "text": "Average balance was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     },
+     {
+      "evidence_id": "SER-1",
+      "tool": "service_quality_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "failed_txn_monthly_avg": 1.7,
+       "failed_txn_usual_monthly_avg": 1.3,
+       "failed_txn_ratio": 1.25,
+       "service_complaints_120d": 0,
+       "unresolved_complaints": 0,
+       "median_resolution_days": null,
+       "window_days": 120
+      },
+      "text": "Failed transactions are at their usual level (1.7 a month against 1.3).",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "Verification that the receiving accounts belong to the customer (the source data asserts ownership but records no verification)",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.21,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare",
+    "transfer_destination_check"
+   ],
+   "eval_only": {
+    "scenario": "S08",
+    "expected": "deterioration"
+   }
+  },
+  {
+   "case_id": "TA18",
+   "language": "ar",
+   "source": "team_gen_holdout2",
+   "concern": "inconclusive",
+   "sector": "construction",
+   "size_band": "micro",
+   "grain": "month",
+   "tool_descriptions": {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
+    "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
+    "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
+    "sector_compare": "Customer change vs the median of sector peers in the same months.",
+    "inflow_outflow_compare": "Money in vs operating payments: shrinking business or activity moving away.",
+    "transfer_destination_check": "Transfers to the customer's own accounts at other banks vs its usual level.",
+    "product_usage_check": "Payroll headcount, POS vs e-commerce channel mix, terminals, early financing repayment, product closures.",
+    "distress_check": "Days past due and credit-limit use (financial strain).",
+    "engagement_check": "Digital logins and active portal users.",
+    "interactions_check": "Complaints, pricing requests, external offers and other intents in recent Arabic interactions.",
+    "persistence_check": "Months below the expected range and whether the latest month recovered."
+   },
+   "alert": {
+    "alert_id": "ALM-00002",
+    "customer_id": "CL-97078",
+    "as_of": "2025-07-31",
+    "window": {
+     "start": "2025-05-01",
+     "end": "2025-07-31"
+    },
+    "detector": "persistent_breach_monthly_v1[level6_sector]",
+    "measures": [
+     {
+      "measure": "inflow_amount",
+      "actual_sar": 346020.0,
+      "expected_sar": 399554.23,
+      "lower_band_sar": 379020.68,
+      "change_pct": -13.4,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "payroll_amount",
+      "actual_sar": 108798.0,
+      "expected_sar": 108244.63,
+      "lower_band_sar": 102701.72,
+      "change_pct": 0.5,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "avg_balance",
+      "actual_sar": 97418.0,
+      "expected_sar": 134028.91,
+      "lower_band_sar": 116951.63,
+      "change_pct": -27.3,
+      "weeks_below_band": 3,
+      "weeks_in_window": 3
+     },
+     {
+      "measure": "digital_logins",
+      "actual_sar": 102.0,
+      "expected_sar": 104.86,
+      "lower_band_sar": 94.96,
+      "change_pct": -2.7,
+      "weeks_below_band": 0,
+      "weeks_in_window": 3
+     }
+    ],
+    "trigger_measure": "avg_balance",
+    "anomaly_score": 2.541,
+    "history_weeks": 8,
+    "calendar_overlap": [
+     "eid_al_adha_hajj"
+    ],
+    "revenue_at_risk_sar": 53534.23,
+    "tier": "watch",
+    "corroborated_by": [
+     "persistent_breach_monthly_v1[level6_sector]",
+     "persistent_breach_monthly_v1[level6]"
+    ]
+   },
+   "diagnosis": {
+    "alert_id": "ALM-00002",
+    "verdict": "inconclusive",
+    "confidence": "n/a",
+    "scope": "n/a",
+    "persistence": "persistent",
+    "hypotheses": [
+     {
+      "name": "seasonal",
+      "support": 0.0,
+      "against": 1.08,
+      "score": 0.0,
+      "label": "Ruled out"
+     },
+     {
+      "name": "contraction",
+      "support": 0.17,
+      "against": 0.0,
+      "score": 0.17,
+      "label": "Weak evidence"
+     },
+     {
+      "name": "deterioration",
+      "support": 0.0,
+      "against": 0.25,
+      "score": 0.0,
+      "label": "Ruled out"
+     }
+    ],
+    "evidence": [
+     {
+      "evidence_id": "DAT-1",
+      "tool": "data_coverage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_checked": 9,
+       "months_not_received": 0
+      },
+      "text": "All 9 months used for this alert were received in full.",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-1",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.52,
+      "values": {
+       "measure": "avg_balance",
+       "change_vs_own_level_pct": -32.6,
+       "change_vs_sector_adjusted_pct": -27.3,
+       "change_vs_same_months_last_year_pct": null,
+       "hijri_events_in_window": "eid_al_adha_hajj"
+      },
+      "text": "Average balance is -27.3% against the expectation that already allows for sector peers in the same months (Hijri events in window: eid_al_adha_hajj).",
+      "available": true
+     },
+     {
+      "evidence_id": "BAS-2",
+      "tool": "baseline_calendar_check",
+      "hypothesis": "seasonal",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "history_months": 8
+      },
+      "text": "No same-months-last-year comparison yet (short history).",
+      "available": false
+     },
+     {
+      "evidence_id": "SEC-1",
+      "tool": "sector_compare",
+      "hypothesis": "seasonal",
+      "direction": "against",
+      "strength": 0.56,
+      "values": {
+       "customer_change_pct": -32.6,
+       "sector_median_change_pct": -4.7,
+       "divergence_pts": -27.9,
+       "peers": 22
+      },
+      "text": "The customer is -32.6% against its own level while its sector median is -4.7% (22 peers): a customer-specific change.",
+      "available": true
+     },
+     {
+      "evidence_id": "INF-1",
+      "tool": "inflow_outflow_compare",
+      "hypothesis": "contraction",
+      "direction": "for",
+      "strength": 0.17,
+      "values": {
+       "money_in_change_pct": -19.0,
+       "operating_payments_change_pct": -19.2
+      },
+      "text": "Money in changed -19.0% and operating payments changed -19.2%: payments follow collections down. This fits a shrinking business, and also the whole relationship moving.",
+      "available": true
+     },
+     {
+      "evidence_id": "TRA-1",
+      "tool": "transfer_destination_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.15,
+      "values": {
+       "own_transfers_other_banks_monthly_avg_sar": 792.0,
+       "baseline_monthly_avg_sar": 1451.0,
+       "ratio_to_baseline": 0.55,
+       "share_of_usual_money_in_pct": 0.6
+      },
+      "text": "No rise in transfers to own accounts at other banks (SAR 792 a month against a usual SAR 1,451).",
+      "available": true
+     },
+     {
+      "evidence_id": "PRO-1",
+      "tool": "product_usage_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "products_held": 3
+      },
+      "text": "No product drop-off detected across 3 products held.",
+      "available": true
+     },
+     {
+      "evidence_id": "ENG-1",
+      "tool": "engagement_check",
+      "hypothesis": "deterioration",
+      "direction": "against",
+      "strength": 0.1,
+      "values": {
+       "digital_logins_change_pct": -5.1,
+       "active_users_change_pct": 0.0
+      },
+      "text": "Digital use is steady (-5.1%).",
+      "available": true
+     },
+     {
+      "evidence_id": "INT-1",
+      "tool": "interactions_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "interactions_last_120_days": 2,
+       "window_days": 120
+      },
+      "text": "2 routine interaction(s) in the last 120 days; none negative.",
+      "available": true
+     },
+     {
+      "evidence_id": "PER-1",
+      "tool": "persistence_check",
+      "hypothesis": "none",
+      "direction": "neutral",
+      "strength": 0.0,
+      "values": {
+       "months_below_range": 3,
+       "months_in_window": 3,
+       "last_month_z": -3.9
+      },
+      "text": "Average balance was below the expected range in 3 of the last 3 months and remains below it.",
+      "available": true
+     }
+    ],
+    "missing_evidence": [
+     "No same-months-last-year comparison yet (short history).",
+     "The customer's activity at other banks (not visible to this bank)",
+     "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    ],
+    "margin": 0.17,
+    "rule": "verdict if top score >= 0.4 and margin >= 0.3; else inconclusive"
+   },
+   "key_tools": [
+    "baseline_calendar_check",
+    "sector_compare"
+   ],
+   "eval_only": {
+    "scenario": "S10",
+    "expected": "no_alert_or_seasonal"
+   }
+  }
+ ]
+}

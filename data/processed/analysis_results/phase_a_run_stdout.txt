@@ -1,0 +1,3715 @@
+  scored team_bench_s1001: 274 cases, 14.9 s
+  scored team_bench_s1002: 261 cases, 14.7 s
+  scored team_bench_s1003: 293 cases, 17.3 s
+  scored team_bench_s1004: 284 cases, 16.8 s
+  scored team_bench_s1005: 290 cases, 17.3 s
+  scored team_bench_s1006: 273 cases, 16.4 s
+  scored team_bench_s1007: 268 cases, 15.8 s
+  scored team_bench_s1008: 276 cases, 16.5 s
+  scored team_bench_s1009: 289 cases, 17.5 s
+  scored team_bench_s1010: 286 cases, 17.0 s
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "datasets": [
+  "team_bench_s1001",
+  "team_bench_s1002",
+  "team_bench_s1003",
+  "team_bench_s1004",
+  "team_bench_s1005",
+  "team_bench_s1006",
+  "team_bench_s1007",
+  "team_bench_s1008",
+  "team_bench_s1009",
+  "team_bench_s1010"
+ ],
+ "customers": 1480,
+ "decline": 640,
+ "non_decline": 680,
+ "systems": {
+  "WASHEEJ warning": {
+   "caught_by_onset": {
+    "k": 314,
+    "n": 640,
+    "rate": 0.491,
+    "ci95": [
+     0.4521,
+     0.5293
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 463,
+    "n": 640,
+    "rate": 0.723,
+    "ci95": [
+     0.6875,
+     0.7567
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.438,
+     0.562
+    ],
+    "rec3": [
+     0.656,
+     0.766
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.715
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.866
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.932
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.625,
+     "by_onset_3m": 0.625,
+     "any_fire": 0.638
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.338,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.825
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.888
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "WASHEEJ any RM case": {
+   "caught_by_onset": {
+    "k": 477,
+    "n": 640,
+    "rate": 0.745,
+    "ci95": [
+     0.7102,
+     0.7775
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 603,
+    "n": 640,
+    "rate": 0.942,
+    "ci95": [
+     0.9213,
+     0.9578
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 8,
+    "n": 680,
+    "rate": 0.012,
+    "ci95": [
+     0.006,
+     0.023
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.703,
+     0.812
+    ],
+    "rec3": [
+     0.906,
+     0.969
+    ],
+    "fpr": [
+     0.0,
+     0.044
+    ]
+   },
+   "decline_fires_before_window": 1,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.616,
+     "conservative": 0.45
+    },
+    "5%": {
+     "point": 0.805,
+     "conservative": 0.678
+    },
+    "10%": {
+     "point": 0.897,
+     "conservative": 0.817
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.562,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.938,
+     "by_onset_3m": 0.975,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.25,
+     "by_onset_3m": 0.562,
+     "any_fire": 0.925
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.212,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.008
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.002
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.038,
+     "by_onset_3m": 0.062,
+     "any_fire": 0.062
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.012,
+     "any_fire": 0.012
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    }
+   }
+  },
+  "RM rule: money in -20%": {
+   "caught_by_onset": {
+    "k": 183,
+    "n": 640,
+    "rate": 0.286,
+    "ci95": [
+     0.2523,
+     0.3221
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 400,
+    "n": 640,
+    "rate": 0.625,
+    "ci95": [
+     0.5869,
+     0.6617
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 41,
+    "n": 680,
+    "rate": 0.06,
+    "ci95": [
+     0.0448,
+     0.0808
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.266,
+     0.312
+    ],
+    "rec3": [
+     0.625,
+     0.625
+    ],
+    "fpr": [
+     0.029,
+     0.103
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.175,
+     "conservative": 0.129
+    },
+    "5%": {
+     "point": 0.354,
+     "conservative": 0.277
+    },
+    "10%": {
+     "point": 0.536,
+     "conservative": 0.447
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.112,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.062,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.112,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.342
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "RM rule: balance -30%": {
+   "caught_by_onset": {
+    "k": 235,
+    "n": 640,
+    "rate": 0.367,
+    "ci95": [
+     0.3307,
+     0.4052
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 478,
+    "n": 640,
+    "rate": 0.747,
+    "ci95": [
+     0.7118,
+     0.779
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 17,
+    "n": 680,
+    "rate": 0.025,
+    "ci95": [
+     0.0157,
+     0.0397
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.312,
+     0.406
+    ],
+    "rec3": [
+     0.734,
+     0.75
+    ],
+    "fpr": [
+     0.0,
+     0.074
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.379,
+     "conservative": 0.268
+    },
+    "5%": {
+     "point": 0.611,
+     "conservative": 0.486
+    },
+    "10%": {
+     "point": 0.769,
+     "conservative": 0.666
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 78,
+    "n": 80,
+    "rate": 0.975,
+    "ci95": [
+     0.9134,
+     0.9931
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.875,
+     "by_onset_3m": 0.975,
+     "any_fire": 0.975
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.038,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.475,
+     "by_onset_3m": 0.962,
+     "any_fire": 0.975
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.142
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "RM rule: credit (DPD>=30 or limit>=95%)": {
+   "caught_by_onset": {
+    "k": 0,
+    "n": 640,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.006
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 0,
+    "n": 640,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.006
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.0,
+     0.0
+    ],
+    "rec3": [
+     0.0,
+     0.0
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": null,
+     "conservative": 0.0
+    },
+    "5%": {
+     "point": null,
+     "conservative": 0.0
+    },
+    "10%": {
+     "point": null,
+     "conservative": 0.0
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "RM rule: product closed": {
+   "caught_by_onset": {
+    "k": 160,
+    "n": 640,
+    "rate": 0.25,
+    "ci95": [
+     0.218,
+     0.285
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 546,
+    "n": 640,
+    "rate": 0.853,
+    "ci95": [
+     0.8236,
+     0.8784
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.25,
+     0.25
+    ],
+    "rec3": [
+     0.828,
+     0.875
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.75
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.886
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.942
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.938,
+     "any_fire": 0.938
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.975,
+     "any_fire": 0.975
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.912,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "RM rules combined (any of the four)": {
+   "caught_by_onset": {
+    "k": 345,
+    "n": 640,
+    "rate": 0.539,
+    "ci95": [
+     0.5003,
+     0.5773
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 640,
+    "n": 640,
+    "rate": 1.0,
+    "ci95": [
+     0.994,
+     1.0
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 42,
+    "n": 680,
+    "rate": 0.062,
+    "ci95": [
+     0.046,
+     0.0824
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.516,
+     0.562
+    ],
+    "rec3": [
+     1.0,
+     1.0
+    ],
+    "fpr": [
+     0.029,
+     0.103
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.248,
+     "conservative": 0.198
+    },
+    "5%": {
+     "point": 0.459,
+     "conservative": 0.388
+    },
+    "10%": {
+     "point": 0.642,
+     "conservative": 0.573
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.125,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.062,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.125,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.35
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "RM rule: money in -10% (sensitivity)": {
+   "caught_by_onset": {
+    "k": 367,
+    "n": 640,
+    "rate": 0.573,
+    "ci95": [
+     0.5348,
+     0.6112
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 425,
+    "n": 640,
+    "rate": 0.664,
+    "ci95": [
+     0.6266,
+     0.6996
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 172,
+    "n": 680,
+    "rate": 0.253,
+    "ci95": [
+     0.2217,
+     0.2869
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.531,
+     0.625
+    ],
+    "rec3": [
+     0.625,
+     0.719
+    ],
+    "fpr": [
+     0.206,
+     0.309
+    ]
+   },
+   "decline_fires_before_window": 42,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.051,
+     "conservative": 0.043
+    },
+    "5%": {
+     "point": 0.121,
+     "conservative": 0.103
+    },
+    "10%": {
+     "point": 0.226,
+     "conservative": 0.195
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 14,
+    "n": 80,
+    "rate": 0.175,
+    "ci95": [
+     0.1072,
+     0.2726
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.1,
+     "by_onset_3m": 0.138,
+     "any_fire": 0.2
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.088,
+     "by_onset_3m": 0.112,
+     "any_fire": 0.162
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.062,
+     "any_fire": 0.15
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.925,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.575,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.875,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.733
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.175
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.012,
+     "any_fire": 0.05
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.038,
+     "by_onset_3m": 0.038,
+     "any_fire": 0.125
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.062,
+     "by_onset_3m": 0.088,
+     "any_fire": 0.175
+    }
+   }
+  },
+  "RM rule: money in -30% (sensitivity)": {
+   "caught_by_onset": {
+    "k": 155,
+    "n": 640,
+    "rate": 0.242,
+    "ci95": [
+     0.2106,
+     0.2769
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 400,
+    "n": 640,
+    "rate": 0.625,
+    "ci95": [
+     0.5869,
+     0.6617
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 5,
+    "n": 680,
+    "rate": 0.007,
+    "ci95": [
+     0.0031,
+     0.0171
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.219,
+     0.25
+    ],
+    "rec3": [
+     0.625,
+     0.625
+    ],
+    "fpr": [
+     0.0,
+     0.015
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.646,
+     "conservative": 0.412
+    },
+    "5%": {
+     "point": 0.825,
+     "conservative": 0.644
+    },
+    "10%": {
+     "point": 0.908,
+     "conservative": 0.792
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 0,
+    "n": 80,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0458
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.938,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.45,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.042
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    }
+   }
+  },
+  "Detector only: lag12": {
+   "caught_by_onset": {
+    "k": 220,
+    "n": 640,
+    "rate": 0.344,
+    "ci95": [
+     0.308,
+     0.3814
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 436,
+    "n": 640,
+    "rate": 0.681,
+    "ci95": [
+     0.6442,
+     0.7162
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 60,
+    "n": 680,
+    "rate": 0.088,
+    "ci95": [
+     0.0692,
+     0.1119
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.266,
+     0.438
+    ],
+    "rec3": [
+     0.641,
+     0.719
+    ],
+    "fpr": [
+     0.029,
+     0.176
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.136,
+     "conservative": 0.105
+    },
+    "5%": {
+     "point": 0.289,
+     "conservative": 0.233
+    },
+    "10%": {
+     "point": 0.462,
+     "conservative": 0.39
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 63,
+    "n": 80,
+    "rate": 0.787,
+    "ci95": [
+     0.6858,
+     0.8629
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 43,
+    "n": 80,
+    "rate": 0.537,
+    "ci95": [
+     0.429,
+     0.6425
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.538,
+     "by_onset_3m": 0.875,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.012,
+     "any_fire": 0.025
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.612,
+     "by_onset_3m": 0.925,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.012,
+     "any_fire": 0.025
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.312,
+     "by_onset_3m": 0.962,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.138,
+     "by_onset_3m": 0.888,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.562,
+     "by_onset_3m": 0.9,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.588,
+     "by_onset_3m": 0.875,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.462,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.788
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.233
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.05
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.088,
+     "any_fire": 0.112
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.025,
+     "any_fire": 0.038
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.488,
+     "by_onset_3m": 0.512,
+     "any_fire": 0.538
+    }
+   }
+  },
+  "Detector only: level6": {
+   "caught_by_onset": {
+    "k": 348,
+    "n": 640,
+    "rate": 0.544,
+    "ci95": [
+     0.505,
+     0.582
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 481,
+    "n": 640,
+    "rate": 0.752,
+    "ci95": [
+     0.7166,
+     0.7835
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 71,
+    "n": 680,
+    "rate": 0.104,
+    "ci95": [
+     0.0836,
+     0.1297
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.516,
+     0.578
+    ],
+    "rec3": [
+     0.75,
+     0.766
+    ],
+    "fpr": [
+     0.044,
+     0.162
+    ]
+   },
+   "decline_fires_before_window": 10,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.129,
+     "conservative": 0.101
+    },
+    "5%": {
+     "point": 0.276,
+     "conservative": 0.225
+    },
+    "10%": {
+     "point": 0.445,
+     "conservative": 0.38
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.012,
+     "any_fire": 0.062
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.025
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.188,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.15,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.383
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.048
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.012
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.025,
+     "any_fire": 0.062
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    }
+   }
+  },
+  "Detector only: level6_sector": {
+   "caught_by_onset": {
+    "k": 355,
+    "n": 640,
+    "rate": 0.555,
+    "ci95": [
+     0.516,
+     0.5928
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 480,
+    "n": 640,
+    "rate": 0.75,
+    "ci95": [
+     0.715,
+     0.782
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 42,
+    "n": 680,
+    "rate": 0.062,
+    "ci95": [
+     0.046,
+     0.0824
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.516,
+     0.594
+    ],
+    "rec3": [
+     0.75,
+     0.75
+    ],
+    "fpr": [
+     0.015,
+     0.103
+    ]
+   },
+   "decline_fires_before_window": 8,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 0.198,
+     "conservative": 0.15
+    },
+    "5%": {
+     "point": 0.389,
+     "conservative": 0.314
+    },
+    "10%": {
+     "point": 0.573,
+     "conservative": 0.491
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.012
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.262,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.175,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.258
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.02
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.012
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.025,
+     "any_fire": 0.025
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    }
+   }
+  },
+  "ablation: without money_in": {
+   "caught_by_onset": {
+    "k": 349,
+    "n": 640,
+    "rate": 0.545,
+    "ci95": [
+     0.5066,
+     0.5835
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 494,
+    "n": 640,
+    "rate": 0.772,
+    "ci95": [
+     0.7378,
+     0.8027
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.469,
+     0.609
+    ],
+    "rec3": [
+     0.734,
+     0.812
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.729
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.874
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.936
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.35,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.075,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.825
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.038,
+     "by_onset_3m": 0.225,
+     "any_fire": 0.9
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.988,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without payroll": {
+   "caught_by_onset": {
+    "k": 256,
+    "n": 640,
+    "rate": 0.4,
+    "ci95": [
+     0.3628,
+     0.4384
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 443,
+    "n": 640,
+    "rate": 0.692,
+    "ci95": [
+     0.6554,
+     0.7267
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.359,
+     0.438
+    ],
+    "rec3": [
+     0.625,
+     0.734
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.705
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.86
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.929
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.738,
+     "any_fire": 0.738
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.625,
+     "by_onset_3m": 0.625,
+     "any_fire": 0.638
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.338,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.825
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.888
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without cards": {
+   "caught_by_onset": {
+    "k": 278,
+    "n": 640,
+    "rate": 0.434,
+    "ci95": [
+     0.3965,
+     0.4731
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 388,
+    "n": 640,
+    "rate": 0.606,
+    "ci95": [
+     0.5679,
+     0.6434
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.375,
+     0.5
+    ],
+    "rec3": [
+     0.547,
+     0.656
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.674
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.842
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.918
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.625,
+     "by_onset_3m": 0.625,
+     "any_fire": 0.638
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.25,
+     "any_fire": 0.262
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.138,
+     "any_fire": 0.8
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.15,
+     "any_fire": 0.888
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.7,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without liquidity": {
+   "caught_by_onset": {
+    "k": 262,
+    "n": 640,
+    "rate": 0.409,
+    "ci95": [
+     0.3719,
+     0.4479
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 417,
+    "n": 640,
+    "rate": 0.652,
+    "ci95": [
+     0.6138,
+     0.6875
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.344,
+     0.484
+    ],
+    "rec3": [
+     0.609,
+     0.703
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.691
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.852
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.924
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 48,
+    "n": 80,
+    "rate": 0.6,
+    "ci95": [
+     0.4905,
+     0.7004
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.725,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.338,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.85
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.25,
+     "any_fire": 0.9
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.188,
+     "by_onset_3m": 0.775,
+     "any_fire": 0.925
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 0.988,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.6,
+     "by_onset_3m": 0.6,
+     "any_fire": 0.6
+    }
+   }
+  },
+  "ablation: without financing": {
+   "caught_by_onset": {
+    "k": 307,
+    "n": 640,
+    "rate": 0.48,
+    "ci95": [
+     0.4412,
+     0.5184
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 456,
+    "n": 640,
+    "rate": 0.713,
+    "ci95": [
+     0.6762,
+     0.7462
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.406,
+     0.531
+    ],
+    "rec3": [
+     0.625,
+     0.766
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.711
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.864
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.931
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.625,
+     "by_onset_3m": 0.625,
+     "any_fire": 0.638
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.338,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.912,
+     "by_onset_3m": 0.912,
+     "any_fire": 0.912
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.825
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.888
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without products": {
+   "caught_by_onset": {
+    "k": 305,
+    "n": 640,
+    "rate": 0.477,
+    "ci95": [
+     0.4381,
+     0.5153
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 429,
+    "n": 640,
+    "rate": 0.67,
+    "ci95": [
+     0.633,
+     0.7056
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.406,
+     0.531
+    ],
+    "rec3": [
+     0.578,
+     0.734
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.698
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.856
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.926
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.625,
+     "by_onset_3m": 0.625,
+     "any_fire": 0.638
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.312,
+     "by_onset_3m": 0.675,
+     "any_fire": 0.712
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 0.912,
+     "by_onset_3m": 0.912,
+     "any_fire": 0.912
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.8
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.875
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.75,
+     "any_fire": 0.9
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without engagement": {
+   "caught_by_onset": {
+    "k": 335,
+    "n": 640,
+    "rate": 0.523,
+    "ci95": [
+     0.4847,
+     0.5619
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 489,
+    "n": 640,
+    "rate": 0.764,
+    "ci95": [
+     0.7297,
+     0.7953
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.453,
+     0.594
+    ],
+    "rec3": [
+     0.719,
+     0.828
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.727
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.873
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.935
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.35,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.075,
+     "by_onset_3m": 0.238,
+     "any_fire": 0.8
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.212,
+     "any_fire": 0.875
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.675,
+     "any_fire": 0.9
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without service": {
+   "caught_by_onset": {
+    "k": 342,
+    "n": 640,
+    "rate": 0.534,
+    "ci95": [
+     0.4956,
+     0.5727
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 480,
+    "n": 640,
+    "rate": 0.75,
+    "ci95": [
+     0.715,
+     0.782
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.469,
+     0.609
+    ],
+    "rec3": [
+     0.703,
+     0.812
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.723
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.87
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.934
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 79,
+    "n": 80,
+    "rate": 0.988,
+    "ci95": [
+     0.9325,
+     0.9978
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.738,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.35,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.1,
+     "any_fire": 0.8
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.012,
+     "by_onset_3m": 0.162,
+     "any_fire": 0.875
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.175,
+     "by_onset_3m": 0.75,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.975,
+     "by_onset_3m": 0.988,
+     "any_fire": 0.988
+    }
+   }
+  },
+  "ablation: without interactions": {
+   "caught_by_onset": {
+    "k": 217,
+    "n": 640,
+    "rate": 0.339,
+    "ci95": [
+     0.3034,
+     0.3766
+    ]
+   },
+   "caught_by_onset_3m": {
+    "k": 429,
+    "n": 640,
+    "rate": 0.67,
+    "ci95": [
+     0.633,
+     0.7056
+    ]
+   },
+   "non_decline_false_alarm": {
+    "k": 0,
+    "n": 680,
+    "rate": 0.0,
+    "ci95": [
+     0.0,
+     0.0056
+    ]
+   },
+   "seed_range": {
+    "rec": [
+     0.297,
+     0.406
+    ],
+    "rec3": [
+     0.625,
+     0.766
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   },
+   "decline_fires_before_window": 0,
+   "customer_precision_at_prevalence": {
+    "2%": {
+     "point": 1.0,
+     "conservative": 0.698
+    },
+    "5%": {
+     "point": 1.0,
+     "conservative": 0.856
+    },
+    "10%": {
+     "point": 1.0,
+     "conservative": 0.926
+    }
+   },
+   "S09_distress_flagged": {
+    "k": 80,
+    "n": 80,
+    "rate": 1.0,
+    "ci95": [
+     0.9542,
+     1.0
+    ]
+   },
+   "S14_recovery_flagged": {
+    "k": 78,
+    "n": 80,
+    "rate": 0.975,
+    "ci95": [
+     0.9134,
+     0.9931
+    ]
+   },
+   "by_scenario": {
+    "S01": {
+     "n": 80,
+     "by_onset": 0.025,
+     "by_onset_3m": 0.925,
+     "any_fire": 0.938
+    },
+    "S02": {
+     "n": 80,
+     "by_onset": 0.375,
+     "by_onset_3m": 0.375,
+     "any_fire": 0.388
+    },
+    "S03": {
+     "n": 80,
+     "by_onset": 0.1,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S04": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S05": {
+     "n": 80,
+     "by_onset": 0.05,
+     "by_onset_3m": 0.2,
+     "any_fire": 0.825
+    },
+    "S06": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.1,
+     "any_fire": 0.875
+    },
+    "S07": {
+     "n": 80,
+     "by_onset": 0.162,
+     "by_onset_3m": 0.762,
+     "any_fire": 0.912
+    },
+    "S08": {
+     "n": 80,
+     "by_onset": 1.0,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S09": {
+     "n": 80,
+     "by_onset": 0.512,
+     "by_onset_3m": 1.0,
+     "any_fire": 1.0
+    },
+    "S10": {
+     "n": 120,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S11": {
+     "n": 400,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S12": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S13": {
+     "n": 80,
+     "by_onset": 0.0,
+     "by_onset_3m": 0.0,
+     "any_fire": 0.0
+    },
+    "S14": {
+     "n": 80,
+     "by_onset": 0.95,
+     "by_onset_3m": 0.975,
+     "any_fire": 0.975
+    }
+   }
+  }
+ },
+ "lead_vs_rm_rules": {
+  "WASHEEJ warning vs RM rule: money in -20%": {
+   "both_caught": 254,
+   "only_washeej": 209,
+   "only_reference": 146,
+   "median_months_earlier": 0.0,
+   "share_earlier": 0.39,
+   "share_same_month": 0.138,
+   "share_later": 0.472,
+   "distribution": {
+    "-3.0": 51,
+    "-2.0": 60,
+    "-1.0": 9,
+    "0.0": 35,
+    "1.0": 16,
+    "2.0": 11,
+    "3.0": 72
+   }
+  },
+  "WASHEEJ warning vs RM rules combined (any of the four)": {
+   "both_caught": 463,
+   "only_washeej": 0,
+   "only_reference": 177,
+   "median_months_earlier": 0.0,
+   "share_earlier": 0.395,
+   "share_same_month": 0.339,
+   "share_later": 0.266,
+   "distribution": {
+    "-4.0": 1,
+    "-3.0": 51,
+    "-2.0": 59,
+    "-1.0": 12,
+    "0.0": 157,
+    "1.0": 35,
+    "2.0": 18,
+    "3.0": 130
+   }
+  },
+  "WASHEEJ warning vs Detector only: level6": {
+   "both_caught": 334,
+   "only_washeej": 129,
+   "only_reference": 147,
+   "median_months_earlier": 0.0,
+   "share_earlier": 0.009,
+   "share_same_month": 0.548,
+   "share_later": 0.443,
+   "distribution": {
+    "-4.0": 2,
+    "-3.0": 134,
+    "-2.0": 3,
+    "-1.0": 9,
+    "0.0": 183,
+    "3.0": 3
+   }
+  },
+  "WASHEEJ any RM case vs RM rule: money in -20%": {
+   "both_caught": 363,
+   "only_washeej": 240,
+   "only_reference": 37,
+   "median_months_earlier": 1.0,
+   "share_earlier": 0.57,
+   "share_same_month": 0.14,
+   "share_later": 0.289,
+   "distribution": {
+    "-4.0": 1,
+    "-3.0": 51,
+    "-2.0": 45,
+    "-1.0": 8,
+    "0.0": 51,
+    "1.0": 39,
+    "2.0": 23,
+    "3.0": 126,
+    "4.0": 17,
+    "5.0": 2
+   }
+  },
+  "WASHEEJ any RM case vs RM rules combined (any of the four)": {
+   "both_caught": 603,
+   "only_washeej": 0,
+   "only_reference": 37,
+   "median_months_earlier": 1.0,
+   "share_earlier": 0.542,
+   "share_same_month": 0.279,
+   "share_later": 0.179,
+   "distribution": {
+    "-4.0": 2,
+    "-3.0": 51,
+    "-2.0": 44,
+    "-1.0": 11,
+    "0.0": 168,
+    "1.0": 71,
+    "2.0": 33,
+    "3.0": 204,
+    "4.0": 17,
+    "5.0": 2
+   }
+  },
+  "WASHEEJ any RM case vs Detector only: level6": {
+   "both_caught": 444,
+   "only_washeej": 159,
+   "only_reference": 37,
+   "median_months_earlier": 0.0,
+   "share_earlier": 0.203,
+   "share_same_month": 0.545,
+   "share_later": 0.252,
+   "distribution": {
+    "-5.0": 1,
+    "-4.0": 4,
+    "-3.0": 97,
+    "-2.0": 3,
+    "-1.0": 7,
+    "0.0": 242,
+    "1.0": 2,
+    "2.0": 22,
+    "3.0": 46,
+    "4.0": 18,
+    "5.0": 2
+   }
+  }
+ },
+ "months_from_first_visible_change_to_warning": {
+  "n": 463,
+  "median": 2.0,
+  "distribution": {
+   "0.0": 8,
+   "1.0": 184,
+   "2.0": 106,
+   "3.0": 26,
+   "4.0": 86,
+   "5.0": 37,
+   "6.0": 3,
+   "7.0": 5,
+   "8.0": 7,
+   "11.0": 1
+  }
+ },
+ "precision_at_k_5pct_prevalence": {
+  "WASHEEJ warning": {
+   "K=5": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 5,
+    "precision_mean": 0.584,
+    "precision_p2_5_p97_5": [
+     0.471,
+     0.69
+    ],
+    "useful_reviews_per_portfolio_mean": 30.8
+   },
+   "K=10": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 10,
+    "precision_mean": 0.58,
+    "precision_p2_5_p97_5": [
+     0.474,
+     0.672
+    ],
+    "useful_reviews_per_portfolio_mean": 40.1
+   }
+  },
+  "WASHEEJ any RM case": {
+   "K=5": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 5,
+    "precision_mean": 0.603,
+    "precision_p2_5_p97_5": [
+     0.516,
+     0.689
+    ],
+    "useful_reviews_per_portfolio_mean": 36.9
+   },
+   "K=10": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 10,
+    "precision_mean": 0.616,
+    "precision_p2_5_p97_5": [
+     0.545,
+     0.685
+    ],
+    "useful_reviews_per_portfolio_mean": 57.2
+   }
+  },
+  "RM rule: money in -20%": {
+   "K=5": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 5,
+    "precision_mean": 0.529,
+    "precision_p2_5_p97_5": [
+     0.422,
+     0.638
+    ],
+    "useful_reviews_per_portfolio_mean": 36.5
+   },
+   "K=10": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 10,
+    "precision_mean": 0.522,
+    "precision_p2_5_p97_5": [
+     0.439,
+     0.6
+    ],
+    "useful_reviews_per_portfolio_mean": 63.1
+   }
+  },
+  "RM rules combined (any of the four)": {
+   "K=5": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 5,
+    "precision_mean": 0.549,
+    "precision_p2_5_p97_5": [
+     0.448,
+     0.658
+    ],
+    "useful_reviews_per_portfolio_mean": 40.4
+   },
+   "K=10": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 10,
+    "precision_mean": 0.549,
+    "precision_p2_5_p97_5": [
+     0.471,
+     0.631
+    ],
+    "useful_reviews_per_portfolio_mean": 72.6
+   }
+  },
+  "Detector only: level6": {
+   "K=5": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 5,
+    "precision_mean": 0.513,
+    "precision_p2_5_p97_5": [
+     0.419,
+     0.6
+    ],
+    "useful_reviews_per_portfolio_mean": 40.4
+   },
+   "K=10": {
+    "portfolio": "680 non-decline + 36 S01-S09 customers (5%)",
+    "k_per_month": 10,
+    "precision_mean": 0.499,
+    "precision_p2_5_p97_5": [
+     0.42,
+     0.569
+    ],
+    "useful_reviews_per_portfolio_mean": 74.9
+   }
+  }
+ },
+ "precision_at_k_note": "A review is useful when the customer is S01-S09 and the month is within onset-4..onset+3. Random choice would be useful about 8/24 of the time on an S01-S09 customer and never on others, so its precision at 5% prevalence is about 1.7%.",
+ "protocol": {
+  "code_commit": "da803da",
+  "seeds": [
+   1001,
+   1002,
+   1003,
+   1004,
+   1005,
+   1006,
+   1007,
+   1008,
+   1009,
+   1010
+  ],
+  "window": [
+   6,
+   3
+  ],
+  "relevance": [
+   4,
+   3
+  ],
+  "prevalences": [
+   0.02,
+   0.05,
+   0.1
+  ],
+  "ks": [
+   5,
+   10
+  ],
+  "draws": 200,
+  "ablation": true
+ }
+}
