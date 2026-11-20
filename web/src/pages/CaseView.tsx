@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Bot, CheckCircle2, CircleHelp, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
+import { ArrowLeft, Bot, CheckCircle2, CircleHelp, FileText, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
@@ -109,6 +109,7 @@ export default function CaseView() {
       <nav className="crumbs" aria-label="Breadcrumb">
         <Link to="/cases"><ArrowLeft size={14} className="flip" />{t('nav_cases')}</Link><span aria-hidden>/</span>
         <span className="ar">{d.customer.company_name}</span>
+        <a className="btn sm crumb-report" href={`/cases/${d.case.case_id}/report?lang=${lang}`} target="_blank" rel="noreferrer"><FileText size={14} />{ar ? 'تقرير مدير العلاقة (PDF)' : 'RM report (PDF)'}</a>
       </nav>
 
       {/* ------------------------------------------------ the answer, first */}

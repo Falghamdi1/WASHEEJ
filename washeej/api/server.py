@@ -13,6 +13,7 @@ import asyncio
 import json
 import math
 import os
+import subprocess
 import threading
 import time
 from pathlib import Path
@@ -20,7 +21,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from fastapi import Body, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from washeej import config
@@ -380,6 +381,33 @@ def local_report(case_id: str, body: dict = Body(default={})):
     return ok(dict(mode=inv.mode, model=inv.model, error=inv.llm_error, tools_called=inv.tools_called, attempts=inv.attempts,
                    seconds=round(inv.seconds, 1), gate=dict(passed=inv.gate.passed, failures=inv.gate.failures),
                    first_attempt_failures=inv.first_attempt_failures, report=to_jsonable(inv.report)))
+
+
+@app.get("/api/cases/{case_id}/report")
+def case_report(case_id: str):
+    """Everything the printable RM report shows, limited to data up to the case's cut-off. SYNTHETIC."""
+    from washeej.api.case_report import build_report
+    try:
+        return ok(build_report(SIM.engine, case_id))
+    except KeyError:
+        raise HTTPException(404, "case not processed yet")
+
+
+@app.get("/api/cases/{case_id}/report.pdf")
+def case_report_pdf(case_id: str, request: Request, lang: str = "en"):
+    """The same report as a PDF, printed by the Edge/Chrome already on this machine (headless, 127.0.0.1 only)."""
+    from washeej.api.case_report import render_pdf
+    if case_id not in SIM.engine.cases:
+        raise HTTPException(404, "case not processed yet")
+    try:
+        pdf = render_pdf(str(request.base_url), case_id, lang)
+    except (FileNotFoundError, RuntimeError, OSError, ValueError) as err:
+        raise HTTPException(503, f"PDF engine unavailable ({err}); use the page's Print / Save as PDF instead")
+    except subprocess.TimeoutExpired:
+        raise HTTPException(503, "PDF engine timed out; use the page's Print / Save as PDF instead")
+    name = f"WASHEEJ_case_{case_id}_{'ar' if lang == 'ar' else 'en'}_SYNTHETIC.pdf"
+    return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"',
+                                                                "Cache-Control": "no-store"})
 
 
 # ---------------------------------------------------------------------------------------------- customers

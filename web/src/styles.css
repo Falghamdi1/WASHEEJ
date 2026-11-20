@@ -522,3 +522,105 @@ html[dir="rtl"] .pipe > div:not(:last-child)::before { border-right: 0; border-l
   .page-head .right > * { max-width: 100%; min-width: 0; }
 }
 @media (max-width: 860px) { .page-head .right .seg { flex-wrap: wrap; } }
+
+/* ============================================================ RM case report (A4 document, screen + print) */
+.rp-shell { min-height: 100%; background: var(--panel-2); padding: 0 16px 40px; color: var(--ink); }
+.rp-toolbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; max-width: 210mm; margin: 0 auto;
+  padding: 12px 0; background: var(--panel-2); }
+.rp-toolbar .spacer { flex: 1; }
+.rp-toolbar .btn.sm { height: 32px; padding: 0 12px; font-size: 13px; text-decoration: none; color: inherit; }
+.rp-toolbar .btn.primary { color: #fff; }
+.rp-note { flex-basis: 100%; font-size: 13px; color: var(--warn); }
+.rp-page { width: 210mm; max-width: 100%; margin: 0 auto; background: var(--sheet); padding: 14mm 14mm 12mm; font-size: 10pt; line-height: 1.45;
+  box-shadow: 0 1px 2px #0b1f3a14, 0 8px 28px -12px #0b1f3a33; border-radius: 2px; }
+.rp-page h2 { font-size: 12pt; font-weight: 600; letter-spacing: -0.005em; margin: 0 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); }
+.rp-page h3 { font-size: 9.5pt; font-weight: 600; margin: 8px 0 4px; color: var(--ink-2); }
+.rp-page p { margin: 4px 0; }
+.rp-page .ar, .rp-co { font-family: var(--font-ar); }
+.rp-mast { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 6px; border-bottom: 2px solid var(--navy); }
+.rp-word { font-weight: 700; font-size: 12pt; color: var(--navy); letter-spacing: .02em; }
+.rp-word span { color: var(--muted); font-weight: 400; }
+.rp-word .ar { color: var(--navy); font-weight: 600; }
+.rp-doc { font-size: 10pt; color: var(--slate); }
+.rp-synth { margin: 6px 0 10px; padding: 4px 8px; background: var(--banner); color: var(--banner-ink); border: 1px solid var(--banner-rule); border-radius: 3px; font-size: 8.5pt; font-weight: 500; }
+.rp-id { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: start; margin-bottom: 10px; }
+.rp-co { font-size: 19pt; font-weight: 600; line-height: 1.2; margin: 0; text-align: start; }
+.rp-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; color: var(--slate); font-size: 9pt; margin-top: 4px !important; }
+.rp-facts { display: grid; grid-template-columns: auto auto; gap: 2px 10px; margin: 0; font-size: 8.5pt; padding-inline-start: 12px; border-inline-start: 1px solid var(--rule); }
+.rp-facts dt { color: var(--slate); }
+.rp-facts dd { margin: 0; font-weight: 500; }
+.rp-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border: 1px solid var(--rule-strong); border-radius: 4px; margin-bottom: 12px;
+  background: #fbfcfe; break-inside: avoid; }
+.rp-summary > div { padding: 9px 11px; }
+.rp-summary > div + div:not(.rp-decide) { border-inline-start: 1px solid var(--rule); }
+.rp-summary p { font-size: 9pt; color: var(--ink-2); }
+.rp-summary .pill { margin: 2px 0 2px; }
+.rp-summary.lv-high_priority, .rp-summary.lv-early_warning { border-color: #e1a49c; background: #fffafa; }
+.rp-k { font-size: 8.5pt; color: var(--slate); margin-bottom: 3px; }
+.rp-v { font-size: 11pt; font-weight: 600; line-height: 1.3; }
+.rp-decide { grid-column: 1 / -1; border-top: 1px solid var(--rule); font-size: 9pt; font-weight: 500; color: var(--navy) !important; background: var(--blue-weak); padding: 6px 11px !important; border-radius: 0 0 3px 3px; }
+.rp-sec { margin: 0 0 12px; }
+.rp-lead { font-size: 10pt; }
+.rp-small { font-size: 8.5pt; color: var(--slate); }
+.rp-ref { font-size: 7.5pt; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.rp-t { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4px 0; }
+.rp-t th { text-align: start; font-weight: 600; color: var(--slate); font-size: 8.5pt; border-bottom: 1px solid var(--rule-strong); padding: 4px 6px; }
+.rp-t td { border-bottom: 1px solid var(--rule-2); padding: 4px 6px; vertical-align: top; }
+.rp-t .n { text-align: end; }
+.rp-t tr.neg td:nth-child(4) { color: var(--c-early); font-weight: 600; }
+.rp-t tr.lead td { font-weight: 600; background: #f7f9fc; }
+.rp-t .nowrap { white-space: nowrap; }
+.rp-events td { font-size: 8.5pt; }
+.rp-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 14px; }
+.rp-charts figure { margin: 0; break-inside: avoid; }
+.rp-charts figcaption { font-size: 8.5pt; font-weight: 600; color: var(--ink-2); }
+.rp-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rp-ev, .rp-list { margin: 0; padding-inline-start: 16px; }
+.rp-ev li, .rp-list li { margin: 0 0 5px; font-size: 9pt; }
+.rp-bar { display: inline-block; vertical-align: middle; width: 60px; height: 6px; background: var(--panel-2); border-radius: 2px; overflow: hidden; }
+.rp-bar i { display: block; height: 100%; background: var(--rule-strong); }
+.rp-bar i.st-supported { background: #c0392b; }
+.rp-bar i.st-possible { background: #e0a39b; }
+.rp-qa { margin: 0; display: grid; grid-template-columns: 36mm minmax(0, 1fr); gap: 0; font-size: 9pt; }
+.rp-qa > div { display: contents; }
+.rp-qa dt { color: var(--slate); font-weight: 500; padding: 3px 0; border-bottom: 1px solid var(--rule-2); }
+.rp-qa dd { margin: 0; padding: 3px 0; border-bottom: 1px solid var(--rule-2); }
+.rp-kv { margin: 0; display: grid; grid-template-columns: 40mm minmax(0, 1fr); gap: 3px 10px; font-size: 9pt; }
+.rp-kv dt { color: var(--slate); }
+.rp-kv dd { margin: 0; }
+.rp-hash { font-size: 7.5pt; word-break: break-all; }
+.rp-steps { margin: 4px 0; padding-inline-start: 18px; font-size: 9.5pt; }
+.rp-steps li { margin-bottom: 3px; }
+.rp-never { font-size: 9pt; color: var(--ink-2); }
+.rp-boxes { display: flex; gap: 18px; flex-wrap: wrap; margin: 6px 0 10px; font-size: 9.5pt; }
+.rp-boxes span { display: inline-flex; gap: 6px; align-items: center; }
+.rp-boxes i { width: 11px; height: 11px; border: 1px solid var(--ink-2); border-radius: 2px; display: inline-block; }
+.rp-lines { display: grid; grid-template-columns: 2fr 1.4fr 1fr; gap: 14px; font-size: 8.5pt; color: var(--slate); }
+.rp-lines span { border-top: 1px solid var(--ink-2); padding-top: 3px; margin-top: 18px; }
+.rp-foot { margin-top: 14px; padding-top: 6px; border-top: 1px solid var(--rule); font-size: 7.5pt; color: var(--muted); }
+.rp-shell.print .rp-page { box-shadow: none; }
+
+@page { size: A4; margin: 12mm 13mm 14mm;
+  @bottom-left { content: "SYNTHETIC DATA · WASHEEJ RM case report"; font: 7pt "IBM Plex Sans", sans-serif; color: #6b7a8f; }
+  @bottom-right { content: counter(page) " / " counter(pages); font: 7pt "IBM Plex Sans", sans-serif; color: #6b7a8f; } }
+@media print {
+  html, body, #root { height: auto; background: #fff; }
+  .no-print { display: none !important; }
+  .rp-shell { padding: 0; background: #fff; }
+  .rp-page { width: auto; padding: 0; box-shadow: none; border-radius: 0; }
+  .rp-break { break-before: auto; }
+  .rp-keep, .rp-t tr, .rp-ev li, .rp-qa > div, figure { break-inside: avoid; }
+  .rp-page h2 { break-after: avoid; }
+  .rp-synth, .rp-decide, .rp-summary, .pill, .rp-bar i, .rp-t tr.lead td { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 860px) {
+  .rp-page { padding: 18px 16px; }
+  .rp-id, .rp-summary, .rp-two, .rp-charts { grid-template-columns: minmax(0, 1fr); }
+  .rp-summary > div + div:not(.rp-decide) { border-inline-start: 0; border-top: 1px solid var(--rule); }
+  .rp-facts { padding-inline-start: 0; border-inline-start: 0; }
+  .rp-qa, .rp-kv { grid-template-columns: minmax(0, 1fr); }
+  .rp-qa dt { border-bottom: 0; padding-bottom: 0; }
+  .rp-t { display: block; overflow-x: auto; }
+}
+.crumbs .crumb-report { margin-inline-start: auto; color: var(--ink-2); text-decoration: none; }
+.crumbs .crumb-report:hover { color: var(--blue-ink); }
