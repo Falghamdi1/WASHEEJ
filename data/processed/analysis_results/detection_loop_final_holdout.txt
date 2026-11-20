@@ -1,0 +1,10 @@
+  scored team_v2x_h5001: 2064 cases, 124.5 s
+  scored team_v2x_h5002: 2149 cases, 215.5 s
+  scored team_v2x_h5003: 2149 cases, 252.8 s
+  scored team_v2x_h5004: 2478 cases, 290.7 s
+WASHEEJ warning                        pre90 0.331 w30 0.497 w60 0.556 w90 0.597 | FA 0.0171 [np.float64(0.0134), np.float64(0.0219)] | prec 0.545 est5% 0.6475 | flagged 391
+WASHEEJ any RM case                    pre90 0.544 w30 0.697 w60 0.747 w90 0.784 | FA 0.1216 [np.float64(0.1113), np.float64(0.1328)] | prec 0.332 est5% 0.2535 | flagged 826
+WASHEEJ high priority                  pre90 0.056 w30 0.075 w60 0.103 w90 0.138 | FA 0.0011 [np.float64(0.0004), np.float64(0.0029)] | prec 0.743 est5% 0.8681 | flagged 70
+RM rule: money in -20%                 pre90 0.309 w30 0.516 w60 0.666 w90 0.753 | FA 0.7008 [np.float64(0.6856), np.float64(0.7157)] | prec 0.094 est5% 0.0535 | flagged 2873
+RM rules combined (any of the four)    pre90 0.391 w30 0.644 w60 0.816 w90 0.894 | FA 0.7312 [np.float64(0.7164), np.float64(0.7455)] | prec 0.101 est5% 0.0604 | flagged 3018
+Detector only: level6                  pre90 0.531 w30 0.647 w60 0.741 w90 0.803 | FA 0.6649 [np.float64(0.6492), np.float64(0.6802)] | prec 0.101 est5% 0.0598 | flagged 2765
