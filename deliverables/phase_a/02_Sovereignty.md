@@ -29,7 +29,9 @@ The model receives:
 - the diagnosis scores;
 - evidence sentences built from aggregate figures.
 
-Company names, RM notes and raw Arabic interaction text are not sent. Arabic notes are classified by the rule-based classifier at runtime.
+Company names, RM notes and raw Arabic interaction text are not sent by default. Arabic notes are classified by the rule-based classifier at runtime.
+
+**Update, Phase E:** if the optional hybrid Arabic reader is switched on (`WASHEEJ_ARABIC_READER=hybrid`), **one note's text at a time is sent to the local model**. It is off by default. With report prompt v2 the pseudonymous customer ID is no longer sent either. See `deliverables/phase_e/01_Results.md`.
 
 ## Not covered
 

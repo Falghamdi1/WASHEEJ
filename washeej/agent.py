@@ -70,7 +70,7 @@ RULES_V2 = ("\n9. Cite only evidence_ids that appear in the evidence list you we
 
 
 def prompt_version() -> str:
-    return os.environ.get("WASHEEJ_PROMPT_VERSION", "1")      # v2 becomes the default only if the comparison (Phase E4) shows it helps
+    return os.environ.get("WASHEEJ_PROMPT_VERSION", "2")      # v2 default since Phase E4 (no customer ID, two citation rules); "1" reproduces earlier runs
 
 
 def system_report(version: str | None = None) -> str:

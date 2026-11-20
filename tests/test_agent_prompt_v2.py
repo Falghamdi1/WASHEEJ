@@ -20,11 +20,11 @@ def case():
     return a, diagnose(a, MIXED)
 
 
-def test_default_version_is_1_until_v2_is_measured(monkeypatch):
+def test_default_version_is_2_after_the_e4_comparison(monkeypatch):
     monkeypatch.delenv("WASHEEJ_PROMPT_VERSION", raising=False)
-    assert agent.prompt_version() == "1"
-    monkeypatch.setenv("WASHEEJ_PROMPT_VERSION", "2")
     assert agent.prompt_version() == "2"
+    monkeypatch.setenv("WASHEEJ_PROMPT_VERSION", "1")
+    assert agent.prompt_version() == "1"
 
 
 def test_v2_brief_does_not_show_the_customer_id(case, monkeypatch):

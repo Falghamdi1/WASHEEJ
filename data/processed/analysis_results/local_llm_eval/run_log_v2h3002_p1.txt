@@ -1,0 +1,46 @@
+== qwen3:8b (think=False, num_ctx=8192) on 18 SYNTHETIC cases
+  qwen3:8b T01 json=True gate1=False final=False tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 24.29s
+  qwen3:8b T02 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'product_usage_check', 'engagement_check', 'interactions_check'] 15.29s
+  qwen3:8b T03 json=True gate1=False final=False tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 24.11s
+  qwen3:8b T04 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'engagement_check', 'interactions_check', 'persistence_check'] 18.33s
+  qwen3:8b T05 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.76s
+  qwen3:8b T06 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 16.47s
+  qwen3:8b T07 json=True gate1=False final=False tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 21.98s
+  qwen3:8b T08 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 18.11s
+  qwen3:8b T09 json=True gate1=False final=False tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'engagement_check', 'interactions_check', 'persistence_check'] 22.31s
+  qwen3:8b T10 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 16.7s
+  qwen3:8b T11 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 16.96s
+  qwen3:8b T12 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.15s
+  qwen3:8b T13 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.95s
+  qwen3:8b T14 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.42s
+  qwen3:8b T15 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.01s
+  qwen3:8b TA16 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 17.4s
+  qwen3:8b TA17 json=True gate1=False final=False tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'engagement_check', 'interactions_check', 'persistence_check'] 28.44s
+  qwen3:8b TA18 json=True gate1=True final=True tools=['data_coverage_check', 'baseline_calendar_check', 'sector_compare', 'inflow_outflow_compare', 'transfer_destination_check', 'product_usage_check', 'engagement_check'] 21.44s
+{
+ "n": 18,
+ "json_valid_first": 1.0,
+ "gate_pass_first": 0.722,
+ "gate_pass_final": 0.722,
+ "downgraded": 5,
+ "grounding_violations_first": 6,
+ "forbidden_first": 0,
+ "abstained": 0,
+ "key_tool_recall": 0.931,
+ "selected_tool_yield": 0.579,
+ "no_tool_call_cases": 0,
+ "invalid_tool_names": 0,
+ "cites_counter_evidence": 0.389,
+ "states_unknown": 0.111,
+ "arabic_gate_pass": 0.667,
+ "arabic_share": 1.0,
+ "median_seconds": 17.9,
+ "mean_tokens_per_s": 51.478,
+ "model": "qwen3:8b",
+ "think": false,
+ "num_ctx": 8192,
+ "errors": 0,
+ "peak_gpu_mib": 6452,
+ "weights_total_mib": 5908,
+ "weights_on_gpu_mib": 5908
+}

@@ -70,6 +70,6 @@ New tests: `tests/test_arabic_phase_d.py`. The 48-phrase validation score is unc
 | D4 peer seasonality for first-year customers | Not started |
 | D5 lower the level after a recovery | Not started |
 | D6 ranked review score | Not started |
-| **Fresh check:** four new datasets (seeds 4001–4004), generated before the final code is scored, scored once | Not run |
+| **Fresh check:** four new datasets (seeds 4001–4004), generated before the final code is scored, scored once | **Done:** see `03_Fresh_Check_Results.md`. Healthy flagged 4.3% to 2.6%, precision 44% to 49%, caught by onset unchanged |
 
-Until the fresh check runs, the dev numbers above are **not** evidence of improvement on unseen data. They show direction on data the changes were made on.
+The fresh check has since confirmed the direction on unseen data (`03_Fresh_Check_Results.md`).
