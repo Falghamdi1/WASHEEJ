@@ -1,0 +1,2 @@
+WASHEEJ warning 0.495 0.714 0.0
+WASHEEJ any RM case 0.766 0.938 0.01

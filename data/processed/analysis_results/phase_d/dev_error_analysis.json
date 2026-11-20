@@ -1,0 +1,195 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "datasets": [
+  "team_v2_dev",
+  "team_v2_dev_high"
+ ],
+ "cases": 4894,
+ "false_warnings": {
+  "n": 117,
+  "customers": 100,
+  "by_scenario": {
+   "S11": 38,
+   "L05": 23,
+   "S12": 6,
+   "L11": 5,
+   "L08": 5,
+   "L02": 3,
+   "L01": 3,
+   "L10": 3,
+   "L07": 3,
+   "L04": 3,
+   "L03": 2,
+   "L06": 2,
+   "S10": 2,
+   "L09": 1,
+   "S13": 1
+  },
+  "by_rule": {
+   "R4 ": 110,
+   "R3 ": 7
+  },
+  "by_trigger": {
+   "payroll_amount": 32,
+   "inflow_amount": 30,
+   "digital_logins": 20,
+   "interaction_signal:EXIT_OR_OFFER": 13,
+   "card_sales": 10,
+   "service_signal:FAILED_TXN": 4,
+   "pos_volume": 4,
+   "ecom_volume": 3,
+   "avg_balance": 1
+  },
+  "by_families": {
+   "cards,interactions": 14,
+   "interactions,payroll": 12,
+   "engagement,liquidity": 10,
+   "interactions,liquidity": 9,
+   "cards,products": 9,
+   "cards,engagement": 8,
+   "cards,money_in": 7,
+   "liquidity,payroll": 7,
+   "liquidity,service": 5,
+   "engagement,money_in": 4,
+   "money_in,payroll": 4,
+   "cards,liquidity": 3
+  },
+  "by_primary": {
+   "migration_to_other_provider": 110,
+   "operational_problem": 7
+  },
+  "by_verdict_confidence": {
+   "deterioration/high": 67,
+   "deterioration/medium": 50
+  },
+  "by_tier": {
+   "alert": 65,
+   "watch": 52
+  },
+  "L05_families": {
+   "interactions,payroll": 12,
+   "liquidity,payroll": 6,
+   "money_in,payroll": 3,
+   "engagement,payroll": 2,
+   "interactions,liquidity,payroll": 2,
+   "engagement,interactions,liquidity,payroll": 2,
+   "interactions,money_in,payroll": 1,
+   "payroll,products": 1
+  },
+  "S11_families": {
+   "interactions,liquidity": 8,
+   "engagement,liquidity": 8,
+   "cards,interactions": 6,
+   "cards,engagement": 4,
+   "liquidity,service": 2,
+   "engagement,interactions,liquidity,service": 1,
+   "cards,service": 1,
+   "interactions,service": 1
+  },
+  "S11_trigger": {
+   "inflow_amount": 12,
+   "interaction_signal:EXIT_OR_OFFER": 10,
+   "digital_logins": 8,
+   "payroll_amount": 4,
+   "card_sales": 3,
+   "ecom_volume": 2,
+   "service_signal:FAILED_TXN": 1
+  }
+ },
+ "declining_best_level_by_onset": {
+  "S01": {
+   "early_warning": 12,
+   "high_priority": 0,
+   "inconclusive": 0,
+   "monitor": 6
+  },
+  "S02": {
+   "early_warning": 5,
+   "high_priority": 0,
+   "inconclusive": 1,
+   "monitor": 12
+  },
+  "S03": {
+   "early_warning": 6,
+   "high_priority": 1,
+   "inconclusive": 5,
+   "monitor": 5
+  },
+  "S04": {
+   "early_warning": 5,
+   "high_priority": 0,
+   "inconclusive": 7,
+   "monitor": 1
+  },
+  "S05": {
+   "early_warning": 2,
+   "high_priority": 0,
+   "inconclusive": 4,
+   "monitor": 9
+  },
+  "S06": {
+   "early_warning": 0,
+   "high_priority": 0,
+   "inconclusive": 6,
+   "monitor": 5
+  },
+  "S07": {
+   "early_warning": 5,
+   "high_priority": 2,
+   "inconclusive": 7,
+   "monitor": 2
+  },
+  "S08": {
+   "early_warning": 6,
+   "high_priority": 10,
+   "inconclusive": 0,
+   "monitor": 0
+  },
+  "S15": {
+   "early_warning": 7,
+   "high_priority": 0,
+   "inconclusive": 2,
+   "monitor": 3
+  },
+  "S16": {
+   "early_warning": 10,
+   "high_priority": 1,
+   "inconclusive": 0,
+   "monitor": 1
+  }
+ },
+ "missed_by_onset_at_monitor": {
+  "by_rule": {
+   "R6 ": 55
+  },
+  "by_breadth": {
+   "1": 48,
+   "2": 6,
+   "0": 1
+  },
+  "by_verdict": {
+   "inconclusive": 105,
+   "deterioration": 29,
+   "contraction": 2
+  },
+  "by_primary": {
+   "migration_to_other_provider": 50,
+   "business_contraction": 46,
+   "insufficient_evidence": 15,
+   "operational_problem": 11,
+   "temporary_disruption": 11,
+   "financial_distress": 3
+  },
+  "by_trigger": {
+   "inflow_amount": 47,
+   "avg_balance": 28,
+   "card_sales": 15,
+   "digital_logins": 11,
+   "interaction_signal:EXIT_OR_OFFER": 10,
+   "service_signal:FAILED_TXN": 8,
+   "payroll_amount": 8,
+   "transfer_surge:OWN_ACCOUNTS": 7,
+   "ecom_volume": 2
+  }
+ }
+}

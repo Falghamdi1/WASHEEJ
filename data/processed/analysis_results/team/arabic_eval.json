@@ -16,23 +16,5 @@
   "price": 1.0
  },
  "workbook_texts": 28,
- "rules_workbook_intent_consistent_with_event_type": 1.0,
- "llm_model": "qwen3:8b",
- "llm_intent_accuracy": 0.771,
- "llm_sentiment_accuracy": 0.771,
- "llm_other_bank_accuracy": 1.0,
- "llm_by_group": {
-  "ambiguous": 0.75,
-  "competitor_reference": 0.5,
-  "distress": 0.67,
-  "exit": 0.67,
-  "mixed_language": 1.0,
-  "negative_complaint": 1.0,
-  "neutral_request": 0.88,
-  "positive": 0.67,
-  "price": 0.67
- },
- "llm_errors": 0,
- "llm_median_seconds": 0.51,
- "llm_workbook_intent_consistent_with_event_type": 0.929
+ "rules_workbook_intent_consistent_with_event_type": 1.0
 }

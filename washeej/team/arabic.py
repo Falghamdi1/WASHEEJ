@@ -66,6 +66,13 @@ LEX = {
 }
 STRONG_NEG = _n(["لا توجد", "لا يوجد", "لم يذكر", "ما ذكر", "بدون", "ليس", "ولا"])     # long range (40 chars)
 WEAK_NEG = _n(["لا ", "لم ", "لن ", "ما ", "مو ", "غير "])                            # must sit right before the cue
+# A denial anywhere in the sentence cancels a reported intention to move ("asked whether they would move payroll, he denied it").
+# Phase D: before this, only a negation placed BEFORE the cue was recognised.
+DENIAL = _n(["نفى", "نفي", "ينفي", "نفت", "نفوا", "ينفون", "لا نية", "لا نيه", "ولا نية", "ولا نيه", "ما عندنا نية", "ما عندنا نيه", "لا ينوي",
+             "لا ينوون", "لا تنوي", "لا ينوى", "لا يخطط", "لا يخططون", "لا يفكر في الانتقال", "لا يفكرون في الانتقال", "أكد استمرار", "اكد استمرار",
+             "يؤكد استمرار", "مستمرون معنا", "مستمرين معنا", "باقون معنا", "سيبقون معنا", "سيبقى معنا"])
+# Cutting costs, staff or spending is not asking the bank for lower fees: 'خفض/تخفيض' only counts next to a fee or price word.
+FEE_CONTEXT = _n(["رسوم", "سعر", "أسعار", "اسعار", "عائد", "هامش", "عمولة", "عمولات", "mdr", "fees", "تسعير"])
 PRIORITY = ["exit_signal", "external_offer", "distress", "service_failure", "price_negotiation", "complaint", "management_change",
             "statement_request", "seasonal_explanation", "expansion_positive"]
 NEG_INTENTS = {"exit_signal", "external_offer", "service_failure", "price_negotiation", "complaint", "distress"}
@@ -98,6 +105,10 @@ def classify(text: str) -> dict:
     t = normalise(text)
     cues = {k: [w for w in _hits(t, v) if not _negated(t, w)] for k, v in LEX.items()}
     ob = [w for w in _hits(t, OTHER_BANK) if not _negated(t, w)]
+    if any(d in t for d in DENIAL):          # the move or offer was denied: no exit signal, no other-bank flag
+        cues["exit_signal"], cues["external_offer"], ob = [], [], []
+    if cues["price_negotiation"] and not any(f in t for f in FEE_CONTEXT):
+        cues["price_negotiation"] = [w for w in cues["price_negotiation"] if w not in _n(["خفض", "تخفيض"])]
     # an offer only counts as external when another bank/provider is referenced
     if not ob:
         cues["external_offer"] = []
