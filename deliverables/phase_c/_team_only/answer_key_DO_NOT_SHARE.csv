@@ -1,0 +1,25 @@
+﻿review_id,customer_id,scenario_id,group,mechanism,strength,is_declining,onset_month,washeej_warning,washeej_any_case,washeej_first_case_month
+R01,CL-21419,L02,lookalike,one-off inflow,,False,2026-06-01,True,True,2026-09-01
+R02,CL-21352,S13,lookalike,feed gap,,False,2026-03-01,False,False,
+R03,CL-21923,L10,lookalike,resolved complaints,,False,2026-07-01,False,False,
+R04,CL-21031,S11,normal,stable,,False,,False,False,
+R05,CL-21342,S01,decline,payroll migration,subtle,True,2025-12-01,True,True,2025-10-01
+R06,CL-21413,S11,normal,stable,,False,,False,False,
+R07,CL-21955,S04,decline,refinancing,medium,True,2026-03-01,False,False,
+R08,CL-21085,S11,normal,stable,,False,,False,False,
+R09,CL-21629,L01,lookalike,lumpy project payments,,False,2025-12-01,False,True,2026-01-01
+R10,CL-21402,L04,lookalike,surge then normalises,,False,2025-11-01,False,False,
+R11,CL-21858,S11,normal,stable,,False,,False,False,
+R12,CL-21664,S03,decline,collections diversion,strong,True,2026-05-01,True,True,2026-03-01
+R13,CL-21515,S07,decline,silent withdrawal,subtle,True,2026-06-01,False,False,
+R14,CL-21622,L09,lookalike,very noisy customer,,False,2026-03-01,False,False,
+R15,CL-21002,S15,decline,distress plus leakage,medium,True,2026-05-01,True,True,2026-03-01
+R16,CL-21735,L08,lookalike,dormant product closed,,False,2026-04-01,False,False,
+R17,CL-21552,S11,normal,stable,,False,,False,False,
+R18,CL-21814,S11,normal,stable,,False,,False,False,
+R19,CL-21246,L05,lookalike,cost-cutting layoffs,,False,2026-01-01,True,True,2026-03-01
+R20,CL-21243,S06,decline,price sensitivity,strong,True,2026-05-01,True,True,2026-06-01
+R21,CL-21282,S03,decline,collections diversion,strong,True,2025-11-01,True,True,2025-10-01
+R22,CL-21645,S07,decline,silent withdrawal,strong,True,2026-01-01,True,True,2025-12-01
+R23,CL-21638,S11,normal,stable,,False,,False,True,2026-02-01
+R24,CL-21263,S11,normal,stable,,False,,False,False,
