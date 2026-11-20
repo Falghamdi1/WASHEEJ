@@ -39,7 +39,7 @@ export default function Timeline() {
     <div className="page">
       <div className="page-head"><div><h1>{t('tl_title')}</h1><div className="sub">{t('tl_sub')}</div></div></div>
       <div className="stack">
-        <Sheet title={fmtMonth(state?.start, lang) + ' – ' + fmtMonth(state?.end, lang)} meta={
+        <Sheet title={fmtMonth(state?.start, lang) + ' - ' + fmtMonth(state?.end, lang)} meta={
           <span className="legend" style={{ marginTop: 0 }}>
             <span><i style={{ background: '#cfdcf2' }} />snapshot day</span><span><i style={{ background: '#e3e9f3' }} />interactions</span>
             <span><i style={{ background: '#f2b9b1' }} />case opened</span></span>}>
@@ -82,7 +82,7 @@ export default function Timeline() {
                       const p = det.snapshot?.previous_totals?.[k]
                       const ch = p ? (v / p - 1) * 100 : null
                       return <tr key={k}><td>{LABEL[k] || k}</td><td className="r num">{fmtSAR(v)}</td>
-                        <td className="r num" style={{ color: ch != null && ch < -5 ? 'var(--c-early)' : undefined }}>{ch == null ? '–' : `${ch > 0 ? '+' : ''}${ch.toFixed(1)}%`}</td></tr>
+                        <td className="r num" style={{ color: ch != null && ch < -5 ? 'var(--c-early)' : undefined }}>{ch == null ? '-' : `${ch > 0 ? '+' : ''}${ch.toFixed(1)}%`}</td></tr>
                     })}</tbody>
                   </table>
                   <div className="note" style={{ marginTop: 6 }}>{t('snapshot_note')}</div>

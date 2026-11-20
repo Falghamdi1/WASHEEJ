@@ -16,7 +16,7 @@ type S2 = Record<string, unknown> & { early_recall_by_onset: number; recall_by_o
   detection_only_baselines: Record<string, { recall_by_onset: number; recall_by_onset_3m: number; false_alarm_customers: number }> }
 type EvalData = { label: string; results: Record<string, { phase3?: P3; stage2?: S2 }>; arabic: Record<string, unknown> | null; design: Record<string, string[]> }
 
-const pct = (v: unknown) => (typeof v === 'number' ? `${Math.round(v * 100)}%` : '–')
+const pct = (v: unknown) => (typeof v === 'number' ? `${Math.round(v * 100)}%` : '-')
 const ROLE: Record<string, string> = { team_v1: 'development (approved workbook)', team_gen_dev: 'development (generated)', team_gen_holdout: 'Stage 2 holdout', team_gen_holdout2: 'Phase 3 holdout · scored once' }
 
 export default function Evaluation() {
@@ -28,12 +28,12 @@ export default function Evaluation() {
   const s2 = data?.results[ds]?.stage2
   if (loading || !data) return <div className="page"><SkelRows n={12} /></div>
   const rows: [string, (r: P3) => string, string][] = [
-    ['Warning (early warning or high priority) by onset', (r) => pct(r.warning_by_onset), 'decline companies S01–S08'],
+    ['Warning (early warning or high priority) by onset', (r) => pct(r.warning_by_onset), 'decline companies S01 to S08'],
     ['Warning by onset + 3 months', (r) => pct(r.warning_by_onset_3m), ''],
     ['Any RM case (incl. monitor) by onset', (r) => pct(r.rm_case_by_onset), ''],
-    ['Median days before end of onset month', (r) => (r.median_days_before_onset_month_end ?? '–') + '', 'when warned by onset'],
-    ['Median days from first visible change to warning', (r) => (r.median_days_first_change_to_warning ?? '–') + '', 'positive = after the change'],
-    ['Non-decline companies with a warning', (r) => pct(r.non_decline_with_warning), 'false-warning rate (S10–S13)'],
+    ['Median days before end of onset month', (r) => (r.median_days_before_onset_month_end ?? '-') + '', 'when warned by onset'],
+    ['Median days from first visible change to warning', (r) => (r.median_days_first_change_to_warning ?? '-') + '', 'positive = after the change'],
+    ['Non-decline companies with a warning', (r) => pct(r.non_decline_with_warning), 'false-warning rate (S10 to S13)'],
     ['Non-decline companies with any RM case', (r) => pct(r.non_decline_with_rm_case), 'incl. monitor'],
     ['Warning precision (customers)', (r) => pct(r.customer_precision_warning), 'warned customers that were decline, distress or recovery cases'],
     ['Distress (S09) → contraction warning', (r) => pct(r.distress_S09?.contraction_warning), ''],
@@ -60,10 +60,10 @@ export default function Evaluation() {
               <Sheet title="Stage 2 on the same data (verdict only)" flush>
                 {s2 ? <table className="t"><tbody>
                   <tr><td>Deterioration verdict by onset</td><td className="r num">{pct(s2.early_recall_by_onset)}</td></tr>
-                  <tr><td>… by onset + 3 months</td><td className="r num">{pct(s2.recall_by_onset_plus_3m)}</td></tr>
+                  <tr><td>Within 3 months + 3 months</td><td className="r num">{pct(s2.recall_by_onset_plus_3m)}</td></tr>
                   <tr><td>Non-decline with an alert-tier case</td><td className="r num">{pct(s2.false_alarm_alert_tier)}</td></tr>
                   <tr><td>Non-decline with deterioration or contraction</td><td className="r num">{pct(s2.false_alarm_deterioration_or_contraction)}</td></tr>
-                </tbody></table> : <Empty title="–" />}
+                </tbody></table> : <Empty title="-" />}
               </Sheet>
               <Sheet title="Processing" flush>
                 <table className="t"><tbody>{Object.entries(cur.timing || {}).map(([k, v]) => <tr key={k}><td>{k.replace(/_/g, ' ')}</td><td className="r num">{v}</td></tr>)}</tbody></table>
@@ -90,7 +90,7 @@ export default function Evaluation() {
         {data.arabic && <Sheet title="Arabic interaction understanding (48 phrases)" flush>
           <table className="t"><tbody>
             {['rules_intent_accuracy', 'rules_sentiment_accuracy', 'llm_intent_accuracy', 'llm_sentiment_accuracy', 'llm_other_bank_accuracy', 'llm_median_seconds'].map((k) =>
-              <tr key={k}><td>{k.replace(/_/g, ' ')}</td><td className="r num">{String(data.arabic?.[k] ?? '–')}</td></tr>)}
+              <tr key={k}><td>{k.replace(/_/g, ' ')}</td><td className="r num">{String(data.arabic?.[k] ?? '-')}</td></tr>)}
           </tbody></table>
           <div className="note" style={{ padding: '8px 16px' }}>Rule scores are optimistic: the rules were fixed on this set after a blind first pass (intent 0.69). The local model (qwen3:8b) was not tuned. Labels were written by the build, not independent annotators.</div>
         </Sheet>}

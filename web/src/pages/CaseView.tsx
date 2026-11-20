@@ -1,10 +1,11 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Bot, CheckCircle2, ShieldAlert, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Bot, CheckCircle2, CircleHelp, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, Wrench } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
-import { EXPL, SECTOR, useT, type Key } from '../i18n'
+import { SECTOR, useT } from '../i18n'
+import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
 import { useSim } from '../sim'
-import { axisStyle, Chart, Concern, Empty, EventRow, Sheet, SkelRows, useData, Verdict, VERDICT_COLOR } from '../ui'
+import { axisStyle, Chart, Concern, Empty, EventRow, Expl, Sheet, SkelRows, useData, VERDICT_COLOR } from '../ui'
 
 type Ev = { evidence_id: string; tool: string; hypothesis: string; direction: string; strength: number; values: Record<string, unknown>; text: string; available: boolean }
 type ExplScore = { name: string; label: string; rolls_up_to: string; support: number; against: number; score: number; status: string; evidence_for: string[]; evidence_against: string[] }
@@ -26,38 +27,43 @@ type Detail = {
   decisions: { decided_at: string; decision: string; reason: string; final_action_id: string; report_sha256: string; rm_id: string }[]
   events: EngineEvent[]
 }
-const Q_ORDER = ['what_changed', 'when_started', 'products_affected', 'how_unusual', 'evidence_for', 'evidence_against', 'alternatives_considered', 'missing_information', 'why_this_level', 'next_step']
-const Q_LABEL: Record<string, [string, string]> = {
-  what_changed: ['What changed?', 'ما الذي تغيّر؟'], when_started: ['When did it start?', 'متى بدأ؟'], products_affected: ['Which products?', 'أي المنتجات؟'],
-  how_unusual: ['How unusual?', 'ما مدى غرابته؟'], evidence_for: ['Evidence for the concern', 'أدلة تدعم القلق'], evidence_against: ['Evidence against it', 'أدلة تعارضه'],
-  alternatives_considered: ['Alternatives considered', 'البدائل التي دُرست'], missing_information: ['Missing information', 'معلومات ناقصة'],
-  why_this_level: ['Why this level?', 'لماذا هذا المستوى؟'], next_step: ['What next?', 'ما الخطوة التالية؟'],
-}
-const STATUS_COLOR: Record<string, string> = { supported: '#c0392b', possible: '#e0a39b', 'not supported': '#c9d1dc', insufficient: '#eef1f6' }
 const REASONS: Record<string, string[]> = {
   approve: ['evidence_convincing', 'matches_rm_knowledge', 'other'], edit: ['action_adjusted', 'wording_adjusted', 'other'],
   dismiss: ['known_seasonal_or_one_off', 'customer_already_contacted', 'evidence_wrong_or_stale', 'business_reason_known', 'not_material', 'other'],
 }
+const STATUS_COLOR: Record<string, string> = { supported: '#c0392b', possible: '#e0a39b', 'not supported': '#c9d1dc', insufficient: '#eef1f6' }
+const Q_LABEL: Record<string, [string, string]> = {
+  what_changed: ['What changed?', 'ما الذي تغيّر؟'], when_started: ['When did it start?', 'متى بدأ؟'], products_affected: ['Which products?', 'أي المنتجات؟'],
+  how_unusual: ['How unusual?', 'ما مدى غرابته؟'], evidence_for: ['Evidence for', 'أدلة تدعم'], evidence_against: ['Evidence against', 'أدلة تعارض'],
+  alternatives_considered: ['Alternatives considered', 'البدائل المدروسة'], missing_information: ['Missing information', 'معلومات ناقصة'],
+  why_this_level: ['Why this level?', 'لماذا هذا المستوى؟'], next_step: ['What next?', 'ما الخطوة التالية؟'],
+}
+type Tab = 'evidence' | 'explanations' | 'messages' | 'report' | 'technical'
 
 export default function CaseView() {
   const { id } = useParams()
   const { t, lang } = useT()
   const { toast } = useSim()
   const { data: d, loading, error } = useData<Detail>(`/api/cases/${id}`, [id])
-  const [tab, setTab] = useState<'for' | 'against' | 'missing'>('for')
-  const [choice, setChoice] = useState<'approve' | 'edit' | 'dismiss'>('approve')
-  const [reason, setReason] = useState('evidence_convincing')
+  const [tab, setTab] = useState<Tab>('evidence')
+  const [choice, setChoice] = useState<'approve' | 'edit' | 'dismiss' | null>(null)
+  const [reason, setReason] = useState('')
   const [note, setNote] = useState('')
   const [alt, setAlt] = useState('')
+  const [busy, setBusy] = useState(false)
   const [llm, setLlm] = useState<null | 'running' | { mode: string; model: string | null; gate: { passed: boolean; failures: string[] }; seconds: number; report: Detail['report']; error: string | null; first_attempt_failures: string[] }>(null)
-  const ev = useMemo(() => Object.fromEntries((d?.diagnosis.evidence || []).map((e) => [e.evidence_id, e])), [d])
-  if (error) return <div className="page"><Empty title={error} /></div>
+  const ar = lang === 'ar'
+  if (error) return <div className="page"><Empty title={error === 'Error: not-found' ? 'This case has not been processed yet at the current simulated date.' : error}>
+    <Link to="/cases">{t('nav_cases')}</Link></Empty></div>
   if (loading || !d) return <div className="page"><SkelRows n={12} /></div>
   const a = d.assessment
   const lead = d.diagnosis.verdict !== 'inconclusive' ? d.diagnosis.verdict : [...d.diagnosis.hypotheses].sort((x, y) => y.score - x.score)[0].name
   const fors = d.diagnosis.evidence.filter((e) => e.available && e.direction === 'for' && e.hypothesis === lead).sort((x, y) => y.strength - x.strength)
   const against = d.diagnosis.evidence.filter((e) => e.available && ((e.hypothesis === lead && e.direction === 'against') || (e.hypothesis !== lead && e.hypothesis !== 'none' && e.direction === 'for'))).sort((x, y) => y.strength - x.strength)
   const missing = [...d.diagnosis.evidence.filter((e) => !e.available).map((e) => e.text), ...d.diagnosis.missing_evidence.filter((m) => !d.diagnosis.evidence.some((e) => !e.available && e.text === m))]
+  const drops = d.alert.measures.filter((m) => m.change_pct <= -10).sort((x, y) => x.change_pct - y.change_pct)
+  const primary = a?.primary_explanation || lead
+  const sector = (SECTOR[d.customer.sector] || [d.customer.sector, d.customer.sector])[ar ? 1 : 0]
   const s = d.series
   const winStart = d.alert.window.start.slice(0, 7), winEnd = d.alert.window.end.slice(0, 7)
   const chartOpt = {
@@ -73,185 +79,191 @@ export default function CaseView() {
           data: [[{ xAxis: fmtMonth(s.find((p) => p.month.slice(0, 7) >= winStart)?.month, lang) }, { xAxis: fmtMonth(s.filter((p) => p.month.slice(0, 7) <= winEnd).slice(-1)[0]?.month, lang) }]] } },
     ],
   }
+  const last = d.decisions[d.decisions.length - 1]
   const decide = async () => {
+    if (!choice) return
+    setBusy(true)
     try {
       const r = await post<{ decision: string; report_sha256: string }>(`/api/cases/${d.case.case_id}/decision`,
-        { decision: choice, reason, note, action_id: alt || d.recommendation.action_id, rm_id: d.customer.rm_id })
-      toast(`${t('recorded')}: ${t(r.decision as Key)} · ${r.report_sha256.slice(0, 12)}`)
-      setNote('')
-    } catch (e) { toast(String(e)) }
+        { decision: choice, reason: reason || REASONS[choice][0], note, action_id: alt || d.recommendation.action_id, rm_id: d.customer.rm_id })
+      toast(`${t('recorded')}: ${decided(r.decision, lang)}`)
+      setChoice(null); setNote('')
+    } catch (e) { toast(String(e)) } finally { setBusy(false) }
   }
   const runLocal = async (lng: 'en' | 'ar') => {
     setLlm('running')
     try { setLlm(await post(`/api/cases/${d.case.case_id}/local_report`, { lang: lng })) } catch (e) { toast(String(e)); setLlm(null) }
   }
-  const evItem = (e: Ev) => (
+  const evText = (e: Ev, tech = false) => (
     <div className="evi" key={e.evidence_id}>
-      <div>{e.text}</div>
-      <div className="prov"><span className="tag">{e.evidence_id}</span><span className="small muted">{e.tool}</span>
-        {e.available && <span className="str">strength {e.strength.toFixed(2)}{e.hypothesis !== lead && e.hypothesis !== 'none' ? ` · for ${e.hypothesis}` : ''}</span>}</div>
+      <div>{tech ? e.text : stripIds(e.text)}</div>
+      {tech && <div className="prov"><span className="tag">{e.evidence_id}</span><span className="small muted">{e.tool}</span><span className="str">weight {e.strength.toFixed(2)}</span></div>}
     </div>)
-  const sector = (SECTOR[d.customer.sector] || [d.customer.sector, d.customer.sector])[lang === 'ar' ? 1 : 0]
+  const TABS: [Tab, string][] = [
+    ['evidence', ar ? 'كل الأدلة' : 'All evidence'], ['explanations', ar ? 'التفسيرات الثمانية' : 'All 8 explanations'],
+    ['messages', `${ar ? 'رسائل العميل' : 'Customer messages'} (${d.interactions.length})`], ['report', ar ? 'التقرير' : 'Written report'],
+    ['technical', ar ? 'تفاصيل تقنية' : 'Technical details'],
+  ]
   return (
     <div className="page">
-      <div className="row" style={{ marginBottom: 10 }}>
+      <div className="row" style={{ marginBottom: 12 }}>
         <Link to="/cases" className="btn ghost sm"><ArrowLeft size={14} />{t('nav_cases')}</Link>
-        <span className="muted small">/</span><span className="tag">{d.case.case_id}</span>
       </div>
-      <section className="sheet" style={{ marginBottom: 16 }}>
-        <div className="bd" style={{ display: 'grid', gridTemplateColumns: 'minmax(0,1fr) auto', gap: 16, alignItems: 'center' }}>
-          <div>
-            <div className="row" style={{ gap: 10 }}>
-              <Concern c={d.case.concern} lg />
-              <Verdict v={d.case.verdict} />
-              <span className="small muted">confidence {d.case.confidence} · {d.case.tier} · {d.alert.detector}</span>
-            </div>
-            <h1 style={{ marginTop: 8 }}>{d.report.headline}</h1>
-            <div className="row small" style={{ marginTop: 6, gap: 14 }}>
-              <Link to={`/customers/${d.customer.customer_id}`} className="ar" style={{ fontWeight: 600 }}>{d.customer.company_name}</Link>
-              <span className="num muted">{d.customer.customer_id} · {sector} · {d.customer.size_band} · {d.customer.rm_id}</span>
-              <span className="muted">{t('col_month')}: <b className="num">{fmtMonth(d.case.data_month, lang)}</b> · {t('processing_date')}: <b className="num">{fmtDate(d.case.opened_on, lang)}</b></span>
-            </div>
+
+      {/* ------------------------------------------------ the answer, first */}
+      <section className="sheet case-hero">
+        <div className="bd">
+          <div className="case-who">
+            <Link to={`/customers/${d.customer.customer_id}`} className="ar case-name">{d.customer.company_name}</Link>
+            <span className="muted small">{sector} · {d.customer.rm_id} · {ar ? 'شهر البيانات' : 'Data for'} {fmtMonth(d.case.data_month, lang)}</span>
           </div>
-          <div className={`gate ${d.gate.passed ? 'pass' : 'block'}`} style={{ maxWidth: 320 }}>
-            {d.gate.passed ? <ShieldCheck size={18} /> : <ShieldAlert size={18} />}
-            <div>{d.gate.passed ? t('gate_pass') : t('gate_block')}{a && <div className="small" style={{ marginTop: 2 }}>10 answers checked: {a.questions_checked ? 'pass' : 'fail'}</div>}</div>
+          <div className="case-verdict">
+            <Concern c={d.case.concern} lg />
+            <div>
+              <h1 className="case-title"><Expl e={primary} /></h1>
+              <p className="case-explain">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
+              <p className="small muted">{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
+            </div>
           </div>
         </div>
-        {a?.suppressed && <div className="bd" style={{ paddingTop: 0 }}><div className="gate pass" style={{ background: 'var(--c-contextual-bg)', color: '#0b6d62' }}>No RM case: {a.suppression_reason}. Kept for evaluation.</div></div>}
+        <div className="case-three">
+          <div>
+            <h3>{ar ? 'ما الذي تغيّر' : 'What changed'}</h3>
+            {d.case.trigger.includes(':') && <p className="lead">{trigger(d.case.trigger, lang)}</p>}
+            <ul className="plain">
+              {drops.slice(0, 3).map((m) => <li key={m.measure}><b>{measure(m.measure, lang)}</b> <span className="num neg">{m.change_pct}%</span> <span className="muted small">{ar ? 'عن المتوقع' : 'vs expected'}</span></li>)}
+              {!drops.length && <li className="muted">{ar ? 'لا انخفاض كبير في الأرقام الشهرية بعد.' : 'No large drop in the monthly figures yet.'}</li>}
+            </ul>
+          </div>
+          <div>
+            <h3>{ar ? 'لماذا نعتقد ذلك' : 'Why we think so'}</h3>
+            {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(e.text)}</p>)}
+            {!fors.length && <p className="muted">{ar ? 'لا دليل قوي بعد.' : 'No strong evidence yet.'}</p>}
+            {a && a.families.length > 0 && <p className="small muted">{ar ? 'إشارات من' : 'Signals from'}: {a.families.map((f) => family(f, lang)).join(', ')}</p>}
+          </div>
+          <div>
+            <h3>{ar ? 'ما قد يفسره أيضاً' : 'What else could explain it'}</h3>
+            {against.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(e.text)}</p>)}
+            {!against.length && <p className="muted">{ar ? 'لا شيء يشير في الاتجاه الآخر.' : 'Nothing points the other way.'}</p>}
+            {missing.length > 0 && <p className="small muted">{ar ? 'غير معروف' : 'Not known'}: {missing[0]}</p>}
+          </div>
+        </div>
       </section>
 
-      <div className="grid g-case">
-        {/* ---------------------------------------------------------- what changed */}
-        <div className="stack">
-          <Sheet title={t('what_changed')} meta={d.measure_label}>
-            <Chart option={chartOpt} height={230} />
-            <div className="small muted" style={{ marginTop: 4 }}>{t('actual')} · {t('expected')} (own level + sector peers) · {t('band')}. Shaded: case window. Hijri events in window: {d.alert.calendar_overlap.join(', ') || 'none'}.</div>
-          </Sheet>
-          <Sheet title={t('measures')} flush>
-            <table className="t">
-              <thead><tr><th>Measure</th><th className="r">{t('actual')}</th><th className="r">{t('expected')}</th><th className="r">Δ</th><th className="r">Below</th></tr></thead>
-              <tbody>{d.alert.measures.map((m) => (
-                <tr key={m.measure}><td>{m.measure}</td><td className="r num">{fmtSAR(m.actual_sar)}</td><td className="r num">{fmtSAR(m.expected_sar)}</td>
-                  <td className="r num" style={{ color: m.change_pct <= -15 ? 'var(--c-early)' : undefined, fontWeight: m.change_pct <= -15 ? 600 : 400 }}>{m.change_pct > 0 ? '+' : ''}{m.change_pct}%</td>
-                  <td className="r num muted">{m.weeks_below_band}/{m.weeks_in_window}</td></tr>))}</tbody>
-            </table>
-          </Sheet>
-          {a && <Sheet title={t('products_affected')}>
-            <div className="row" style={{ gap: 6 }}>{a.families.length ? a.families.map((f) => <span key={f} className="chip on">{f.replace('_', ' ')}</span>) : <span className="muted small">{a.questions.products_affected}</span>}</div>
-            <div className="small muted" style={{ marginTop: 8 }}>{a.questions.how_unusual}</div>
-          </Sheet>}
-        </div>
-
-        {/* ---------------------------------------------------------- competing explanations */}
-        <div className="stack">
-          <Sheet title={t('competing')} meta={a ? <>primary: <b><span>{(EXPL[a.primary_explanation] || [a.primary_explanation])[lang === 'ar' ? 1 : 0]}</span></b></> : null}>
-            <div className="bars">
-              {a?.explanations.slice().sort((x, y) => y.score - x.score || y.support - x.support).map((x) => (
-                <div key={x.name} className={`bar${x.name === a.primary_explanation ? ' lead' : ''}`} title={`for ${x.support} · against ${x.against}`}>
-                  <span className="nm">{(EXPL[x.name] || [x.label])[lang === 'ar' ? 1 : 0]}</span>
-                  <div className="track"><div className="fill" style={{ width: `${Math.max(x.score * 100, x.status === 'insufficient' ? 0 : 1.5)}%`, background: STATUS_COLOR[x.status] }} /></div>
-                  <span className="st">{x.score.toFixed(2)} · {x.status}</span>
-                </div>
-              ))}
+      {/* ------------------------------------------------ the decision */}
+      <section className="sheet decide-bar">
+        <div className="bd">
+          {a?.suppressed ? (
+            <div className="row" style={{ gap: 12 }}><CheckCircle2 size={20} color="var(--ok)" />
+              <div><b>{ar ? 'لا يلزم إجراء' : 'No action needed'}</b><div className="small muted">{a.suppression_reason}. {ar ? 'محفوظة للتقييم.' : 'Kept for evaluation.'}</div></div></div>
+          ) : <>
+            <div className="decide-action">
+              <div className="small muted">{ar ? 'الخطوة المقترحة (القرار لك)' : 'Suggested next step (you decide)'}</div>
+              <div className="lead">{d.recommendation.action_title}</div>
+              <div className="small">{d.recommendation.steps[0]}</div>
             </div>
-            <div className="small muted" style={{ marginTop: 10 }}>Score = evidence for minus against, 0 to 1. An evidence balance, never a probability.</div>
-            <details className="dr" style={{ marginTop: 10, marginInline: -16 }}>
-              <summary>{t('outcome_level')}: <Verdict v={d.diagnosis.verdict} /></summary>
-              <div className="in bars">
-                {d.diagnosis.hypotheses.map((h) => (
-                  <div key={h.name} className="bar"><span className="nm">{t(`v_${h.name}` as Key)}</span>
-                    <div className="track"><div className="fill" style={{ width: `${Math.max(h.score * 100, 1.5)}%`, background: VERDICT_COLOR[h.name] }} /></div>
-                    <span className="st">{h.score.toFixed(2)} · {h.support.toFixed(2)}/{h.against.toFixed(2)}</span></div>))}
-                <div className="small muted">{d.diagnosis.rule}</div>
-              </div>
-            </details>
-          </Sheet>
-          <section className="sheet">
-            <div className="hd"><div className="seg" role="tablist">
-              <button role="tab" aria-selected={tab === 'for'} className={tab === 'for' ? 'on' : ''} onClick={() => setTab('for')}>{t('evidence_for')} · {fors.length}</button>
-              <button role="tab" aria-selected={tab === 'against'} className={tab === 'against' ? 'on' : ''} onClick={() => setTab('against')}>{t('evidence_against')} · {against.length}</button>
-              <button role="tab" aria-selected={tab === 'missing'} className={tab === 'missing' ? 'on' : ''} onClick={() => setTab('missing')}>{t('missing')} · {missing.length}</button>
-            </div><div className="meta">{t(`v_${lead}` as Key)}</div></div>
-            <div className="bd">
-              {tab === 'for' && (fors.length ? fors.map(evItem) : <Empty title="None" />)}
-              {tab === 'against' && (against.length ? against.map(evItem) : <Empty title="None recorded" />)}
-              {tab === 'missing' && missing.map((m, i) => <div className="evi" key={i}>{m}</div>)}
-            </div>
-          </section>
+            {last ? (
+              <div className="decided"><CheckCircle2 size={18} color="var(--ok)" />
+                <div><b>{decided(last.decision, lang)}</b><div className="small muted">{reasonLabel(last.reason, lang)} · {fmtDate(last.decided_at.slice(0, 10), lang)}</div></div>
+                <button className="btn sm ghost" onClick={() => setChoice('approve')}>{ar ? 'تغيير' : 'Change'}</button></div>
+            ) : null}
+            {(!last || choice) && (
+              <div className="decide-buttons" role="group" aria-label={t('decide')}>
+                <button className={`btn${choice === 'approve' ? ' primary' : ''}`} onClick={() => { setChoice('approve'); setReason('evidence_convincing') }}><ThumbsUp size={15} />{ar ? 'اعتماد الخطوة' : 'Approve step'}</button>
+                <button className={`btn${choice === 'edit' ? ' primary' : ''}`} onClick={() => { setChoice('edit'); setReason('action_adjusted') }}><Wrench size={15} />{ar ? 'خطوة أخرى' : 'Different step'}</button>
+                <button className={`btn${choice === 'dismiss' ? ' primary' : ''}`} onClick={() => { setChoice('dismiss'); setReason('known_seasonal_or_one_off') }}><ThumbsDown size={15} />{ar ? 'ليست مشكلة' : 'Not an issue'}</button>
+              </div>)}
+          </>}
         </div>
+        {choice && (
+          <div className="bd decide-form">
+            <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
+            {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>}
+            <label className="f" style={{ flex: 1 }}>{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+            <button className="btn primary" disabled={busy} onClick={decide}><CheckCircle2 size={15} />{t('record')}</button>
+            <button className="btn ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button>
+          </div>)}
+      </section>
 
-        {/* ---------------------------------------------------------- assessment and decision */}
-        <div className="stack">
-          {a && <Sheet title={t('why_level')}>
-            <Concern c={a.concern} />
-            <p style={{ marginTop: 8 }}>{a.rule}</p>
-            <div className="small muted" style={{ marginTop: 6 }}>{a.breadth} signal famil{a.breadth === 1 ? 'y' : 'ies'} moving away from the bank.</div>
-          </Sheet>}
-          <Sheet title={t('action')} meta={<span className="tag">{d.recommendation.action_id}</span>}>
-            <div style={{ fontWeight: 600 }}>{d.recommendation.action_title}</div>
-            <ol className="steps">{d.recommendation.steps.map((x) => <li key={x}>{x}</li>)}</ol>
-            <div className="never"><b>{t('never')}:</b> {d.recommendation.never.join(' · ')}</div>
-            <div className="small muted" style={{ marginTop: 8 }}>{d.recommendation.eligibility_note}</div>
-          </Sheet>
-          <Sheet title={t('decide')}>
-            <div className="stack" style={{ gap: 10 }}>
-              <div className="seg" role="radiogroup">
-                {(['approve', 'edit', 'dismiss'] as const).map((c) => <button key={c} role="radio" aria-checked={choice === c} className={choice === c ? 'on' : ''}
-                  onClick={() => { setChoice(c); setReason(REASONS[c][0]) }}>{t(c)}</button>)}
-              </div>
-              <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{r.replace(/_/g, ' ')}</option>)}</select></label>
-              {choice === 'edit' && <label className="f">{t('action')}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p}>{p}</option>)}</select></label>}
-              <label className="f">{t('note')}<textarea rows={2} maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-              <button className="btn primary" onClick={decide}><CheckCircle2 size={15} />{t('record')}</button>
-              {d.decisions.length > 0 && <div className="small muted">{d.decisions.length} decision(s) logged · last: {d.decisions[d.decisions.length - 1].decision} ({d.decisions[d.decisions.length - 1].reason}) · sha256 {d.decisions[d.decisions.length - 1].report_sha256.slice(0, 12)}…</div>}
-            </div>
-          </Sheet>
-          <Sheet title={t('outcome')}>
-            <div className="row"><span className="pill normal">{d.outcome.status.replace(/_/g, ' ')}</span>
-              {d.outcome.pre_change_pct != null && <span className="small num">window {d.outcome.pre_change_pct}% → after {d.outcome.post_change_pct}% ({d.outcome.follow_up_weeks_available} mo)</span>}</div>
-            <div className="small muted" style={{ marginTop: 6 }}>{d.outcome.note} {t('outcome_note')}</div>
-          </Sheet>
-        </div>
-      </div>
-
-      <div className="grid g-1-1" style={{ marginTop: 16 }}>
-        <Sheet title={t('report')} meta={<>{d.report.generated_by} · <span className="row" style={{ display: 'inline-flex', gap: 6 }}>
-          <button className="btn sm" disabled={llm === 'running'} onClick={() => runLocal('en')}><Bot size={13} />{t('local_model')} EN</button>
-          <button className="btn sm ar" disabled={llm === 'running'} onClick={() => runLocal('ar')}><Bot size={13} />عربي</button></span></>}>
-          {llm === 'running' && <div className="gate pass" style={{ background: 'var(--blue-weak)', color: 'var(--blue-ink)' }}>{t('local_running')}</div>}
-          {llm && llm !== 'running' && (
-            <div style={{ marginBottom: 12 }}>
-              <div className={`gate ${llm.gate.passed ? 'pass' : 'block'}`}>{llm.gate.passed ? <ShieldCheck size={16} /> : <ShieldAlert size={16} />}
-                <div><b>{llm.model || llm.mode}</b> · {llm.seconds}s · {llm.gate.passed ? t('gate_pass') : t('gate_block')}{llm.error ? ` (${llm.error})` : ''}
-                  {!llm.gate.passed && llm.first_attempt_failures.length > 0 && <div className="small">{llm.first_attempt_failures.slice(0, 3).join(' · ')}</div>}</div></div>
-              <div style={{ marginTop: 8, fontWeight: 600 }} dir="auto">{llm.report.headline}</div>
-              {llm.report.statements.map((x, i) => <div key={i} className="evi" dir="auto"><span className="kind">{x.kind}</span>{x.text} {x.evidence_ids.map((id) => <span key={id} className="tag" style={{ marginInlineStart: 4 }}>{id}</span>)}</div>)}
-            </div>)}
-          {d.report.statements.map((x, i) => (
-            <div key={i} className="evi"><span className="kind">{x.kind}</span>{x.text} {x.evidence_ids.map((id) => <span key={id} className="tag" title={ev[id]?.tool} style={{ marginInlineStart: 4 }}>{id}</span>)}</div>))}
+      {/* ------------------------------------------------ details on demand */}
+      <div className="grid g-2-1" style={{ marginTop: 16 }}>
+        <Sheet title={`${measure(d.measure, lang)}: ${ar ? 'الفعلي مقابل المتوقع' : 'actual vs expected'}`}>
+          <Chart option={chartOpt} height={250} />
+          <div className="small muted" style={{ marginTop: 4 }}>{ar ? 'الخط الأسود: الفعلي. المتقطع: ما توقعناه من سجل العميل وقطاعه. الظل: فترة الحالة.' : 'Black: actual. Dashed: what we expected from this customer\'s own history and its sector. Shaded: the months behind this case.'}</div>
         </Sheet>
-        <div className="stack">
-          {a && <Sheet title={t('questions')}>
-            <dl className="qa">{Q_ORDER.map((k) => <div key={k} style={{ display: 'contents' }}><dt>{Q_LABEL[k][lang === 'ar' ? 1 : 0]}</dt><dd>{a.questions[k]}</dd></div>)}</dl>
-          </Sheet>}
-          <Sheet title={t('interactions')} flush meta={d.interactions.length}>
-            <div style={{ padding: '0 16px 6px' }}>
-              {d.interactions.length ? d.interactions.map((x) => (
-                <div key={x.event_id} className="int">
-                  <div className="txt" lang="ar">{x.text_ar}</div>
-                  <div className="meta"><span className="tag">{x.event_id}</span><span className="num">{x.date}</span><span>{x.type}</span>
-                    <span>WASHEEJ: <b>{x.intent}</b> / {x.sentiment}</span>{x.other_bank_reference && <span className="flag">another bank or provider</span>}
-                    <span>workbook: {x.workbook_sentiment}</span></div>
-                </div>)) : <Empty title="No interactions in this period." />}
-            </div>
-          </Sheet>
-          <details className="sheet dr" style={{ borderTop: '1px solid var(--rule)' }}>
-            <summary>{t('trail')} · {d.events.length}</summary>
-            <div className="feed">{d.events.map((e) => <EventRow key={e.seq} e={e} compact />)}</div>
-          </details>
-        </div>
+        <Sheet title={ar ? 'الخطوة المقترحة بالتفصيل' : 'The suggested step in full'}>
+          <ol className="steps">{d.recommendation.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+          <div className="never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {d.recommendation.never.join('. ')}.</div>
+          <div className="small muted" style={{ marginTop: 10 }}>{ar ? 'بعد الحالة' : 'After the case'}: <b>{outcome(d.outcome.status, lang)}</b>{d.outcome.post_change_pct != null && <> ({d.outcome.post_change_pct}%)</>}. {t('outcome_note')}</div>
+        </Sheet>
       </div>
+
+      <section className="sheet" style={{ marginTop: 16 }}>
+        <div className="hd"><div className="seg tabs" role="tablist">
+          {TABS.map(([k, label]) => <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? 'on' : ''} onClick={() => setTab(k)}>{label}</button>)}
+        </div></div>
+        <div className="bd">
+          {tab === 'evidence' && <div className="grid g-3">
+            <div><h3 className="colh">{ar ? 'يدعم' : 'Supports this'} ({fors.length})</h3>{fors.length ? fors.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
+            <div><h3 className="colh">{ar ? 'يعارض' : 'Points the other way'} ({against.length})</h3>{against.length ? against.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
+            <div><h3 className="colh">{ar ? 'غير معروف' : 'Not known'} ({missing.length})</h3>{missing.map((m, i) => <div className="evi" key={i}>{m}</div>)}</div>
+          </div>}
+          {tab === 'explanations' && a && <div className="bars" style={{ maxWidth: 820 }}>
+            <p className="small muted" style={{ marginBottom: 6 }}>{ar ? 'كل حالة تُختبر مقابل ثمانية تفسيرات. الأقوى يظهر أولاً. هذا توازن أدلة وليس احتمالاً.' : 'Every case is tested against eight explanations. The strongest is first. This is a balance of evidence, not a probability.'}</p>
+            {a.explanations.slice().sort((x, y) => y.score - x.score || y.support - x.support).map((x) => (
+              <div key={x.name} className={`bar${x.name === primary ? ' lead' : ''}`}>
+                <span className="nm"><Expl e={x.name} /><span className="small muted" style={{ display: 'block', fontWeight: 400 }}>{(EXPL_HELP[x.name] || ['', ''])[ar ? 1 : 0]}</span></span>
+                <div className="track"><div className="fill" style={{ width: `${Math.max(x.score * 100, x.status === 'insufficient' ? 0 : 1.5)}%`, background: STATUS_COLOR[x.status] }} /></div>
+                <span className="st">{statusLabel(x.status, lang)}</span>
+              </div>))}
+          </div>}
+          {tab === 'messages' && (d.interactions.length ? d.interactions.map((x) => (
+            <div key={x.event_id} className="int"><div className="txt" lang="ar">{x.text_ar}</div>
+              <div className="meta"><span className="num">{fmtDate(x.date, lang)}</span><span>{ar ? 'قراءة وشيج' : 'WASHEEJ reads it as'}: <b>{intent(x.intent, lang)}</b></span>
+                {x.other_bank_reference && <span className="flag">{ar ? 'يذكر بنكاً أو مزوداً آخر' : 'mentions another bank or provider'}</span>}</div></div>))
+            : <Empty title={ar ? 'لا رسائل في آخر 120 يوماً.' : 'No customer messages in the 120 days before this case.'} />)}
+          {tab === 'report' && <div style={{ maxWidth: 900 }}>
+            <div className="row" style={{ marginBottom: 10 }}>
+              <span className="small muted">{ar ? 'كتبه القالب الثابت. جرّب النموذج المحلي:' : 'Written by the fixed template. Try the local AI model:'}</span>
+              <button className="btn sm" disabled={llm === 'running'} onClick={() => runLocal('en')}><Bot size={13} />English</button>
+              <button className="btn sm ar" disabled={llm === 'running'} onClick={() => runLocal('ar')}><Bot size={13} />عربي</button>
+            </div>
+            {llm === 'running' && <div className="gate pass" style={{ background: 'var(--blue-weak)', color: 'var(--blue-ink)' }}>{t('local_running')}</div>}
+            {llm && llm !== 'running' && <div style={{ marginBottom: 14 }}>
+              <div className={`gate ${llm.gate.passed ? 'pass' : 'block'}`}>{llm.gate.passed ? <ShieldCheck size={16} /> : <ShieldAlert size={16} />}
+                <div>{llm.gate.passed ? (ar ? 'اجتاز فحص الأدلة: كل رقم موثّق.' : 'Passed the evidence check: every number is backed by evidence.') : (ar ? 'حُجب: احتوى على ادعاء غير موثّق، فاستُبدل بتقرير غير حاسم.' : 'Blocked: it made a claim the evidence does not support, so it was replaced.')}
+                  {llm.error && <div className="small">{llm.error}</div>}</div></div>
+              <div style={{ marginTop: 8, fontWeight: 600 }} dir="auto">{llm.report.headline}</div>
+              {llm.report.statements.map((x, i) => <p key={i} className="pt" dir="auto">{x.text}</p>)}
+            </div>}
+            {d.report.statements.map((x, i) => <p key={i} className="pt"><span className="kind">{x.kind === 'fact' ? (ar ? 'حقيقة' : 'Fact') : x.kind === 'assumption' ? (ar ? 'افتراض' : 'Assumption') : (ar ? 'غير معروف' : 'Unknown')}</span>{x.text}</p>)}
+          </div>}
+          {tab === 'technical' && <div className="grid g-1-1">
+            <div className="stack">
+              <div className={`gate ${d.gate.passed ? 'pass' : 'block'}`}>{d.gate.passed ? <ShieldCheck size={16} /> : <ShieldAlert size={16} />}<div>{d.gate.passed ? t('gate_pass') : t('gate_block')}</div></div>
+              <dl className="qa">
+                <dt>{ar ? 'القاعدة' : 'Level rule'}</dt><dd>{a?.rule}</dd>
+                <dt>{ar ? 'التشخيص' : 'Diagnosis'}</dt><dd>{d.diagnosis.verdict} · {d.diagnosis.confidence} · {d.diagnosis.rule}</dd>
+                <dt>{ar ? 'الكاشف' : 'Detector'}</dt><dd>{d.alert.detector} · {d.alert.tier} · {d.alert.corroborated_by.join(', ')}</dd>
+                <dt>{ar ? 'الإشارة' : 'Trigger'}</dt><dd className="num">{d.case.trigger}</dd>
+                <dt>{ar ? 'التواريخ' : 'Dates'}</dt><dd>{ar ? 'فترة' : 'window'} {d.alert.window.start} → {d.alert.window.end} · {ar ? 'عولجت' : 'processed'} {d.case.opened_on}</dd>
+                <dt>{ar ? 'المعرّف' : 'IDs'}</dt><dd><span className="tag">{d.case.case_id}</span> <span className="tag">{d.customer.customer_id}</span></dd>
+                {last && <><dt>{ar ? 'بصمة التقرير' : 'Report hash'}</dt><dd className="num small">{last.report_sha256}</dd></>}
+              </dl>
+              <h3 className="colh">{ar ? 'كل الأدلة مع المصدر' : 'All evidence with sources'}</h3>
+              {d.diagnosis.evidence.map((e) => evText(e, true))}
+            </div>
+            <div className="stack">
+              {a && <><h3 className="colh">{ar ? 'الأسئلة العشرة (مفحوصة)' : 'The ten questions (checked)'}</h3>
+                <dl className="qa">{Object.keys(Q_LABEL).map((k) => <div key={k} style={{ display: 'contents' }}><dt>{Q_LABEL[k][ar ? 1 : 0]}</dt><dd>{a.questions[k]}</dd></div>)}</dl></>}
+              <h3 className="colh">{ar ? 'مسار المحرك' : 'Engine trail'}</h3>
+              <div className="feed">{d.events.map((e) => <EventRow key={e.seq} e={e} compact />)}</div>
+            </div>
+          </div>}
+        </div>
+      </section>
+      <p className="small muted" style={{ marginTop: 12, display: 'flex', gap: 6, alignItems: 'center' }}><CircleHelp size={14} />
+        {ar ? 'كل الأرقام من بيانات اصطناعية. لا يُتصل بالعميل تلقائياً؛ أنت من يقرر.' : 'All figures come from synthetic data. Nothing contacts the customer automatically; you decide.'}</p>
     </div>
   )
 }

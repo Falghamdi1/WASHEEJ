@@ -18,10 +18,12 @@ export type CaseRow = {
   action_title: string; headline: string; priority_sar: number; shortfall_sar: number | null; decision?: string | null
 }
 
+// Engine texts may contain en or em dashes; the UI shows plain hyphens only.
+const undash = (_k: string, v: unknown) => (typeof v === 'string' ? v.replace(/\s*[–—]\s*/g, ' - ') : v)
 export async function get<T>(path: string): Promise<T> {
   const r = await fetch(path)
-  if (!r.ok) throw new Error(`${r.status} ${await r.text()}`)
-  return r.json()
+  if (!r.ok) throw new Error(r.status === 404 ? 'not-found' : `${r.status} ${await r.text()}`)
+  return JSON.parse(await r.text(), undash)
 }
 export async function post<T>(path: string, body: unknown): Promise<T> {
   const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -30,15 +32,15 @@ export async function post<T>(path: string, body: unknown): Promise<T> {
 }
 
 export const fmtSAR = (v: number | null | undefined) =>
-  v == null ? '–' : Math.abs(v) >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : Math.abs(v) >= 1e3 ? `${Math.round(v / 1e3).toLocaleString()}k` : Math.round(v).toLocaleString()
-export const fmtNum = (v: number | null | undefined, d = 0) => (v == null ? '–' : v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }))
+  v == null ? '-' : Math.abs(v) >= 1e6 ? `${(v / 1e6).toFixed(1)}M` : Math.abs(v) >= 1e3 ? `${Math.round(v / 1e3).toLocaleString()}k` : Math.round(v).toLocaleString()
+export const fmtNum = (v: number | null | undefined, d = 0) => (v == null ? '-' : v.toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d }))
 export const fmtDate = (s: string | null | undefined, lang: 'en' | 'ar' = 'en') => {
-  if (!s) return '–'
+  if (!s) return '-'
   const d = new Date(s + 'T00:00:00')
   return d.toLocaleDateString(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 }
 export const fmtMonth = (s: string | null | undefined, lang: 'en' | 'ar' = 'en') => {
-  if (!s) return '–'
+  if (!s) return '-'
   const d = new Date(s.slice(0, 7) + '-01T00:00:00')
   return d.toLocaleDateString(lang === 'ar' ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { month: 'short', year: 'numeric' })
 }

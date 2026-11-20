@@ -30,7 +30,7 @@ export function Verdict({ v }: { v: string }) {
 }
 export function Expl({ e }: { e: string | null | undefined }) {
   const { lang } = useT()
-  if (!e) return <span className="muted">–</span>
+  if (!e) return <span className="muted">-</span>
   return <span>{(EXPL[e] || [e, e])[lang === 'ar' ? 1 : 0]}</span>
 }
 export function Breadth({ n }: { n: number | null | undefined }) {
@@ -129,8 +129,7 @@ export function EventRow({ e, compact }: { e: EngineEvent; compact?: boolean }) 
         <div>{e.message}</div>
         {!compact && (
           <div className="src">
-            {e.type}
-            {e.data_date && <> · {t('dataset_date')} {e.data_date}</>}
+            {e.data_date && <>{t('dataset_date')} {e.data_date}</>}
             {e.type === 'record.interaction' && typeof e.data.text_ar === 'string' && (
               <div className="ar" dir="rtl" lang="ar" style={{ color: 'var(--ink-2)', fontSize: 13, marginTop: 2, textAlign: lang === 'ar' ? 'right' : 'right' }}>{e.data.text_ar}</div>
             )}

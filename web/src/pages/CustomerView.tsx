@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
+import { intent as intentLabel, measure as measureLabel } from '../plain'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData, Verdict } from '../ui'
 
 type Pt = { month: string; actual: number | null; expected: number | null; lower: number | null; upper: number | null }
@@ -12,7 +13,6 @@ type Profile = {
   series: Record<string, Pt[]>; monthly: Record<string, number | string>[]; cases: CaseRow[]
   interactions: { event_id: string; date: string; type: string; text_ar: string; intent: string; sentiment: string; other_bank_reference: boolean }[]
 }
-const MEAS: Record<string, string> = { inflow_amount: 'Money in', payroll_amount: 'Payroll through the bank', card_sales: 'Card sales (POS + e-commerce)', avg_balance: 'Average balance', digital_logins: 'Digital logins' }
 
 function Small({ pts, title, caseMonths }: { pts: Pt[]; title: string; caseMonths: Record<string, string> }) {
   const { lang } = useT()
@@ -57,7 +57,7 @@ export default function CustomerView() {
           {d.products.map((p) => <span key={p.product_code} className={`chip${p.active ? ' on' : ''}`} title={`${p.product_ar} · opened ${p.open_date}${p.closed ? ` · closed ${p.closed}` : ''}`}
             style={p.closed ? { textDecoration: 'line-through', color: 'var(--muted)' } : undefined}>{p.product_code}</span>)}
         </div></section>
-        <div className="grid g-3">{Object.entries(d.series).map(([k, pts]) => <Small key={k} pts={pts} title={MEAS[k] || k} caseMonths={caseMonths} />)}</div>
+        <div className="grid g-3">{Object.entries(d.series).map(([k, pts]) => <Small key={k} pts={pts} title={measureLabel(k, lang)} caseMonths={caseMonths} />)}</div>
         <div className="grid g-1-1">
           <Sheet title={t('history')} flush meta={d.cases.length}>
             {d.cases.length ? <table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_verdict')}</th><th>{t('col_expl')}</th><th>{t('col_case')}</th></tr></thead>
@@ -70,18 +70,18 @@ export default function CustomerView() {
             <div style={{ padding: '0 16px 6px', maxHeight: 420, overflow: 'auto' }}>
               {d.interactions.map((x) => (
                 <div key={x.event_id} className="int"><div className="txt" lang="ar">{x.text_ar}</div>
-                  <div className="meta"><span className="tag">{x.event_id}</span><span className="num">{x.date}</span><span>{x.type}</span><span><b>{x.intent}</b> / {x.sentiment}</span>
+                  <div className="meta"><span className="tag">{x.event_id}</span><span className="num">{x.date}</span><span>{x.type}</span><span><b>{intentLabel(x.intent, lang)}</b></span>
                     {x.other_bank_reference && <span className="flag">another bank or provider</span>}</div></div>))}
-              {!d.interactions.length && <Empty title="–" />}
+              {!d.interactions.length && <Empty title="-" />}
             </div>
           </Sheet>
         </div>
         <details className="sheet dr" style={{ borderTop: '1px solid var(--rule)' }}>
           <summary>{t('monthly')} · {d.monthly.length}</summary>
           <div className="tablewrap" style={{ maxHeight: 420 }}>
-            <table className="t"><thead><tr>{Object.keys(d.monthly[0] || {}).map((k) => <th key={k} className={k === 'month' ? '' : 'r'}>{k.replace(/_/g, ' ')}</th>)}</tr></thead>
+            <table className="t"><thead><tr>{Object.keys(d.monthly[0] || {}).map((k) => <th key={k} className={k === 'month' ? '' : 'r'}>{k === 'month' ? '' : measureLabel(k, lang)}</th>)}</tr></thead>
               <tbody>{d.monthly.slice().reverse().map((r) => <tr key={String(r.month)}>{Object.entries(r).map(([k, v]) =>
-                <td key={k} className={k === 'month' ? 'num' : 'r num'}>{k === 'month' ? fmtMonth(String(v), lang) : typeof v === 'number' ? (Math.abs(v) >= 1000 ? fmtSAR(v) : fmtNum(v, 2)) : '–'}</td>)}</tr>)}</tbody></table>
+                <td key={k} className={k === 'month' ? 'num' : 'r num'}>{k === 'month' ? fmtMonth(String(v), lang) : typeof v === 'number' ? (Math.abs(v) >= 1000 ? fmtSAR(v) : fmtNum(v, 2)) : '-'}</td>)}</tr>)}</tbody></table>
           </div>
         </details>
       </div>

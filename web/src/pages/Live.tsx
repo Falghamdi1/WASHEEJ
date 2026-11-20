@@ -5,7 +5,7 @@ import { useT } from '../i18n'
 import { useSim } from '../sim'
 import { axisStyle, Chart, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Sheet } from '../ui'
 
-const SPEEDS = [1, 4, 15, 60, 0]
+const SPEEDS: [number, 'slow' | 'normal_speed' | 'fast' | 'faster' | 'max'][] = [[1, 'slow'], [4, 'normal_speed'], [15, 'fast'], [60, 'faster'], [0, 'max']]
 const STAGE_OF: Record<string, number> = {
   'record.snapshot': 0, 'record.interaction': 0, 'baseline.updated': 1, 'detection.candidate': 2, 'investigation.started': 3,
   'investigation.hypotheses': 3, 'investigation.contradiction': 3, 'gate.checked': 4, 'concern.assessed': 5, 'case.created': 6,
@@ -51,13 +51,13 @@ export default function Live() {
   const done = state?.status === 'completed'
   const dqEvents = events.filter((e) => e.type.startsWith('dq.')).slice(-6).reverse()
   const stages = [
-    ['p_records', s?.records_processed, `${fmtNum(s?.snapshots)} snapshots · ${fmtNum(s?.interactions)} interactions`],
-    ['p_baselines', s?.checks, `${fmtNum(s?.snapshots)} monthly reviews`],
-    ['p_detect', s?.candidates, 'persistent breach · product stop · signals'],
-    ['p_invest', s?.candidates, '11 evidence tools each'],
-    ['p_gate', s?.candidates, 'numbers traced to evidence'],
-    ['p_concern', s?.candidates, '8 explanations · breadth'],
-    ['p_cases', s?.cases_open, `${fmtNum(s?.cases_suppressed)} suppressed · ${fmtNum(s?.cases_inconclusive)} listed`],
+    ['p_records', s?.records_processed, `${fmtNum(s?.snapshots)} ${lang === 'ar' ? 'أشهر' : 'months'}, ${fmtNum(s?.interactions)} ${lang === 'ar' ? 'رسالة' : 'messages'}`],
+    ['p_baselines', s?.checks, lang === 'ar' ? 'مقارنة كل رقم بالمتوقع' : 'each figure vs expected'],
+    ['p_detect', s?.candidates, lang === 'ar' ? 'تحتاج تحقيقاً' : 'need a closer look'],
+    ['p_invest', s?.candidates, lang === 'ar' ? '11 فحصاً لكل حالة' : '11 checks per case'],
+    ['p_gate', s?.candidates, lang === 'ar' ? 'كل رقم موثّق' : 'every number backed'],
+    ['p_concern', s?.candidates, lang === 'ar' ? '8 تفسيرات مقارنة' : '8 explanations compared'],
+    ['p_cases', s?.cases_open, `${fmtNum((s?.cases_suppressed || 0) + (s?.cases_inconclusive || 0))} ${lang === 'ar' ? 'لا تحتاج إجراء' : 'need no action'}`],
   ] as const
   return (
     <div className="page">
@@ -79,14 +79,18 @@ export default function Live() {
               <button className="btn ghost" disabled={!connected || !running} onClick={() => control({ action: 'stop' })}><Square size={14} />{t('stop')}</button>
             </div>
             <div className="sep" />
-            <label className="f">{t('speed')} ({t('days_per_s')})
-              <div className="seg">{SPEEDS.map((v) => <button key={v} className={state?.speed === v ? 'on' : ''} onClick={() => control({ action: 'speed', speed: v })}>{v === 0 ? t('max') : v}</button>)}</div>
+            <label className="f">{t('speed')}
+              <div className="seg">{SPEEDS.map(([v, k]) => <button key={v} title={v ? `${v} ${t('days_per_s')}` : ''} className={state?.speed === v ? 'on' : ''} onClick={() => control({ action: 'speed', speed: v })}>{t(k)}</button>)}</div>
             </label>
-            <div className="sep" />
-            <label className="f">{t('dataset')}<select value={ds} onChange={(e) => setDs(e.target.value)}>{datasets.map((d) => <option key={d}>{d}</option>)}</select></label>
-            <label className="f">{t('from')}<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
-            <label className="f">{t('to')}<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
-            <button className="btn" onClick={() => control({ action: 'load', dataset: ds, start: from || undefined, end: to || undefined })}><RotateCcw size={15} />{t('reset')}</button>
+            <details className="settings">
+              <summary className="btn ghost">{lang === 'ar' ? 'إعدادات المحاكاة' : 'Simulation settings'}</summary>
+              <div className="row" style={{ gap: 10, alignItems: 'flex-end', marginTop: 10 }}>
+                <label className="f">{t('dataset')}<select value={ds} onChange={(e) => setDs(e.target.value)}>{datasets.map((d) => <option key={d}>{d}</option>)}</select></label>
+                <label className="f">{t('from')}<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+                <label className="f">{t('to')}<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+                <button className="btn" onClick={() => control({ action: 'load', dataset: ds, start: from || undefined, end: to || undefined })}><RotateCcw size={15} />{t('reset')}</button>
+              </div>
+            </details>
           </div>
         </section>
 
@@ -118,7 +122,7 @@ export default function Live() {
             </Sheet>
             <Sheet title={t('trend')}>{months.length ? <Chart option={opt} height={170} /> : <Empty title={t('feed_empty')} />}</Sheet>
             <Sheet title={t('dq')} meta={fmtNum(s?.dq_warnings)} flush>
-              {dqEvents.length ? <div className="feed">{dqEvents.map((e) => <EventRow key={e.seq} e={e} compact />)}</div> : <Empty title="–" />}
+              {dqEvents.length ? <div className="feed">{dqEvents.map((e) => <EventRow key={e.seq} e={e} compact />)}</div> : <Empty title="-" />}
             </Sheet>
           </div>
         </div>

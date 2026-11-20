@@ -155,7 +155,7 @@ class Engine:
                 self.stats["records_processed"] += 1
                 flag = "; mentions another bank or provider" if r.other_bank_reference else ""
                 sev = "notice" if r.intent in ("exit_signal", "external_offer", "service_failure", "complaint", "distress") else "info"
-                self._emit("record.interaction", sev, f"Interaction received ({r.event_type}); read as {r.intent} / {r.sentiment}{flag}.",
+                self._emit("record.interaction", sev, f"Customer message received ({r.event_type.replace('_', ' ')}): reads as {r.intent.replace('_', ' ')}{flag}.",
                            customer_id=r.customer_id, data_date=str(r.event_date.date()),
                            data={"event_id": r.event_id, "intent": r.intent, "sentiment": r.sentiment, "channel": r.channel,
                                  "other_bank_reference": bool(r.other_bank_reference), "text_ar": r.text_ar})
@@ -184,8 +184,8 @@ class Engine:
         dd = str((m + pd.offsets.MonthEnd(0)).date())
         self.stats["snapshots"] += 1
         self.stats["records_processed"] += len(rows)
-        self._emit("record.snapshot", "info", f"Monthly snapshot for {m:%b %Y} received: {len(rows)} customer rows "
-                   "(monthly aggregates; not daily activity).", data_date=dd, data={"month": str(m.date()), "rows": len(rows)})
+        self._emit("record.snapshot", "info", f"Monthly figures for {m:%b %Y} arrived for {len(rows)} customers "
+                   "(monthly totals, not daily activity).", data_date=dd, data={"month": str(m.date()), "rows": len(rows)})
         cov = self.source["coverage"]
         if cov is None and not self._coverage_note_sent:
             self._coverage_note_sent = True
@@ -207,8 +207,8 @@ class Engine:
         cur = p[p.week_start == m]
         checked = int(cur.z.notna().sum())
         self.stats["checks"] += checked
-        self._emit("baseline.updated", "info", f"Baselines updated for {m:%b %Y}: {checked} customer-measure series compared with their "
-                   f"expected range; {int((cur.z < -1).sum())} below range this month.", data_date=dd,
+        self._emit("baseline.updated", "info", f"Compared {checked} monthly figures with what each customer normally does; "
+                   f"{int((cur.z < -1).sum())} were below normal.", data_date=dd,
                    data={"series_checked": checked, "below_range": int((cur.z < -1).sum()),
                          "too_little_history": int(cur.z.isna().sum())})
         new = [a for a in ctx.alerts if pd.Timestamp(a.as_of).to_period("M").to_timestamp() == m and a.alert_id not in self.alerts]
@@ -221,37 +221,37 @@ class Engine:
         meas = _trigger(a)
         drops = [f"{MEAS_NAME.get(x.measure, x.measure)} {x.change_pct:+.1f}%" for x in a.measures if x.change_pct <= -10]
         what = a.trigger_measure.split(":")[0].replace("_", " ")
-        self._emit("detection.candidate", "notice", f"Candidate change ({a.tier}): {what}"
-                   + (f"; {', '.join(drops[:3])} against the expected range" if drops else "") + ".",
+        self._emit("detection.candidate", "notice", f"Change spotted ({'confirmed by two checks' if a.tier == 'alert' else 'early sign'}): {what}"
+                   + (f"; {', '.join(drops[:3])} against expected" if drops else "") + ".",
                    customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
                    data={"tier": a.tier, "trigger": a.trigger_measure, "measure": meas, "detector": a.detector,
                          "corroborated_by": a.corroborated_by, "hijri_events": a.calendar_overlap})
-        self._emit("investigation.started", "info", "Investigation started: evidence tools run on records up to "
+        self._emit("investigation.started", "info", "Looking into it: checking 11 kinds of evidence, using data up to "
                    f"{a.as_of} only.", customer_id=a.customer_id, case_id=a.alert_id, data_date=dd)
         inv = investigate(ctx, a, mode="template")
         self.investigations[a.alert_id] = inv
         dx, rep = inv.diagnosis, inv.report
         scores = {h.name: h.score for h in dx.hypotheses}
-        self._emit("investigation.hypotheses", "info", "Competing explanations scored: " +
-                   ", ".join(f"{k} {v:.2f}" for k, v in scores.items()) + f". Verdict {dx.verdict.value} ({dx.confidence}).",
+        self._emit("investigation.hypotheses", "info", f"Weighed the possible causes (season, shrinking business, moving away): "
+                   f"leading answer {dx.verdict.value}" + (f", {dx.confidence} confidence." if dx.confidence != "n/a" else "."),
                    customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
                    data={"scores": scores, "verdict": dx.verdict.value, "confidence": dx.confidence, "rule": dx.rule})
         lead = dx.verdict.value if dx.verdict.value != "inconclusive" else max(dx.hypotheses, key=lambda h: h.score).name
         against = [e for e in dx.evidence if e.available and e.direction == "against" and e.hypothesis == lead]
         if against:
-            self._emit("investigation.contradiction", "info", f"Contradicting evidence for {lead}: " + against[0].text,
+            self._emit("investigation.contradiction", "info", "Also found evidence pointing the other way: " + against[0].text,
                        customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
                        data={"evidence_ids": [e.evidence_id for e in against]})
         self._emit("gate.checked", "info" if inv.gate.passed else "warning",
-                   "Evidence gate passed: every number traces to an evidence item." if inv.gate.passed else
-                   "Evidence gate blocked the draft; replaced by an inconclusive report.",
+                   "Checked that every number in the explanation is backed by evidence: passed." if inv.gate.passed else
+                   "An unsupported claim was blocked; the explanation was replaced by an inconclusive one.",
                    customer_id=a.customer_id, case_id=a.alert_id, data_date=dd, data={"failures": inv.gate.failures})
         act = PLAYBOOK[rep.recommended_action_id]
         asm = assess(a, dx, rep)
         self.assessments[a.alert_id] = asm
         self._emit("concern.assessed", "notice" if asm.concern in ("early_warning", "high_priority") else "info",
-                   f"Concern level {asm.concern_label}: primary explanation {asm.primary_explanation.replace('_', ' ')}; "
-                   f"{asm.breadth} signal famil{'y' if asm.breadth == 1 else 'ies'} moving away ({', '.join(asm.families) or 'none'}).",
+                   f"Level set to {asm.concern_label}: most likely {asm.primary_explanation.replace('_', ' ')}; "
+                   f"{asm.breadth} independent sign{'' if asm.breadth == 1 else 's'} of business moving away.",
                    customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
                    data={"concern": asm.concern, "rule": asm.rule, "primary": asm.primary_explanation, "breadth": asm.breadth,
                          "explanations": {e.name: e.score for e in asm.explanations}})
@@ -264,19 +264,18 @@ class Engine:
         self.cases[a.alert_id] = case
         if suppressed:
             self.stats["cases_suppressed"] += 1
-            self._emit("case.suppressed", "info", f"No RM case: {case.suppression_reason}. Kept for evaluation.",
+            self._emit("case.suppressed", "info", f"No case needed: {case.suppression_reason}. Kept for evaluation.",
                        customer_id=a.customer_id, case_id=a.alert_id, data_date=dd, data={"verdict": case.verdict, "concern": asm.concern})
         elif status == "listed":
             self.stats["cases_inconclusive"] += 1
-            self._emit("case.suppressed", "info", "Listed as inconclusive (not queued for the RM): the evidence is too thin or the data "
-                       "is incomplete. Re-checked next month.", customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
+            self._emit("case.suppressed", "info", "Not enough evidence either way, so no case for the RM yet. Checked again next month.", customer_id=a.customer_id, case_id=a.alert_id, data_date=dd,
                        data={"verdict": case.verdict, "concern": asm.concern})
         else:
             self.stats["cases_open"] += 1
             self._emit("case.created", "alert" if asm.concern in ("early_warning", "high_priority") else "notice",
-                       f"{LEVEL_LABEL[asm.concern]} case opened: {rep.headline}.", customer_id=a.customer_id, case_id=a.alert_id,
+                       f"{LEVEL_LABEL[asm.concern]} case opened for review: {rep.headline}.", customer_id=a.customer_id, case_id=a.alert_id,
                        data_date=dd, data={"verdict": case.verdict, "confidence": case.confidence, "tier": a.tier, "concern": asm.concern})
-            self._emit("recommendation.generated", "info", f"Recommended for RM review: {act.title} ({act.action_id}). A person decides.",
+            self._emit("recommendation.generated", "info", f"Suggested next step for the RM: {act.title}. The RM decides.",
                        customer_id=a.customer_id, case_id=a.alert_id, data_date=dd, data={"action_id": act.action_id})
 
     # ------------------------------------------------------------------ persistence

@@ -65,7 +65,7 @@ export default function App() {
         {state && <span className="small muted" style={{ whiteSpace: 'nowrap' }}>{t('dataset')}: <b style={{ color: 'var(--ink-2)' }}>{state.dataset}</b></span>}
         <div className="clock">
           <span className="lbl">{t('sim_date')}</span>
-          <span className="date num">{state ? fmtDate(state.today, lang) : '–'}</span>
+          <span className="date num">{state ? fmtDate(state.today, lang) : '-'}</span>
         </div>
         <span className="status"><span className={`dot ${running ? 'running' : status}`} />{t(`st_${running ? 'running' : status}` as Key)}</span>
         <button className="btn sm" onClick={() => control({ action: running ? 'pause' : 'start' })} disabled={!connected || state?.status === 'completed'}

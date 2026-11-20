@@ -1,5 +1,6 @@
+import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { RadioTower } from 'lucide-react'
+import { FolderOpen, Play, RadioTower, UserCheck, X } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineEvent, type Stats } from '../api'
 import { SECTOR, useT, type Key } from '../i18n'
 import { useSim } from '../sim'
@@ -14,7 +15,10 @@ type OverviewData = {
 
 export default function Overview() {
   const { t, lang } = useT()
-  const { state } = useSim()
+  const { state, control } = useSim()
+  const ar = lang === 'ar'
+  const [guide, setGuide] = useState(() => { try { return localStorage.getItem('wj.guide') !== 'off' } catch { return true } })
+  const hideGuide = () => { setGuide(false); try { localStorage.setItem('wj.guide', 'off') } catch { /* */ } }
   const nav = useNavigate()
   const { data, loading } = useData<OverviewData>('/api/overview')
   const cc = data?.customer_concern || {}
@@ -43,8 +47,6 @@ export default function Overview() {
       { name: t('actual'), type: 'line', data: act.map((a) => a.actual), symbol: 'circle', symbolSize: 4, lineStyle: { color: '#0f172a', width: 2 }, itemStyle: { color: '#0f172a' } },
     ],
   }
-  const sectorRows = data?.sector_concern || []
-  const maxCell = Math.max(1, ...sectorRows.flatMap((r) => CONCERN_ORDER.map((c) => (r[c] as number) || 0)))
   const ex = Object.entries(data?.explanations || {}).sort((a, b) => b[1] - a[1])
   const exMax = Math.max(1, ...ex.map((e) => e[1]))
   const s = data?.stats
@@ -55,16 +57,27 @@ export default function Overview() {
           <h1>{t('ov_title')} · {fmtDate(data?.today || state?.today, lang)}</h1>
           <div className="sub">{t('ov_sub')}</div>
         </div>
-        <div className="right"><button className="btn primary" onClick={() => nav('/live')}><RadioTower size={15} />{t('start_sim')}</button></div>
+        {!guide && <div className="right"><button className="btn primary" onClick={() => nav('/live')}><RadioTower size={15} />{t('start_sim')}</button></div>}
       </div>
 
       <div className="stack">
+        {guide && (
+          <section className="guide" aria-label={ar ? 'كيف تستخدم وشيج' : 'How to use WASHEEJ'}>
+            <div><span className="gi"><Play size={15} /></span><div><b>{ar ? 'شغّل المحاكاة' : 'Run the simulation'}</b>
+              <span className="small muted">{ar ? 'يعالج وشيج نشاط العملاء يوماً بيوم ويفتح حالات عند ظهور مؤشرات.' : 'WASHEEJ processes customer activity day by day and opens cases when signs appear.'}</span>
+              <div style={{ marginTop: 8 }}><button className="btn sm primary" onClick={() => { control({ action: 'start' }); nav('/live') }}><Play size={13} />{ar ? 'تشغيل' : 'Play'}</button></div></div></div>
+            <div><span className="gi"><FolderOpen size={15} /></span><div><b>{ar ? 'افتح حالة' : 'Open a case'}</b>
+              <span className="small muted">{ar ? 'كل حالة تقول ما الذي تغيّر، ولماذا، وما قد يفسره أيضاً.' : 'Each case says what changed, why we think so, and what else could explain it.'}</span>
+              <div style={{ marginTop: 8 }}><Link className="btn sm" to="/cases">{ar ? 'الحالات' : 'Go to cases'}</Link></div></div></div>
+            <div><span className="gi"><UserCheck size={15} /></span><div><b>{ar ? 'قرّر أنت' : 'You decide'}</b>
+              <span className="small muted">{ar ? 'اعتمد الخطوة المقترحة أو غيّرها أو ارفضها. لا يُتصل بالعميل تلقائياً.' : 'Approve the suggested step, change it, or dismiss it. Nothing contacts the customer automatically.'}</span></div></div>
+            <div><button className="btn ghost sm" onClick={hideGuide} aria-label={ar ? 'إخفاء' : 'Hide guide'}><X size={15} /></button></div>
+          </section>)}
         <div className="ledger" aria-label="Portfolio figures">
-          <div><div className="k">{t('customers')}</div><div className="v">{loading ? <Skel h={24} w={60} /> : fmtNum(data?.customers)}<small>{t('monitored')} {fmtNum(s?.customers_monitored)}</small></div></div>
+          <div><div className="k">{t('customers')}</div><div className="v">{loading ? <Skel h={24} w={60} /> : fmtNum(data?.customers)}</div></div>
           <div><div className="k">{t('warnings')}</div><div className="v" style={{ color: warn ? 'var(--c-high)' : undefined }}>{fmtNum(warn)}</div></div>
-          <div><div className="k">{t('open_cases')}</div><div className="v">{fmtNum(s?.cases_open)}</div></div>
-          <div><div className="k">{t('suppressed')}</div><div className="v">{fmtNum(s?.cases_suppressed)}<small>{t('inconclusive')} {fmtNum(s?.cases_inconclusive)}</small></div></div>
-          <div><div className="k">{t('records')}</div><div className="v">{fmtNum(s?.records_processed)}</div></div>
+          <div><div className="k">{ar ? 'تحت المتابعة' : 'Watching'}</div><div className="v">{fmtNum(cc.monitor || 0)}</div></div>
+          <div><div className="k">{t('suppressed')}</div><div className="v">{fmtNum((s?.cases_suppressed || 0) + (s?.cases_inconclusive || 0))}</div></div>
           <div><div className="k">{t('dq')}</div><div className="v">{fmtNum(s?.dq_warnings)}</div></div>
         </div>
 
@@ -82,7 +95,7 @@ export default function Overview() {
             <Sheet title={t('trend')}>{loading ? <Skel h={220} /> : months.length ? <Chart option={trendOpt} height={230} /> : <Empty title={t('attention_empty')} />}</Sheet>
             <Sheet title={t('activity')} meta={`SAR · ${t('actual')} / ${t('expected')}`}>{act.length ? <Chart option={actOpt} height={200} /> : <Skel h={200} />}</Sheet>
           </div>
-          <Sheet title={t('attention')} meta={fmtNum(data?.attention?.length)} flush>
+          <Sheet title={t('attention')} meta={<Link to="/cases">{ar ? 'كل الحالات' : 'All cases'}</Link>} flush>
             {loading ? <SkelRows n={7} /> : (data?.attention || []).length === 0 ? <Empty title={t('attention_empty')} /> :
               <div>
                 {(data?.attention || []).map((c) => (
@@ -99,24 +112,7 @@ export default function Overview() {
           </Sheet>
         </div>
 
-        <div className="grid g-3">
-          <Sheet title={t('sectors')} flush>
-            <table className="t">
-              <thead><tr><th>{t('sector')}</th>{CONCERN_ORDER.map((c) => <th key={c} className="r" title={t(c as Key)}><i style={{ display: 'inline-block', width: 10, height: 10, borderRadius: 2, background: CONCERN_COLOR[c] }} /></th>)}</tr></thead>
-              <tbody>
-                {sectorRows.map((r) => (
-                  <tr key={String(r.sector)}>
-                    <td>{(SECTOR[String(r.sector)] || [r.sector, r.sector])[lang === 'ar' ? 1 : 0]}</td>
-                    {CONCERN_ORDER.map((c) => {
-                      const v = (r[c] as number) || 0
-                      return <td key={c} className="r num" style={{ background: v ? `color-mix(in srgb, ${CONCERN_COLOR[c]} ${18 + 60 * v / maxCell}%, white)` : undefined }}>{v || ''}</td>
-                    })}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {!sectorRows.length && <Empty title={t('attention_empty')} />}
-          </Sheet>
+        <div className="grid g-1-1">
           <Sheet title={t('explanations')}>
             <div className="bars">
               {ex.map(([k, v]) => (
