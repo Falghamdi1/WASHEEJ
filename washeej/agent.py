@@ -61,6 +61,24 @@ SYSTEM_REPORT = ("You are the investigation agent in WASHEEJ, a decision-support
                  "no longer runs through this bank); inconclusive (evidence does not clearly favour one; a respected answer).\n"
                  + RULES + "\nReturn only the JSON object. 3 to 6 statements.")
 
+# Prompt v2 (Phase E4): two causes of blocked drafts were visible on team data: digits of the pseudonymous customer ID
+# quoted as figures, and the case itself cited as evidence. v2 hides the ID and adds two rules. v1 is kept for comparison.
+RULES_V2 = ("\n9. Cite only evidence_ids that appear in the evidence list you were given. Never cite 'alert', 'diagnosis', 'case' or any "
+            "other name. A statement about the case window or the diagnosis scores has kind \"unknown\" or \"assumption\" and carries no evidence_id."
+            "\n10. The case brief (window, scores, confidence) is context, not evidence: do not quote numbers from it. Write numbers with "
+            "Western digits 0-9 exactly as they appear in the cited evidence, also in Arabic text.")
+
+
+def prompt_version() -> str:
+    return os.environ.get("WASHEEJ_PROMPT_VERSION", "1")      # v2 becomes the default only if the comparison (Phase E4) shows it helps
+
+
+def system_report(version: str | None = None) -> str:
+    v = version or prompt_version()
+    if v != "2":
+        return SYSTEM_REPORT
+    return SYSTEM_REPORT.replace("\nReturn only the JSON object.", RULES_V2 + "\nReturn only the JSON object.")
+
 
 SELECT_MAX_TOKENS, REPORT_MAX_TOKENS = 512, 1500   # runaway guards for small models (non-thinking)
 THINK_SELECT_MAX_TOKENS, THINK_REPORT_MAX_TOKENS = 3072, 4096   # thinking mode: budget includes reasoning tokens
@@ -94,7 +112,7 @@ def evidence_json(items: list[EvidenceItem]) -> str:
 
 def case_brief(alert: Alert, dx: Diagnosis, sector: str, size: str) -> dict:
     return {"data": "SYNTHETIC",
-            "alert": {"customer": alert.customer_id, "sector": sector, "size_band": size, "tier": alert.tier,
+            "alert": {"customer": alert.customer_id if prompt_version() == "1" else "pseudonymised", "sector": sector, "size_band": size, "tier": alert.tier,
                       "window": [str(alert.window.start), str(alert.window.end)], "trigger": alert.trigger_measure,
                       "hijri_events_in_window": alert.calendar_overlap, "history_weeks": alert.history_weeks},
             "diagnosis": {"verdict": dx.verdict.value, "confidence": dx.confidence, "scope": dx.scope,
@@ -188,7 +206,7 @@ def local_investigate(alert: Alert, dx: Diagnosis, evidence: list[EvidenceItem],
                  "and verdict exactly as given." if language == "ar" else "Write in plain English.")
     user = (f"Case:\n{json.dumps(brief, ensure_ascii=False)}\n\nEvidence you read:\n{evidence_json(read)}\n\n{lang_rule}\n"
             "Return the report JSON.")
-    messages = [{"role": "system", "content": SYSTEM_REPORT}, {"role": "user", "content": user}]
+    messages = [{"role": "system", "content": system_report()}, {"role": "user", "content": user}]
     schema = report_schema(dx.verdict)
     rep = None
     for attempt in (1, 2):

@@ -38,6 +38,9 @@ from washeej.workflow import REASONS, DecisionLog, priority, recommendation_cont
 
 WEB = config.ROOT / "web" / "dist"
 CORE = ["inflow_amount", "payroll_amount", "card_sales", "avg_balance", "digital_logins"]
+from washeej import runtime as _runtime  # noqa: E402
+_runtime.install_if_requested()   # WASHEEJ_OFFLINE=1 blocks and counts every non-local connection
+
 LEVEL_RANK = {lv: i for i, lv in enumerate(["normal", "contextual_change", "inconclusive", "monitor", "early_warning", "high_priority"])}
 
 
@@ -381,6 +384,13 @@ def local_report(case_id: str, body: dict = Body(default={})):
     return ok(dict(mode=inv.mode, model=inv.model, error=inv.llm_error, tools_called=inv.tools_called, attempts=inv.attempts,
                    seconds=round(inv.seconds, 1), gate=dict(passed=inv.gate.passed, failures=inv.gate.failures),
                    first_attempt_failures=inv.first_attempt_failures, report=to_jsonable(inv.report)))
+
+
+@app.get("/api/runtime")
+def runtime_info():
+    """What runs where: model, its fingerprint, the endpoint, and the egress guard's blocked-connection count."""
+    from washeej import runtime
+    return runtime.describe()
 
 
 @app.get("/api/cases/{case_id}/report")

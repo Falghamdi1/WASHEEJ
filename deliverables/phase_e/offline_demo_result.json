@@ -1,0 +1,73 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "passed": true,
+ "deliberate_attempt_blocked": true,
+ "unexpected_outside_attempts": 0,
+ "blocked_hosts": [
+  "example.com"
+ ],
+ "connections_checked": 20,
+ "steps": [
+  {
+   "step": "deliberate outside connection (must be blocked)",
+   "ok": true,
+   "seconds": 0.0,
+   "blocked": true
+  },
+  {
+   "step": "replay to 2 Jun 2026",
+   "ok": true,
+   "seconds": 13.6,
+   "last_month": "2026-05-01"
+  },
+  {
+   "step": "open a high-priority case",
+   "ok": true,
+   "seconds": 0.0,
+   "cases": 132,
+   "opened": "ALM-00046"
+  },
+  {
+   "step": "read the case",
+   "ok": true,
+   "seconds": 0.0,
+   "has_report": true
+  },
+  {
+   "step": "build the RM report payload",
+   "ok": true,
+   "seconds": 0.0,
+   "fingerprint": "00b881f2f05e6cf8"
+  },
+  {
+   "step": "local model rewords the case (loopback Ollama)",
+   "ok": true,
+   "seconds": 27.5,
+   "mode": "local",
+   "model": "qwen3:8b",
+   "gate_passed": true,
+   "model_seconds": 27.4,
+   "error": null
+  },
+  {
+   "step": "hybrid Arabic reader on 3 notes (loopback Ollama)",
+   "ok": true,
+   "seconds": 1.2,
+   "intents": [
+    "statement_request",
+    "service_failure",
+    "exit_signal"
+   ],
+   "model_calls": 2,
+   "cache_hits": 0,
+   "fallbacks": 0,
+   "cached_texts": 3
+  },
+  {
+   "step": "read /api/runtime",
+   "ok": true,
+   "seconds": 0.1,
+   "model": "qwen3:8b"
+  }
+ ]
+}

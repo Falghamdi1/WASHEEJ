@@ -172,6 +172,8 @@ if __name__ == "__main__":
     cases_file = Path(a.cases_file)
     cases = json.loads(cases_file.read_text(encoding="utf-8"))["cases"]
     suffix = "" if cases_file.resolve() == CASES.resolve() else "_" + cases_file.stem.replace("llm_cases_", "")
+    from washeej.agent import prompt_version
+    suffix += f"_p{prompt_version()}"          # which report prompt was used (WASHEEJ_PROMPT_VERSION)
     if a.cases:
         keep = set(a.cases.split(","))
         cases = [c for c in cases if c["case_id"] in keep]

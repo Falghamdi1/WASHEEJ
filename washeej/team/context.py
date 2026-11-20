@@ -36,7 +36,9 @@ def team_dataset_dir(name: str) -> Path:
 def classify_events(ev: pd.DataFrame) -> pd.DataFrame:
     """Add WASHEEJ's reading of each Arabic interaction; the original text is never changed."""
     ev = ev.copy()
-    cls_ = ev.text_ar.map(classify)
+    from washeej.team.arabic_hybrid import get_reader      # the rules unless WASHEEJ_ARABIC_READER=hybrid
+    reader = get_reader()
+    cls_ = ev.text_ar.map(reader)
     ev["intent"] = cls_.map(lambda x: x["intent"])
     ev["sentiment"] = cls_.map(lambda x: x["sentiment"])
     ev["other_bank_reference"] = cls_.map(lambda x: x["other_bank_reference"])

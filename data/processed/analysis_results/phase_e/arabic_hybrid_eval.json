@@ -1,0 +1,74 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "model": "qwen3:8b",
+ "set_A_validation_48": {
+  "rules": {
+   "intent": 0.958,
+   "sentiment": 1.0,
+   "other_bank": 1.0,
+   "seconds_per_note": 0.0
+  },
+  "qwen only": {
+   "intent": 0.771,
+   "sentiment": 0.771,
+   "other_bank": 1.0,
+   "seconds_per_note": 0.6
+  },
+  "hybrid (risk or no cue)": {
+   "intent": 0.854,
+   "sentiment": 0.854,
+   "other_bank": 1.0,
+   "seconds_per_note": 0.21
+  },
+  "hybrid (risk only)": {
+   "intent": 0.896,
+   "sentiment": 0.854,
+   "other_bank": 1.0,
+   "seconds_per_note": 0.13
+  }
+ },
+ "set_B_look_alike_pool": {
+  "n": 165,
+  "move_notes": 36,
+  "not_move_notes": 129,
+  "rules": {
+   "move_notes_found": 0.333,
+   "not_move_read_as_move": 0.0,
+   "wrongly_read_as_move_by_kind": {}
+  },
+  "qwen only": {
+   "move_notes_found": 0.694,
+   "not_move_read_as_move": 0.07,
+   "wrongly_read_as_move_by_kind": {
+    "audit_statement": 1,
+    "benign_other_bank": 3,
+    "costcut": 1,
+    "negation": 4
+   }
+  },
+  "hybrid (risk or no cue)": {
+   "move_notes_found": 0.694,
+   "not_move_read_as_move": 0.062,
+   "wrongly_read_as_move_by_kind": {
+    "benign_other_bank": 3,
+    "costcut": 1,
+    "negation": 4
+   }
+  },
+  "hybrid (risk only)": {
+   "move_notes_found": 0.333,
+   "not_move_read_as_move": 0.016,
+   "wrongly_read_as_move_by_kind": {
+    "benign_other_bank": 2
+   }
+  }
+ },
+ "dev_cache": {
+  "distinct_notes": 1240,
+  "seconds": 595.8,
+  "model_calls": 906,
+  "cache_hits": 0,
+  "fallbacks": 0,
+  "cached_texts": 1240
+ }
+}
