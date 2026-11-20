@@ -603,6 +603,11 @@ table.rp-t { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4px
 @page { size: A4; margin: 12mm 13mm 14mm;
   @bottom-left { content: "SYNTHETIC DATA · WASHEEJ RM case report"; font: 7pt "IBM Plex Sans", sans-serif; color: #6b7a8f; }
   @bottom-right { content: counter(page) " / " counter(pages); font: 7pt "IBM Plex Sans", sans-serif; color: #6b7a8f; } }
+/* The Arabic report prints on its own named page so its running footer is in Arabic and sits on the reading side. */
+@page rp-ar { size: A4; margin: 12mm 13mm 14mm;
+  @bottom-right { content: "بيانات اصطناعية · تقرير وشيج لمدير العلاقة"; font: 7pt "IBM Plex Sans Arabic", sans-serif; color: #6b7a8f; }
+  @bottom-left { content: counter(page) " / " counter(pages); font: 7pt "IBM Plex Sans", sans-serif; color: #6b7a8f; } }
+.rp-shell[lang="ar"] { page: rp-ar; }
 @media print {
   html, body, #root { height: auto; background: #fff; }
   .no-print { display: none !important; }

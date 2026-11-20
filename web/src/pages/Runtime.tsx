@@ -12,27 +12,15 @@ type Rt = {
 }
 
 // "Where this runs": only facts measured at runtime. No compliance wording.
-const AR: Record<string, string> = {
-  'pseudonymous customer ID': 'رمز العميل المستعار',
-  'sector and size band': 'القطاع وفئة الحجم',
-  'diagnosis scores': 'درجات التشخيص',
-  'evidence sentences built from aggregate figures': 'جمل الأدلة المبنية على أرقام مجمّعة',
-  "for the Arabic reader: one note's text, nothing else": 'لقارئ الملاحظات العربية: نص الملاحظة الواحدة فقط',
-  'company name': 'اسم الشركة',
-  'relationship manager notes outside the one being read': 'ملاحظات مدير العلاقة غير التي تُقرأ',
-  'account numbers': 'أرقام الحسابات',
-  'raw transactions': 'العمليات الخام',
-}
-const tr = (x: string, ar: boolean) => (ar && AR[x]) || x
 export default function Runtime() {
-  const { lang } = useT()
+  const { lang, tx } = useT()
   const ar = lang === 'ar'
   const { data: d, error, loading } = useData<Rt>('/api/runtime', [], true)
   if (error) return <div className="page"><Empty title={ar ? 'تعذّر قراءة حالة التشغيل.' : 'Could not read the runtime status.'} /></div>
   if (loading || !d) return <div className="page"><SkelRows n={8} /></div>
   const mi = d.llm.model_info
   const local = d.llm.endpoint_is_local || d.llm.endpoint_is_approved_internal
-  const gb = mi.size_bytes ? `${(mi.size_bytes / 2 ** 30).toFixed(1)} GB` : '-'
+  const gb = mi.size_bytes ? `${(mi.size_bytes / 2 ** 30).toFixed(1)} ${ar ? 'غيغابايت' : 'GB'}` : '-'
   return (
     <div className="page">
       <div className="page-head">
@@ -53,7 +41,7 @@ export default function Runtime() {
             <div>{local ? (ar ? 'يعمل على هذا الجهاز (أو خادم داخلي معتمد).' : 'Runs on this machine (or an approved internal server).')
               : (ar ? 'العنوان ليس محلياً.' : 'The endpoint is not local.')}</div></div>
           <dl className="qa" style={{ marginTop: 12 }}>
-            <dt>{ar ? 'الحالة' : 'Status'}</dt><dd>{mi.available ? (ar ? 'محمّل ومتاح' : 'Installed and reachable') : (mi.reason || (ar ? 'غير متاح' : 'Not available'))}</dd>
+            <dt>{ar ? 'الحالة' : 'Status'}</dt><dd>{mi.available ? (ar ? 'محمّل ومتاح' : 'Installed and reachable') : (mi.reason ? tx(mi.reason) : (ar ? 'غير متاح' : 'Not available'))}</dd>
             {mi.available && <><dt>{ar ? 'بصمة الأوزان' : 'Weights fingerprint'}</dt><dd className="num">{mi.digest}</dd>
               <dt>{ar ? 'الحجم' : 'Size'}</dt><dd className="num">{mi.parameters} · {mi.quantization} · {gb}</dd></>}
             <dt>{ar ? 'الواجهة' : 'Backend'}</dt><dd>{d.llm.backend} · {d.llm.endpoint}</dd>
@@ -64,9 +52,9 @@ export default function Runtime() {
 
         <Sheet title={ar ? 'ماذا يصل إلى النموذج' : 'What reaches the model'}>
           <h3 className="colh">{ar ? 'يُرسل' : 'Sent'}</h3>
-          <ul className="plain">{d.data_sent_to_model.sent.map((x) => <li key={x}><CheckCircle2 size={13} /> {tr(x, ar)}</li>)}</ul>
+          <ul className="plain">{d.data_sent_to_model.sent.map((x) => <li key={x}><CheckCircle2 size={13} /> {tx(x)}</li>)}</ul>
           <h3 className="colh">{ar ? 'لا يُرسل أبداً' : 'Never sent'}</h3>
-          <ul className="plain">{d.data_sent_to_model.never_sent.map((x) => <li key={x}>{tr(x, ar)}</li>)}</ul>
+          <ul className="plain">{d.data_sent_to_model.never_sent.map((x) => <li key={x}>{tx(x)}</li>)}</ul>
         </Sheet>
       </div>
 
@@ -79,9 +67,9 @@ export default function Runtime() {
         ) : (
           <div className="gate" style={{ background: 'var(--panel)' }}><CircleHelp size={16} /><div>{ar ? 'الحارس غير مفعّل. شغّل الخادم مع WASHEEJ_OFFLINE=1 ليحجب ويحصي أي اتصال خارجي.' : 'The guard is off. Start the server with WASHEEJ_OFFLINE=1 to block and count every outside connection.'}</div></div>
         )}
-        <p className="small muted" style={{ marginTop: 10 }}>{d.not_covered}</p>
+        <p className="small muted" style={{ marginTop: 10 }}>{tx(d.not_covered)}</p>
       </Sheet>
-      <p className="small muted" style={{ marginTop: 12 }}>{d.label}</p>
+      <p className="small muted" style={{ marginTop: 12 }}>{tx(d.label)}</p>
     </div>
   )
 }

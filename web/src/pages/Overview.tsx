@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowRight, ChevronRight, FolderOpen, Play, RadioTower, UserCheck, X } from 'lucide-react'
-import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineEvent, type Stats } from '../api'
+import { fmtDate, fmtMoney, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineEvent, type Stats } from '../api'
 import { useT, type Key } from '../i18n'
 import { trigger } from '../plain'
 import { useSim } from '../sim'
@@ -49,7 +49,7 @@ export default function Overview() {
   const actOpt = {
     grid: { left: 52, right: 12, top: 12, bottom: 24 },
     xAxis: { type: 'category', data: act.map((a) => fmtMonth(a.month, lang)), ...axisStyle, splitLine: { show: false } },
-    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v) } },
+    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v, lang) } },
     series: [
       { name: t('expected'), type: 'line', data: act.map((a) => a.expected), symbol: 'none', lineStyle: { color: '#2f6fde', type: 'dashed', width: 1.5 } },
       { name: t('actual'), type: 'line', data: act.map((a) => a.actual), symbol: 'circle', symbolSize: 4, lineStyle: { color: '#0f172a', width: 2 }, itemStyle: { color: '#0f172a' } },
@@ -102,8 +102,8 @@ export default function Overview() {
                   <Link key={c.case_id} to={`/cases/${c.case_id}`} className="qrow">
                     <div className="who"><Concern c={c.concern} /><span className="co" dir="rtl">{c.company_name}</span></div>
                     <div className="amt">{c.shortfall_sar
-                      ? <><b className="num">SAR {fmtSAR(c.shortfall_sar)}</b><span>{ar ? 'دون المتوقع' : 'below expected'}</span></>
-                      : <><b className="num">SAR {fmtSAR(c.priority_sar)}</b><span>{ar ? 'الأولوية' : 'priority'}</span></>}</div>
+                      ? <><b className="num">{fmtMoney(c.shortfall_sar, lang)}</b><span>{ar ? 'دون المتوقع' : 'below expected'}</span></>
+                      : <><b className="num">{fmtMoney(c.priority_sar, lang)}</b><span>{ar ? 'الأولوية' : 'priority'}</span></>}</div>
                     <ChevronRight size={16} className="go flip" aria-hidden />
                     <div className="why"><b>{trigger(c.trigger, lang)}</b> · <Expl e={c.primary_explanation} /> · <span className="num">{fmtMonth(c.data_month, lang)}</span></div>
                   </Link>))}
@@ -151,7 +151,7 @@ export default function Overview() {
           </Sheet>
         </div>
 
-        <Sheet title={t('activity')} meta={<span className="legend" style={{ marginTop: 0 }}><span><i style={{ background: '#0f172a' }} />{t('actual')}</span><span><i style={{ background: '#2f6fde' }} />{t('expected')}</span><span>SAR</span></span>}>
+        <Sheet title={t('activity')} meta={<span className="legend" style={{ marginTop: 0 }}><span><i style={{ background: '#0f172a' }} />{t('actual')}</span><span><i style={{ background: '#2f6fde' }} />{t('expected')}</span><span>{ar ? 'ريال' : 'SAR'}</span></span>}>
           {act.length ? <Chart option={actOpt} height={210} /> : <Skel h={200} />}
         </Sheet>
       </div>

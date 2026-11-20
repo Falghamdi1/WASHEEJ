@@ -13,7 +13,7 @@ type DayDetail = {
 }
 
 export default function Timeline() {
-  const { t, lang } = useT()
+  const { t, lang, tx } = useT()
   const { state } = useSim()
   const { data: days } = useData<{ days: Day[] }>('/api/timeline/days')
   const byDate = useMemo(() => Object.fromEntries((days?.days || []).map((d) => [d.date, d])), [days])
@@ -36,11 +36,11 @@ export default function Timeline() {
     <div className="page">
       <div className="page-head"><div><h1>{t('tl_title')}</h1><div className="sub">{t('tl_sub')}</div></div></div>
       <div className="stack">
-        <Sheet title={fmtMonth(state?.start, lang) + ' - ' + fmtMonth(state?.end, lang)} meta={
+        <Sheet title={lang === 'ar' ? `من ${fmtMonth(state?.start, lang)} إلى ${fmtMonth(state?.end, lang)}` : `${fmtMonth(state?.start, lang)} to ${fmtMonth(state?.end, lang)}`} meta={
           <span className="legend" style={{ marginTop: 0 }}>
             <span><i style={{ background: '#cfdcf2' }} />{lang === 'ar' ? 'وصول أرقام شهرية' : 'monthly figures arrived'}</span><span><i style={{ background: '#e3e9f3' }} />{lang === 'ar' ? 'رسائل عملاء' : 'customer messages'}</span>
             <span><i style={{ background: '#f2b9b1' }} />{lang === 'ar' ? 'فُتحت حالة' : 'case opened'}</span></span>}>
-          <div className="cal" role="grid" aria-label="Simulation days">
+          <div className="cal" role="grid" aria-label={lang === 'ar' ? 'أيام المحاكاة' : 'Simulation days'}>
             {months.map((m) => {
               const n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()
               return (
@@ -53,7 +53,7 @@ export default function Timeline() {
                       const future = ds >= today
                       const cls = future ? 'future' : d?.cases ? 'case' : d?.snapshot ? 'snap' : d?.interactions ? 'int1' : ''
                       return <button key={ds} className={`d ${cls}${ds === current ? ' sel' : ''}`} disabled={future}
-                        title={`${ds}${d ? ` · ${d.events} events` : ''}`} aria-label={ds} onClick={() => setSel(ds)} />
+                        title={`${fmtDate(ds, lang)}${d ? ` · ${d.events} ${lang === 'ar' ? 'حدثاً' : 'events'}` : ''}`} aria-label={fmtDate(ds, lang)} onClick={() => setSel(ds)} />
                     })}
                   </div>
                 </div>
@@ -74,11 +74,11 @@ export default function Timeline() {
                 <div style={{ padding: '4px 16px 12px', borderBottom: '1px solid var(--rule-2)' }}>
                   <div className="small muted">{t('dataset_date')}: {fmtMonth(det.snapshot.month, lang)} · {det.snapshot.rows} {lang === 'ar' ? 'صفاً' : 'rows'}</div>
                   <table className="t" style={{ marginTop: 6 }}>
-                    <thead><tr><th>{lang === 'ar' ? 'المقياس' : 'Measure'}</th><th className="r">SAR</th><th className="r">{t('vs_prev')}</th></tr></thead>
+                    <thead><tr><th>{lang === 'ar' ? 'المقياس' : 'Measure'}</th><th className="r">{lang === 'ar' ? 'ريال' : 'SAR'}</th><th className="r">{t('vs_prev')}</th></tr></thead>
                     <tbody>{Object.entries(det.snapshot.totals).map(([k, v]) => {
                       const p = det.snapshot?.previous_totals?.[k]
                       const ch = p ? (v / p - 1) * 100 : null
-                      return <tr key={k}><td>{measure(k, lang)}</td><td className="r num">{fmtSAR(v)}</td>
+                      return <tr key={k}><td>{measure(k, lang)}</td><td className="r num">{fmtSAR(v, lang)}</td>
                         <td className="r num" style={{ color: ch != null && ch < -5 ? 'var(--c-early)' : undefined }}>{ch == null ? '-' : `${ch > 0 ? '+' : ''}${ch.toFixed(1)}%`}</td></tr>
                     })}</tbody>
                   </table>
@@ -103,8 +103,8 @@ export default function Timeline() {
                       {e.case_id && <Link className="tag link" to={`/cases/${e.case_id}`}>{e.case_id}</Link>}
                     </span>
                   </div>
-                  <div style={{ marginTop: 6 }}>{e.message}</div>
-                  <div className="small muted">{t('dataset_date')} {e.data_date}</div>
+                  <div style={{ marginTop: 6 }}>{tx(e.message)}</div>
+                  <div className="small muted">{t('dataset_date')} {fmtDate(e.data_date, lang)}</div>
                 </div>)) : <Empty title={t('tl_none')} />}
           </Sheet>
         </div>

@@ -13,7 +13,7 @@ const STAGE_OF: Record<string, number> = {
 }
 
 export default function Live() {
-  const { t, lang } = useT()
+  const { t, lang, tx, v } = useT()
   const { state, events, control, connected } = useSim()
   const [filter, setFilter] = useState<'all' | 'cases' | 'records' | 'dq'>('all')
   const [datasets, setDatasets] = useState<string[]>([])
@@ -65,7 +65,7 @@ export default function Live() {
         <div><h1>{t('live_title')}</h1><div className="sub">{t('live_sub')}</div></div>
       </div>
       <div className="stack">
-        <section className="sheet" aria-label="Simulation controls">
+        <section className="sheet" aria-label={lang === 'ar' ? 'أدوات التحكم في المحاكاة' : 'Simulation controls'}>
           <div className="bd transport">
             <div className="row" style={{ gap: 6 }}>
               <button className="btn primary play" disabled={!connected || done} onClick={() => control({ action: running ? 'pause' : 'start' })}>
@@ -85,7 +85,7 @@ export default function Live() {
             <details className="settings">
               <summary className="btn ghost">{lang === 'ar' ? 'إعدادات المحاكاة' : 'Simulation settings'}</summary>
               <div className="row" style={{ gap: 10, alignItems: 'flex-end', marginTop: 10 }}>
-                <label className="f">{t('dataset')}<select value={ds} onChange={(e) => setDs(e.target.value)}>{datasets.map((d) => <option key={d}>{d}</option>)}</select></label>
+                <label className="f">{t('dataset')}<select value={ds} onChange={(e) => setDs(e.target.value)}>{datasets.map((d) => <option key={d} value={d}>{v(d)}</option>)}</select></label>
                 <label className="f">{t('from')}<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
                 <label className="f">{t('to')}<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
                 <button className="btn" onClick={() => control({ action: 'load', dataset: ds, start: from || undefined, end: to || undefined })}><RotateCcw size={15} />{t('reset')}</button>
@@ -94,7 +94,7 @@ export default function Live() {
           </div>
         </section>
 
-        <div className="pipe" aria-label="Pipeline">
+        <div className="pipe" aria-label={lang === 'ar' ? 'مراحل المعالجة' : 'Pipeline'}>
           {stages.map(([k, v, d], i) => (
             <div key={k} className={running && hot === i ? 'hot' : ''}>
               <div className="k">{t(k)}</div><div className="v num">{fmtNum(v as number)}</div><div className="d">{d}</div>
@@ -112,10 +112,10 @@ export default function Live() {
           </Sheet>
           <div className="stack">
             <Sheet title={lang === 'ar' ? 'الآن' : 'Right now'} meta={<span className="num">{fmtDate(state?.today, lang)}</span>}>
-              {state?.last_event ? <p className="nowline">{state.last_event.message}</p> : <p className="nowline muted">{t('feed_empty')}</p>}
+              {state?.last_event ? <p className="nowline">{tx(state.last_event.message)}</p> : <p className="nowline muted">{t('feed_empty')}</p>}
               <div className="provenance" style={{ marginTop: 10 }}>
                 <span>{t('delivered_to')} <b>{fmtMonth(state?.last_delivered_month, lang)}</b></span>
-                <span>{t('throughput')} <b className="num">{fmtNum(state?.records_per_second)} rec/s</b></span>
+                <span>{t('throughput')} <b className="num">{fmtNum(state?.records_per_second)} {lang === 'ar' ? 'سجل/ث' : 'rec/s'}</b></span>
                 <span><b className="num">{fmtNum(s?.days_processed)}</b> {lang === 'ar' ? 'يوماً عولجت' : 'days processed'}</span>
               </div>
             </Sheet>

@@ -1,4 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { serverText } from './tr'
+import { value } from './plain'
 
 export type Lang = 'en' | 'ar'
 
@@ -109,7 +111,9 @@ const T = {
 } as const
 
 export type Key = keyof typeof T
-const Ctx = createContext<{ lang: Lang; setLang: (l: Lang) => void; t: (k: Key) => string }>({ lang: 'en', setLang: () => {}, t: (k) => T[k].en })
+// t: UI label from T. tx: a text the engine wrote (Arabic from the server catalog). v: a data value or code (plain.ts VALUE).
+type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: Key) => string; tx: (s: string | null | undefined) => string; v: (s: string | null | undefined) => string }
+const Ctx = createContext<Ctx>({ lang: 'en', setLang: () => {}, t: (k) => T[k].en, tx: (s) => s ?? '', v: (s) => value(s, 'en') })
 
 export function LangProvider({ children }: { children: ReactNode }) {
   const [lang, setLang] = useState<Lang>(() => {
@@ -120,19 +124,8 @@ export function LangProvider({ children }: { children: ReactNode }) {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr'
     try { localStorage.setItem('wj.lang', lang) } catch { /* private mode */ }
   }, [lang])
-  return <Ctx.Provider value={{ lang, setLang, t: (k) => (T[k] ? T[k][lang] : String(k)) }}>{children}</Ctx.Provider>
+  return <Ctx.Provider value={{ lang, setLang, t: (k) => (T[k] ? T[k][lang] : String(k)), tx: (s) => serverText(s, lang), v: (s) => value(s, lang) }}>{children}</Ctx.Provider>
 }
 export const useT = () => useContext(Ctx)
 
-export const SECTOR: Record<string, [string, string]> = {
-  retail: ['Retail', 'تجزئة'], construction: ['Construction', 'مقاولات'], manufacturing: ['Manufacturing', 'صناعة'], logistics: ['Logistics', 'لوجستيات'],
-  food_restaurants: ['Food & restaurants', 'أغذية ومطاعم'], technology: ['Technology', 'تقنية'], healthcare: ['Healthcare', 'صحة'],
-  real_estate: ['Real estate', 'عقار'], wholesale: ['Wholesale', 'تجارة جملة'],
-}
-export const EXPL: Record<string, [string, string]> = {
-  seasonal: ['Normal seasonality', 'موسمية طبيعية'], business_contraction: ['Business contraction', 'انكماش النشاط'],
-  financial_distress: ['Financial distress', 'ضائقة مالية'], channel_migration: ['Channel migration within the bank', 'انتقال بين القنوات داخل البنك'],
-  temporary_disruption: ['Temporary disruption', 'اضطراب مؤقت'], operational_problem: ['Operational / service problems', 'مشكلات تشغيلية أو خدمية'],
-  migration_to_other_provider: ['Activity moving to another provider', 'انتقال النشاط إلى مزود آخر'], incomplete_data: ['Incomplete data', 'بيانات ناقصة'],
-  insufficient_evidence: ['Insufficient evidence', 'أدلة غير كافية'],
-}
+export { EXPL, SECTOR } from './plain'

@@ -5,7 +5,7 @@ import { SVGRenderer } from 'echarts/renderers'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Activity, AlertTriangle, BellRing, CheckCircle2, Database, FileSearch, Gauge, Inbox, MessageSquare, Pause, Play, RotateCcw, Scale, ShieldCheck, Sparkles, XCircle } from 'lucide-react'
-import { get, type EngineEvent } from './api'
+import { fmtDate, get, type EngineEvent } from './api'
 import { EXPL, useT, type Key } from './i18n'
 import { useSim } from './sim'
 
@@ -34,9 +34,11 @@ export function Expl({ e }: { e: string | null | undefined }) {
   return <span>{(EXPL[e] || [e, e])[lang === 'ar' ? 1 : 0]}</span>
 }
 export function Breadth({ n }: { n: number | null | undefined }) {
+  const { lang } = useT()
   const k = n ?? 0
+  const label = lang === 'ar' ? `${k} من 5 عائلات إشارات مستقلة` : `${k} of 5 independent signal families`
   return (
-    <span className="breadth" title={`${k} independent signal families`} aria-label={`${k} of 5 signal families`}>
+    <span className="breadth" title={label} aria-label={label}>
       {Array.from({ length: 5 }).map((_, i) => <i key={i} className={i < k ? 'on' : ''} />)}
     </span>
   )
@@ -118,16 +120,16 @@ const ICON: Record<string, ReactNode> = {
   'sim.paused': <Pause size={15} />, 'sim.reset': <RotateCcw size={15} />, 'sim.completed': <CheckCircle2 size={15} />, 'rm.decision': <CheckCircle2 size={15} />,
 }
 export function EventRow({ e, compact }: { e: EngineEvent; compact?: boolean }) {
-  const { t, lang } = useT()
+  const { t, lang, tx } = useT()
   return (
     <div className={`ev ${e.severity}${compact ? ' compact' : ''}`}>
       <div className="when">{e.sim_date}</div>
       <div className="ic">{ICON[e.type] || <Activity size={15} />}</div>
       <div className="msg">
-        <div>{e.message}</div>
+        <div>{tx(e.message)}</div>
         {!compact && (
           <div className="src">
-            {e.data_date && <>{t('dataset_date')} {e.data_date}</>}
+            {e.data_date && <>{t('dataset_date')} {fmtDate(e.data_date, lang)}</>}
             {e.type === 'record.interaction' && typeof e.data.text_ar === 'string' && (
               <div className="ar" dir="rtl" lang="ar" style={{ color: 'var(--ink-2)', fontSize: 13, marginTop: 2, textAlign: lang === 'ar' ? 'right' : 'right' }}>{e.data.text_ar}</div>
             )}

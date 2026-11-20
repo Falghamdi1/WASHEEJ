@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Search } from 'lucide-react'
-import { fmtMonth, fmtSAR, type CaseRow } from '../api'
+import { fmtMoney, fmtMonth, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { LEVEL_HELP, decided, trigger } from '../plain'
 import { Breadth, Concern, CONCERN_ORDER, Empty, Expl, SkelRows, useData } from '../ui'
@@ -47,7 +47,7 @@ export default function Cases() {
       </div></section>}
       <section className="sheet">
         <div className="bd row" style={{ gap: 10 }}>
-          <div className="seg tabs" role="tablist" aria-label="Case view">
+          <div className="seg tabs" role="tablist" aria-label={ar ? 'عرض الحالات' : 'Case view'}>
             {(['review', 'watching', 'quiet', 'all'] as View[]).map((v) => (
               <button key={v} role="tab" aria-selected={view === v} className={view === v ? 'on' : ''} onClick={() => setView(v)}>{label[v]} <span className="num muted">{count(v)}</span></button>))}
           </div>
@@ -70,7 +70,7 @@ export default function Cases() {
                     <td><div className="ar" style={{ fontWeight: 600, fontSize: 14 }}>{r.company_name}</div><div className="small muted">{(SECTOR[r.sector] || [r.sector, r.sector])[ar ? 1 : 0]} · <span className="num">{r.rm_id}</span></div></td>
                     <td><div>{trigger(r.trigger, lang)}</div><div className="small muted"><Expl e={r.primary_explanation} /></div></td>
                     <td><Breadth n={r.breadth} /></td>
-                    <td className="r num">{r.shortfall_sar ? `SAR ${fmtSAR(r.shortfall_sar)}` : '-'}</td>
+                    <td className="r num">{r.shortfall_sar ? fmtMoney(r.shortfall_sar, lang) : '-'}</td>
                     <td className="num">{fmtMonth(r.data_month, lang)}</td>
                     <td>{r.decision ? <span className="pill normal">{decided(r.decision, lang)}</span> : r.status === 'open' ? <span className="small" style={{ color: 'var(--blue-ink)', fontWeight: 600 }}>{ar ? 'بانتظار قرارك' : 'Waiting for you'}</span> : <span className="small muted">{ar ? 'لا إجراء' : 'No action'}</span>}</td>
                     <td className="r"><ChevronRight size={16} className="muted flip" /></td>

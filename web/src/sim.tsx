@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 import { post, type EngineEvent, type SimState } from './api'
+import { learn } from './tr'
 
 // One EventSource for the whole app: the engine's real events and its state counters, pushed over SSE.
 type Sim = {
@@ -33,11 +34,12 @@ export function SimProvider({ children }: { children: ReactNode }) {
       es.addEventListener('reset', () => { pending.current = []; lastSeq.current = 0; setEvents([]); setVersion((v) => v + 1) })
       es.addEventListener('engine', (m) => {
         const ev = JSON.parse((m as MessageEvent).data) as EngineEvent
+        learn(ev)
         if (ev.seq <= lastSeq.current) return
         lastSeq.current = ev.seq
         pending.current.push(ev)
       })
-      es.addEventListener('state', (m) => setState(JSON.parse((m as MessageEvent).data)))
+      es.addEventListener('state', (m) => { const st = JSON.parse((m as MessageEvent).data); learn(st); setState(st) })
       // batch DOM updates: the engine can emit hundreds of events in a second
       flush = window.setInterval(() => {
         if (!pending.current.length) return

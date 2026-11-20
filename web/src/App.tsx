@@ -46,7 +46,7 @@ export default function App() {
       <aside className="rail">
         <div className="mark"><span className="txt"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></span>
           {collapsed && <span className="ar" style={{ fontSize: 18 }}>و</span>}</div>
-        <nav className="nav" aria-label="Main">
+        <nav className="nav" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main'}>
           {NAV.map((g) => (
             <div key={g.group} style={{ display: 'contents' }}>
               <div className="group">{t(g.group)}</div>
@@ -60,7 +60,7 @@ export default function App() {
           ))}
         </nav>
         <div className="rail-foot">
-          <button onClick={toggleRail} aria-label="Collapse navigation">{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
+          <button onClick={toggleRail} aria-label={lang === 'ar' ? (collapsed ? 'توسيع القائمة' : 'طي القائمة') : (collapsed ? 'Expand navigation' : 'Collapse navigation')}>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
           <span className="txt">{t('tagline')}</span>
         </div>
       </aside>
@@ -70,7 +70,7 @@ export default function App() {
         <span className="status" aria-live="polite"><span className={`dot ${running ? 'running' : status}`} />{t(`st_${running ? 'running' : status}` as Key)}</span>
         <button className={`btn sm${running ? '' : ' primary'}`} onClick={() => control({ action: running ? 'pause' : 'start' })} disabled={!connected || state?.status === 'completed'}
           aria-label={running ? t('pause') : t('play')}>{running ? <Pause size={14} /> : <Play size={14} />}{running ? t('pause') : t('play')}</button>
-        <div className="seg lang" role="group" aria-label="Language">
+        <div className="seg lang" role="group" aria-label={lang === 'ar' ? 'اللغة' : 'Language'}>
           <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
           <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')} aria-pressed={lang === 'ar'}>عربي</button>
         </div>
@@ -109,7 +109,7 @@ function TimeTrack({ s }: { s: SimState }) {
     years.push({ at: ((at - a) / (b - a)) * 100, label: String(y) })
   }
   return (
-    <div className="timetrack" title={`${t('dataset')}: ${s.dataset} · ${fmtMonth(s.start, lang)} - ${fmtMonth(s.end, lang)}`}>
+    <div className="timetrack" title={lang === 'ar' ? `${t('dataset')}: ${s.dataset} · من ${fmtMonth(s.start, lang)} إلى ${fmtMonth(s.end, lang)}` : `${t('dataset')}: ${s.dataset} · ${fmtMonth(s.start, lang)} to ${fmtMonth(s.end, lang)}`}>
       <div className="tt-date"><span className="lbl">{t('sim_date')}</span><span className="date num">{fmtDate(s.today, lang)}</span></div>
       <div className="tt-rail" role="progressbar" aria-label={t('sim_date')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(pct)}>
         <span className="tt-end num">{fmtMonth(s.start, lang)}</span>

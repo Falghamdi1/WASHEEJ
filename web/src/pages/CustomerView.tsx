@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
-import { intent as intentLabel, measure as measureLabel } from '../plain'
+import { errorText, intent as intentLabel, measure as measureLabel } from '../plain'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData } from '../ui'
 
 type Pt = { month: string; actual: number | null; expected: number | null; lower: number | null; upper: number | null }
@@ -15,16 +15,16 @@ type Profile = {
 }
 
 function Small({ pts, title, caseMonths }: { pts: Pt[]; title: string; caseMonths: Record<string, string> }) {
-  const { lang } = useT()
+  const { lang, t } = useT()
   const opt = {
     grid: { left: 46, right: 8, top: 10, bottom: 22 },
     xAxis: { type: 'category', data: pts.map((p) => fmtMonth(p.month, lang)), ...axisStyle, splitLine: { show: false }, axisLabel: { ...axisStyle.axisLabel, interval: 5 } },
-    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v) } },
+    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v, lang) } },
     series: [
       { type: 'line', stack: 'b', data: pts.map((p) => p.lower), symbol: 'none', lineStyle: { opacity: 0 }, tooltip: { show: false } },
       { type: 'line', stack: 'b', data: pts.map((p) => (p.upper != null && p.lower != null ? p.upper - p.lower : null)), symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { color: '#2f6fde1a' }, tooltip: { show: false } },
-      { name: 'Expected', type: 'line', data: pts.map((p) => p.expected), symbol: 'none', lineStyle: { color: '#2f6fde', type: 'dashed', width: 1.2 } },
-      { name: 'Actual', type: 'line', data: pts.map((p) => ({ value: p.actual, itemStyle: caseMonths[p.month.slice(0, 7)] ? { color: CONCERN_COLOR[caseMonths[p.month.slice(0, 7)]], borderColor: '#fff', borderWidth: 1 } : undefined })),
+      { name: t('expected'), type: 'line', data: pts.map((p) => p.expected), symbol: 'none', lineStyle: { color: '#2f6fde', type: 'dashed', width: 1.2 } },
+      { name: t('actual'), type: 'line', data: pts.map((p) => ({ value: p.actual, itemStyle: caseMonths[p.month.slice(0, 7)] ? { color: CONCERN_COLOR[caseMonths[p.month.slice(0, 7)]], borderColor: '#fff', borderWidth: 1 } : undefined })),
         symbolSize: (_: unknown, p: { dataIndex: number }) => (caseMonths[pts[p.dataIndex]?.month.slice(0, 7)] ? 8 : 3), lineStyle: { color: '#0f172a', width: 1.8 }, itemStyle: { color: '#0f172a' } },
     ],
   }
@@ -33,9 +33,10 @@ function Small({ pts, title, caseMonths }: { pts: Pt[]; title: string; caseMonth
 
 export default function CustomerView() {
   const { id } = useParams()
-  const { t, lang } = useT()
+  const { t, lang, v } = useT()
+  const ar = lang === 'ar'
   const { data: d, loading, error } = useData<Profile>(`/api/customers/${id}`, [id])
-  if (error) return <div className="page"><Empty title={error} /></div>
+  if (error) return <div className="page"><Empty title={errorText(error, lang)} /></div>
   if (loading || !d) return <div className="page"><SkelRows n={12} /></div>
   const c = d.customer
   const caseMonths: Record<string, string> = {}
@@ -43,19 +44,19 @@ export default function CustomerView() {
   const sector = (SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]
   return (
     <div className="page">
-      <nav className="crumbs" aria-label="Breadcrumb"><Link to="/customers"><ArrowLeft size={14} className="flip" />{t('nav_customers')}</Link><span aria-hidden>/</span><span className="ar">{c.company_name}</span></nav>
+      <nav className="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}><Link to="/customers"><ArrowLeft size={14} className="flip" />{t('nav_customers')}</Link><span aria-hidden>/</span><span className="ar">{c.company_name}</span></nav>
       <div className="page-head">
         <div>
           <h1 className="ar">{c.company_name}</h1>
-          <div className="sub num">{c.customer_id} · {sector} · {c.size_band} · {t('rm')} {c.rm_id} · {t('employees')} {fmtNum(c.employees)} · {t('tenure')} {fmtDate(c.onboard_date, lang)}</div>
+          <div className="sub num">{c.customer_id} · {sector} · {v(c.size_band)} · {v(c.revenue_band)} · {v(c.service_model)} · {t('rm')} {c.rm_id} · {t('employees')} {fmtNum(c.employees)} · {t('tenure')} {fmtDate(c.onboard_date, lang)}</div>
         </div>
         <div className="right"><span className="small muted">{t('delivered_to')} <b>{fmtMonth(d.last_delivered_month, lang)}</b></span></div>
       </div>
       <div className="stack">
         <section className="sheet"><div className="bd row" style={{ gap: 8 }}>
           <span className="small muted" style={{ marginInlineEnd: 6 }}>{t('products')}</span>
-          {d.products.map((p) => <span key={p.product_code} className={`chip${p.active ? ' on' : ''}`} title={`${p.product_ar} · opened ${p.open_date}${p.closed ? ` · closed ${p.closed}` : ''}`}
-            style={p.closed ? { textDecoration: 'line-through', color: 'var(--muted)' } : undefined}>{p.product_code}</span>)}
+          {d.products.map((p) => <span key={p.product_code} className={`chip${p.active ? ' on' : ''}`} title={ar ? `${p.product_ar} · فُتح في ${fmtDate(p.open_date, lang)}${p.closed ? ` · أُغلق في ${fmtDate(p.closed, lang)}` : ''}` : `${v(p.product_code)} · opened ${fmtDate(p.open_date, lang)}${p.closed ? ` · closed ${fmtDate(p.closed, lang)}` : ''}`}
+            style={p.closed ? { textDecoration: 'line-through', color: 'var(--muted)' } : undefined}>{v(p.product_code)}</span>)}
         </div></section>
         <div className="grid g-3">{Object.entries(d.series).map(([k, pts]) => <Small key={k} pts={pts} title={measureLabel(k, lang)} caseMonths={caseMonths} />)}</div>
         <div className="grid g-1-1">
@@ -70,8 +71,8 @@ export default function CustomerView() {
             <div style={{ padding: '0 16px 6px', maxHeight: 420, overflow: 'auto' }}>
               {d.interactions.map((x) => (
                 <div key={x.event_id} className="int"><div className="txt" lang="ar">{x.text_ar}</div>
-                  <div className="meta"><span className="tag">{x.event_id}</span><span className="num">{x.date}</span><span>{x.type}</span><span><b>{intentLabel(x.intent, lang)}</b></span>
-                    {x.other_bank_reference && <span className="flag">another bank or provider</span>}</div></div>))}
+                  <div className="meta"><span className="tag">{x.event_id}</span><span className="num">{fmtDate(x.date, lang)}</span><span>{v(x.type)}</span><span><b>{intentLabel(x.intent, lang)}</b></span>
+                    {x.other_bank_reference && <span className="flag">{ar ? 'يذكر بنكاً أو مزوداً آخر' : 'mentions another bank or provider'}</span>}</div></div>))}
               {!d.interactions.length && <Empty title="-" />}
             </div>
           </Sheet>
@@ -81,7 +82,7 @@ export default function CustomerView() {
           <div className="tablewrap" style={{ maxHeight: 420 }}>
             <table className="t"><thead><tr>{Object.keys(d.monthly[0] || {}).map((k) => <th key={k} className={k === 'month' ? '' : 'r'}>{k === 'month' ? '' : measureLabel(k, lang)}</th>)}</tr></thead>
               <tbody>{d.monthly.slice().reverse().map((r) => <tr key={String(r.month)}>{Object.entries(r).map(([k, v]) =>
-                <td key={k} className={k === 'month' ? 'num' : 'r num'}>{k === 'month' ? fmtMonth(String(v), lang) : typeof v === 'number' ? (Math.abs(v) >= 1000 ? fmtSAR(v) : fmtNum(v, 2)) : '-'}</td>)}</tr>)}</tbody></table>
+                <td key={k} className={k === 'month' ? 'num' : 'r num'}>{k === 'month' ? fmtMonth(String(v), lang) : typeof v === 'number' ? (Math.abs(v) >= 1000 ? fmtSAR(v, lang) : fmtNum(v, 2)) : '-'}</td>)}</tr>)}</tbody></table>
           </div>
         </details>
       </div>

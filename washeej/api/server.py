@@ -24,7 +24,7 @@ from fastapi import Body, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from washeej import config
+from washeej import config, i18n
 from washeej.agent import investigate
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
@@ -63,8 +63,16 @@ def _clean(x):
     return x
 
 
+def with_i18n(payload):
+    """Attach the Arabic rendering of every engine-written English text in the payload as {english: arabic}
+    (washeej/i18n.py). The English texts themselves are unchanged; the client shows the Arabic in Arabic mode."""
+    if isinstance(payload, dict):
+        payload = {**payload, "_i18n": {"ar": i18n.collect(payload)}}
+    return payload
+
+
 def ok(payload) -> JSONResponse:
-    return JSONResponse(_clean(payload))
+    return JSONResponse(with_i18n(_clean(payload)))
 
 
 # ---------------------------------------------------------------------------------------------- simulation
@@ -243,12 +251,12 @@ async def stream(request: Request, after: int = 0):
             batch = e.events[last:last + 400]
             for ev in batch:
                 last = ev.seq
-                yield f"id: {ev.seq}\nevent: engine\ndata: {json.dumps(_clean(ev.to_json()), ensure_ascii=False)}\n\n"
+                yield f"id: {ev.seq}\nevent: engine\ndata: {json.dumps(with_i18n(_clean(ev.to_json())), ensure_ascii=False)}\n\n"
             tick += 1
             if tick % 4 == 0 or batch:
                 s = e.snapshot()
                 s.update(running=SIM.running, speed=SIM.speed)
-                yield f"event: state\ndata: {json.dumps(_clean(s), ensure_ascii=False)}\n\n"
+                yield f"event: state\ndata: {json.dumps(with_i18n(_clean(s)), ensure_ascii=False)}\n\n"
             if tick % 60 == 0:
                 yield ": heartbeat\n\n"
             if not batch:
@@ -390,7 +398,7 @@ def local_report(case_id: str, body: dict = Body(default={})):
 def runtime_info():
     """What runs where: model, its fingerprint, the endpoint, and the egress guard's blocked-connection count."""
     from washeej import runtime
-    return runtime.describe()
+    return ok(runtime.describe())
 
 
 @app.get("/api/cases/{case_id}/report")

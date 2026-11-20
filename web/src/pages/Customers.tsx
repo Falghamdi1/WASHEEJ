@@ -7,7 +7,7 @@ import { Concern, Empty, SkelRows, useData } from '../ui'
 type Cust = { customer_id: string; company_name: string; sector: string; size_band: string; rm_id: string; products: string[]; latest_concern: string | null; latest_case: string | null; open_cases: number }
 
 export default function Customers() {
-  const { t, lang } = useT()
+  const { t, lang, v } = useT()
   const nav = useNavigate()
   const [q, setQ] = useState('')
   const [sector, setSector] = useState('')
@@ -24,7 +24,7 @@ export default function Customers() {
             <option value="">{t('sector')}: {t('any')}</option>{sectors.map((s) => <option key={s} value={s}>{(SECTOR[s] || [s, s])[lang === 'ar' ? 1 : 0]}</option>)}
           </select>
           <label className="row" style={{ gap: 6 }}><Search size={15} className="muted" />
-            <input type="search" placeholder={t('search')} value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 220 }} /></label>
+            <input type="search" placeholder={t('search')} aria-label={t('search')} value={q} onChange={(e) => setQ(e.target.value)} style={{ width: 220 }} /></label>
         </div>
       </div>
       <section className="sheet">
@@ -35,8 +35,8 @@ export default function Customers() {
               <tbody>{rows.map((c) => (
                 <tr key={c.customer_id} className="click" tabIndex={0} onClick={() => nav(`/customers/${c.customer_id}`)} onKeyDown={(e) => e.key === 'Enter' && nav(`/customers/${c.customer_id}`)}>
                   <td><div className="ar" style={{ fontWeight: 600 }}>{c.company_name}</div><div className="small muted num">{c.customer_id}</div></td>
-                  <td>{(SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]}</td><td>{c.size_band}</td><td className="num">{c.rm_id}</td>
-                  <td><div className="row" style={{ gap: 4 }}>{c.products.map((p) => <span key={p} className="tag">{p}</span>)}</div></td>
+                  <td>{(SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]}</td><td>{v(c.size_band)}</td><td className="num">{c.rm_id}</td>
+                  <td><div className="row" style={{ gap: 4 }}>{c.products.map((p) => <span key={p} className="tag" title={p}>{v(p)}</span>)}</div></td>
                   <td><Concern c={c.latest_concern} /></td><td className="r num">{c.open_cases || ''}</td>
                 </tr>))}</tbody>
             </table>}

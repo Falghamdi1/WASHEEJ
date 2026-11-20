@@ -5,7 +5,8 @@ import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Download, Printer } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, get } from '../api'
 import { EXPL, SECTOR } from '../i18n'
-import { EXPL_HELP, LEVEL_HELP, family, intent, measure, status as statusLabel, stripIds, trigger } from '../plain'
+import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, reason as reasonLabel, status as statusLabel, stripIds, trigger, value, values } from '../plain'
+import { serverText } from '../tr'
 import { axisStyle, Chart } from '../ui'
 
 type L = 'en' | 'ar'
@@ -72,15 +73,11 @@ const S = {
   recordHash: T('Report record SHA-256', 'بصمة سجل التقرير'), fullHash: T('Document fingerprint (SHA-256)', 'بصمة المستند'),
   hashNote: T('Recompute from the case record to confirm this copy is unchanged.', 'أعد حسابها من سجل الحالة للتأكد أن هذه النسخة لم تتغيّر.'),
   qNote: T('The remaining answers (evidence, what is missing, why this level, next step) are in sections 3, 6 and 7.', 'بقية الإجابات (الأدلة، الناقص، سبب المستوى، الخطوة التالية) في الأقسام 3 و6 و7.'),
-  enNote: T('', 'ملاحظة: نصوص الأدلة والنتائج مكتوبة بالإنجليزية في هذا النموذج الأولي.'),
   back: T('Back to case', 'العودة إلى الحالة'), download: T('Download PDF', 'تنزيل PDF'), print: T('Print', 'طباعة'), working: T('Preparing PDF…', 'جارٍ تجهيز الملف…'),
   fallback: T('PDF engine not available here; opening the print dialog. Choose "Save as PDF".', 'محرك PDF غير متاح هنا؛ سيفتح مربع الطباعة. اختر "حفظ كملف PDF".'),
-  loading: T('Loading report…', 'جارٍ تحميل التقرير…'), notFound: T('This case has not been processed yet at the current simulated date.', 'لم تُعالج هذه الحالة بعد في التاريخ المحاكى الحالي.'),
+  loading: T('Loading report…', 'جارٍ تحميل التقرير…'), loadError: T('The report could not be loaded. Check that the WASHEEJ engine is running.', 'تعذّر تحميل التقرير. تأكد من أن محرك وشيج يعمل.'),
+  otherLang: T('Arabic version', 'النسخة الإنجليزية'), docTitle: T('WASHEEJ report', 'تقرير وشيج'), synthShort: T('SYNTHETIC', 'بيانات اصطناعية'), notFound: T('This case has not been processed yet at the current simulated date.', 'لم تُعالج هذه الحالة بعد في التاريخ المحاكى الحالي.'),
   breadth: T('independent signal families', 'عائلات إشارات مستقلة'),
-}
-const LEVEL: Record<string, [string, string]> = {
-  high_priority: ['High-priority investigation', 'تحقيق عالي الأولوية'], early_warning: ['Early warning', 'إنذار مبكر'], monitor: ['Monitor', 'مراقبة'],
-  contextual_change: ['Contextual change', 'تغيّر له سياق'], inconclusive: ['Inconclusive', 'غير حاسم'], normal: ['Normal', 'طبيعي'],
 }
 // The ten questions every case answers. Four are shown in their own sections (evidence in 3, missing information
 // and why-this-level in 6, next step in 7), so section 5 lists the other six to avoid printing the same text twice.
@@ -88,39 +85,6 @@ const Q: [string, [string, string]][] = [
   ['what_changed', ['What changed?', 'ما الذي تغيّر؟']], ['when_started', ['When did it start?', 'متى بدأ؟']], ['products_affected', ['Which products?', 'أي المنتجات؟']],
   ['how_unusual', ['How unusual is it?', 'ما مدى غرابته؟']], ['alternatives_considered', ['Alternatives considered', 'البدائل المدروسة']],
 ]
-const EVENT: Record<string, [string, string]> = {
-  message: ['Customer message', 'رسالة من العميل'], product_opened: ['Product opened', 'فُتح منتج'], product_closed: ['Product closed', 'أُغلق منتج'],
-  month_not_received: ['Month of data not received', 'لم تصل بيانات الشهر'],
-}
-const PRODUCT: Record<string, [string, string]> = {
-  CASA: ['Current account', 'الحساب الجاري'], PAYROLL: ['Payroll (Mudad/WPS)', 'الرواتب (مدد/WPS)'], POS: ['Point of sale', 'نقاط البيع'],
-  ECOM: ['E-commerce gateway', 'بوابة الدفع الإلكتروني'], WCF: ['Working-capital financing', 'تمويل رأس المال العامل'], CARD: ['Corporate card', 'بطاقة شركات'],
-  XFER: ['Transfers', 'الحوالات'],
-}
-const DECISION: Record<string, [string, string]> = { approve: ['Approved', 'اعتُمدت'], edit: ['Step changed', 'غُيّرت الخطوة'], dismiss: ['Dismissed', 'رُفضت'] }
-// The fixed playbook in Arabic (the playbook is written by the bank, not by a model; English source in washeej/playbook.py)
-const PLAYBOOK_AR: Record<string, string> = {
-  'No action: seasonal pattern': 'لا إجراء: نمط موسمي', 'Business-health check-in': 'مراجعة صحة النشاط',
-  'RM relationship review (relationship-wide)': 'مراجعة العلاقة من مدير العلاقة (العلاقة كاملة)', 'Product-level review': 'مراجعة على مستوى المنتج',
-  'Monitor and gather missing evidence': 'المتابعة وجمع الأدلة الناقصة',
-  'Close the alert as seasonal': 'إغلاق التنبيه كنمط موسمي', 'Re-check automatically after the calendar event ends': 'إعادة الفحص تلقائياً بعد انتهاء المناسبة',
-  "Schedule a relationship review focused on the customer's trading conditions": 'جدولة مراجعة للعلاقة تركّز على أوضاع نشاط العميل',
-  'Ask for recent management accounts or financial statements': 'طلب أحدث الحسابات الإدارية أو القوائم المالية',
-  'Inform the credit team if the customer has facilities with the bank': 'إبلاغ فريق الائتمان إن كان للعميل تسهيلات لدى البنك',
-  'Do not treat as a retention case': 'لا تُعامل كحالة احتفاظ',
-  'RM calls the customer to review service quality and changing needs': 'يتصل مدير العلاقة بالعميل لمراجعة جودة الخدمة واحتياجاته المتغيرة',
-  'Review recent service incidents, pricing and turnaround times internally before the call': 'مراجعة حوادث الخدمة الأخيرة والأسعار ومدد الإنجاز داخلياً قبل الاتصال',
-  "Check whether the current banking package still fits the customer's operations": 'التحقق من أن الباقة المصرفية الحالية ما زالت تناسب عمليات العميل',
-  "Record the customer's stated reasons in the CRM": 'تسجيل الأسباب التي يذكرها العميل في نظام إدارة العلاقات',
-  "Review the affected product's service record (settlement delays, outages, pricing)": 'مراجعة سجل خدمة المنتج المتأثر (تأخر التسويات، الأعطال، الأسعار)',
-  'RM discusses the specific product with the customer': 'يناقش مدير العلاقة المنتج المعني مع العميل',
-  'Check eligibility before discussing any alternative product': 'التحقق من الأهلية قبل مناقشة أي منتج بديل',
-  'Keep the customer on the watch list': 'إبقاء العميل في قائمة المتابعة', 'Collect the missing evidence listed in the report': 'جمع الأدلة الناقصة المذكورة في التقرير',
-  'Re-run the investigation next week': 'إعادة التحقيق الأسبوع القادم',
-  'Contact the customer automatically': 'التواصل مع العميل تلقائياً',
-  'Offer discounts, fee waivers or financing without an eligibility and suitability check': 'عرض خصومات أو إعفاء من الرسوم أو تمويل دون فحص الأهلية والملاءمة',
-  'Tell the customer the bank believes it is moving to a competitor': 'إخبار العميل بأن البنك يعتقد أنه ينتقل إلى منافس',
-}
 const COUNT_MEASURES = new Set(['digital_logins', 'active_users', 'failed_txn_count', 'payroll_employees', 'active_pos_terminals'])
 
 function useReport(id: string) {
@@ -143,13 +107,15 @@ export default function Report({ id }: { id: string }) {
   useEffect(() => {
     document.documentElement.lang = lang
     document.documentElement.dir = ar ? 'rtl' : 'ltr'
-    document.title = d ? `WASHEEJ ${x(S.title)} · ${d.case_id} · SYNTHETIC` : 'WASHEEJ report'
+    document.title = d ? `${ar ? 'وشيج' : 'WASHEEJ'} ${x(S.title)} · ${d.case_id} · ${x(S.synthShort)}` : x(S.docTitle)
   }, [lang, d]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const money = (v: number | null | undefined) => (v == null ? '-' : `${ar ? '' : 'SAR '}${Math.round(v).toLocaleString('en-US')}${ar ? ' ريال' : ''}`)
   const val = (m: string, v: number | null | undefined) => (COUNT_MEASURES.has(m) ? (v == null ? '-' : Math.round(v).toLocaleString('en-US')) : money(v))
   const range = (a: string, b: string) => (ar ? `من ${fmtMonth(a, lang)} إلى ${fmtMonth(b, lang)}` : `${fmtMonth(a, lang)} to ${fmtMonth(b, lang)}`)
-  const pb = (s: string) => (ar ? PLAYBOOK_AR[s] || s : s)
+  const tx = (s: string | null | undefined) => serverText(s, lang)          // engine-written text, Arabic from the server catalog
+  const v = (s: string | null | undefined) => value(s, lang)                // data values and codes
+  const list = (xs: string[]) => xs.join(ar ? '، ' : ', ')
 
   const charts = useMemo(() => (d ? d.timeline.map((s) => {
     const ws = d.window.start.slice(0, 7), we = d.window.end.slice(0, 7)
@@ -163,7 +129,7 @@ export default function Report({ id }: { id: string }) {
         grid: { left: ar ? 8 : 46, right: ar ? 46 : 8, top: 8, bottom: 22 },
         xAxis: { type: 'category', data: xs, inverse: ar, ...axisStyle, axisLabel: { ...axisStyle.axisLabel, fontSize: 9, interval: 2 }, splitLine: { show: false } },
         yAxis: { type: 'value', position: ar ? 'right' : 'left', ...axisStyle, splitNumber: 3,
-          axisLabel: { ...axisStyle.axisLabel, fontSize: 9, formatter: (v: number) => (isCount ? String(v) : fmtSAR(v)) },
+          axisLabel: { ...axisStyle.axisLabel, fontSize: 9, formatter: (n: number) => (isCount ? String(n) : fmtSAR(n, lang)) },
           splitLine: { lineStyle: { color: '#eef1f6' } } },
         series: [
           { type: 'line', stack: 'b', data: s.points.map((p) => p.lower), lineStyle: { opacity: 0 }, symbol: 'none' },
@@ -194,21 +160,21 @@ export default function Report({ id }: { id: string }) {
     } finally { setBusy(false) }
   }
 
-  if (err) return <div className="rp-shell"><div className="rp-page"><p>{err.includes('404') ? x(S.notFound) : err}</p></div></div>
-  if (!d) return <div className="rp-shell"><div className="rp-page"><p className="muted">{x(S.loading)}</p></div></div>
+  if (err) return <div className="rp-shell" dir={ar ? 'rtl' : 'ltr'}><div className="rp-page"><p>{err.includes('not-found') || err.includes('404') ? x(S.notFound) : x(S.loadError)}</p></div></div>
+  if (!d) return <div className="rp-shell" dir={ar ? 'rtl' : 'ltr'}><div className="rp-page"><p className="muted">{x(S.loading)}</p></div></div>
 
   const sm = d.summary
   const sector = (SECTOR[d.customer.sector] || [d.customer.sector, d.customer.sector])[ar ? 1 : 0]
   const primary = sm.primary_explanation || d.evidence.lead
   const otherLang = ar ? 'en' : 'ar'
-  const evRow = (e: Ev) => <li key={e.evidence_id}><span dir="auto">{stripIds(e.text)}</span> <span className="rp-ref">{e.evidence_id}</span></li>
+  const evRow = (e: Ev) => <li key={e.evidence_id}><span>{stripIds(tx(e.text))}</span> <span className="rp-ref">{e.evidence_id}</span></li>
 
   return (
     <div className={`rp-shell${printMode ? ' print' : ''}`} dir={ar ? 'rtl' : 'ltr'} lang={lang}>
       <div className="rp-toolbar no-print">
         <a className="btn sm ghost" href={`/cases/${d.case_id}`}><ArrowLeft size={14} className="flip" />{x(S.back)}</a>
         <span className="spacer" />
-        <a className="btn sm" href={`/cases/${d.case_id}/report?lang=${otherLang}`}>{ar ? 'English' : 'عربي'}</a>
+        <a className="btn sm" href={`/cases/${d.case_id}/report?lang=${otherLang}`}>{x(S.otherLang)}</a>
         <button className="btn sm" onClick={() => window.print()}><Printer size={14} />{x(S.print)}</button>
         <button className="btn sm primary" onClick={download} disabled={busy}><Download size={14} />{busy ? x(S.working) : x(S.download)}</button>
         {note && <span className="rp-note">{note}</span>}
@@ -225,7 +191,7 @@ export default function Report({ id }: { id: string }) {
           <div>
             <h1 className="rp-co" dir="rtl" lang="ar">{d.customer.company_name}</h1>
             <p className="rp-meta">
-              <span className="num">{d.customer.customer_id}</span><span>{x(S.sector)}: {sector}</span><span>{x(S.size)}: {d.customer.size_band}</span>
+              <span className="num">{d.customer.customer_id}</span><span>{x(S.sector)}: {sector}</span><span>{x(S.size)}: {v(d.customer.size_band)}</span>
               <span>{x(S.rm)}: <span className="num">{d.customer.rm_id}</span></span>
               {d.customer.employees != null && <span>{x(S.employees)}: <span className="num">{d.customer.employees.toLocaleString('en-US')}</span></span>}
               <span>{x(S.customerSince)}: <span className="num">{fmtDate(d.customer.onboard_date, lang)}</span></span>
@@ -242,7 +208,7 @@ export default function Report({ id }: { id: string }) {
         <section className={`rp-summary lv-${sm.concern}`}>
           <div>
             <div className="rp-k">{x(S.level)}</div>
-            <div className={`pill lg ${sm.concern}`}>{(LEVEL[sm.concern] || [sm.concern, sm.concern])[ar ? 1 : 0]}</div>
+            <div className={`pill lg ${sm.concern}`}>{v(sm.concern)}</div>
             <p>{(LEVEL_HELP[sm.concern] || ['', ''])[ar ? 1 : 0]}</p>
             {sm.breadth != null && <p className="rp-small">{sm.breadth} {x(S.breadth)}{sm.families.length ? `: ${sm.families.map((f) => family(f, lang)).join(ar ? '، ' : ', ')}` : ''}</p>}
           </div>
@@ -253,8 +219,8 @@ export default function Report({ id }: { id: string }) {
           </div>
           <div>
             <div className="rp-k">{x(S.next)}</div>
-            {sm.suppressed ? <><div className="rp-v">{x(S.noAction)}</div><p dir="auto">{sm.suppression_reason}</p></>
-              : <><div className="rp-v">{pb(sm.action_title)}</div>{sm.first_step && <p>{pb(sm.first_step)}</p>}</>}
+            {sm.suppressed ? <><div className="rp-v">{x(S.noAction)}</div><p>{tx(sm.suppression_reason)}</p></>
+              : <><div className="rp-v">{tx(sm.action_title)}</div>{sm.first_step && <p>{tx(sm.first_step)}</p>}</>}
           </div>
           <div className="rp-decide">{x(S.youDecide)}</div>
         </section>
@@ -285,10 +251,10 @@ export default function Report({ id }: { id: string }) {
               <tbody>{d.events.map((e, i) => (
                 <tr key={i}>
                   <td className="num nowrap">{fmtDate(e.date, lang)}</td>
-                  <td className="nowrap">{(EVENT[e.kind] || [e.kind, e.kind])[ar ? 1 : 0]}</td>
-                  <td>{e.kind === 'message' ? <><span dir="rtl" lang="ar" className="ar">{e.text_ar}</span>
+                  <td className="nowrap">{e.kind === 'message' && e.type ? v(e.type) : v(e.kind)}</td>
+                  <td>{e.kind === 'message' ? <>{!ar && <span className="rp-small">Original note (Arabic): </span>}<span dir="rtl" lang="ar" className="ar">{e.text_ar}</span>
                     <span className="rp-small"> · {intent(e.intent || '', lang)}{e.other_bank_reference ? (ar ? ' · يذكر بنكاً أو مزوداً آخر' : ' · mentions another bank or provider') : ''}</span></>
-                    : e.product ? (PRODUCT[e.product] || [e.product, e.product])[ar ? 1 : 0] : '-'}</td>
+                    : e.product ? v(e.product) : '-'}</td>
                   <td className="rp-ref">{e.id || '-'}</td>
                 </tr>))}</tbody>
             </table>) : <p className="rp-small">{x(S.noEvents)}</p>}
@@ -318,39 +284,38 @@ export default function Report({ id }: { id: string }) {
 
         <section className="rp-sec">
           <h2>{x(S.s5)}</h2>
-          {ar && <p className="rp-small">{x(S.enNote)}</p>}
           <p className="rp-small">{x(S.qNote)}</p>
-          <dl className="rp-qa">{Q.map(([k, lbl]) => d.questions[k] ? <div key={k}><dt>{lbl[ar ? 1 : 0]}</dt><dd dir="auto">{stripIds(d.questions[k])}</dd></div> : null)}</dl>
+          <dl className="rp-qa">{Q.map(([k, lbl]) => d.questions[k] ? <div key={k}><dt>{lbl[ar ? 1 : 0]}</dt><dd>{stripIds(tx(d.questions[k]))}</dd></div> : null)}</dl>
         </section>
 
         <section className="rp-sec">
           <h2>{x(S.s6)}</h2>
           <dl className="rp-kv">
-            <dt>{x(S.confidence)}</dt><dd>{d.uncertainty.confidence}</dd>
+            <dt>{x(S.confidence)}</dt><dd>{v(d.uncertainty.confidence)}</dd>
             <dt>{x(S.history)}</dt><dd className="num">{d.uncertainty.history_months} {x(S.months)}</dd>
-            <dt>{x(S.notReceived)}</dt><dd className="num">{d.uncertainty.months_not_received.length ? d.uncertainty.months_not_received.map((m) => fmtMonth(m, lang)).join(', ') : '0'}</dd>
-            {d.uncertainty.calendar_events_in_window.length > 0 && <><dt>{x(S.calendar)}</dt><dd>{d.uncertainty.calendar_events_in_window.join(', ')}</dd></>}
-            {d.uncertainty.why_this_level && <><dt>{x(S.whyLevel)}</dt><dd dir="auto">{stripIds(d.uncertainty.why_this_level)}</dd></>}
+            <dt>{x(S.notReceived)}</dt><dd className="num">{d.uncertainty.months_not_received.length ? list(d.uncertainty.months_not_received.map((m) => fmtMonth(m, lang))) : '0'}</dd>
+            {d.uncertainty.calendar_events_in_window.length > 0 && <><dt>{x(S.calendar)}</dt><dd>{values(d.uncertainty.calendar_events_in_window, lang)}</dd></>}
+            {d.uncertainty.why_this_level && <><dt>{x(S.whyLevel)}</dt><dd>{stripIds(tx(d.uncertainty.why_this_level))}</dd></>}
           </dl>
           <h3>{x(S.missing)}</h3>
-          <ul className="rp-list">{d.uncertainty.missing.map((m, i) => <li key={i} dir="auto">{m}</li>)}</ul>
+          <ul className="rp-list">{d.uncertainty.missing.map((m, i) => <li key={i}>{tx(m)}</li>)}</ul>
         </section>
 
         <section className="rp-sec rp-keep">
           <h2>{x(S.s7)}</h2>
-          <div className="rp-v">{pb(d.recommendation.action_title)} <span className="rp-ref">{d.recommendation.action_id}</span></div>
-          <ol className="rp-steps">{d.recommendation.steps.map((s) => <li key={s}>{pb(s)}</li>)}</ol>
-          {d.recommendation.affected_products.length > 0 && <p><b>{x(S.affected)}:</b> {d.recommendation.affected_products.map((p) => (PRODUCT[p] || [p, p])[ar ? 1 : 0]).join(', ')}</p>}
-          <p className="rp-never"><b>{x(S.never)}:</b> {d.recommendation.never.map(pb).join(ar ? '؛ ' : '; ')}.</p>
-          <p className="rp-small" dir="auto">{d.recommendation.eligibility_note}</p>
+          <div className="rp-v">{tx(d.recommendation.action_title)} <span className="rp-ref">{d.recommendation.action_id}</span></div>
+          <ol className="rp-steps">{d.recommendation.steps.map((s) => <li key={s}>{tx(s)}</li>)}</ol>
+          {d.recommendation.affected_products.length > 0 && <p><b>{x(S.affected)}:</b> {values(d.recommendation.affected_products, lang)}</p>}
+          <p className="rp-never"><b>{x(S.never)}:</b> {d.recommendation.never.map(tx).join(ar ? '؛ ' : '; ')}.</p>
+          <p className="rp-small">{tx(d.recommendation.eligibility_note)}</p>
         </section>
 
         <section className="rp-sec rp-keep">
           <h2>{x(S.s8)}</h2>
           {d.decision ? (
             <dl className="rp-kv">
-              <dt>{x(S.decision)}</dt><dd><b>{(DECISION[d.decision.decision] || [d.decision.decision, d.decision.decision])[ar ? 1 : 0]}</b> ({d.decision.final_action_id})</dd>
-              <dt>{x(S.reason)}</dt><dd>{d.decision.reason.replace(/_/g, ' ')}</dd>
+              <dt>{x(S.decision)}</dt><dd><b>{decided(d.decision.decision, lang)}</b> ({d.decision.final_action_id})</dd>
+              <dt>{x(S.reason)}</dt><dd>{reasonLabel(d.decision.reason, lang)}</dd>
               <dt>{x(S.decidedOn)}</dt><dd className="num">{d.decision.decided_at.slice(0, 16).replace('T', ' ')}</dd>
               <dt>{x(S.byRm)}</dt><dd className="num">{d.decision.rm_id}</dd>
             </dl>
@@ -366,10 +331,10 @@ export default function Report({ id }: { id: string }) {
           <h2>{x(S.s9)}</h2>
           <dl className="rp-kv rp-method">
             <dt>{x(S.cutoff)}</dt><dd><span className="num">{fmtDate(d.method.data_cutoff, lang)}</span> ({x(S.cutoffNote)})</dd>
-            <dt>{x(S.detection)}</dt><dd className="num">{d.method.detector} · {d.method.tier} · {d.method.corroborated_by.join(', ') || '-'}</dd>
-            <dt>{x(S.diagnosis)}</dt><dd dir="auto">{d.method.verdict} · {d.method.diagnosis_rule}</dd>
-            {d.method.level_rule && <><dt>{x(S.levelRule)}</dt><dd dir="auto">{d.method.level_rule}</dd></>}
-            <dt>{x(S.writtenBy)}</dt><dd>{d.method.written_by === 'template' ? x(S.template) : d.method.written_by}</dd>
+            <dt>{x(S.detection)}</dt><dd>{v(d.method.detector)} · {v(d.method.tier)}{d.method.corroborated_by.length ? <> · {values(d.method.corroborated_by, lang)}</> : null}</dd>
+            <dt>{x(S.diagnosis)}</dt><dd>{v(d.method.verdict)} · {tx(d.method.diagnosis_rule)}</dd>
+            {d.method.level_rule && <><dt>{x(S.levelRule)}</dt><dd>{tx(d.method.level_rule)}</dd></>}
+            <dt>{x(S.writtenBy)}</dt><dd>{d.method.written_by === 'template' ? x(S.template) : v(d.method.written_by)}</dd>
             <dt>{x(S.gate)}</dt><dd>{d.method.gate_passed ? x(S.gatePass) : x(S.gateFail)}</dd>
             <dt>{x(S.tenQ)}</dt><dd>{d.method.questions_checked ? x(S.checked) : '-'}</dd>
             <dt>{x(S.recordHash)}</dt><dd className="num rp-hash">{d.method.report_sha256}</dd>
@@ -377,7 +342,7 @@ export default function Report({ id }: { id: string }) {
           </dl>
         </section>
 
-        <footer className="rp-foot">{d.label} · WASHEEJ · {d.case_id}</footer>
+        <footer className="rp-foot">{tx(d.label)} · {ar ? 'وشيج' : 'WASHEEJ'} · {d.case_id}</footer>
       </article>
     </div>
   )

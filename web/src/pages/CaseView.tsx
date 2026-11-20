@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Bot, Cpu, CheckCircle2, CircleHelp, FileText, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
+import { errorText } from '../plain'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
 import { useSim } from '../sim'
@@ -42,9 +43,10 @@ type Tab = 'evidence' | 'explanations' | 'messages' | 'report' | 'technical'
 
 export default function CaseView() {
   const { id } = useParams()
-  const { t, lang } = useT()
+  const { t, lang, tx, v } = useT()
   const { toast } = useSim()
   const { data: d, loading, error } = useData<Detail>(`/api/cases/${id}`, [id])
+  const { data: meta } = useData<{ playbook: Record<string, { title: string }> }>('/api/meta', [], true)
   const [tab, setTab] = useState<Tab>('evidence')
   const [choice, setChoice] = useState<'approve' | 'edit' | 'dismiss' | null>(null)
   const [reason, setReason] = useState('')
@@ -53,7 +55,7 @@ export default function CaseView() {
   const [busy, setBusy] = useState(false)
   const [llm, setLlm] = useState<null | 'running' | { mode: string; model: string | null; gate: { passed: boolean; failures: string[] }; seconds: number; report: Detail['report']; error: string | null; first_attempt_failures: string[] }>(null)
   const ar = lang === 'ar'
-  if (error) return <div className="page"><Empty title={error === 'Error: not-found' ? 'This case has not been processed yet at the current simulated date.' : error}>
+  if (error) return <div className="page"><Empty title={error === 'Error: not-found' ? (ar ? 'لم تُعالج هذه الحالة بعد في التاريخ المحاكى الحالي.' : 'This case has not been processed yet at the current simulated date.') : errorText(error, lang)}>
     <Link to="/cases">{t('nav_cases')}</Link></Empty></div>
   if (loading || !d) return <div className="page"><SkelRows n={12} /></div>
   const a = d.assessment
@@ -69,7 +71,7 @@ export default function CaseView() {
   const chartOpt = {
     grid: { left: 54, right: 10, top: 14, bottom: 26 },
     xAxis: { type: 'category', data: s.map((p) => fmtMonth(p.month, lang)), ...axisStyle, splitLine: { show: false } },
-    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v) } },
+    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (n: number) => fmtSAR(n, lang) } },
     series: [
       { name: 'lower', type: 'line', stack: 'band', data: s.map((p) => p.lower), lineStyle: { opacity: 0 }, symbol: 'none', tooltip: { show: false } },
       { name: t('band'), type: 'line', stack: 'band', data: s.map((p) => (p.upper != null && p.lower != null ? p.upper - p.lower : null)), lineStyle: { opacity: 0 }, symbol: 'none', areaStyle: { color: '#2f6fde1f' }, tooltip: { show: false } },
@@ -88,16 +90,16 @@ export default function CaseView() {
         { decision: choice, reason: reason || REASONS[choice][0], note, action_id: alt || d.recommendation.action_id, rm_id: d.customer.rm_id })
       toast(`${t('recorded')}: ${decided(r.decision, lang)}`)
       setChoice(null); setNote('')
-    } catch (e) { toast(String(e)) } finally { setBusy(false) }
+    } catch (e) { toast(errorText(String(e), lang)) } finally { setBusy(false) }
   }
   const runLocal = async (lng: 'en' | 'ar') => {
     setLlm('running')
-    try { setLlm(await post(`/api/cases/${d.case.case_id}/local_report`, { lang: lng })) } catch (e) { toast(String(e)); setLlm(null) }
+    try { setLlm(await post(`/api/cases/${d.case.case_id}/local_report`, { lang: lng })) } catch (e) { toast(errorText(String(e), lang)); setLlm(null) }
   }
   const evText = (e: Ev, tech = false) => (
-    <div className="evi" key={e.evidence_id} dir="auto">
-      <div>{tech ? e.text : stripIds(e.text)}</div>
-      {tech && <div className="prov"><span className="tag">{e.evidence_id}</span><span className="small muted">{e.tool}</span><span className="str">weight {e.strength.toFixed(2)}</span></div>}
+    <div className="evi" key={e.evidence_id}>
+      <div>{tech ? tx(e.text) : stripIds(tx(e.text))}</div>
+      {tech && <div className="prov"><span className="tag">{e.evidence_id}</span><span className="small muted">{v(e.tool)}</span><span className="str">{ar ? 'الوزن' : 'weight'} {e.strength.toFixed(2)}</span></div>}
     </div>)
   const TABS: [Tab, string][] = [
     ['evidence', ar ? 'كل الأدلة' : 'All evidence'], ['explanations', ar ? 'التفسيرات الثمانية' : 'All 8 explanations'],
@@ -106,7 +108,7 @@ export default function CaseView() {
   ]
   return (
     <div className="page">
-      <nav className="crumbs" aria-label="Breadcrumb">
+      <nav className="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <Link to="/cases"><ArrowLeft size={14} className="flip" />{t('nav_cases')}</Link><span aria-hidden>/</span>
         <span className="ar">{d.customer.company_name}</span>
         <a className="btn sm crumb-report" href={`/cases/${d.case.case_id}/report?lang=${lang}`} target="_blank" rel="noreferrer"><FileText size={14} />{ar ? 'تقرير مدير العلاقة (PDF)' : 'RM report (PDF)'}</a>
@@ -123,7 +125,7 @@ export default function CaseView() {
           </div>
           <dl className="facts">
             <dt>{ar ? 'العميل' : 'Customer'}</dt><dd className="name"><Link to={`/customers/${d.customer.customer_id}`}>{d.customer.company_name}</Link></dd>
-            <dt>{t('sector')}</dt><dd>{sector} · {d.customer.size_band}</dd>
+            <dt>{t('sector')}</dt><dd>{sector} · {v(d.customer.size_band)}</dd>
             <dt>{t('rm')}</dt><dd className="num">{d.customer.rm_id}</dd>
             <dt>{ar ? 'شهر البيانات' : 'Data for'}</dt><dd className="num">{fmtMonth(d.case.data_month, lang)}</dd>
             <dt>{ar ? 'عولجت في' : 'Processed on'}</dt><dd className="num">{fmtDate(d.case.opened_on, lang)}</dd>
@@ -144,15 +146,15 @@ export default function CaseView() {
           </div>
           <div>
             <h3><Scale size={15} />{ar ? 'لماذا نعتقد ذلك' : 'Why we think so'}</h3>
-            {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt" dir="auto">{stripIds(e.text)}</p>)}
+            {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
             {!fors.length && <p className="muted">{ar ? 'لا دليل قوي بعد.' : 'No strong evidence yet.'}</p>}
-            {a && a.families.length > 0 && <p className="small muted">{ar ? 'إشارات من' : 'Signals from'}: {a.families.map((f) => family(f, lang)).join(', ')}</p>}
+            {a && a.families.length > 0 && <p className="small muted">{ar ? 'إشارات من' : 'Signals from'}: {a.families.map((f) => family(f, lang)).join(ar ? '، ' : ', ')}</p>}
           </div>
           <div>
             <h3><HelpCircle size={15} />{ar ? 'ما قد يفسره أيضاً' : 'What else could explain it'}</h3>
-            {against.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt" dir="auto">{stripIds(e.text)}</p>)}
+            {against.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
             {!against.length && <p className="muted">{ar ? 'لا شيء يشير في الاتجاه الآخر.' : 'Nothing points the other way.'}</p>}
-            {missing.length > 0 && <p className="small muted">{ar ? 'غير معروف' : 'Not known'}: {missing[0]}</p>}
+            {missing.length > 0 && <p className="small muted">{ar ? 'غير معروف' : 'Not known'}: {tx(missing[0])}</p>}
           </div>
         </div>
       </section>
@@ -164,8 +166,8 @@ export default function CaseView() {
           <div className="small muted" style={{ marginTop: 4 }}>{ar ? 'الخط الأسود: الفعلي. المتقطع: ما توقعناه من سجل العميل وقطاعه. الظل: فترة الحالة.' : 'Black: actual. Dashed: what we expected from this customer\'s own history and its sector. Shaded: the months behind this case.'}</div>
         </Sheet>
         <Sheet title={ar ? 'الخطوة المقترحة بالتفصيل' : 'The suggested step in full'}>
-          <ol className="steps" dir="auto">{d.recommendation.steps.map((x) => <li key={x}>{x}</li>)}</ol>
-          <div className="never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {d.recommendation.never.join('. ')}.</div>
+          <ol className="steps">{d.recommendation.steps.map((x) => <li key={x}>{tx(x)}</li>)}</ol>
+          <div className="never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {d.recommendation.never.map(tx).join(ar ? '؛ ' : '. ')}.</div>
           <div className="small muted" style={{ marginTop: 10 }}>{ar ? 'بعد الحالة' : 'After the case'}: <b>{outcome(d.outcome.status, lang)}</b>{d.outcome.post_change_pct != null && <> ({d.outcome.post_change_pct}%)</>}. {t('outcome_note')}</div>
         </Sheet>
       </div>
@@ -178,7 +180,7 @@ export default function CaseView() {
           {tab === 'evidence' && <div className="grid g-3">
             <div><h3 className="colh">{ar ? 'يدعم' : 'Supports this'} ({fors.length})</h3>{fors.length ? fors.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
             <div><h3 className="colh">{ar ? 'يعارض' : 'Points the other way'} ({against.length})</h3>{against.length ? against.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
-            <div><h3 className="colh">{ar ? 'غير معروف' : 'Not known'} ({missing.length})</h3>{missing.map((m, i) => <div className="evi" key={i} dir="auto">{m}</div>)}</div>
+            <div><h3 className="colh">{ar ? 'غير معروف' : 'Not known'} ({missing.length})</h3>{missing.map((m, i) => <div className="evi" key={i}>{tx(m)}</div>)}</div>
           </div>}
           {tab === 'explanations' && a && <div className="bars" style={{ maxWidth: 820 }}>
             <p className="small muted" style={{ marginBottom: 6 }}>{ar ? 'كل حالة تُختبر مقابل ثمانية تفسيرات. الأقوى يظهر أولاً. هذا توازن أدلة وليس احتمالاً.' : 'Every case is tested against eight explanations. The strongest is first. This is a balance of evidence, not a probability.'}</p>
@@ -197,28 +199,28 @@ export default function CaseView() {
           {tab === 'report' && <div style={{ maxWidth: 900 }}>
             <div className="row" style={{ marginBottom: 10 }}>
               <span className="small muted">{ar ? 'كتبه القالب الثابت. يمكنك إعادة صياغته بنموذج يعمل على هذا الجهاز:' : 'Written by the fixed template. You can have a model that runs on this machine reword it:'}</span>
-              <button className="btn sm" disabled={llm === 'running'} onClick={() => runLocal('en')}><Bot size={13} />English</button>
-              <button className="btn sm ar" disabled={llm === 'running'} onClick={() => runLocal('ar')}><Bot size={13} />عربي</button>
+              <button className="btn sm" disabled={llm === 'running'} onClick={() => runLocal('en')}><Bot size={13} />{ar ? 'بالإنجليزية' : 'In English'}</button>
+              <button className="btn sm ar" disabled={llm === 'running'} onClick={() => runLocal('ar')}><Bot size={13} />{ar ? 'بالعربية' : 'In Arabic'}</button>
             </div>
             {llm === 'running' && <div className="gate pass" style={{ background: 'var(--blue-weak)', color: 'var(--blue-ink)' }}>{t('local_running')}</div>}
             {llm && llm !== 'running' && <div style={{ marginBottom: 14 }}>
               <div className={`gate ${llm.gate.passed ? 'pass' : 'block'}`}>{llm.gate.passed ? <ShieldCheck size={16} /> : <ShieldAlert size={16} />}
                 <div>{llm.gate.passed ? (ar ? 'اجتاز فحص الأدلة: كل رقم موثّق.' : 'Passed the evidence check: every number is backed by evidence.') : (ar ? 'حُجب: احتوى على ادعاء غير موثّق، فاستُبدل بتقرير غير حاسم.' : 'Blocked: it made a claim the evidence does not support, so it was replaced.')}
-                  {llm.error && <div className="small">{llm.error}</div>}</div></div>
-              <div style={{ marginTop: 8, fontWeight: 600 }} dir="auto">{llm.report.headline}</div>
-              {llm.report.statements.map((x, i) => <p key={i} className="pt" dir="auto">{x.text}</p>)}
+                  {llm.error && <div className="small">{errorText(llm.error, lang)}</div>}</div></div>
+              <div style={{ marginTop: 8, fontWeight: 600 }} dir="auto">{tx(llm.report.headline)}</div>
+              {llm.report.statements.map((x, i) => <p key={i} className="pt" dir="auto">{tx(x.text)}</p>)}
             </div>}
-            {d.report.statements.map((x, i) => <p key={i} className="pt"><span className="kind">{x.kind === 'fact' ? (ar ? 'حقيقة' : 'Fact') : x.kind === 'assumption' ? (ar ? 'افتراض' : 'Assumption') : (ar ? 'غير معروف' : 'Unknown')}</span>{x.text}</p>)}
+            {d.report.statements.map((x, i) => <p key={i} className="pt"><span className="kind">{x.kind === 'fact' ? (ar ? 'حقيقة' : 'Fact') : x.kind === 'assumption' ? (ar ? 'افتراض' : 'Assumption') : (ar ? 'غير معروف' : 'Unknown')}</span>{tx(x.text)}</p>)}
           </div>}
           {tab === 'technical' && <div className="grid g-1-1">
             <div className="stack">
               <div className={`gate ${d.gate.passed ? 'pass' : 'block'}`}>{d.gate.passed ? <ShieldCheck size={16} /> : <ShieldAlert size={16} />}<div>{d.gate.passed ? t('gate_pass') : t('gate_block')}</div></div>
               <dl className="qa">
-                <dt>{ar ? 'القاعدة' : 'Level rule'}</dt><dd>{a?.rule}</dd>
-                <dt>{ar ? 'التشخيص' : 'Diagnosis'}</dt><dd>{d.diagnosis.verdict} · {d.diagnosis.confidence} · {d.diagnosis.rule}</dd>
-                <dt>{ar ? 'الكاشف' : 'Detector'}</dt><dd>{d.alert.detector} · {d.alert.tier} · {d.alert.corroborated_by.join(', ')}</dd>
-                <dt>{ar ? 'الإشارة' : 'Trigger'}</dt><dd className="num">{d.case.trigger}</dd>
-                <dt>{ar ? 'التواريخ' : 'Dates'}</dt><dd>{ar ? 'فترة' : 'window'} {d.alert.window.start} → {d.alert.window.end} · {ar ? 'عولجت' : 'processed'} {d.case.opened_on}</dd>
+                <dt>{ar ? 'القاعدة' : 'Level rule'}</dt><dd>{tx(a?.rule)}</dd>
+                <dt>{ar ? 'التشخيص' : 'Diagnosis'}</dt><dd>{v(d.diagnosis.verdict)} · {ar ? 'الثقة' : 'confidence'}: {v(d.diagnosis.confidence)} · {tx(d.diagnosis.rule)}</dd>
+                <dt>{ar ? 'الكاشف' : 'Detector'}</dt><dd>{v(d.alert.detector)} · {v(d.alert.tier)}{d.alert.corroborated_by.length ? <> · {d.alert.corroborated_by.map(v).join(ar ? '، ' : ', ')}</> : null}</dd>
+                <dt>{ar ? 'الإشارة' : 'Trigger'}</dt><dd>{v(d.case.trigger)}</dd>
+                <dt>{ar ? 'التواريخ' : 'Dates'}</dt><dd>{ar ? `فترة الحالة من ${fmtDate(d.alert.window.start, lang)} إلى ${fmtDate(d.alert.window.end, lang)} · عولجت في ${fmtDate(d.case.opened_on, lang)}` : `window ${fmtDate(d.alert.window.start, lang)} to ${fmtDate(d.alert.window.end, lang)} · processed ${fmtDate(d.case.opened_on, lang)}`}</dd>
                 <dt>{ar ? 'المعرّف' : 'IDs'}</dt><dd><span className="tag">{d.case.case_id}</span> <span className="tag">{d.customer.customer_id}</span></dd>
                 {last && <><dt>{ar ? 'بصمة التقرير' : 'Report hash'}</dt><dd className="num small">{last.report_sha256}</dd></>}
               </dl>
@@ -227,7 +229,7 @@ export default function CaseView() {
             </div>
             <div className="stack">
               {a && <><h3 className="colh">{ar ? 'الأسئلة العشرة (مفحوصة)' : 'The ten questions (checked)'}</h3>
-                <dl className="qa">{Object.keys(Q_LABEL).map((k) => <div key={k} style={{ display: 'contents' }}><dt>{Q_LABEL[k][ar ? 1 : 0]}</dt><dd>{a.questions[k]}</dd></div>)}</dl></>}
+                <dl className="qa">{Object.keys(Q_LABEL).map((k) => <div key={k} style={{ display: 'contents' }}><dt>{Q_LABEL[k][ar ? 1 : 0]}</dt><dd>{tx(a.questions[k])}</dd></div>)}</dl></>}
               <h3 className="colh">{ar ? 'مسار المحرك' : 'Engine trail'}</h3>
               <div className="feed">{d.events.map((e) => <EventRow key={e.seq} e={e} compact />)}</div>
             </div>
@@ -239,12 +241,12 @@ export default function CaseView() {
         <div className="bd">
           {a?.suppressed ? (
             <div className="row" style={{ gap: 12 }}><CheckCircle2 size={20} color="var(--ok)" />
-              <div><b>{ar ? 'لا يلزم إجراء' : 'No action needed'}</b><div className="small muted">{a.suppression_reason}. {ar ? 'محفوظة للتقييم.' : 'Kept for evaluation.'}</div></div></div>
+              <div><b>{ar ? 'لا يلزم إجراء' : 'No action needed'}</b><div className="small muted">{tx(a.suppression_reason)}. {ar ? 'محفوظة للتقييم.' : 'Kept for evaluation.'}</div></div></div>
           ) : <>
             <div className="decide-action">
               <div className="small muted">{ar ? 'الخطوة المقترحة. القرار لك' : 'Suggested next step. You decide'}</div>
-              <div className="lead">{d.recommendation.action_title}</div>
-              <div className="small">{d.recommendation.steps[0]}</div>
+              <div className="lead">{tx(d.recommendation.action_title)}</div>
+              <div className="small">{tx(d.recommendation.steps[0])}</div>
             </div>
             {last ? (
               <div className="decided"><CheckCircle2 size={18} color="var(--ok)" />
@@ -262,7 +264,7 @@ export default function CaseView() {
         {choice && (
           <div className="bd decide-form">
             <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
-            {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>}
+            {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{meta?.playbook?.[p] ? tx(meta.playbook[p].title) : p}</option>)}</select></label>}
             <label className="f" style={{ flex: 1 }}>{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
             <button className="btn primary" disabled={busy} onClick={decide}><CheckCircle2 size={15} />{t('record')}</button>
             <button className="btn ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button>
