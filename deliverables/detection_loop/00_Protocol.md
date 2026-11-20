@@ -49,3 +49,9 @@ A rejected change is reverted, and the same idea is not retried with a different
 
 ## Protection
 No change to the UI, the Qwen model, or the AI investigation agent. No new dependencies. No thresholds lowered across the board. The original Phase A files stay in `baseline_original/`.
+
+## Final-evaluation freeze (added before the holdout was scored; no definition above was changed)
+- **Final code:** branch `detection-loop` at commit `6575402`. Detection-side hash (21 files, line endings normalised): `82beb9b0461871de7c0a8dc8ded1304507489b56ec657c09cc4919a2de451306`. It is rechecked after the run.
+- **Holdout:** `team_v2x_h5001` to `h5004`, generated before iteration 1, never scored before this run. Scored **once with the final code**, and **once with the pre-loop code** (commit `ed0ad40`, in a separate worktree) for a paired comparison on the same unseen data. Neither run tunes anything.
+- **Phase A data (10 seeds):** the final code is scored once for the reconciled comparison with the original baseline.
+- **Not run:** the earlier seen sets (`team_v2_dev`, holdout3, fresh4). They are not needed for any decision.
