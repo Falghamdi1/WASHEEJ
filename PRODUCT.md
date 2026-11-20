@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Streamlit (Python), served locally. Bilingual UI: English and Arabic with an RTL layout switch (confirmed 17 Nov 2026). Earlier handover decision ("full Arabic UI cut from MVP") is superseded by this answer.
+React web app (`web/`) served by a local FastAPI server (`washeej/api/`); the earlier Streamlit app (`app/`) is legacy. Bilingual UI: English and Arabic with an RTL layout switch (confirmed 17 Nov 2026). Earlier handover decision ("full Arabic UI cut from MVP") is superseded by this answer.
 
 ## Users
 

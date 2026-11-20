@@ -28,7 +28,7 @@
 Working prototype on SYNTHETIC data. Phases 0 to 7 are complete; validation results are in `docs/VALIDATION.md`.
 - Synthetic ledger, validation, Hijri-aware baselines, two-tier detection, seven evidence tools, diagnosis with INCONCLUSIVE, evidence gate.
 - Local open-weight investigation agent (qwen3:8b on Ollama; no cloud model APIs) with a deterministic template fallback.
-- Playbook, weekly RM queue, decision log, outcome tracking; Streamlit RM workstation in English and Arabic.
+- Playbook, weekly RM queue, decision log, outcome tracking. The RM interface is the web app (`web/` + `washeej/api/`) in English and Arabic; the Streamlit workstation in `app/` is **legacy** and no longer part of the demo.
 - 91 automated tests; one-time holdout benchmark; two offline end-to-end runs; red-team review.
 - Deliverables: `deliverables/presentation/` (EN and AR decks, PPTX and PDF) and `deliverables/launch_video/`.
 Not production software: no real bank data, no bank integration, no model approval.
@@ -38,9 +38,13 @@ Not production software: no real bank data, no bank integration, no model approv
 python -m venv .venv && .venv/Scripts/pip install -e . pytest      # Windows paths; use .venv/bin on macOS/Linux
 python -m washeej.sim.generator dev && python -m washeej.pipeline dev
 python -m pytest -q
-.venv/Scripts/streamlit run app/app.py                              # RM workstation on http://127.0.0.1:8501
+# the demo: web app + API on http://127.0.0.1:8600
+(cd web && npm install && npm run build)
+WASHEEJ_PRERUN=2026-01-02 .venv/Scripts/uvicorn washeej.api.server:app --port 8600
+WASHEEJ_OFFLINE=1 ...                                               # same, and block + count any outside connection ("Where this runs" page)
+# legacy, not part of the demo: .venv/Scripts/streamlit run app/app.py   (http://127.0.0.1:8501)
 ```
-Optional local model: install Ollama, `ollama pull qwen3:8b`, set `OLLAMA_NO_CLOUD=1`, then choose "Local open-weight model" in the workstation.
+Optional local model: install Ollama, `ollama pull qwen3:8b`, set `OLLAMA_NO_CLOUD=1`, then press the local-model button on a case's report tab (or set `WASHEEJ_ARABIC_READER=hybrid` for the Arabic note reader).
 
 ## Read in this order
 | File | What it covers |

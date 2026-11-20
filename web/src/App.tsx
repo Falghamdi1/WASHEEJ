@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
-import { BarChart3, CalendarDays, FlaskConical, FolderKanban, LayoutDashboard, PanelLeftClose, PanelLeftOpen, Pause, Play, RadioTower, Users } from 'lucide-react'
+import { BarChart3, CalendarDays, FlaskConical, FolderKanban, LayoutDashboard, Lock, PanelLeftClose, PanelLeftOpen, Pause, Play, RadioTower, Users } from 'lucide-react'
 import { fmtDate, fmtMonth, type CaseRow, type SimState } from './api'
 import { useT, type Key } from './i18n'
 import { useSim } from './sim'
@@ -14,6 +14,7 @@ import Customers from './pages/Customers'
 import CustomerView from './pages/CustomerView'
 import Lab from './pages/Lab'
 import Evaluation from './pages/Evaluation'
+import Runtime from './pages/Runtime'
 
 const NAV: { group: Key; items: { to: string; key: Key; icon: React.ReactNode }[] }[] = [
   { group: 'g_work', items: [
@@ -21,13 +22,12 @@ const NAV: { group: Key; items: { to: string; key: Key; icon: React.ReactNode }[
     { to: '/cases', key: 'nav_cases', icon: <FolderKanban size={18} /> },
     { to: '/customers', key: 'nav_customers', icon: <Users size={18} /> },
   ] },
-  { group: 'g_engine', items: [
+  { group: 'g_know', items: [
     { to: '/live', key: 'nav_live', icon: <RadioTower size={18} /> },
     { to: '/timeline', key: 'nav_timeline', icon: <CalendarDays size={18} /> },
-  ] },
-  { group: 'g_assure', items: [
     { to: '/lab', key: 'nav_lab', icon: <FlaskConical size={18} /> },
     { to: '/evaluation', key: 'nav_eval', icon: <BarChart3 size={18} /> },
+    { to: '/runtime', key: 'nav_runtime', icon: <Lock size={18} /> },
   ] },
 ]
 
@@ -87,6 +87,7 @@ export default function App() {
           <Route path="/customers/:id" element={<CustomerView />} />
           <Route path="/lab" element={<Lab />} />
           <Route path="/evaluation" element={<Evaluation />} />
+          <Route path="/runtime" element={<Runtime />} />
         </Routes>
       </main>
       <div className="toasts" aria-live="polite">{toasts.map((x) => <div className="toast" key={x.id}>{x.msg}</div>)}</div>

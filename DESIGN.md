@@ -88,3 +88,10 @@ It refuses the KPI-tile-and-donut dashboard and the neon ops console.
 - Focus ring 2px blue with a 2px offset.
 - Thin custom scrollbars in #C4CDD9.
 - Link underline offset 3px, shown on hover.
+
+## Information architecture (Phase F)
+- **Two areas in the rail.** *Relationship manager* (Overview, Cases, Customers) is the daily work. *How we know* (Live monitoring, Timeline, Scenario lab, Evaluation, Where this runs) is the proof: the engine, the benchmark, and the runtime facts.
+- **One category system for the RM.** The RM sees the concern level and the leading explanation. The four-outcome verdict stays under Technical details and in the evaluation, never in an RM list.
+- **Provenance chip.** Every case shows who wrote its text: "Fixed template, no AI model" or "Local model <name>". It links to *Where this runs*. The wording makes no compliance claim.
+- **Where this runs.** Model, weights fingerprint, endpoint, what is and is not sent to the model, and the outside-connection count when the guard is on.
+- **Report.** The case report opens as a standalone A4 page (no rail, no live stream) with an English/Arabic switch and a PDF download.

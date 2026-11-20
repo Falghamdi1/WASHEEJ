@@ -624,3 +624,7 @@ table.rp-t { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4px
 }
 .crumbs .crumb-report { margin-inline-start: auto; color: var(--ink-2); text-decoration: none; }
 .crumbs .crumb-report:hover { color: var(--blue-ink); }
+
+.prov-chip { display: inline-flex; gap: 5px; align-items: flex-start; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 10px; line-height: 1.35; background: var(--panel);
+  color: var(--ink-2); font-size: 12px; font-weight: 500; text-decoration: none; }
+.prov-chip:hover { border-color: #b4c0d1; color: var(--blue-ink); }

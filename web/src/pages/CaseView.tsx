@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Bot, CheckCircle2, CircleHelp, FileText, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
+import { ArrowLeft, Bot, Cpu, CheckCircle2, CircleHelp, FileText, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
@@ -127,6 +127,9 @@ export default function CaseView() {
             <dt>{t('rm')}</dt><dd className="num">{d.customer.rm_id}</dd>
             <dt>{ar ? 'شهر البيانات' : 'Data for'}</dt><dd className="num">{fmtMonth(d.case.data_month, lang)}</dd>
             <dt>{ar ? 'عولجت في' : 'Processed on'}</dt><dd className="num">{fmtDate(d.case.opened_on, lang)}</dd>
+            <dt>{ar ? 'كُتب بواسطة' : 'Written by'}</dt><dd><Link to="/runtime" className="prov-chip" title={ar ? 'أين يعمل وشيج' : 'Where this runs'}><Cpu size={12} />{
+              llm && llm !== 'running' && llm.mode === 'local' ? (ar ? `نموذج محلي ${llm.model}` : `Local model ${llm.model}`) : (ar ? 'قالب ثابت، بلا نموذج' : 'Fixed template, no AI model')}</Link>
+              <div className="small muted">{ar ? 'كل رقم موثّق بالأدلة.' : 'Every figure is backed by evidence.'}</div></dd>
             <dt>{ar ? 'الإشارات' : 'Signals'}</dt><dd><Breadth n={a?.breadth} /> <span className="small muted">{ar ? `${a?.breadth ?? 0} من 5 عائلات` : `${a?.breadth ?? 0} of 5 families`}</span></dd>
           </dl>
         </div>
@@ -193,7 +196,7 @@ export default function CaseView() {
             : <Empty title={ar ? 'لا رسائل في آخر 120 يوماً.' : 'No customer messages in the 120 days before this case.'} />)}
           {tab === 'report' && <div style={{ maxWidth: 900 }}>
             <div className="row" style={{ marginBottom: 10 }}>
-              <span className="small muted">{ar ? 'كتبه القالب الثابت. جرّب النموذج المحلي:' : 'Written by the fixed template. Try the local AI model:'}</span>
+              <span className="small muted">{ar ? 'كتبه القالب الثابت. يمكنك إعادة صياغته بنموذج يعمل على هذا الجهاز:' : 'Written by the fixed template. You can have a model that runs on this machine reword it:'}</span>
               <button className="btn sm" disabled={llm === 'running'} onClick={() => runLocal('en')}><Bot size={13} />English</button>
               <button className="btn sm ar" disabled={llm === 'running'} onClick={() => runLocal('ar')}><Bot size={13} />عربي</button>
             </div>

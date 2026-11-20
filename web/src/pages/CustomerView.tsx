@@ -3,7 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { intent as intentLabel, measure as measureLabel } from '../plain'
-import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData, Verdict } from '../ui'
+import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData } from '../ui'
 
 type Pt = { month: string; actual: number | null; expected: number | null; lower: number | null; upper: number | null }
 type Profile = {
@@ -60,9 +60,9 @@ export default function CustomerView() {
         <div className="grid g-3">{Object.entries(d.series).map(([k, pts]) => <Small key={k} pts={pts} title={measureLabel(k, lang)} caseMonths={caseMonths} />)}</div>
         <div className="grid g-1-1">
           <Sheet title={t('history')} flush meta={d.cases.length}>
-            {d.cases.length ? <table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_verdict')}</th><th>{t('col_expl')}</th><th>{t('col_case')}</th></tr></thead>
+            {d.cases.length ? <table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_expl')}</th><th>{t('col_case')}</th></tr></thead>
               <tbody>{d.cases.slice().sort((a, b) => a.data_month.localeCompare(b.data_month)).map((k) => (
-                <tr key={k.case_id}><td className="num">{fmtMonth(k.data_month, lang)}</td><td><Concern c={k.concern} /></td><td><Verdict v={k.verdict} /></td>
+                <tr key={k.case_id}><td className="num">{fmtMonth(k.data_month, lang)}</td><td><Concern c={k.concern} /></td>
                   <td><Expl e={k.primary_explanation} /></td><td><Link className="tag link" to={`/cases/${k.case_id}`}>{k.case_id}</Link></td></tr>))}</tbody></table>
               : <Empty title={t('no_case')} />}
           </Sheet>
