@@ -1,0 +1,2033 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "discovery": {
+  "datasets": [
+   "team_v2x_dev1",
+   "team_v2x_dev2",
+   "team_v2x_dev3"
+  ],
+  "customers": 3000,
+  "decline": 240,
+  "healthy": 2670,
+  "WASHEEJ warning (current)": {
+   "pre90": 0.2958,
+   "pre90_ci": [
+    0.2417,
+    0.3564
+   ],
+   "w30": 0.4542,
+   "w90": 0.5667,
+   "healthy_flagged": 0.0172,
+   "healthy_flagged_ci": [
+    0.0129,
+    0.0229
+   ],
+   "precision": 0.5231,
+   "est_precision_5pct": 0.6342,
+   "median_lead_months": 1.0,
+   "by_scenario_pre90": {
+    "S01": 0.519,
+    "S02": 0.296,
+    "S03": 0.333,
+    "S04": 0.0,
+    "S05": 0.0,
+    "S06": 0.0,
+    "S07": 0.042,
+    "S08": 0.917,
+    "S15": 0.444,
+    "S16": 0.5
+   },
+   "by_scenario_w90": {
+    "S01": 0.778,
+    "S02": 0.593,
+    "S03": 0.815,
+    "S04": 0.37,
+    "S05": 0.042,
+    "S06": 0.333,
+    "S07": 0.208,
+    "S08": 0.958,
+    "S15": 0.667,
+    "S16": 1.0
+   }
+  },
+  "WASHEEJ any RM case (current)": {
+   "pre90": 0.4917,
+   "pre90_ci": [
+    0.429,
+    0.5545
+   ],
+   "w30": 0.6667,
+   "w90": 0.7417,
+   "healthy_flagged": 0.1228,
+   "healthy_flagged_ci": [
+    0.1109,
+    0.1358
+   ],
+   "precision": 0.3096,
+   "est_precision_5pct": 0.2412,
+   "median_lead_months": 2.0,
+   "by_scenario_pre90": {
+    "S01": 0.704,
+    "S02": 0.704,
+    "S03": 0.556,
+    "S04": 0.037,
+    "S05": 0.5,
+    "S06": 0.167,
+    "S07": 0.083,
+    "S08": 0.917,
+    "S15": 0.667,
+    "S16": 0.667
+   },
+   "by_scenario_w90": {
+    "S01": 0.852,
+    "S02": 0.963,
+    "S03": 0.889,
+    "S04": 0.481,
+    "S05": 0.542,
+    "S06": 0.583,
+    "S07": 0.25,
+    "S08": 1.0,
+    "S15": 0.944,
+    "S16": 1.0
+   }
+  },
+  "signals": {
+   "money in -20% (existing simple rule, reference)": {
+    "pre90": 0.3083,
+    "pre90_ci": [
+     0.2533,
+     0.3694
+    ],
+    "w30": 0.5125,
+    "w90": 0.7167,
+    "healthy_flagged": 0.6876,
+    "healthy_flagged_ci": [
+     0.6698,
+     0.7049
+    ],
+    "precision": 0.096,
+    "est_precision_5pct": 0.052,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.333,
+     "S02": 0.111,
+     "S03": 0.37,
+     "S04": 0.222,
+     "S05": 0.167,
+     "S06": 0.292,
+     "S07": 0.625,
+     "S08": 0.292,
+     "S15": 0.389,
+     "S16": 0.333
+    },
+    "by_scenario_w90": {
+     "S01": 0.407,
+     "S02": 0.407,
+     "S03": 0.852,
+     "S04": 0.333,
+     "S05": 0.917,
+     "S06": 0.958,
+     "S07": 1.0,
+     "S08": 0.875,
+     "S15": 0.833,
+     "S16": 0.722
+    },
+    "pre90_caught_not_by_warning": 50,
+    "healthy_flagged_not_warned": 1800,
+    "healthy_flag_rate_per_1000_customer_months": 104.4
+   },
+   "H1 diffuse: 3+ measures each down 10%+": {
+    "pre90": 0.4542,
+    "pre90_ci": [
+     0.3924,
+     0.5174
+    ],
+    "w30": 0.6833,
+    "w90": 0.8292,
+    "healthy_flagged": 0.8438,
+    "healthy_flagged_ci": [
+     0.8296,
+     0.8571
+    ],
+    "precision": 0.0883,
+    "est_precision_5pct": 0.0492,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.444,
+     "S02": 0.222,
+     "S03": 0.667,
+     "S04": 0.37,
+     "S05": 0.25,
+     "S06": 0.292,
+     "S07": 0.792,
+     "S08": 0.458,
+     "S15": 0.5,
+     "S16": 0.611
+    },
+    "by_scenario_w90": {
+     "S01": 0.667,
+     "S02": 0.556,
+     "S03": 0.963,
+     "S04": 0.556,
+     "S05": 0.958,
+     "S06": 0.958,
+     "S07": 1.0,
+     "S08": 0.958,
+     "S15": 0.778,
+     "S16": 1.0
+    },
+    "pre90_caught_not_by_warning": 75,
+    "healthy_flagged_not_warned": 2211,
+    "healthy_flag_rate_per_1000_customer_months": 149.8
+   },
+   "H1b diffuse, mostly non-money: 2+ of card/payroll/logins/balance down 10%+ and money in down 5%+": {
+    "pre90": 0.3792,
+    "pre90_ci": [
+     0.3201,
+     0.442
+    ],
+    "w30": 0.5458,
+    "w90": 0.7,
+    "healthy_flagged": 0.5693,
+    "healthy_flagged_ci": [
+     0.5504,
+     0.588
+    ],
+    "precision": 0.1105,
+    "est_precision_5pct": 0.0608,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.333,
+     "S02": 0.185,
+     "S03": 0.593,
+     "S04": 0.259,
+     "S05": 0.083,
+     "S06": 0.25,
+     "S07": 0.75,
+     "S08": 0.458,
+     "S15": 0.389,
+     "S16": 0.556
+    },
+    "by_scenario_w90": {
+     "S01": 0.481,
+     "S02": 0.519,
+     "S03": 0.963,
+     "S04": 0.407,
+     "S05": 0.542,
+     "S06": 0.75,
+     "S07": 1.0,
+     "S08": 0.958,
+     "S15": 0.5,
+     "S16": 0.944
+    },
+    "pre90_caught_not_by_warning": 63,
+    "healthy_flagged_not_warned": 1481,
+    "healthy_flag_rate_per_1000_customer_months": 74.7
+   },
+   "H2 volatility rise: money-in month-to-month spread x1.8 vs earlier": {
+    "pre90": 0.1292,
+    "pre90_ci": [
+     0.0925,
+     0.1775
+    ],
+    "w30": 0.25,
+    "w90": 0.375,
+    "healthy_flagged": 0.4629,
+    "healthy_flagged_ci": [
+     0.4441,
+     0.4819
+    ],
+    "precision": 0.0903,
+    "est_precision_5pct": 0.0409,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.148,
+     "S02": 0.185,
+     "S03": 0.148,
+     "S04": 0.185,
+     "S05": 0.083,
+     "S06": 0.083,
+     "S07": 0.167,
+     "S08": 0.042,
+     "S15": 0.167,
+     "S16": 0.056
+    },
+    "by_scenario_w90": {
+     "S01": 0.37,
+     "S02": 0.222,
+     "S03": 0.333,
+     "S04": 0.333,
+     "S05": 0.5,
+     "S06": 0.542,
+     "S07": 0.5,
+     "S08": 0.417,
+     "S15": 0.278,
+     "S16": 0.222
+    },
+    "pre90_caught_not_by_warning": 24,
+    "healthy_flagged_not_warned": 1219,
+    "healthy_flag_rate_per_1000_customer_months": 59.3
+   },
+   "H3 sustained slide: 3 consecutive monthly falls and money in down 8%+": {
+    "pre90": 0.2375,
+    "pre90_ci": [
+     0.1881,
+     0.2952
+    ],
+    "w30": 0.4417,
+    "w90": 0.625,
+    "healthy_flagged": 0.6363,
+    "healthy_flagged_ci": [
+     0.6179,
+     0.6544
+    ],
+    "precision": 0.0976,
+    "est_precision_5pct": 0.0492,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.148,
+     "S02": 0.0,
+     "S03": 0.444,
+     "S04": 0.185,
+     "S05": 0.083,
+     "S06": 0.208,
+     "S07": 0.75,
+     "S08": 0.125,
+     "S15": 0.167,
+     "S16": 0.278
+    },
+    "by_scenario_w90": {
+     "S01": 0.481,
+     "S02": 0.222,
+     "S03": 0.852,
+     "S04": 0.37,
+     "S05": 0.667,
+     "S06": 0.792,
+     "S07": 0.917,
+     "S08": 0.667,
+     "S15": 0.722,
+     "S16": 0.667
+    },
+    "pre90_caught_not_by_warning": 41,
+    "healthy_flagged_not_warned": 1667,
+    "healthy_flag_rate_per_1000_customer_months": 43.4
+   },
+   "H4 engagement before money: logins down 30%+ while money in is within 15%": {
+    "pre90": 0.0292,
+    "pre90_ci": [
+     0.0142,
+     0.059
+    ],
+    "w30": 0.0417,
+    "w90": 0.0583,
+    "healthy_flagged": 0.103,
+    "healthy_flagged_ci": [
+     0.092,
+     0.1151
+    ],
+    "precision": 0.0794,
+    "est_precision_5pct": 0.0289,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.074,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.042,
+     "S06": 0.042,
+     "S07": 0.125,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.111,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.074,
+     "S05": 0.083,
+     "S06": 0.042,
+     "S07": 0.208,
+     "S08": 0.042,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "pre90_caught_not_by_warning": 5,
+    "healthy_flagged_not_warned": 265,
+    "healthy_flag_rate_per_1000_customer_months": 11.4
+   },
+   "H5 service: failed transactions x2 (3+/month) or 2+ complaints in 90 days": {
+    "pre90": 0.2125,
+    "pre90_ci": [
+     0.1655,
+     0.2686
+    ],
+    "w30": 0.3083,
+    "w90": 0.3375,
+    "healthy_flagged": 0.4296,
+    "healthy_flagged_ci": [
+     0.4109,
+     0.4485
+    ],
+    "precision": 0.0886,
+    "est_precision_5pct": 0.0397,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.074,
+     "S02": 0.148,
+     "S03": 0.111,
+     "S04": 0.148,
+     "S05": 0.917,
+     "S06": 0.125,
+     "S07": 0.042,
+     "S08": 0.125,
+     "S15": 0.222,
+     "S16": 0.278
+    },
+    "by_scenario_w90": {
+     "S01": 0.37,
+     "S02": 0.333,
+     "S03": 0.259,
+     "S04": 0.222,
+     "S05": 0.958,
+     "S06": 0.167,
+     "S07": 0.083,
+     "S08": 0.208,
+     "S15": 0.5,
+     "S16": 0.333
+    },
+    "pre90_caught_not_by_warning": 38,
+    "healthy_flagged_not_warned": 1135,
+    "healthy_flag_rate_per_1000_customer_months": 30.7
+   },
+   "H6 risk note: exit or outside-offer note in 90 days": {
+    "pre90": 0.1583,
+    "pre90_ci": [
+     0.1176,
+     0.2099
+    ],
+    "w30": 0.2375,
+    "w90": 0.2375,
+    "healthy_flagged": 0.0,
+    "healthy_flagged_ci": [
+     0.0,
+     0.0014
+    ],
+    "precision": 0.7917,
+    "est_precision_5pct": 1.0,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.519,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.542,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.611
+    },
+    "by_scenario_w90": {
+     "S01": 0.519,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.704,
+     "S05": 0.0,
+     "S06": 0.542,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.611
+    },
+    "pre90_caught_not_by_warning": 22,
+    "healthy_flagged_not_warned": 0,
+    "healthy_flag_rate_per_1000_customer_months": 0.0
+   },
+   "H6b price note: fee or price negotiation in 90 days": {
+    "pre90": 0.1542,
+    "pre90_ci": [
+     0.114,
+     0.2053
+    ],
+    "w30": 0.1542,
+    "w90": 0.1542,
+    "healthy_flagged": 0.0,
+    "healthy_flagged_ci": [
+     0.0,
+     0.0014
+    ],
+    "precision": 1.0,
+    "est_precision_5pct": 1.0,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.296,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.667,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.722
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.296,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.667,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.722
+    },
+    "pre90_caught_not_by_warning": 27,
+    "healthy_flagged_not_warned": 0,
+    "healthy_flag_rate_per_1000_customer_months": 0.0
+   },
+   "H8 balance before money: balance down 30%+ while money in is within 10%": {
+    "pre90": 0.05,
+    "pre90_ci": [
+     0.0288,
+     0.0853
+    ],
+    "w30": 0.1375,
+    "w90": 0.1875,
+    "healthy_flagged": 0.1816,
+    "healthy_flagged_ci": [
+     0.1675,
+     0.1967
+    ],
+    "precision": 0.1421,
+    "est_precision_5pct": 0.0515,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.037,
+     "S02": 0.259,
+     "S03": 0.037,
+     "S04": 0.0,
+     "S05": 0.042,
+     "S06": 0.042,
+     "S07": 0.0,
+     "S08": 0.042,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.074,
+     "S02": 0.815,
+     "S03": 0.074,
+     "S04": 0.0,
+     "S05": 0.083,
+     "S06": 0.167,
+     "S07": 0.167,
+     "S08": 0.25,
+     "S15": 0.0,
+     "S16": 0.167
+    },
+    "pre90_caught_not_by_warning": 9,
+    "healthy_flagged_not_warned": 474,
+    "healthy_flag_rate_per_1000_customer_months": 10.2
+   },
+   "H9 average ticket change (count vs amount) 15%+": {
+    "pre90": 0.0,
+    "pre90_ci": [
+     0.0,
+     0.0158
+    ],
+    "w30": 0.0042,
+    "w90": 0.0083,
+    "healthy_flagged": 0.0045,
+    "healthy_flagged_ci": [
+     0.0026,
+     0.0078
+    ],
+    "precision": 0.2,
+    "est_precision_5pct": 0.0885,
+    "median_lead_months": null,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.037,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.042,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "pre90_caught_not_by_warning": 0,
+    "healthy_flagged_not_warned": 12,
+    "healthy_flag_rate_per_1000_customer_months": 0.3
+   },
+   "H10 transfers out to own accounts x2 and 2%+ of usual money in": {
+    "pre90": 0.2958,
+    "pre90_ci": [
+     0.2417,
+     0.3564
+    ],
+    "w30": 0.3667,
+    "w90": 0.375,
+    "healthy_flagged": 0.3236,
+    "healthy_flagged_ci": [
+     0.3061,
+     0.3416
+    ],
+    "precision": 0.103,
+    "est_precision_5pct": 0.0575,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 1.0,
+     "S03": 0.148,
+     "S04": 0.074,
+     "S05": 0.042,
+     "S06": 0.042,
+     "S07": 0.042,
+     "S08": 0.75,
+     "S15": 0.944,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.111,
+     "S02": 1.0,
+     "S03": 0.222,
+     "S04": 0.185,
+     "S05": 0.042,
+     "S06": 0.167,
+     "S07": 0.083,
+     "S08": 0.917,
+     "S15": 1.0,
+     "S16": 0.111
+    },
+    "pre90_caught_not_by_warning": 35,
+    "healthy_flagged_not_warned": 839,
+    "healthy_flag_rate_per_1000_customer_months": 27.2
+   },
+   "C1 diffuse decline plus one independent leading sign (H1 and H4/H5/H6/H10)": {
+    "pre90": 0.1667,
+    "pre90_ci": [
+     0.1248,
+     0.219
+    ],
+    "w30": 0.3,
+    "w90": 0.4,
+    "healthy_flagged": 0.1614,
+    "healthy_flagged_ci": [
+     0.148,
+     0.1759
+    ],
+    "precision": 0.2058,
+    "est_precision_5pct": 0.1154,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.148,
+     "S02": 0.148,
+     "S03": 0.111,
+     "S04": 0.037,
+     "S05": 0.125,
+     "S06": 0.167,
+     "S07": 0.083,
+     "S08": 0.25,
+     "S15": 0.5,
+     "S16": 0.222
+    },
+    "by_scenario_w90": {
+     "S01": 0.222,
+     "S02": 0.37,
+     "S03": 0.222,
+     "S04": 0.296,
+     "S05": 0.542,
+     "S06": 0.458,
+     "S07": 0.208,
+     "S08": 0.75,
+     "S15": 0.667,
+     "S16": 0.389
+    },
+    "pre90_caught_not_by_warning": 19,
+    "healthy_flagged_not_warned": 418,
+    "healthy_flag_rate_per_1000_customer_months": 8.9
+   },
+   "C2 sustained slide plus diffuse decline (H3 and H1)": {
+    "pre90": 0.1833,
+    "pre90_ci": [
+     0.1395,
+     0.2371
+    ],
+    "w30": 0.3583,
+    "w90": 0.525,
+    "healthy_flagged": 0.43,
+    "healthy_flagged_ci": [
+     0.4113,
+     0.4488
+    ],
+    "precision": 0.1194,
+    "est_precision_5pct": 0.0604,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.074,
+     "S02": 0.0,
+     "S03": 0.444,
+     "S04": 0.074,
+     "S05": 0.042,
+     "S06": 0.083,
+     "S07": 0.625,
+     "S08": 0.125,
+     "S15": 0.167,
+     "S16": 0.222
+    },
+    "by_scenario_w90": {
+     "S01": 0.259,
+     "S02": 0.148,
+     "S03": 0.778,
+     "S04": 0.185,
+     "S05": 0.667,
+     "S06": 0.75,
+     "S07": 0.917,
+     "S08": 0.583,
+     "S15": 0.389,
+     "S16": 0.667
+    },
+    "pre90_caught_not_by_warning": 30,
+    "healthy_flagged_not_warned": 1126,
+    "healthy_flag_rate_per_1000_customer_months": 26.3
+   }
+  },
+  "review": {
+   "severity 30%, 2+ months": {
+    "pre90": 0.0667,
+    "pre90_ci": [
+     0.0414,
+     0.1055
+    ],
+    "w30": 0.1292,
+    "w90": 0.2167,
+    "healthy_flagged": 0.2697,
+    "healthy_flagged_ci": [
+     0.2532,
+     0.2868
+    ],
+    "precision": 0.1243,
+    "est_precision_5pct": 0.0406,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.148,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.037,
+     "S05": 0.042,
+     "S06": 0.042,
+     "S07": 0.167,
+     "S08": 0.0,
+     "S15": 0.111,
+     "S16": 0.111
+    },
+    "by_scenario_w90": {
+     "S01": 0.333,
+     "S02": 0.074,
+     "S03": 0.0,
+     "S04": 0.074,
+     "S05": 0.333,
+     "S06": 0.417,
+     "S07": 0.625,
+     "S08": 0.042,
+     "S15": 0.111,
+     "S16": 0.167
+    },
+    "declining_reviewed_but_not_warned": 66,
+    "healthy_reviewed": 720,
+    "healthy_reviewed_not_warned": 706,
+    "review_fp_by_kind": {
+     "S11": 441,
+     "L07": 37,
+     "L01": 31,
+     "L11": 26,
+     "L09": 21,
+     "L13": 17,
+     "S10": 16,
+     "L06": 15,
+     "L05": 15,
+     "L12": 15,
+     "L04": 15,
+     "L14": 12,
+     "L15": 11,
+     "L02": 10,
+     "L08": 10,
+     "L10": 10,
+     "S12": 7,
+     "S13": 7,
+     "L03": 4
+    },
+    "reviewed_by_scenario": {
+     "S05": 23,
+     "S06": 19,
+     "S07": 18,
+     "S01": 14,
+     "S08": 7,
+     "S02": 7,
+     "S16": 5,
+     "S03": 4,
+     "S15": 4,
+     "S04": 3
+    }
+   },
+   "severity 30%, 3+ months": {
+    "pre90": 0.025,
+    "pre90_ci": [
+     0.0115,
+     0.0535
+    ],
+    "w30": 0.0417,
+    "w90": 0.0958,
+    "healthy_flagged": 0.1127,
+    "healthy_flagged_ci": [
+     0.1013,
+     0.1253
+    ],
+    "precision": 0.168,
+    "est_precision_5pct": 0.0428,
+    "median_lead_months": 2.5,
+    "by_scenario_pre90": {
+     "S01": 0.111,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.042,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.056
+    },
+    "by_scenario_w90": {
+     "S01": 0.222,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.037,
+     "S05": 0.167,
+     "S06": 0.083,
+     "S07": 0.292,
+     "S08": 0.042,
+     "S15": 0.0,
+     "S16": 0.056
+    },
+    "declining_reviewed_but_not_warned": 42,
+    "healthy_reviewed": 301,
+    "healthy_reviewed_not_warned": 295,
+    "review_fp_by_kind": {
+     "S11": 199,
+     "L01": 15,
+     "L07": 12,
+     "S10": 9,
+     "L11": 9,
+     "L13": 8,
+     "L09": 7,
+     "L12": 7,
+     "L05": 6,
+     "L06": 5,
+     "L15": 5,
+     "L14": 5,
+     "L02": 3,
+     "L04": 3,
+     "L08": 2,
+     "S13": 2,
+     "S12": 2,
+     "L03": 1,
+     "L10": 1
+    },
+    "reviewed_by_scenario": {
+     "S05": 16,
+     "S07": 12,
+     "S06": 12,
+     "S01": 9,
+     "S08": 3,
+     "S16": 3,
+     "S02": 3,
+     "S03": 2,
+     "S04": 1,
+     "S15": 1
+    }
+   },
+   "severity 40%, 2+ months": {
+    "pre90": 0.0292,
+    "pre90_ci": [
+     0.0142,
+     0.059
+    ],
+    "w30": 0.0667,
+    "w90": 0.1417,
+    "healthy_flagged": 0.1434,
+    "healthy_flagged_ci": [
+     0.1307,
+     0.1573
+    ],
+    "precision": 0.1645,
+    "est_precision_5pct": 0.0494,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.074,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.042,
+     "S07": 0.083,
+     "S08": 0.0,
+     "S15": 0.056,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.296,
+     "S02": 0.074,
+     "S03": 0.0,
+     "S04": 0.037,
+     "S05": 0.167,
+     "S06": 0.25,
+     "S07": 0.5,
+     "S08": 0.0,
+     "S15": 0.056,
+     "S16": 0.0
+    },
+    "declining_reviewed_but_not_warned": 56,
+    "healthy_reviewed": 383,
+    "healthy_reviewed_not_warned": 376,
+    "review_fp_by_kind": {
+     "S11": 219,
+     "L01": 30,
+     "L07": 18,
+     "L09": 13,
+     "S10": 12,
+     "L11": 12,
+     "L13": 10,
+     "L06": 10,
+     "L15": 8,
+     "L12": 7,
+     "L08": 7,
+     "L04": 7,
+     "L14": 6,
+     "L02": 5,
+     "S13": 5,
+     "L05": 5,
+     "L10": 3,
+     "L03": 3,
+     "S12": 3
+    },
+    "reviewed_by_scenario": {
+     "S05": 19,
+     "S06": 18,
+     "S07": 16,
+     "S01": 10,
+     "S02": 6,
+     "S03": 3,
+     "S15": 2,
+     "S16": 1,
+     "S08": 1,
+     "S04": 1
+    }
+   },
+   "severity 40%, 3+ months": {
+    "pre90": 0.0125,
+    "pre90_ci": [
+     0.0043,
+     0.0361
+    ],
+    "w30": 0.025,
+    "w90": 0.075,
+    "healthy_flagged": 0.0618,
+    "healthy_flagged_ci": [
+     0.0533,
+     0.0716
+    ],
+    "precision": 0.2248,
+    "est_precision_5pct": 0.06,
+    "median_lead_months": 2.5,
+    "by_scenario_pre90": {
+     "S01": 0.074,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.222,
+     "S02": 0.037,
+     "S03": 0.0,
+     "S04": 0.037,
+     "S05": 0.083,
+     "S06": 0.083,
+     "S07": 0.25,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "declining_reviewed_but_not_warned": 38,
+    "healthy_reviewed": 165,
+    "healthy_reviewed_not_warned": 162,
+    "review_fp_by_kind": {
+     "S11": 99,
+     "L01": 15,
+     "S10": 6,
+     "L12": 6,
+     "L11": 5,
+     "L09": 5,
+     "L07": 5,
+     "L13": 5,
+     "L02": 3,
+     "L15": 3,
+     "L08": 2,
+     "L06": 2,
+     "L05": 2,
+     "L04": 2,
+     "L14": 2,
+     "L10": 1,
+     "S13": 1,
+     "S12": 1
+    },
+    "reviewed_by_scenario": {
+     "S05": 14,
+     "S07": 11,
+     "S06": 11,
+     "S01": 7,
+     "S03": 2,
+     "S02": 2,
+     "S04": 1,
+     "S15": 1
+    }
+   }
+  }
+ },
+ "confirmation": {
+  "datasets": [
+   "team_v2x_r7001",
+   "team_v2x_r7002"
+  ],
+  "customers": 2000,
+  "decline": 160,
+  "healthy": 1780,
+  "WASHEEJ warning (current)": {
+   "pre90": 0.2812,
+   "pre90_ci": [
+    0.2173,
+    0.3554
+   ],
+   "w30": 0.3812,
+   "w90": 0.5062,
+   "healthy_flagged": 0.0225,
+   "healthy_flagged_ci": [
+    0.0165,
+    0.0305
+   ],
+   "precision": 0.4869,
+   "est_precision_5pct": 0.5421,
+   "median_lead_months": 1.0,
+   "by_scenario_pre90": {
+    "S01": 0.389,
+    "S02": 0.167,
+    "S03": 0.222,
+    "S04": 0.0,
+    "S05": 0.062,
+    "S06": 0.0,
+    "S07": 0.062,
+    "S08": 0.812,
+    "S15": 0.417,
+    "S16": 0.917
+   },
+   "by_scenario_w90": {
+    "S01": 0.722,
+    "S02": 0.389,
+    "S03": 0.389,
+    "S04": 0.389,
+    "S05": 0.125,
+    "S06": 0.25,
+    "S07": 0.25,
+    "S08": 0.938,
+    "S15": 0.833,
+    "S16": 1.0
+   }
+  },
+  "WASHEEJ any RM case (current)": {
+   "pre90": 0.5312,
+   "pre90_ci": [
+    0.4541,
+    0.6069
+   ],
+   "w30": 0.6688,
+   "w90": 0.7375,
+   "healthy_flagged": 0.1494,
+   "healthy_flagged_ci": [
+    0.1336,
+    0.1668
+   ],
+   "precision": 0.2794,
+   "est_precision_5pct": 0.2062,
+   "median_lead_months": 2.0,
+   "by_scenario_pre90": {
+    "S01": 0.944,
+    "S02": 0.667,
+    "S03": 0.611,
+    "S04": 0.0,
+    "S05": 0.438,
+    "S06": 0.25,
+    "S07": 0.062,
+    "S08": 0.812,
+    "S15": 0.667,
+    "S16": 1.0
+   },
+   "by_scenario_w90": {
+    "S01": 1.0,
+    "S02": 1.0,
+    "S03": 0.778,
+    "S04": 0.444,
+    "S05": 0.562,
+    "S06": 0.438,
+    "S07": 0.25,
+    "S08": 1.0,
+    "S15": 1.0,
+    "S16": 1.0
+   }
+  },
+  "signals": {
+   "money in -20% (existing simple rule, reference)": {
+    "pre90": 0.3125,
+    "pre90_ci": [
+     0.2458,
+     0.388
+    ],
+    "w30": 0.525,
+    "w90": 0.7188,
+    "healthy_flagged": 0.741,
+    "healthy_flagged_ci": [
+     0.7202,
+     0.7608
+    ],
+    "precision": 0.0902,
+    "est_precision_5pct": 0.0486,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.111,
+     "S02": 0.222,
+     "S03": 0.389,
+     "S04": 0.111,
+     "S05": 0.188,
+     "S06": 0.375,
+     "S07": 0.75,
+     "S08": 0.25,
+     "S15": 0.667,
+     "S16": 0.167
+    },
+    "by_scenario_w90": {
+     "S01": 0.5,
+     "S02": 0.556,
+     "S03": 0.778,
+     "S04": 0.333,
+     "S05": 0.938,
+     "S06": 0.875,
+     "S07": 1.0,
+     "S08": 0.75,
+     "S15": 0.917,
+     "S16": 0.667
+    },
+    "pre90_caught_not_by_warning": 36,
+    "healthy_flagged_not_warned": 1287,
+    "healthy_flag_rate_per_1000_customer_months": 115.7
+   },
+   "H1 diffuse: 3+ measures each down 10%+": {
+    "pre90": 0.45,
+    "pre90_ci": [
+     0.375,
+     0.5274
+    ],
+    "w30": 0.6625,
+    "w90": 0.8562,
+    "healthy_flagged": 0.8792,
+    "healthy_flagged_ci": [
+     0.8633,
+     0.8935
+    ],
+    "precision": 0.0867,
+    "est_precision_5pct": 0.0488,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.333,
+     "S02": 0.278,
+     "S03": 0.667,
+     "S04": 0.222,
+     "S05": 0.375,
+     "S06": 0.438,
+     "S07": 0.938,
+     "S08": 0.375,
+     "S15": 0.5,
+     "S16": 0.417
+    },
+    "by_scenario_w90": {
+     "S01": 0.833,
+     "S02": 0.667,
+     "S03": 0.944,
+     "S04": 0.611,
+     "S05": 0.938,
+     "S06": 0.875,
+     "S07": 1.0,
+     "S08": 0.938,
+     "S15": 0.917,
+     "S16": 0.917
+    },
+    "pre90_caught_not_by_warning": 51,
+    "healthy_flagged_not_warned": 1529,
+    "healthy_flag_rate_per_1000_customer_months": 159.8
+   },
+   "H1b diffuse, mostly non-money: 2+ of card/payroll/logins/balance down 10%+ and money in down 5%+": {
+    "pre90": 0.3125,
+    "pre90_ci": [
+     0.2458,
+     0.388
+    ],
+    "w30": 0.4938,
+    "w90": 0.6562,
+    "healthy_flagged": 0.6197,
+    "healthy_flagged_ci": [
+     0.5969,
+     0.6419
+    ],
+    "precision": 0.0976,
+    "est_precision_5pct": 0.0528,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.222,
+     "S02": 0.167,
+     "S03": 0.556,
+     "S04": 0.0,
+     "S05": 0.25,
+     "S06": 0.25,
+     "S07": 0.812,
+     "S08": 0.25,
+     "S15": 0.25,
+     "S16": 0.417
+    },
+    "by_scenario_w90": {
+     "S01": 0.722,
+     "S02": 0.389,
+     "S03": 0.889,
+     "S04": 0.222,
+     "S05": 0.625,
+     "S06": 0.625,
+     "S07": 0.938,
+     "S08": 0.875,
+     "S15": 0.417,
+     "S16": 0.917
+    },
+    "pre90_caught_not_by_warning": 34,
+    "healthy_flagged_not_warned": 1069,
+    "healthy_flag_rate_per_1000_customer_months": 78.8
+   },
+   "H2 volatility rise: money-in month-to-month spread x1.8 vs earlier": {
+    "pre90": 0.1062,
+    "pre90_ci": [
+     0.0674,
+     0.1636
+    ],
+    "w30": 0.1938,
+    "w90": 0.325,
+    "healthy_flagged": 0.4483,
+    "healthy_flagged_ci": [
+     0.4253,
+     0.4715
+    ],
+    "precision": 0.0864,
+    "est_precision_5pct": 0.0368,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.056,
+     "S02": 0.111,
+     "S03": 0.222,
+     "S04": 0.111,
+     "S05": 0.125,
+     "S06": 0.062,
+     "S07": 0.25,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.167,
+     "S02": 0.444,
+     "S03": 0.333,
+     "S04": 0.222,
+     "S05": 0.5,
+     "S06": 0.688,
+     "S07": 0.375,
+     "S08": 0.188,
+     "S15": 0.083,
+     "S16": 0.167
+    },
+    "pre90_caught_not_by_warning": 15,
+    "healthy_flagged_not_warned": 774,
+    "healthy_flag_rate_per_1000_customer_months": 55.1
+   },
+   "H3 sustained slide: 3 consecutive monthly falls and money in down 8%+": {
+    "pre90": 0.1938,
+    "pre90_ci": [
+     0.14,
+     0.2619
+    ],
+    "w30": 0.4062,
+    "w90": 0.5812,
+    "healthy_flagged": 0.6483,
+    "healthy_flagged_ci": [
+     0.6258,
+     0.6702
+    ],
+    "precision": 0.0941,
+    "est_precision_5pct": 0.0451,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.056,
+     "S03": 0.333,
+     "S04": 0.056,
+     "S05": 0.062,
+     "S06": 0.125,
+     "S07": 0.625,
+     "S08": 0.125,
+     "S15": 0.417,
+     "S16": 0.25
+    },
+    "by_scenario_w90": {
+     "S01": 0.278,
+     "S02": 0.444,
+     "S03": 0.667,
+     "S04": 0.278,
+     "S05": 0.75,
+     "S06": 0.75,
+     "S07": 0.812,
+     "S08": 0.625,
+     "S15": 0.917,
+     "S16": 0.417
+    },
+    "pre90_caught_not_by_warning": 22,
+    "healthy_flagged_not_warned": 1131,
+    "healthy_flag_rate_per_1000_customer_months": 44.8
+   },
+   "H4 engagement before money: logins down 30%+ while money in is within 15%": {
+    "pre90": 0.0312,
+    "pre90_ci": [
+     0.0134,
+     0.0711
+    ],
+    "w30": 0.0562,
+    "w90": 0.0688,
+    "healthy_flagged": 0.0994,
+    "healthy_flagged_ci": [
+     0.0864,
+     0.1142
+    ],
+    "precision": 0.122,
+    "est_precision_5pct": 0.0351,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.056,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.062,
+     "S07": 0.062,
+     "S08": 0.062,
+     "S15": 0.0,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.111,
+     "S02": 0.056,
+     "S03": 0.056,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.125,
+     "S07": 0.188,
+     "S08": 0.062,
+     "S15": 0.0,
+     "S16": 0.083
+    },
+    "pre90_caught_not_by_warning": 2,
+    "healthy_flagged_not_warned": 168,
+    "healthy_flag_rate_per_1000_customer_months": 11.2
+   },
+   "H5 service: failed transactions x2 (3+/month) or 2+ complaints in 90 days": {
+    "pre90": 0.15,
+    "pre90_ci": [
+     0.1029,
+     0.2135
+    ],
+    "w30": 0.2438,
+    "w90": 0.2875,
+    "healthy_flagged": 0.4371,
+    "healthy_flagged_ci": [
+     0.4142,
+     0.4602
+    ],
+    "precision": 0.0793,
+    "est_precision_5pct": 0.0335,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.056,
+     "S02": 0.056,
+     "S03": 0.0,
+     "S04": 0.056,
+     "S05": 0.75,
+     "S06": 0.25,
+     "S07": 0.062,
+     "S08": 0.0,
+     "S15": 0.083,
+     "S16": 0.25
+    },
+    "by_scenario_w90": {
+     "S01": 0.278,
+     "S02": 0.222,
+     "S03": 0.0,
+     "S04": 0.278,
+     "S05": 0.875,
+     "S06": 0.438,
+     "S07": 0.25,
+     "S08": 0.062,
+     "S15": 0.083,
+     "S16": 0.417
+    },
+    "pre90_caught_not_by_warning": 20,
+    "healthy_flagged_not_warned": 756,
+    "healthy_flag_rate_per_1000_customer_months": 31.1
+   },
+   "H6 risk note: exit or outside-offer note in 90 days": {
+    "pre90": 0.1375,
+    "pre90_ci": [
+     0.0926,
+     0.1994
+    ],
+    "w30": 0.2062,
+    "w90": 0.2062,
+    "healthy_flagged": 0.0,
+    "healthy_flagged_ci": [
+     0.0,
+     0.0022
+    ],
+    "precision": 0.7333,
+    "est_precision_5pct": 1.0,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.5,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.375,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.583
+    },
+    "by_scenario_w90": {
+     "S01": 0.5,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.611,
+     "S05": 0.0,
+     "S06": 0.375,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.583
+    },
+    "pre90_caught_not_by_warning": 12,
+    "healthy_flagged_not_warned": 0,
+    "healthy_flag_rate_per_1000_customer_months": 0.0
+   },
+   "H6b price note: fee or price negotiation in 90 days": {
+    "pre90": 0.1375,
+    "pre90_ci": [
+     0.0926,
+     0.1994
+    ],
+    "w30": 0.1375,
+    "w90": 0.1375,
+    "healthy_flagged": 0.0,
+    "healthy_flagged_ci": [
+     0.0,
+     0.0022
+    ],
+    "precision": 1.0,
+    "est_precision_5pct": 1.0,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.111,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.75,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.667
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.111,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.75,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.667
+    },
+    "pre90_caught_not_by_warning": 13,
+    "healthy_flagged_not_warned": 0,
+    "healthy_flag_rate_per_1000_customer_months": 0.0
+   },
+   "H8 balance before money: balance down 30%+ while money in is within 10%": {
+    "pre90": 0.0875,
+    "pre90_ci": [
+     0.0528,
+     0.1415
+    ],
+    "w30": 0.15,
+    "w90": 0.225,
+    "healthy_flagged": 0.2219,
+    "healthy_flagged_ci": [
+     0.2032,
+     0.2418
+    ],
+    "precision": 0.1231,
+    "est_precision_5pct": 0.0507,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.056,
+     "S02": 0.278,
+     "S03": 0.056,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.062,
+     "S07": 0.062,
+     "S08": 0.062,
+     "S15": 0.25,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.167,
+     "S02": 0.667,
+     "S03": 0.056,
+     "S04": 0.056,
+     "S05": 0.062,
+     "S06": 0.125,
+     "S07": 0.25,
+     "S08": 0.312,
+     "S15": 0.25,
+     "S16": 0.333
+    },
+    "pre90_caught_not_by_warning": 7,
+    "healthy_flagged_not_warned": 384,
+    "healthy_flag_rate_per_1000_customer_months": 12.3
+   },
+   "H9 average ticket change (count vs amount) 15%+": {
+    "pre90": 0.0,
+    "pre90_ci": [
+     0.0,
+     0.0234
+    ],
+    "w30": 0.0,
+    "w90": 0.0312,
+    "healthy_flagged": 0.0034,
+    "healthy_flagged_ci": [
+     0.0015,
+     0.0073
+    ],
+    "precision": 0.5385,
+    "est_precision_5pct": 0.3257,
+    "median_lead_months": null,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.062,
+     "S06": 0.188,
+     "S07": 0.062,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "pre90_caught_not_by_warning": 0,
+    "healthy_flagged_not_warned": 6,
+    "healthy_flag_rate_per_1000_customer_months": 0.1
+   },
+   "H10 transfers out to own accounts x2 and 2%+ of usual money in": {
+    "pre90": 0.2875,
+    "pre90_ci": [
+     0.223,
+     0.362
+    ],
+    "w30": 0.3688,
+    "w90": 0.3688,
+    "healthy_flagged": 0.382,
+    "healthy_flagged_ci": [
+     0.3597,
+     0.4048
+    ],
+    "precision": 0.0863,
+    "est_precision_5pct": 0.0484,
+    "median_lead_months": 3.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 1.0,
+     "S03": 0.111,
+     "S04": 0.056,
+     "S05": 0.125,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.625,
+     "S15": 1.0,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.278,
+     "S02": 1.0,
+     "S03": 0.167,
+     "S04": 0.111,
+     "S05": 0.125,
+     "S06": 0.062,
+     "S07": 0.125,
+     "S08": 0.75,
+     "S15": 1.0,
+     "S16": 0.167
+    },
+    "pre90_caught_not_by_warning": 30,
+    "healthy_flagged_not_warned": 658,
+    "healthy_flag_rate_per_1000_customer_months": 32.7
+   },
+   "C1 diffuse decline plus one independent leading sign (H1 and H4/H5/H6/H10)": {
+    "pre90": 0.15,
+    "pre90_ci": [
+     0.1029,
+     0.2135
+    ],
+    "w30": 0.25,
+    "w90": 0.35,
+    "healthy_flagged": 0.168,
+    "healthy_flagged_ci": [
+     0.1513,
+     0.1861
+    ],
+    "precision": 0.1722,
+    "est_precision_5pct": 0.0988,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.222,
+     "S02": 0.111,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.25,
+     "S06": 0.188,
+     "S07": 0.125,
+     "S08": 0.125,
+     "S15": 0.5,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.333,
+     "S02": 0.333,
+     "S03": 0.056,
+     "S04": 0.222,
+     "S05": 0.75,
+     "S06": 0.375,
+     "S07": 0.188,
+     "S08": 0.375,
+     "S15": 0.75,
+     "S16": 0.25
+    },
+    "pre90_caught_not_by_warning": 15,
+    "healthy_flagged_not_warned": 290,
+    "healthy_flag_rate_per_1000_customer_months": 9.1
+   },
+   "C2 sustained slide plus diffuse decline (H3 and H1)": {
+    "pre90": 0.1375,
+    "pre90_ci": [
+     0.0926,
+     0.1994
+    ],
+    "w30": 0.2625,
+    "w90": 0.45,
+    "healthy_flagged": 0.4393,
+    "healthy_flagged_ci": [
+     0.4164,
+     0.4625
+    ],
+    "precision": 0.1133,
+    "est_precision_5pct": 0.0512,
+    "median_lead_months": 2.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.333,
+     "S04": 0.056,
+     "S05": 0.0,
+     "S06": 0.062,
+     "S07": 0.625,
+     "S08": 0.062,
+     "S15": 0.167,
+     "S16": 0.083
+    },
+    "by_scenario_w90": {
+     "S01": 0.222,
+     "S02": 0.278,
+     "S03": 0.611,
+     "S04": 0.167,
+     "S05": 0.688,
+     "S06": 0.688,
+     "S07": 0.75,
+     "S08": 0.438,
+     "S15": 0.417,
+     "S16": 0.25
+    },
+    "pre90_caught_not_by_warning": 17,
+    "healthy_flagged_not_warned": 766,
+    "healthy_flag_rate_per_1000_customer_months": 27.4
+   }
+  },
+  "review": {
+   "severity 30%, 2+ months": {
+    "pre90": 0.0438,
+    "pre90_ci": [
+     0.0214,
+     0.0875
+    ],
+    "w30": 0.15,
+    "w90": 0.225,
+    "healthy_flagged": 0.3056,
+    "healthy_flagged_ci": [
+     0.2847,
+     0.3274
+    ],
+    "precision": 0.1173,
+    "est_precision_5pct": 0.0373,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.111,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.25,
+     "S08": 0.0,
+     "S15": 0.083,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.111,
+     "S02": 0.222,
+     "S03": 0.111,
+     "S04": 0.0,
+     "S05": 0.375,
+     "S06": 0.312,
+     "S07": 0.625,
+     "S08": 0.125,
+     "S15": 0.333,
+     "S16": 0.083
+    },
+    "declining_reviewed_but_not_warned": 40,
+    "healthy_reviewed": 544,
+    "healthy_reviewed_not_warned": 536,
+    "review_fp_by_kind": {
+     "S11": 337,
+     "L07": 22,
+     "S10": 20,
+     "L01": 20,
+     "L11": 20,
+     "L09": 14,
+     "L13": 14,
+     "L04": 14,
+     "L05": 12,
+     "L14": 11,
+     "L08": 10,
+     "L02": 9,
+     "L10": 9,
+     "L15": 8,
+     "L06": 6,
+     "L03": 6,
+     "L12": 6,
+     "S12": 3,
+     "S13": 3
+    },
+    "reviewed_by_scenario": {
+     "S07": 13,
+     "S05": 13,
+     "S01": 12,
+     "S06": 11,
+     "S08": 6,
+     "S02": 5,
+     "S03": 4,
+     "S16": 4,
+     "S15": 4,
+     "S04": 2
+    }
+   },
+   "severity 30%, 3+ months": {
+    "pre90": 0.0188,
+    "pre90_ci": [
+     0.0064,
+     0.0537
+    ],
+    "w30": 0.075,
+    "w90": 0.0938,
+    "healthy_flagged": 0.127,
+    "healthy_flagged_ci": [
+     0.1123,
+     0.1432
+    ],
+    "precision": 0.1625,
+    "est_precision_5pct": 0.0374,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.056,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.125,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.111,
+     "S03": 0.056,
+     "S04": 0.0,
+     "S05": 0.062,
+     "S06": 0.062,
+     "S07": 0.5,
+     "S08": 0.062,
+     "S15": 0.083,
+     "S16": 0.0
+    },
+    "declining_reviewed_but_not_warned": 26,
+    "healthy_reviewed": 226,
+    "healthy_reviewed_not_warned": 222,
+    "review_fp_by_kind": {
+     "S11": 139,
+     "L01": 11,
+     "S10": 10,
+     "L09": 8,
+     "L05": 8,
+     "L11": 7,
+     "L07": 6,
+     "L10": 5,
+     "L08": 5,
+     "L13": 5,
+     "L14": 4,
+     "L12": 4,
+     "L04": 4,
+     "L02": 3,
+     "L06": 2,
+     "L15": 2,
+     "L03": 2,
+     "S12": 1
+    },
+    "reviewed_by_scenario": {
+     "S07": 12,
+     "S01": 8,
+     "S06": 8,
+     "S05": 7,
+     "S08": 3,
+     "S02": 2,
+     "S03": 2,
+     "S15": 1,
+     "S16": 1,
+     "S04": 1
+    }
+   },
+   "severity 40%, 2+ months": {
+    "pre90": 0.0188,
+    "pre90_ci": [
+     0.0064,
+     0.0537
+    ],
+    "w30": 0.0812,
+    "w90": 0.1188,
+    "healthy_flagged": 0.1691,
+    "healthy_flagged_ci": [
+     0.1524,
+     0.1872
+    ],
+    "precision": 0.1341,
+    "est_precision_5pct": 0.0357,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.056,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.125,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.056,
+     "S02": 0.111,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.125,
+     "S06": 0.188,
+     "S07": 0.438,
+     "S08": 0.062,
+     "S15": 0.25,
+     "S16": 0.0
+    },
+    "declining_reviewed_but_not_warned": 28,
+    "healthy_reviewed": 301,
+    "healthy_reviewed_not_warned": 297,
+    "review_fp_by_kind": {
+     "S11": 183,
+     "L01": 16,
+     "L07": 13,
+     "L09": 12,
+     "S10": 11,
+     "L11": 11,
+     "L08": 7,
+     "L14": 6,
+     "L13": 6,
+     "L10": 6,
+     "L05": 6,
+     "L02": 5,
+     "L04": 4,
+     "L03": 4,
+     "L12": 3,
+     "L15": 3,
+     "L06": 2,
+     "S13": 2,
+     "S12": 1
+    },
+    "reviewed_by_scenario": {
+     "S07": 10,
+     "S05": 10,
+     "S06": 8,
+     "S01": 6,
+     "S15": 3,
+     "S02": 3,
+     "S08": 3,
+     "S04": 2,
+     "S16": 2,
+     "S03": 1
+    }
+   },
+   "severity 40%, 3+ months": {
+    "pre90": 0.0,
+    "pre90_ci": [
+     0.0,
+     0.0234
+    ],
+    "w30": 0.0312,
+    "w90": 0.0438,
+    "healthy_flagged": 0.0747,
+    "healthy_flagged_ci": [
+     0.0634,
+     0.0879
+    ],
+    "precision": 0.1786,
+    "est_precision_5pct": 0.0299,
+    "median_lead_months": 4.0,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "by_scenario_w90": {
+     "S01": 0.0,
+     "S02": 0.056,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.062,
+     "S07": 0.25,
+     "S08": 0.0,
+     "S15": 0.083,
+     "S16": 0.0
+    },
+    "declining_reviewed_but_not_warned": 19,
+    "healthy_reviewed": 133,
+    "healthy_reviewed_not_warned": 131,
+    "review_fp_by_kind": {
+     "S11": 82,
+     "L01": 11,
+     "L09": 6,
+     "S10": 5,
+     "L10": 4,
+     "L07": 4,
+     "L13": 4,
+     "L11": 4,
+     "L02": 3,
+     "L05": 3,
+     "L08": 2,
+     "L03": 2,
+     "L14": 1,
+     "L12": 1,
+     "L15": 1
+    },
+    "reviewed_by_scenario": {
+     "S07": 8,
+     "S06": 7,
+     "S05": 6,
+     "S01": 4,
+     "S15": 1,
+     "S02": 1,
+     "S16": 1,
+     "S08": 1,
+     "S04": 1
+    }
+   }
+  }
+ }
+}

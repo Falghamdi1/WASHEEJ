@@ -1,0 +1,321 @@
+dataset,customer_id,scenario,strength,onset,first_warning_rel,first_observable_rel,observable_before_onset,n_observable_before_onset,pre_onset_reason,pre_onset_states
+team_v2x_h5001,CL-21003,S02,strong,2026-01-01,-2.0,-5,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-2:early_warning/deterioration/b1/inflow_amount; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5001,CL-21005,S02,medium,2026-05-01,-1.0,-8,"balance -20%, own transfers x2",2,warned before onset,-2:monitor/inconclusive/b1/avg_balance; -1:early_warning/deterioration/b1/avg_balance
+team_v2x_h5001,CL-21010,S07,strong,2026-05-01,,-4,"balance -20%, failed transactions x2, logins -30%, money in -15%",4,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/digital_logins
+team_v2x_h5001,CL-21015,S03,medium,2026-04-01,,-3,"balance -20%, card sales -20%, failed transactions x2, money in -15%",4,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5001,CL-21023,S07,strong,2026-07-01,,-8,money in -15%,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21025,S02,subtle,2026-03-01,0.0,-2,own transfers x2,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5001,CL-21042,S04,strong,2026-04-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21070,S06,strong,2026-02-01,,-5,"failed transactions x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21083,S01,strong,2026-02-01,1.0,-6,payroll headcount -15%,1,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21116,S01,strong,2025-12-01,-2.0,-2,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21127,S05,subtle,2025-11-01,,-5,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21137,S04,medium,2026-01-01,0.0,-7,money in -15%,1,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21156,S05,subtle,2026-04-01,,-8,logins -30%,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21164,S15,strong,2026-05-01,1.0,-8,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21174,S08,strong,2026-05-01,-4.0,-6,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5001,CL-21185,S04,medium,2026-01-01,,-7,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21187,S06,subtle,2026-04-01,,-3,"own transfers x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21197,S16,strong,2026-01-01,0.0,-6,"failed transactions x2, money in -15%, payroll headcount -15%",3,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21205,S04,medium,2026-04-01,,-5,"logins -30%, payroll headcount -15%",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5001,CL-21239,S03,strong,2026-01-01,,-5,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/card_sales; -1:monitor/inconclusive/b1/inflow_amount
+team_v2x_h5001,CL-21245,S02,strong,2025-11-01,,-4,"balance -20%, own transfers x2",2,"alert raised, deterioration read but only one signal family (monitor)",-3:contextual_change/seasonal/b1/transfer_surge:OWN_ACCOUNTS; -2:monitor/deterioration/b1/avg_balance
+team_v2x_h5001,CL-21269,S02,subtle,2025-12-01,-1.0,-4,"balance -20%, logins -30%, own transfers x2",3,warned before onset,-1:early_warning/deterioration/b1/digital_logins
+team_v2x_h5001,CL-21293,S04,subtle,2025-11-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21351,S01,strong,2026-01-01,-1.0,-6,"balance -20%, payroll headcount -15%",2,warned before onset,-3:inconclusive/inconclusive/b0/avg_balance; -1:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21354,S08,strong,2026-01-01,-4.0,-7,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5001,CL-21357,S08,subtle,2026-05-01,0.0,-1,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21362,S16,subtle,2026-02-01,-1.0,-8,"failed transactions x2, own transfers x2, payroll headcount -15%, risk or price note",4,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21384,S05,strong,2026-04-01,,-3,service complaints 2+,1,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21386,S01,strong,2026-06-01,-3.0,-7,payroll headcount -15%,1,warned before onset,-3:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21393,S03,strong,2026-01-01,,-7,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5001,CL-21419,S07,strong,2025-12-01,,-3,"balance -20%, logins -30%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21424,S15,strong,2026-01-01,-1.0,-6,"balance -20%, money in -15%, own transfers x2",3,warned before onset,-1:early_warning/contraction/b1/inflow_amount
+team_v2x_h5001,CL-21444,S07,medium,2026-01-01,,-7,money in -15%,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21453,S04,strong,2025-12-01,0.0,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21462,S16,subtle,2026-03-01,0.0,-2,"money in -15%, payroll headcount -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5001,CL-21469,S07,strong,2026-06-01,1.0,-8,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21488,S04,strong,2026-01-01,0.0,0,,0,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5001,CL-21503,S08,subtle,2025-12-01,-3.0,-3,payroll headcount -15%,1,warned before onset,-3:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21508,S16,subtle,2026-06-01,-1.0,-4,"money in -15%, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21525,S03,strong,2026-06-01,0.0,-7,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5001,CL-21545,S05,strong,2026-05-01,1.0,-8,"failed transactions x2, money in -15%, service complaints 2+",3,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/inflow_amount
+team_v2x_h5001,CL-21547,S15,strong,2026-05-01,-3.0,-4,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-3:early_warning/deterioration/b1/inflow_amount
+team_v2x_h5001,CL-21562,S02,subtle,2026-05-01,,-5,"balance -20%, card sales -20%, money in -15%, own transfers x2",4,"alert raised, deterioration read but only one signal family (monitor)",-3:inconclusive/inconclusive/b0/avg_balance; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5001,CL-21610,S04,strong,2025-11-01,0.0,-5,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21633,S06,medium,2025-12-01,,-6,"balance -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5001,CL-21668,S03,strong,2026-01-01,2.0,-3,"balance -20%, card sales -20%, money in -15%",3,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/inflow_amount
+team_v2x_h5001,CL-21711,S15,subtle,2026-07-01,,-7,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21715,S04,strong,2026-07-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5001,CL-21720,S01,subtle,2025-11-01,-1.0,-2,"failed transactions x2, payroll headcount -15%, risk or price note",3,warned before onset,-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21723,S06,medium,2026-06-01,,-8,"balance -20%, failed transactions x2, money in -15%, risk or price note",4,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21727,S01,subtle,2025-12-01,-2.0,-2,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/interaction_signal:EXIT_OR_OFFER; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21728,S07,subtle,2026-07-01,,-8,money in -15%,1,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21733,S15,strong,2026-01-01,0.0,-3,"failed transactions x2, money in -15%, own transfers x2",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21735,S15,strong,2026-02-01,-1.0,-3,own transfers x2,1,warned before onset,-1:early_warning/contraction/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5001,CL-21738,S08,subtle,2026-03-01,-2.0,-2,"money in -15%, payroll headcount -15%",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21743,S16,medium,2026-07-01,-1.0,-6,"payroll headcount -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21763,S16,strong,2026-02-01,0.0,-8,"payroll headcount -15%, risk or price note",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21765,S05,medium,2026-03-01,,-4,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21776,S01,medium,2026-05-01,0.0,-4,"failed transactions x2, payroll headcount -15%",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21783,S03,strong,2026-05-01,-1.0,-7,card sales -20%,1,warned before onset,-1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5001,CL-21802,S08,medium,2026-06-01,-3.0,-5,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-3:early_warning/deterioration/b3/payroll_amount; -2:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5001,CL-21822,S05,medium,2025-11-01,,-1,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21825,S07,subtle,2026-04-01,,-5,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21828,S03,strong,2026-06-01,-1.0,-3,"card sales -20%, failed transactions x2, money in -15%, risk or price note",4,warned before onset,-1:early_warning/deterioration/b2/card_sales
+team_v2x_h5001,CL-21842,S01,medium,2026-01-01,1.0,-3,"failed transactions x2, payroll headcount -15%",2,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/payroll_amount
+team_v2x_h5001,CL-21854,S02,medium,2026-03-01,-1.0,-8,own transfers x2,1,warned before onset,-1:early_warning/deterioration/b2/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5001,CL-21867,S06,subtle,2026-05-01,,-8,risk or price note,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21871,S01,strong,2026-07-01,-2.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5001,CL-21878,S08,subtle,2026-07-01,-2.0,-4,"balance -20%, failed transactions x2, money in -15%, payroll headcount -15%",4,warned before onset,-2:early_warning/deterioration/b2/payroll_amount; -1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5001,CL-21884,S06,strong,2025-12-01,2.0,-2,risk or price note,1,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5001,CL-21888,S08,subtle,2026-05-01,-2.0,-7,"money in -15%, own transfers x2, payroll headcount -15%",3,warned before onset,-2:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5001,CL-21908,S02,subtle,2026-02-01,1.0,-8,"balance -20%, own transfers x2",2,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/avg_balance; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5001,CL-21945,S06,subtle,2026-07-01,,-5,"failed transactions x2, risk or price note",2,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5001,CL-21953,S06,strong,2026-07-01,,-7,risk or price note,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21960,S05,strong,2026-07-01,,-4,"balance -20%, failed transactions x2, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21972,S05,medium,2026-05-01,,-8,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5001,CL-21981,S03,subtle,2025-12-01,,-6,balance -20%,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5001,CL-21987,S07,subtle,2026-02-01,,-4,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5001,CL-21997,S03,strong,2026-03-01,-3.0,-7,"card sales -20%, money in -15%, risk or price note",3,warned before onset,-3:early_warning/deterioration/b2/card_sales
+team_v2x_h5001,CL-21999,S02,subtle,2026-02-01,-1.0,-8,"balance -20%, own transfers x2",2,warned before onset,-1:early_warning/deterioration/b2/avg_balance
+team_v2x_h5002,CL-22009,S02,strong,2026-01-01,-2.0,-6,"balance -20%, failed transactions x2, own transfers x2",3,warned before onset,-2:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:early_warning/deterioration/b2/avg_balance
+team_v2x_h5002,CL-22024,S16,medium,2026-03-01,-1.0,-4,"payroll headcount -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22027,S03,strong,2026-07-01,,-8,"card sales -20%, money in -15%",2,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/card_sales
+team_v2x_h5002,CL-22029,S15,strong,2026-06-01,-1.0,-8,"balance -20%, card sales -20%, money in -15%, own transfers x2",4,warned before onset,-2:monitor/contraction/b1/inflow_amount; -1:early_warning/contraction/b1/avg_balance
+team_v2x_h5002,CL-22033,S03,medium,2026-06-01,,-6,risk or price note,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/card_sales
+team_v2x_h5002,CL-22041,S04,medium,2026-02-01,,-2,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22042,S02,medium,2025-11-01,-2.0,-4,"failed transactions x2, own transfers x2",2,warned before onset,-2:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5002,CL-22044,S16,medium,2026-03-01,0.0,-8,"payroll headcount -15%, risk or price note",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/payroll_amount
+team_v2x_h5002,CL-22058,S01,subtle,2026-07-01,0.0,-8,"payroll headcount -15%, risk or price note",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22070,S03,subtle,2026-02-01,,-4,"card sales -20%, money in -15%, own transfers x2",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5002,CL-22073,S06,strong,2026-04-01,,-7,"balance -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5002,CL-22079,S05,subtle,2026-03-01,,-8,own transfers x2,1,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5002,CL-22089,S03,subtle,2025-11-01,,-5,"card sales -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5002,CL-22092,S04,strong,2026-03-01,0.0,-8,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount; -2:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5002,CL-22104,S15,medium,2026-04-01,-1.0,-1,own transfers x2,1,warned before onset,-1:early_warning/contraction/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5002,CL-22118,S02,medium,2026-04-01,-1.0,-7,own transfers x2,1,warned before onset,-1:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5002,CL-22141,S04,strong,2026-06-01,0.0,-5,"balance -20%, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22144,S08,strong,2025-11-01,-1.0,-5,"balance -20%, card sales -20%, money in -15%, own transfers x2, payroll headcount -15%",5,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5002,CL-22154,S15,medium,2026-07-01,-1.0,-8,own transfers x2,1,warned before onset,-1:early_warning/contraction/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5002,CL-22158,S01,strong,2025-12-01,-1.0,-4,"own transfers x2, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22167,S08,subtle,2025-11-01,-4.0,-4,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22168,S04,subtle,2026-07-01,,-3,"balance -20%, card sales -20%, failed transactions x2, money in -15%",4,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22176,S15,medium,2026-02-01,2.0,-8,own transfers x2,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5002,CL-22208,S04,strong,2026-04-01,0.0,-8,"own transfers x2, payroll headcount -15%",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22239,S16,subtle,2026-01-01,0.0,-4,"failed transactions x2, own transfers x2, payroll headcount -15%, risk or price note",4,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/payroll_amount
+team_v2x_h5002,CL-22246,S01,strong,2026-07-01,0.0,-3,"payroll headcount -15%, risk or price note",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22275,S04,subtle,2025-12-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5002,CL-22281,S06,strong,2026-06-01,,-2,risk or price note,1,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5002,CL-22283,S01,medium,2026-07-01,-1.0,-8,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22307,S15,subtle,2026-05-01,,-8,own transfers x2,1,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/ecom_volume
+team_v2x_h5002,CL-22313,S07,strong,2026-07-01,,-8,balance -20%,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5002,CL-22358,S02,medium,2026-06-01,,-3,"balance -20%, own transfers x2",2,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5002,CL-22359,S16,strong,2026-06-01,-3.0,-8,"balance -20%, money in -15%, payroll headcount -15%, risk or price note",4,warned before onset,-3:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22367,S08,medium,2026-04-01,-4.0,-4,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5002,CL-22384,S03,subtle,2026-04-01,-1.0,-2,"money in -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/card_sales
+team_v2x_h5002,CL-22387,S05,subtle,2026-03-01,,-8,"failed transactions x2, own transfers x2, service complaints 2+",3,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22389,S05,medium,2025-11-01,,-5,"balance -20%, card sales -20%, failed transactions x2, logins -30%, money in -15%, service complaints 2+",6,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b2/digital_logins
+team_v2x_h5002,CL-22393,S05,strong,2026-03-01,0.0,-8,"failed transactions x2, service complaints 2+",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/service_signal:FAILED_TXN
+team_v2x_h5002,CL-22397,S04,subtle,2026-03-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5002,CL-22398,S16,strong,2025-11-01,-1.0,-5,"payroll headcount -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22399,S06,strong,2026-05-01,,-8,"failed transactions x2, money in -15%, risk or price note",3,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22422,S07,strong,2026-06-01,2.0,-4,"balance -20%, logins -30%, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5002,CL-22428,S07,subtle,2026-05-01,,0,,0,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/digital_logins
+team_v2x_h5002,CL-22450,S02,strong,2026-04-01,,-7,"balance -20%, failed transactions x2, own transfers x2",3,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/avg_balance; -2:monitor/deterioration/b1/avg_balance
+team_v2x_h5002,CL-22452,S05,strong,2025-11-01,2.0,-3,"failed transactions x2, own transfers x2",2,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5002,CL-22453,S07,medium,2026-05-01,,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5002,CL-22474,S02,strong,2026-02-01,,-4,"balance -20%, failed transactions x2, own transfers x2",3,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/avg_balance; -2:monitor/deterioration/b1/avg_balance
+team_v2x_h5002,CL-22485,S07,medium,2025-11-01,,-5,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5002,CL-22499,S01,medium,2025-11-01,1.0,-5,payroll headcount -15%,1,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22505,S06,medium,2026-07-01,,-3,"failed transactions x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22536,S08,strong,2025-12-01,-5.0,-5,"balance -20%, money in -15%, own transfers x2, payroll headcount -15%",4,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22582,S05,strong,2025-11-01,,-5,"balance -20%, failed transactions x2, logins -30%, own transfers x2",4,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22585,S02,subtle,2025-12-01,-3.0,-5,"balance -20%, failed transactions x2, own transfers x2",3,warned before onset,-3:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5002,CL-22592,S15,strong,2026-07-01,-1.0,-5,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-2:monitor/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:early_warning/contraction/b2/inflow_amount
+team_v2x_h5002,CL-22598,S08,subtle,2026-01-01,0.0,-3,"balance -20%, failed transactions x2, money in -15%, own transfers x2, payroll headcount -15%",5,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5002,CL-22620,S03,strong,2026-07-01,,-3,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/inflow_amount
+team_v2x_h5002,CL-22718,S01,subtle,2026-05-01,,-1,payroll headcount -15%,1,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22734,S02,strong,2026-06-01,0.0,-7,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22742,S03,medium,2026-02-01,0.0,-3,"balance -20%, card sales -20%, money in -15%, risk or price note",4,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5002,CL-22764,S04,subtle,2026-05-01,,-4,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5002,CL-22778,S06,strong,2026-02-01,,-8,"failed transactions x2, own transfers x2, risk or price note",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/service_signal:FAILED_TXN
+team_v2x_h5002,CL-22798,S01,medium,2026-05-01,1.0,-2,payroll headcount -15%,1,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/payroll_amount
+team_v2x_h5002,CL-22856,S08,medium,2026-06-01,-3.0,-5,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-3:early_warning/deterioration/b3/payroll_amount; -2:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5002,CL-22861,S06,strong,2026-06-01,1.0,-2,risk or price note,1,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5002,CL-22862,S07,strong,2026-07-01,,-8,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/digital_logins
+team_v2x_h5002,CL-22867,S07,strong,2026-07-01,,-8,"logins -30%, money in -15%, own transfers x2",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/digital_logins
+team_v2x_h5002,CL-22876,S06,strong,2026-05-01,2.0,-7,"balance -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5002,CL-22877,S05,strong,2026-03-01,,-8,"balance -20%, failed transactions x2, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/inflow_amount
+team_v2x_h5002,CL-22879,S16,strong,2026-05-01,-2.0,-3,"balance -20%, failed transactions x2, payroll headcount -15%, risk or price note",4,warned before onset,-3:monitor/deterioration/b1/payroll_amount; -2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22881,S02,medium,2025-11-01,-3.0,-4,"balance -20%, own transfers x2",2,warned before onset,-3:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:monitor/deterioration/b1/card_sales
+team_v2x_h5002,CL-22883,S04,medium,2026-02-01,,-8,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22914,S01,strong,2026-07-01,-1.0,-8,"money in -15%, payroll headcount -15%, risk or price note",3,warned before onset,-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22922,S03,medium,2026-04-01,-1.0,-8,"balance -20%, card sales -20%, money in -15%, risk or price note",4,warned before onset,-2:inconclusive/inconclusive/b1/inflow_amount; -1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5002,CL-22950,S05,subtle,2026-02-01,,-3,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5002,CL-22956,S08,strong,2025-12-01,-3.0,-6,"failed transactions x2, money in -15%, own transfers x2, payroll headcount -15%",4,warned before onset,-3:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22959,S06,strong,2026-04-01,2.0,-5,"money in -15%, risk or price note",2,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5002,CL-22961,S08,strong,2026-07-01,-3.0,-7,payroll headcount -15%,1,warned before onset,-3:early_warning/deterioration/b2/payroll_amount; -2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5002,CL-22969,S03,subtle,2025-12-01,,0,,0,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5002,CL-22986,S07,strong,2026-04-01,2.0,-1,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5002,CL-22992,S01,strong,2026-01-01,-3.0,-3,"balance -20%, payroll headcount -15%",2,warned before onset,-3:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23001,S01,medium,2026-02-01,0.0,-3,"failed transactions x2, payroll headcount -15%",2,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23030,S03,medium,2025-11-01,,-5,"card sales -20%, failed transactions x2",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/product_dormancy:POS
+team_v2x_h5003,CL-23036,S08,subtle,2026-05-01,-2.0,-8,"own transfers x2, payroll headcount -15%",2,warned before onset,-2:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5003,CL-23054,S07,medium,2025-11-01,,-3,"balance -20%, card sales -20%, logins -30%, money in -15%",4,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5003,CL-23070,S04,subtle,2026-01-01,,-7,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5003,CL-23076,S02,strong,2026-03-01,-1.0,-6,"balance -20%, failed transactions x2, own transfers x2",3,warned before onset,-2:inconclusive/inconclusive/b1/avg_balance; -1:early_warning/deterioration/b1/avg_balance
+team_v2x_h5003,CL-23089,S02,subtle,2026-05-01,,-5,"balance -20%, own transfers x2",2,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5003,CL-23100,S07,subtle,2026-05-01,,-7,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5003,CL-23104,S08,medium,2026-07-01,-1.0,-4,"failed transactions x2, money in -15%, own transfers x2, payroll headcount -15%",4,warned before onset,-1:high_priority/deterioration/b3/inflow_amount
+team_v2x_h5003,CL-23120,S03,strong,2026-07-01,-1.0,-3,"card sales -20%, money in -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5003,CL-23128,S16,subtle,2025-11-01,,-4,"logins -30%, money in -15%, payroll headcount -15%, risk or price note",4,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23136,S04,medium,2026-03-01,,-8,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5003,CL-23150,S08,subtle,2026-04-01,-2.0,-8,"own transfers x2, payroll headcount -15%",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23157,S04,strong,2025-11-01,0.0,0,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5003,CL-23204,S03,medium,2026-04-01,,0,,0,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5003,CL-23247,S15,strong,2026-01-01,-1.0,-5,own transfers x2,1,warned before onset,-1:early_warning/contraction/b1/inflow_amount
+team_v2x_h5003,CL-23280,S02,medium,2025-12-01,,-6,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23284,S05,strong,2025-12-01,,-3,"failed transactions x2, service complaints 2+",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23293,S07,strong,2026-06-01,2.0,-4,"balance -20%, card sales -20%, failed transactions x2, logins -30%, money in -15%",5,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5003,CL-23297,S03,medium,2025-12-01,1.0,-4,"card sales -20%, failed transactions x2, money in -15%",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/card_sales
+team_v2x_h5003,CL-23301,S16,strong,2026-07-01,-1.0,-8,"money in -15%, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23312,S01,medium,2026-02-01,-1.0,-5,"payroll headcount -15%, risk or price note",2,warned before onset,-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23316,S08,medium,2026-07-01,-1.0,-4,"own transfers x2, payroll headcount -15%",2,warned before onset,-2:monitor/deterioration/b1/payroll_amount; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23339,S15,subtle,2026-01-01,-2.0,-7,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-2:early_warning/deterioration/b1/inflow_amount
+team_v2x_h5003,CL-23345,S08,medium,2026-06-01,-3.0,-3,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-3:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5003,CL-23369,S03,strong,2025-11-01,0.0,-3,"balance -20%, card sales -20%",2,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/card_sales
+team_v2x_h5003,CL-23370,S04,subtle,2026-07-01,,-8,own transfers x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23396,S05,strong,2026-06-01,,-8,"failed transactions x2, service complaints 2+",2,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23400,S16,subtle,2026-01-01,-2.0,-7,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23417,S15,subtle,2026-04-01,1.0,-5,own transfers x2,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5003,CL-23419,S07,subtle,2025-12-01,,-2,"failed transactions x2, money in -15%",2,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/ecom_volume; -1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5003,CL-23428,S02,strong,2026-02-01,-2.0,-8,"balance -20%, own transfers x2",2,warned before onset,-2:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5003,CL-23438,S06,subtle,2026-03-01,,-2,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23452,S05,strong,2026-05-01,-2.0,-8,"failed transactions x2, service complaints 2+",2,warned before onset,-2:early_warning/deterioration/b2/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23461,S01,strong,2025-11-01,,-5,"money in -15%, payroll headcount -15%, risk or price note",3,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23480,S04,strong,2026-03-01,0.0,-7,failed transactions x2,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5003,CL-23481,S07,strong,2026-02-01,0.0,-7,"balance -20%, card sales -20%, failed transactions x2, logins -30%, money in -15%",5,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5003,CL-23506,S02,medium,2026-06-01,,-8,"balance -20%, money in -15%, own transfers x2",3,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/avg_balance
+team_v2x_h5003,CL-23507,S05,medium,2026-03-01,,-5,"failed transactions x2, service complaints 2+",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23509,S02,subtle,2026-07-01,0.0,-2,"balance -20%, failed transactions x2, own transfers x2",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b2/avg_balance
+team_v2x_h5003,CL-23526,S02,subtle,2026-04-01,-1.0,-8,"balance -20%, money in -15%, own transfers x2",3,warned before onset,-2:monitor/deterioration/b1/avg_balance; -1:early_warning/deterioration/b1/avg_balance
+team_v2x_h5003,CL-23535,S05,medium,2026-06-01,1.0,-8,"failed transactions x2, own transfers x2, service complaints 2+",3,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23543,S03,strong,2026-04-01,0.0,-8,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5003,CL-23545,S04,subtle,2026-03-01,,-8,"balance -20%, card sales -20%, failed transactions x2, money in -15%",4,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5003,CL-23546,S04,subtle,2026-04-01,,-8,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5003,CL-23557,S02,medium,2025-12-01,0.0,-4,"balance -20%, money in -15%, own transfers x2",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/card_sales
+team_v2x_h5003,CL-23569,S08,medium,2026-06-01,-3.0,-6,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-3:early_warning/deterioration/b3/payroll_amount; -2:high_priority/deterioration/b3/inflow_amount
+team_v2x_h5003,CL-23589,S05,strong,2026-03-01,,-6,"failed transactions x2, own transfers x2, service complaints 2+",3,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23592,S16,subtle,2026-04-01,0.0,-8,"failed transactions x2, payroll headcount -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5003,CL-23593,S01,medium,2025-12-01,-1.0,-4,"failed transactions x2, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23613,S06,strong,2025-12-01,,-6,"own transfers x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23635,S08,medium,2025-11-01,-1.0,-5,"card sales -20%, money in -15%, own transfers x2, payroll headcount -15%",4,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5003,CL-23641,S06,strong,2026-01-01,,-3,"balance -20%, failed transactions x2, risk or price note",3,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5003,CL-23645,S07,strong,2026-01-01,,-7,own transfers x2,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/digital_logins
+team_v2x_h5003,CL-23655,S07,subtle,2026-02-01,,-6,balance -20%,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23664,S01,strong,2026-05-01,-1.0,-8,"failed transactions x2, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23693,S01,medium,2025-11-01,-2.0,-2,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23712,S15,strong,2025-12-01,,-6,"failed transactions x2, own transfers x2",2,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5003,CL-23715,S01,strong,2026-04-01,0.0,-8,"card sales -20%, money in -15%, payroll headcount -15%, risk or price note",4,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23749,S01,strong,2026-02-01,-1.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23751,S06,medium,2026-01-01,,-7,"failed transactions x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23772,S03,subtle,2026-07-01,1.0,-8,"card sales -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/card_sales
+team_v2x_h5003,CL-23774,S06,subtle,2026-07-01,,-8,"balance -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5003,CL-23787,S06,medium,2026-01-01,1.0,-3,"failed transactions x2, risk or price note",2,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5003,CL-23789,S15,strong,2025-11-01,1.0,-4,"failed transactions x2, money in -15%, own transfers x2",3,"alert raised, deterioration read but only one signal family (monitor)",-3:inconclusive/inconclusive/b0/inflow_amount; -2:monitor/contraction/b1/inflow_amount
+team_v2x_h5003,CL-23828,S02,strong,2025-12-01,,-6,"balance -20%, failed transactions x2",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/avg_balance
+team_v2x_h5003,CL-23836,S05,strong,2026-06-01,,-5,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23850,S04,subtle,2025-12-01,,-6,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23851,S16,medium,2026-04-01,-1.0,-5,"failed transactions x2, payroll headcount -15%, risk or price note",3,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5003,CL-23855,S16,strong,2026-07-01,0.0,-7,"failed transactions x2, own transfers x2, payroll headcount -15%, risk or price note",4,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23870,S05,medium,2025-11-01,,-4,"failed transactions x2, money in -15%, own transfers x2, service complaints 2+",4,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b2/service_signal:FAILED_TXN
+team_v2x_h5003,CL-23884,S03,strong,2026-03-01,,-7,"card sales -20%, failed transactions x2, logins -30%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/digital_logins; -1:inconclusive/inconclusive/b1/card_sales
+team_v2x_h5003,CL-23888,S08,strong,2026-03-01,-4.0,-7,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5003,CL-23889,S15,medium,2026-04-01,-3.0,-4,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-3:early_warning/deterioration/b1/inflow_amount; -1:early_warning/contraction/b1/inflow_amount
+team_v2x_h5003,CL-23890,S01,medium,2025-11-01,0.0,-2,payroll headcount -15%,1,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5003,CL-23909,S06,medium,2026-02-01,1.0,-8,risk or price note,1,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER
+team_v2x_h5003,CL-23920,S07,medium,2026-05-01,,-2,"balance -20%, logins -30%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/digital_logins
+team_v2x_h5003,CL-23922,S06,medium,2026-02-01,,-2,risk or price note,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23975,S04,subtle,2026-02-01,,-8,"balance -20%, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5003,CL-23991,S03,strong,2026-05-01,-1.0,-7,"card sales -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5004,CL-24039,S06,medium,2026-06-01,0.0,-8,"card sales -20%, money in -15%, risk or price note",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/ecom_volume
+team_v2x_h5004,CL-24055,S07,strong,2025-12-01,,-6,"balance -20%, logins -30%, money in -15%",3,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5004,CL-24062,S01,medium,2026-03-01,-1.0,-7,"balance -20%, failed transactions x2, payroll headcount -15%, risk or price note",4,warned before onset,-3:inconclusive/inconclusive/b0/avg_balance; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24073,S08,strong,2026-03-01,1.0,-8,"balance -20%, money in -15%, own transfers x2, payroll headcount -15%",4,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/deterioration/b1/payroll_amount
+team_v2x_h5004,CL-24084,S02,subtle,2026-02-01,,-2,"balance -20%, own transfers x2",2,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/avg_balance
+team_v2x_h5004,CL-24086,S03,strong,2025-11-01,-1.0,-5,"card sales -20%, failed transactions x2, money in -15%, risk or price note",4,warned before onset,-1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5004,CL-24094,S03,subtle,2026-06-01,,-4,"balance -20%, card sales -20%",2,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/card_sales
+team_v2x_h5004,CL-24095,S06,strong,2025-11-01,2.0,-5,"failed transactions x2, logins -30%, risk or price note",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/digital_logins
+team_v2x_h5004,CL-24146,S05,strong,2026-03-01,-2.0,-8,own transfers x2,1,warned before onset,-2:early_warning/deterioration/b2/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24157,S02,strong,2026-07-01,-2.0,-8,"balance -20%, failed transactions x2, money in -15%, own transfers x2",4,warned before onset,-2:early_warning/deterioration/b1/avg_balance; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5004,CL-24168,S06,strong,2026-02-01,,-8,"failed transactions x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24170,S02,strong,2026-06-01,,-8,own transfers x2,1,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5004,CL-24173,S01,subtle,2026-02-01,0.0,-8,"balance -20%, card sales -20%, failed transactions x2, money in -15%, payroll headcount -15%",5,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b2/inflow_amount
+team_v2x_h5004,CL-24193,S04,medium,2026-03-01,0.0,-6,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5004,CL-24201,S07,subtle,2026-04-01,,-8,money in -15%,1,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5004,CL-24207,S08,medium,2025-11-01,-1.0,-4,"balance -20%, card sales -20%, money in -15%, own transfers x2, payroll headcount -15%",5,warned before onset,-3:inconclusive/inconclusive/b1/inflow_amount; -1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5004,CL-24215,S03,subtle,2026-04-01,-2.0,-8,"balance -20%, card sales -20%, money in -15%, risk or price note",4,warned before onset,-2:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5004,CL-24216,S04,strong,2026-05-01,0.0,-8,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24218,S08,strong,2026-03-01,-3.0,-8,"balance -20%, money in -15%, own transfers x2, payroll headcount -15%",4,warned before onset,-3:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24254,S04,strong,2026-07-01,,-8,failed transactions x2,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24296,S16,strong,2026-06-01,-2.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount; -1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5004,CL-24302,S03,strong,2026-05-01,,-8,"balance -20%, card sales -20%, logins -30%, money in -15%",4,"alert raised, deterioration read but only one signal family (monitor)",-2:inconclusive/inconclusive/b0/card_sales; -1:monitor/deterioration/b1/inflow_amount
+team_v2x_h5004,CL-24308,S07,subtle,2025-11-01,,-4,"balance -20%, card sales -20%, failed transactions x2, money in -15%",4,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5004,CL-24319,S15,strong,2026-03-01,0.0,-8,"money in -15%, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24320,S16,subtle,2026-03-01,-1.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24321,S05,subtle,2025-11-01,,-4,"balance -20%, failed transactions x2, payroll headcount -15%",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5004,CL-24350,S15,medium,2026-01-01,-1.0,-2,"money in -15%, own transfers x2",2,warned before onset,-1:early_warning/contraction/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5004,CL-24373,S05,strong,2026-05-01,,-8,"failed transactions x2, own transfers x2",2,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24382,S02,strong,2026-06-01,0.0,-7,"failed transactions x2, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24389,S04,medium,2026-06-01,,-5,,0,no alert raised in the 3 months before onset and nothing observable,
+team_v2x_h5004,CL-24390,S06,strong,2026-06-01,,-6,"failed transactions x2, risk or price note",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24403,S15,subtle,2026-07-01,0.0,-7,"failed transactions x2, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24405,S01,strong,2026-03-01,-3.0,-3,"failed transactions x2, own transfers x2, payroll headcount -15%",3,warned before onset,-3:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24408,S02,subtle,2026-01-01,0.0,-6,"balance -20%, own transfers x2",2,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/avg_balance
+team_v2x_h5004,CL-24418,S07,strong,2026-05-01,,-8,"balance -20%, card sales -20%, failed transactions x2, logins -30%, money in -15%",5,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/digital_logins
+team_v2x_h5004,CL-24422,S06,strong,2026-07-01,0.0,-8,risk or price note,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24425,S05,strong,2026-07-01,2.0,-8,"failed transactions x2, money in -15%",2,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24488,S03,medium,2025-12-01,,-2,"card sales -20%, risk or price note",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5004,CL-24494,S08,medium,2026-07-01,-2.0,-8,"own transfers x2, payroll headcount -15%",2,warned before onset,-2:early_warning/deterioration/b3/payroll_amount; -1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5004,CL-24512,S02,strong,2026-05-01,-4.0,-8,"balance -20%, card sales -20%, money in -15%, own transfers x2",4,warned before onset,-1:monitor/inconclusive/b1/avg_balance
+team_v2x_h5004,CL-24535,S06,medium,2026-02-01,,-7,"balance -20%, failed transactions x2, money in -15%, risk or price note",4,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b1/avg_balance
+team_v2x_h5004,CL-24536,S16,strong,2026-07-01,-2.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-3:monitor/deterioration/b1/payroll_amount; -2:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5004,CL-24537,S03,subtle,2026-07-01,-1.0,-7,"balance -20%, card sales -20%, failed transactions x2, money in -15%, risk or price note",5,warned before onset,-1:early_warning/deterioration/b2/card_sales
+team_v2x_h5004,CL-24544,S08,strong,2026-02-01,-1.0,-8,payroll headcount -15%,1,warned before onset,-1:high_priority/deterioration/b3/payroll_amount
+team_v2x_h5004,CL-24554,S01,medium,2026-04-01,-1.0,-8,"payroll headcount -15%, risk or price note",2,warned before onset,-2:inconclusive/inconclusive/b1/interaction_signal:EXIT_OR_OFFER; -1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24570,S08,strong,2026-06-01,,-8,"balance -20%, card sales -20%, money in -15%, own transfers x2, payroll headcount -15%",5,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/payroll_amount
+team_v2x_h5004,CL-24576,S04,strong,2026-06-01,0.0,-2,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5004,CL-24581,S04,strong,2026-02-01,0.0,-8,"logins -30%, own transfers x2",2,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24583,S03,medium,2026-05-01,,-4,own transfers x2,1,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/transfer_surge:OWN_ACCOUNTS
+team_v2x_h5004,CL-24600,S02,strong,2026-03-01,-2.0,-7,"balance -20%, money in -15%, own transfers x2",3,warned before onset,-2:early_warning/deterioration/b1/transfer_surge:OWN_ACCOUNTS; -1:monitor/deterioration/b1/avg_balance
+team_v2x_h5004,CL-24602,S08,medium,2026-02-01,-2.0,-7,"own transfers x2, payroll headcount -15%",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24612,S05,strong,2026-02-01,2.0,-5,"logins -30%, service complaints 2+",2,"alert raised, cause not established (inconclusive)",-3:monitor/inconclusive/b1/digital_logins
+team_v2x_h5004,CL-24619,S15,strong,2026-06-01,0.0,-2,"money in -15%, own transfers x2",2,"alert raised, deterioration read but only one signal family (monitor)",-2:monitor/contraction/b0/inflow_amount
+team_v2x_h5004,CL-24628,S16,strong,2025-12-01,-2.0,-2,"payroll headcount -15%, risk or price note",2,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24642,S07,medium,2026-01-01,,-1,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/digital_logins
+team_v2x_h5004,CL-24686,S02,strong,2026-01-01,-1.0,-4,"balance -20%, money in -15%, own transfers x2",3,warned before onset,-2:monitor/deterioration/b1/inflow_amount; -1:early_warning/deterioration/b1/avg_balance
+team_v2x_h5004,CL-24688,S04,medium,2026-02-01,0.0,0,,0,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/ecom_volume
+team_v2x_h5004,CL-24695,S01,medium,2026-04-01,-1.0,-8,"balance -20%, failed transactions x2, money in -15%, payroll headcount -15%, risk or price note",5,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24713,S06,strong,2025-11-01,2.0,-5,"money in -15%, risk or price note",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5004,CL-24716,S16,strong,2026-03-01,-1.0,-8,"failed transactions x2, payroll headcount -15%",2,warned before onset,-1:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5004,CL-24724,S03,medium,2025-11-01,-1.0,-2,"balance -20%, card sales -20%, money in -15%, risk or price note",4,warned before onset,-1:early_warning/deterioration/b2/inflow_amount
+team_v2x_h5004,CL-24730,S07,subtle,2026-07-01,,-5,"balance -20%, money in -15%",2,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount
+team_v2x_h5004,CL-24732,S05,medium,2025-12-01,,-6,balance -20%,1,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24737,S07,medium,2026-03-01,,-1,money in -15%,1,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5004,CL-24766,S01,strong,2026-03-01,-1.0,-8,"balance -20%, money in -15%, payroll headcount -15%",3,warned before onset,-1:early_warning/deterioration/b1/payroll_amount
+team_v2x_h5004,CL-24769,S16,subtle,2026-05-01,-2.0,-5,"money in -15%, own transfers x2, payroll headcount -15%, risk or price note",4,warned before onset,-2:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24805,S01,medium,2026-06-01,0.0,-7,"balance -20%, money in -15%, payroll headcount -15%, risk or price note",4,"alert raised, deterioration read but only one signal family (monitor)",-3:monitor/deterioration/b1/payroll_amount
+team_v2x_h5004,CL-24818,S05,subtle,2025-12-01,,-6,"failed transactions x2, own transfers x2",2,"alert raised, cause not established (inconclusive)",-2:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24822,S03,medium,2026-02-01,0.0,-3,"balance -20%, card sales -20%, failed transactions x2, money in -15%, risk or price note",5,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b1/inflow_amount
+team_v2x_h5004,CL-24824,S15,medium,2026-01-01,-3.0,-7,"balance -20%, money in -15%, own transfers x2",3,warned before onset,-3:early_warning/deterioration/b1/inflow_amount
+team_v2x_h5004,CL-24827,S06,strong,2026-06-01,1.0,-8,risk or price note,1,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24833,S15,medium,2026-01-01,-1.0,-4,"money in -15%, own transfers x2",2,warned before onset,-1:early_warning/contraction/b1/inflow_amount
+team_v2x_h5004,CL-24895,S01,subtle,2026-07-01,,-3,payroll headcount -15%,1,"alert raised, cause not established (inconclusive)",-3:inconclusive/inconclusive/b0/payroll_amount; -2:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5004,CL-24916,S04,medium,2026-01-01,,-7,"balance -20%, failed transactions x2, own transfers x2",3,no alert raised in the 3 months before onset although something was observable,
+team_v2x_h5004,CL-24928,S05,subtle,2025-11-01,,-5,"balance -20%, logins -30%, own transfers x2",3,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/service_signal:FAILED_TXN
+team_v2x_h5004,CL-24931,S04,medium,2025-11-01,0.0,-5,"balance -20%, card sales -20%, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:monitor/inconclusive/b1/avg_balance
+team_v2x_h5004,CL-24948,S01,subtle,2025-11-01,1.0,-5,"failed transactions x2, own transfers x2, payroll headcount -15%",3,"alert raised, cause not established (inconclusive)",-2:inconclusive/inconclusive/b0/payroll_amount
+team_v2x_h5004,CL-24982,S08,strong,2025-12-01,-5.0,-6,"own transfers x2, payroll headcount -15%",2,warned before onset,-1:early_warning/deterioration/b2/payroll_amount
+team_v2x_h5004,CL-24992,S02,subtle,2026-05-01,0.0,-8,"balance -20%, money in -15%, own transfers x2",3,"alert raised, deterioration read but only one signal family (monitor)",-1:monitor/deterioration/b1/avg_balance
+team_v2x_h5004,CL-24993,S07,medium,2026-04-01,,-5,"balance -20%, failed transactions x2, money in -15%",3,"alert raised, cause not established (inconclusive)",-1:inconclusive/inconclusive/b0/inflow_amount

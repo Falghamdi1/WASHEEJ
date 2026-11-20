@@ -1,0 +1,16 @@
+{
+ "discovery": {
+  "missed": 169,
+  "with_specific_sign": 60,
+  "case_after_sign": 40,
+  "blocked_by_earlier_case": 11,
+  "no_case_at_all": 9
+ },
+ "holdout (diagnosis only)": {
+  "missed": 214,
+  "with_specific_sign": 75,
+  "case_after_sign": 45,
+  "blocked_by_earlier_case": 17,
+  "no_case_at_all": 13
+ }
+}

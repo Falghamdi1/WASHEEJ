@@ -1,0 +1,196 @@
+{
+ "discovery": {
+  "sign_rates_decline_pre_onset_vs_healthy_window": {
+   "money in -15%": [
+    0.388,
+    0.297,
+    1.3
+   ],
+   "balance -20%": [
+    0.379,
+    0.234,
+    1.62
+   ],
+   "card sales -20%": [
+    0.225,
+    0.077,
+    2.92
+   ],
+   "payroll headcount -15%": [
+    0.267,
+    0.013,
+    20.94
+   ],
+   "logins -30%": [
+    0.05,
+    0.03,
+    1.67
+   ],
+   "failed transactions x2": [
+    0.354,
+    0.281,
+    1.26
+   ],
+   "own transfers x2": [
+    0.342,
+    0.164,
+    2.08
+   ],
+   "loan down 50%": [
+    0.0,
+    0.0,
+    null
+   ],
+   "risk or price note": [
+    0.262,
+    0.0,
+    null
+   ],
+   "service complaints 2+": [
+    0.046,
+    0.003,
+    17.48
+   ],
+   "2+ signs in a month": [
+    0.679,
+    0.262,
+    2.59
+   ]
+  },
+  "collapse_frontier": {
+   "money in <= 80% of own baseline, 2 months": {
+    "pre90": 0.212,
+    "w90": 0.562,
+    "quiet_exits_w90": 0.806,
+    "healthy_flagged": 0.54
+   },
+   "money in <= 70% of own baseline, 2 months": {
+    "pre90": 0.088,
+    "w90": 0.329,
+    "quiet_exits_w90": 0.556,
+    "healthy_flagged": 0.317
+   },
+   "money in <= 60% of own baseline, 2 months": {
+    "pre90": 0.029,
+    "w90": 0.188,
+    "quiet_exits_w90": 0.361,
+    "healthy_flagged": 0.165
+   },
+   "money in <= 50% of own baseline, 2 months": {
+    "pre90": 0.012,
+    "w90": 0.083,
+    "quiet_exits_w90": 0.167,
+    "healthy_flagged": 0.073
+   },
+   "money in <= 40% of own baseline, 2 months": {
+    "pre90": 0.008,
+    "w90": 0.033,
+    "quiet_exits_w90": 0.056,
+    "healthy_flagged": 0.031
+   },
+   "money in <= 30% of own baseline, 2 months": {
+    "pre90": 0.0,
+    "w90": 0.004,
+    "quiet_exits_w90": 0.014,
+    "healthy_flagged": 0.009
+   }
+  }
+ },
+ "confirmation": {
+  "sign_rates_decline_pre_onset_vs_healthy_window": {
+   "money in -15%": [
+    0.388,
+    0.337,
+    1.15
+   ],
+   "balance -20%": [
+    0.356,
+    0.277,
+    1.29
+   ],
+   "card sales -20%": [
+    0.169,
+    0.097,
+    1.75
+   ],
+   "payroll headcount -15%": [
+    0.275,
+    0.01,
+    27.19
+   ],
+   "logins -30%": [
+    0.069,
+    0.033,
+    2.07
+   ],
+   "failed transactions x2": [
+    0.331,
+    0.269,
+    1.23
+   ],
+   "own transfers x2": [
+    0.325,
+    0.176,
+    1.85
+   ],
+   "loan down 50%": [
+    0.0,
+    0.0,
+    null
+   ],
+   "risk or price note": [
+    0.238,
+    0.0,
+    null
+   ],
+   "service complaints 2+": [
+    0.05,
+    0.001,
+    44.5
+   ],
+   "2+ signs in a month": [
+    0.675,
+    0.294,
+    2.29
+   ]
+  },
+  "collapse_frontier": {
+   "money in <= 80% of own baseline, 2 months": {
+    "pre90": 0.225,
+    "w90": 0.6,
+    "quiet_exits_w90": 0.771,
+    "healthy_flagged": 0.59
+   },
+   "money in <= 70% of own baseline, 2 months": {
+    "pre90": 0.15,
+    "w90": 0.375,
+    "quiet_exits_w90": 0.542,
+    "healthy_flagged": 0.353
+   },
+   "money in <= 60% of own baseline, 2 months": {
+    "pre90": 0.069,
+    "w90": 0.238,
+    "quiet_exits_w90": 0.375,
+    "healthy_flagged": 0.211
+   },
+   "money in <= 50% of own baseline, 2 months": {
+    "pre90": 0.006,
+    "w90": 0.144,
+    "quiet_exits_w90": 0.292,
+    "healthy_flagged": 0.101
+   },
+   "money in <= 40% of own baseline, 2 months": {
+    "pre90": 0.006,
+    "w90": 0.056,
+    "quiet_exits_w90": 0.104,
+    "healthy_flagged": 0.041
+   },
+   "money in <= 30% of own baseline, 2 months": {
+    "pre90": 0.0,
+    "w90": 0.006,
+    "quiet_exits_w90": 0.0,
+    "healthy_flagged": 0.016
+   }
+  }
+ }
+}

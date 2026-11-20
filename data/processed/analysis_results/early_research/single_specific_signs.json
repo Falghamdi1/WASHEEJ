@@ -1,0 +1,314 @@
+{
+ "discovery": {
+  "warning_pre90": 0.296,
+  "decline": 240,
+  "healthy": 2670,
+  "signals": {
+   "X1 payroll headcount -15% (2+ people)": {
+    "pre90": 0.2542,
+    "w90": 0.3,
+    "healthy_flagged": 0.0157,
+    "healthy_ci": [
+     0.0117,
+     0.0212
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 18,
+    "pre90_union_with_warning": 0.371,
+    "healthy_added_to_warning": 35,
+    "by_scenario_pre90": {
+     "S01": 0.889,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.875,
+     "S15": 0.0,
+     "S16": 0.889
+    },
+    "healthy_fp_kinds": {
+     "L05": 42
+    }
+   },
+   "X2 two or more complaints in 90 days": {
+    "pre90": 0.0458,
+    "w90": 0.0458,
+    "healthy_flagged": 0.0064,
+    "healthy_ci": [
+     0.004,
+     0.0102
+    ],
+    "lead": 3.0,
+    "pre90_added_to_warning": 11,
+    "pre90_union_with_warning": 0.342,
+    "healthy_added_to_warning": 17,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.037,
+     "S04": 0.0,
+     "S05": 0.417,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "healthy_fp_kinds": {
+     "L10": 8,
+     "L11": 5,
+     "S11": 2,
+     "L13": 1,
+     "S10": 1
+    }
+   },
+   "X3 risk or price note": {
+    "pre90": 0.2625,
+    "w90": 0.3417,
+    "healthy_flagged": 0.0,
+    "healthy_ci": [
+     0.0,
+     0.0014
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 40,
+    "pre90_union_with_warning": 0.463,
+    "healthy_added_to_warning": 0,
+    "by_scenario_pre90": {
+     "S01": 0.519,
+     "S02": 0.0,
+     "S03": 0.296,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.958,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {}
+   },
+   "X4 any of X1/X2/X3": {
+    "pre90": 0.4458,
+    "w90": 0.5458,
+    "healthy_flagged": 0.0221,
+    "healthy_ci": [
+     0.0172,
+     0.0284
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 60,
+    "pre90_union_with_warning": 0.546,
+    "healthy_added_to_warning": 52,
+    "by_scenario_pre90": {
+     "S01": 0.963,
+     "S02": 0.0,
+     "S03": 0.333,
+     "S04": 0.0,
+     "S05": 0.417,
+     "S06": 0.958,
+     "S07": 0.0,
+     "S08": 0.875,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {
+     "L05": 42,
+     "L10": 8,
+     "L11": 5,
+     "S11": 2,
+     "L13": 1,
+     "S10": 1
+    }
+   },
+   "X5 X1 or X2 (no notes; not relying on the note artifact)": {
+    "pre90": 0.3,
+    "w90": 0.3417,
+    "healthy_flagged": 0.0221,
+    "healthy_ci": [
+     0.0172,
+     0.0284
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 29,
+    "pre90_union_with_warning": 0.417,
+    "healthy_added_to_warning": 52,
+    "by_scenario_pre90": {
+     "S01": 0.889,
+     "S02": 0.0,
+     "S03": 0.037,
+     "S04": 0.0,
+     "S05": 0.417,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.875,
+     "S15": 0.0,
+     "S16": 0.889
+    },
+    "healthy_fp_kinds": {
+     "L05": 42,
+     "L10": 8,
+     "L11": 5,
+     "S11": 2,
+     "L13": 1,
+     "S10": 1
+    }
+   }
+  }
+ },
+ "confirmation": {
+  "warning_pre90": 0.281,
+  "decline": 160,
+  "healthy": 1780,
+  "signals": {
+   "X1 payroll headcount -15% (2+ people)": {
+    "pre90": 0.2688,
+    "w90": 0.3375,
+    "healthy_flagged": 0.0174,
+    "healthy_ci": [
+     0.0123,
+     0.0246
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 12,
+    "pre90_union_with_warning": 0.356,
+    "healthy_added_to_warning": 30,
+    "by_scenario_pre90": {
+     "S01": 0.889,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.938,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {
+     "L05": 31
+    }
+   },
+   "X2 two or more complaints in 90 days": {
+    "pre90": 0.05,
+    "w90": 0.05,
+    "healthy_flagged": 0.0039,
+    "healthy_ci": [
+     0.0019,
+     0.0081
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 7,
+    "pre90_union_with_warning": 0.325,
+    "healthy_added_to_warning": 7,
+    "by_scenario_pre90": {
+     "S01": 0.0,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.5,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 0.0
+    },
+    "healthy_fp_kinds": {
+     "L10": 4,
+     "S11": 2,
+     "L07": 1
+    }
+   },
+   "X3 risk or price note": {
+    "pre90": 0.2375,
+    "w90": 0.3062,
+    "healthy_flagged": 0.0,
+    "healthy_ci": [
+     0.0,
+     0.0022
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 22,
+    "pre90_union_with_warning": 0.419,
+    "healthy_added_to_warning": 0,
+    "by_scenario_pre90": {
+     "S01": 0.5,
+     "S02": 0.0,
+     "S03": 0.111,
+     "S04": 0.0,
+     "S05": 0.0,
+     "S06": 0.938,
+     "S07": 0.0,
+     "S08": 0.0,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {}
+   },
+   "X4 any of X1/X2/X3": {
+    "pre90": 0.4375,
+    "w90": 0.5438,
+    "healthy_flagged": 0.0213,
+    "healthy_ci": [
+     0.0156,
+     0.0292
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 37,
+    "pre90_union_with_warning": 0.512,
+    "healthy_added_to_warning": 37,
+    "by_scenario_pre90": {
+     "S01": 1.0,
+     "S02": 0.0,
+     "S03": 0.111,
+     "S04": 0.0,
+     "S05": 0.5,
+     "S06": 0.938,
+     "S07": 0.0,
+     "S08": 0.938,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {
+     "L05": 31,
+     "L10": 4,
+     "S11": 2,
+     "L07": 1
+    }
+   },
+   "X5 X1 or X2 (no notes; not relying on the note artifact)": {
+    "pre90": 0.3188,
+    "w90": 0.375,
+    "healthy_flagged": 0.0213,
+    "healthy_ci": [
+     0.0156,
+     0.0292
+    ],
+    "lead": 2.0,
+    "pre90_added_to_warning": 19,
+    "pre90_union_with_warning": 0.4,
+    "healthy_added_to_warning": 37,
+    "by_scenario_pre90": {
+     "S01": 0.889,
+     "S02": 0.0,
+     "S03": 0.0,
+     "S04": 0.0,
+     "S05": 0.5,
+     "S06": 0.0,
+     "S07": 0.0,
+     "S08": 0.938,
+     "S15": 0.0,
+     "S16": 1.0
+    },
+    "healthy_fp_kinds": {
+     "L05": 31,
+     "L10": 4,
+     "S11": 2,
+     "L07": 1
+    }
+   }
+  }
+ }
+}
