@@ -49,10 +49,14 @@ def breach_table(pred: pd.DataFrame, cfg: DetectConfig) -> pd.DataFrame:
     valid = pos >= w - 1
 
     def roll_sum(col):   # vectorised rolling sum within each series (rows are contiguous per series)
-        cs = np.concatenate([[0.0], np.cumsum(p[col].to_numpy(dtype=float))])
+        x = p[col].to_numpy(dtype=float)
+        nan = np.isnan(x)   # a missing value (no expectation yet, or a month not received) voids only the windows containing it
+        cs = np.concatenate([[0.0], np.cumsum(np.where(nan, 0.0, x))])
+        cn = np.concatenate([[0], np.cumsum(nan)])
         idx = np.arange(len(p))
-        out = cs[idx + 1] - cs[np.maximum(idx + 1 - w, 0)]
-        return np.where(valid, out, np.nan)
+        lo = np.maximum(idx + 1 - w, 0)
+        out = cs[idx + 1] - cs[lo]
+        return np.where(valid & (cn[idx + 1] - cn[lo] == 0), out, np.nan)
 
     p["n_breach"] = roll_sum("breach")
     p["z_mean"] = roll_sum("z") / w

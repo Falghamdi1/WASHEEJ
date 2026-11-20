@@ -81,9 +81,9 @@ def report_schema(verdict: Verdict) -> dict:
             "required": ["verdict", "headline", "statements", "next_investigation"]}
 
 
-def tool_defs() -> list[dict]:
+def tool_defs(descriptions: dict | None = None) -> list[dict]:
     return [{"name": n, "description": d, "parameters": {"type": "object", "properties": {}, "required": []}}
-            for n, d in TOOL_DESCRIPTIONS.items()]
+            for n, d in (descriptions or TOOL_DESCRIPTIONS).items()]
 
 
 def evidence_json(items: list[EvidenceItem]) -> str:
@@ -148,13 +148,18 @@ def _parse_report(text: str, alert: Alert, dx: Diagnosis) -> Report:
 
 
 def local_investigate(alert: Alert, dx: Diagnosis, evidence: list[EvidenceItem], sector: str, size: str, backend,
-                      cfg: DiagnoseConfig = DiagnoseConfig(), language: str = "en") -> Investigation:
+                      cfg: DiagnoseConfig = DiagnoseConfig(), language: str = "en", tool_descriptions: dict | None = None,
+                      grain: str = "week") -> Investigation:
+    descriptions = tool_descriptions or TOOL_DESCRIPTIONS
     inv = Investigation(alert, dx, GateResult(passed=False, failures=[], final_report=template_report(alert, dx)), "local",
                         model=getattr(backend, "model", None))
     by_tool: dict[str, list[EvidenceItem]] = {}
     for e in evidence:
         by_tool.setdefault(e.tool, []).append(e)
     brief = case_brief(alert, dx, sector, size)
+    if grain != "week":     # monthly data: say so, so the model does not describe months as weeks
+        brief["alert"]["data_grain"] = grain
+        brief["alert"]["history_months"] = brief["alert"].pop("history_weeks")
 
     def account(res):
         inv.seconds += res.seconds
@@ -164,18 +169,18 @@ def local_investigate(alert: Alert, dx: Diagnosis, evidence: list[EvidenceItem],
 
     # --- step 1: tool selection (bounded: one call, the model may request several tools) -------
     res = backend.chat([{"role": "system", "content": SYSTEM_SELECT},
-                        {"role": "user", "content": json.dumps(brief, ensure_ascii=False)}], tools=tool_defs(),
+                        {"role": "user", "content": json.dumps(brief, ensure_ascii=False)}], tools=tool_defs(descriptions),
                        max_tokens=THINK_SELECT_MAX_TOKENS if getattr(backend, "think", False) else SELECT_MAX_TOKENS)
     account(res)
     for c in res.tool_calls:
-        if c.name in TOOL_DESCRIPTIONS and c.name not in inv.tools_called:
+        if c.name in descriptions and c.name not in inv.tools_called:
             inv.tools_called.append(c.name)
-        elif c.name not in TOOL_DESCRIPTIONS:
+        elif c.name not in descriptions:
             inv.invalid_tool_calls.append(c.name)
     selected = inv.tools_called
     if not selected:                      # model did not use tools: give it all evidence, record the failure
         inv.tool_selection_fallback = True
-        selected = list(TOOL_DESCRIPTIONS)
+        selected = list(descriptions)
     read = [e for t in selected for e in by_tool.get(t, [])]
 
     # --- step 2: schema-constrained report, gate, one re-ask --------------------------------------
@@ -234,6 +239,7 @@ def investigate(ctx: DataContext, alert: Alert, mode: str | None = None, backend
             from washeej.llm.backends import backend_from_env
             backend = backend_from_env()
         cust = ctx.customer(alert.customer_id)
-        return local_investigate(alert, dx, evidence, str(cust.sector), str(cust.size_band), backend, cfg, language)
+        return local_investigate(alert, dx, evidence, str(cust.sector), str(cust.size_band), backend, cfg, language,
+                                 tool_descriptions=getattr(ctx, "tool_descriptions", None), grain=getattr(ctx, "grain", "week"))
     except Exception as e:  # inference server down, model missing, refused endpoint -> deterministic fallback
         return template("template_fallback", f"{type(e).__name__}: {str(e)[:200]}")

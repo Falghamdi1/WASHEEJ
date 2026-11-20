@@ -1,0 +1,49 @@
+﻿id,text,gold_intent,rule_intent,rule_sentiment,rule_other_bank,llm_intent,llm_sentiment,llm_other_bank
+AR01,التحويلات الدولية تتأخر كل مرة أكثر من أسبوع ولا أحد يعطينا تحديث,service_failure,service_failure,negative,False,service_failure,negative,False
+AR02,للمرة الثالثة يتعطل رفع ملف الرواتب في بوابة الأعمال,service_failure,service_failure,negative,False,service_failure,negative,False
+AR03,العميل مستاء جداً من طريقة التعامل في الفرع ويطلب مقابلة المدير,complaint,complaint,negative,False,complaint,negative,False
+AR04,رُفضت دفعة الموردين بسبب خطأ تقني وتأخر الحل يومين,service_failure,service_failure,negative,False,service_failure,negative,False
+AR05,الخدمة صارت سيئة وما أحد يرد على الإيميلات,service_failure,service_failure,negative,False,service_failure,negative,False
+AR06,تسوية مبالغ نقاط البيع تتأخر ونحتاج السيولة لدفع الموردين,service_failure,service_failure,negative,False,service_failure,negative,False
+AR07,غير راضين عن مستوى الخدمة في الشهور الأخيرة,complaint,complaint,negative,False,complaint,negative,False
+AR08,التطبيق ما يشتغل من الصباح والموظفين ما قدروا يعتمدون الحوالات,service_failure,service_failure,negative,False,service_failure,negative,False
+AR09,نرجو تزويدنا بشهادة رصيد لتقديمها في منافسة حكومية,statement_request,statement_request,neutral,False,statement_request,neutral,False
+AR10,كيف أضيف مستخدم جديد في بوابة الأعمال؟,inquiry,inquiry,neutral,False,inquiry,neutral,False
+AR11,نبي نعرف حدود التحويل اليومية وهل نقدر نرفعها مؤقتاً,inquiry,inquiry,neutral,False,inquiry,neutral,False
+AR12,طلب نسخة من عقد التمويل للمراجعة الداخلية,inquiry,inquiry,neutral,False,statement_request,neutral,False
+AR13,المدير المالي يسأل عن مدة وصول الرواتب لحسابات الموظفين,inquiry,inquiry,neutral,False,inquiry,neutral,False
+AR14,طلب تحديث بيانات المفوضين بالتوقيع بعد تعيين مدير مالي جديد,management_change,management_change,neutral,False,management_change,neutral,False
+AR15,نرغب في كشف حساب مختوم لآخر ثلاث سنوات مع قائمة الرسوم,statement_request,statement_request,neutral,False,statement_request,neutral,False
+AR16,بنك آخر عرض علينا صرف الرواتب مجاناً مع هامش تمويل أقل,external_offer,external_offer,negative,True,external_offer,negative,True
+AR17,إذا ما طابقتوا عرض البنك الثاني بننقل الحسابات الشهر الجاي,exit_signal,exit_signal,negative,True,external_offer,neutral,True
+AR18,حصلنا على عائد مرابحة أعلى عند بنك ثاني ونطلب مراجعة العائد,external_offer,external_offer,negative,True,external_offer,neutral,True
+AR19,مزود آخر يعرض تسوية نقاط البيع في نفس اليوم برسوم أقل,external_offer,external_offer,negative,True,external_offer,neutral,True
+AR20,بدأنا ننقل جزء من الموظفين لبنك آخر بسبب العرض,exit_signal,exit_signal,negative,True,external_offer,neutral,True
+AR21,نطلب خطاب مخالصة لسداد التمويل كاملاً قبل الاستحقاق,exit_signal,exit_signal,negative,False,exit_signal,neutral,False
+AR22,ظهر استعلام ائتماني جديد على الشركة من بنك آخر في سمة,inquiry,inquiry,neutral,True,external_offer,neutral,True
+AR23,العميل يقارن رسومنا ببنوك أخرى ويقول إنها أعلى من السوق,price_negotiation,external_offer,negative,True,external_offer,negative,True
+AR24,نطلب تخفيض رسوم الحوالات الجماعية لأن حجم عملياتنا كبير,price_negotiation,price_negotiation,negative,False,price_negotiation,neutral,False
+AR25,رسوم MDR مرتفعة مقارنة بحجم مبيعاتنا,price_negotiation,price_negotiation,negative,False,price_negotiation,negative,False
+AR26,كم رسوم إصدار خطاب الضمان؟,inquiry,inquiry,neutral,False,statement_request,neutral,False
+AR27,لا توجد مؤشرات على تعامل الشركة مع بنك آخر والانخفاض بسبب تراجع المبيعات,distress,distress,negative,False,seasonal_explanation,neutral,False
+AR28,العميل يقول إن الانخفاض مؤقت ويرجع طبيعي بعد العيد,seasonal_explanation,seasonal_explanation,neutral,False,seasonal_explanation,neutral,False
+AR29,نشاطنا يقل كل صيف كالمعتاد وما فيه شي جديد,seasonal_explanation,seasonal_explanation,neutral,False,seasonal_explanation,neutral,False
+AR30,العميل لم يذكر أي بنك آخر لكنه طلب قائمة بكل المنتجات والرسوم,statement_request,inquiry,neutral,False,statement_request,neutral,False
+AR31,الإدارة الجديدة تراجع كل العلاقات البنكية للشركة,management_change,management_change,neutral,False,management_change,neutral,False
+AR32,ما عندنا مشكلة مع البنك بس نبي نفهم ليش الرسوم زادت,price_negotiation,price_negotiation,negative,False,price_negotiation,neutral,False
+AR33,الشركة تواجه تأخر في مستحقاتها لدى العملاء وتطلب إعادة جدولة الأقساط,distress,distress,negative,False,distress,negative,False
+AR34,المبيعات انخفضت بشكل كبير هذا الربع وعندنا صعوبات مالية,distress,distress,negative,False,distress,negative,False
+AR35,ما قدرنا نسدد القسط هذا الشهر بسبب تأخر التحصيل,distress,distress,negative,False,seasonal_explanation,neutral,False
+AR36,العميل راضٍ عن سرعة تنفيذ الحوالات ويخطط لفتح فرع جديد,expansion_positive,expansion_positive,positive,False,expansion_positive,positive,False
+AR37,تمت ترسية مشروع حكومي جديد على الشركة ونحتاج خطابات ضمان إضافية,expansion_positive,expansion_positive,positive,False,expansion_positive,positive,False
+AR38,شكراً على سرعة حل المشكلة، الخدمة ممتازة,expansion_positive,expansion_positive,positive,False,inquiry,positive,False
+AR39,the payroll file upload failed again في بوابة الأعمال,service_failure,service_failure,negative,False,service_failure,negative,False
+AR40,we are considering moving our accounts لبنك آخر,exit_signal,exit_signal,negative,True,exit_signal,neutral,True
+AR41,نحتاج statement لآخر 24 شهر,statement_request,statement_request,neutral,False,statement_request,neutral,False
+AR42,نبي نقفل حساب الودائع ونحول المبلغ,exit_signal,exit_signal,negative,False,exit_signal,neutral,False
+AR43,العميل يفكر جدياً في تغيير البنك بعد تكرار المشاكل,exit_signal,exit_signal,negative,False,exit_signal,negative,False
+AR44,طلب إلغاء صلاحيات ثلاثة مستخدمين من بوابة الأعمال,inquiry,inquiry,neutral,False,management_change,neutral,False
+AR45,عرضنا على العميل باقة الرواتب الجديدة وأبدى اهتمامه,expansion_positive,expansion_positive,positive,False,inquiry,positive,False
+AR46,العميل سأل هل عندكم عرض مثل عروض البنوك الأخرى على المرابحة,external_offer,external_offer,neutral,True,external_offer,neutral,True
+AR47,٣ شكاوى خلال شهر بدون أي حل,complaint,complaint,negative,False,complaint,negative,False
+AR48,اجتماع دوري مع المدير المالي لمراجعة احتياجات الربع القادم,inquiry,inquiry,neutral,False,inquiry,neutral,False

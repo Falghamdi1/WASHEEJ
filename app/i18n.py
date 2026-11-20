@@ -78,6 +78,28 @@ T = {
                    "ar": "قيست على بيانات اصطناعية ضُبطت عليها العتبات، وليست دقة مصرفية حقيقية. ستضاف نتائج بيانات الاختبار المستقلة."},
     "loading": {"en": "Fitting customer baselines and running detection on 400 synthetic customers...", "ar": "جارٍ بناء خطوط الأساس وتشغيل الكشف على 400 عميل اصطناعي..."},
     "local_fallback": {"en": "Local model unavailable, template used: {e}", "ar": "النموذج المحلي غير متاح، استُخدم القالب: {e}"},
+    # monthly team-schema datasets (Stage 2)
+    "dataset": {"en": "Dataset (synthetic)", "ar": "مجموعة البيانات (اصطناعية)"},
+    "ds_dev": {"en": "Weekly ledger (dev)", "ar": "سجل أسبوعي (تطوير)"},
+    "ds_team_v1": {"en": "Team approved workbook v1", "ar": "ملف الفريق المعتمد v1"},
+    "ds_team_gen_dev": {"en": "Team schema, generated (dev)", "ar": "مخطط الفريق، مولّد (تطوير)"},
+    "ds_team_gen_holdout": {"en": "Team schema, generated (holdout)", "ar": "مخطط الفريق، مولّد (اختبار مستقل)"},
+    "month": {"en": "Month ending", "ar": "الشهر المنتهي في"},
+    "chart_m": {"en": "{m}, monthly, up to the case month", "ar": "{m}، شهرياً حتى شهر الحالة"},
+    "chart_events_m": {"en": "Shaded gold: months with Ramadan or Eid days. Shaded colour: case window.",
+                       "ar": "الظل الذهبي: أشهر فيها أيام من رمضان أو العيد. الظل الملوّن: فترة الحالة."},
+    "chart_expected_m": {"en": "Expected (own level + sector peers)", "ar": "المتوقع (المستوى المعتاد + القطاع)"},
+    "interactions": {"en": "Customer interactions, last 120 days (original Arabic text)", "ar": "تفاعلات العميل خلال 120 يوماً (النص العربي الأصلي)"},
+    "int_none": {"en": "No recorded interactions in this period.", "ar": "لا توجد تفاعلات مسجلة في هذه الفترة."},
+    "int_cols": {"en": "Date · type · WASHEEJ reading (intent / sentiment) · workbook sentiment",
+                 "ar": "التاريخ · النوع · قراءة وشيج (النية / المشاعر) · مشاعر الملف"},
+    "other_bank": {"en": "mentions another bank or provider", "ar": "يذكر بنكاً أو مزوداً آخر"},
+    "outcome": {"en": "Outcome after the case (observed, not caused)", "ar": "النتيجة بعد الحالة (ملاحظة وليست سبباً)"},
+    "outcome_line": {"en": "{status}: {m} {pre}% in the case window vs the pre-alert level; {post}% over the {n} month(s) after it.",
+                     "ar": "{status}: {m} {pre}% في فترة الحالة مقارنة بالمستوى السابق، و{post}% خلال {n} شهر بعدها."},
+    "bench_note_team": {"en": "SYNTHETIC results. team_v1 and team_gen_dev were used while designing; team_gen_holdout is an independent seed scored once. Not real banking accuracy.",
+                        "ar": "نتائج على بيانات اصطناعية. استُخدم team_v1 وteam_gen_dev أثناء التصميم، وteam_gen_holdout بذرة مستقلة قيست مرة واحدة. ليست دقة مصرفية حقيقية."},
+    "loading_team": {"en": "Loading the monthly team dataset and running detection...", "ar": "جارٍ تحميل البيانات الشهرية وتشغيل الكشف..."},
 }
 
 SECTORS = {
@@ -85,6 +107,11 @@ SECTORS = {
     "clothing_retail": {"en": "Clothing retail", "ar": "تجزئة ملابس"}, "fuel_stations": {"en": "Fuel stations", "ar": "محطات وقود"},
     "building_materials": {"en": "Building materials", "ar": "مواد بناء"}, "logistics": {"en": "Logistics", "ar": "خدمات لوجستية"},
     "healthcare_clinics": {"en": "Healthcare clinics", "ar": "عيادات صحية"},
+    # team workbook sectors (codes from washeej/team/fieldmap.py)
+    "retail": {"en": "Retail", "ar": "تجزئة"}, "construction": {"en": "Construction", "ar": "مقاولات"},
+    "manufacturing": {"en": "Manufacturing", "ar": "صناعة"}, "food_restaurants": {"en": "Food and restaurants", "ar": "أغذية ومطاعم"},
+    "technology": {"en": "Technology", "ar": "تقنية"}, "healthcare": {"en": "Healthcare", "ar": "صحة"},
+    "real_estate": {"en": "Real estate", "ar": "عقار"}, "wholesale": {"en": "Wholesale", "ar": "تجارة جملة"},
 }
 
 REASONS = {

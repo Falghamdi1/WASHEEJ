@@ -1,0 +1,97 @@
+﻿list_name,arabic_value,english_code
+sector,تجزئة,retail
+sector,مقاولات,construction
+sector,صناعة,manufacturing
+sector,لوجستيات,logistics
+sector,أغذية ومطاعم,food_restaurants
+sector,تقنية,technology
+sector,صحة,healthcare
+sector,عقار,real_estate
+sector,تجارة جملة,wholesale
+segment,متناهية الصغر,micro
+segment,صغيرة,small
+segment,متوسطة,medium
+segment,كبيرة,large
+band,أقل من 3 ملايين,lt_3m
+band,3–40 مليون,3m_40m
+band,40–200 مليون,40m_200m
+band,أكثر من 200 مليون,gt_200m
+service,رقمي ذاتي,digital_self_service
+service,مدير علاقة مخصص,dedicated_rm
+product,حساب جارٍ,CASA
+product,وديعة/مرابحة لأجل,TERM_DEPOSIT
+product,تمويل رأس مال عامل,WCF
+product,تمويل أصول/مشاريع,ASSET_FIN
+product,بطاقة شركات,CARD
+product,نقاط البيع,POS
+product,بوابة الدفع الإلكتروني,ECOM
+product,الرواتب (مدد/WPS),PAYROLL
+product,المدفوعات الجماعية,BULK_PAY
+product,خطاب ضمان,LG
+product,اعتماد مستندي,LC
+pstatus,نشط,active
+pstatus,مجمّد,frozen
+pstatus,مغلق,closed
+close_reason,انتهاء طبيعي,matured
+close_reason,طلب العميل,customer_request
+close_reason,انتقال لمنافس,moved_to_competitor
+close_reason,قرار البنك,bank_decision
+close_reason,غير معروف,unknown
+channel,مركز الاتصال,call_center
+channel,التطبيق,app
+channel,بوابة الأعمال,business_portal
+channel,البريد,mail
+channel,اجتماع مدير العلاقة,rm_meeting
+channel,مصدر خارجي,external_source
+event_type,شكوى,complaint
+event_type,استفسار,inquiry
+event_type,طلب خطاب مخالصة,clearance_letter_request
+event_type,طلب كشف حساب طويل,long_statement_request
+event_type,تفاوض على الأسعار,price_negotiation
+event_type,ذكر عرض منافس,competitor_offer_mentioned
+event_type,إلغاء مستخدم,user_removed
+event_type,تغيير المفوضين,signatory_change
+event_type,تعطل خدمة,service_outage
+event_type,اجتماع,meeting
+event_type,استعلام ائتماني من بنك آخر,credit_inquiry_other_bank
+event_type,تغيير إداري,management_change
+event_type,ترسية عقد,contract_award
+sentiment,سلبي,negative
+sentiment,محايد,neutral
+sentiment,إيجابي,positive
+estatus,مفتوح,open
+estatus,محلول,resolved
+state,مستقر,stable
+state,تراجع جزئي,partial_decline
+state,تراجع حاد,sharp_decline
+state,خروج كامل,full_exit
+state,خامل,dormant
+dtype,رواتب,payroll
+dtype,سيولة,liquidity
+dtype,تحصيل,collections
+dtype,تمويل,financing
+dtype,شامل,broad
+dtype,لا ينطبق,not_applicable
+root,عرض منافس,competitor_offer
+root,جودة الخدمة,service_quality
+root,أسعار ورسوم,pricing_fees
+root,ضائقة مالية,financial_distress
+root,تغيير إداري,management_change
+root,نقص منتج,product_gap
+root,موسمي,seasonal
+root,لا ينطبق,not_applicable
+level,منخفض,low
+level,متوسط,medium
+level,مرتفع,high
+level,حرج,critical
+astatus,جديد,new
+astatus,قيد المعالجة,in_progress
+astatus,تم التواصل,contacted
+astatus,مغلق,closed
+feedback,تنبيه صحيح,true_alert
+feedback,إنذار كاذب,false_alarm
+feedback,غير متأكد,unsure
+outcome,تم الاحتفاظ,retained
+outcome,خروج جزئي,partial_exit
+outcome,خروج كامل,full_exit
+outcome,لا ينطبق,not_applicable

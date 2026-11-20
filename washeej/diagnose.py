@@ -58,7 +58,7 @@ def _scope(alert: Alert, evidence: list[EvidenceItem]) -> str:
 def _persistence(evidence: list[EvidenceItem]) -> str:
     for e in evidence:
         if e.tool == "persistence_check" and e.available:
-            z = e.values.get("last_two_weeks_z")
+            z = e.values.get("last_two_weeks_z", e.values.get("last_month_z"))   # weekly ledger / monthly data
             if z is None:
                 return "unknown"
             return "temporary" if z > -0.5 else "persistent"

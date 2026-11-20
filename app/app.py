@@ -19,20 +19,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from app.i18n import REASONS, SECTORS, t  # noqa: E402
 from washeej import config  # noqa: E402
 from washeej.agent import investigate  # noqa: E402
-from washeej.calendar import weekly_features  # noqa: E402
+from washeej.calendar import events_in_window, weekly_features  # noqa: E402
 from washeej.context import PRIMARY, DataContext  # noqa: E402
 from washeej.playbook import PLAYBOOK, actions_for  # noqa: E402
 from washeej.schemas import Verdict  # noqa: E402
 from washeej.taxonomy import PRODUCTS  # noqa: E402
 from washeej.workflow import (DEFAULT_WEEKLY_BUDGET, DecisionLog, build_queue, recommendation_context,  # noqa: E402
                               report_hash)
+from washeej.team.context import TEAM_DATASETS, TeamContext  # noqa: E402
+from washeej.team.outcome import outcome_after_monthly  # noqa: E402
+from washeej.team.tools import MEAS_NAME, _trigger  # noqa: E402
 
 st.set_page_config(page_title="WASHEEJ | وشيج", layout="wide", initial_sidebar_state="collapsed")
 
 NAVY, BLUE, INK, SLATE, PANEL, RULE = "#0B1F3A", "#2F6FDE", "#0F172A", "#5B6B80", "#F3F5F8", "#D9E0EA"
 VCOL = {"seasonal": "#0E9384", "contraction": "#B86E00", "deterioration": "#C0392B", "inconclusive": "#5B6B80"}
 GOLD = "#F1C27D"
-DATASET = "dev"
+# datasets: the weekly ledger (dev) and the monthly team-schema datasets that have been loaded (Stage 2)
+AVAILABLE = ["dev"] + [n for n in TEAM_DATASETS if (config.SYNTH / n / "public" / "monthly.parquet").exists()]
 
 # ------------------------------------------------------------------------------------------ state
 ss = st.session_state
@@ -40,6 +44,7 @@ _qp = st.query_params            # optional deep link: ?lang=ar&engine=local (re
 ss.setdefault("lang", _qp.get("lang", "en") if _qp.get("lang") in ("en", "ar") else "en")
 ss.setdefault("engine", _qp.get("engine", "template") if _qp.get("engine") in ("template", "local") else "template")
 ss.setdefault("selected", None)
+ss.setdefault("dataset", _qp.get("dataset") if _qp.get("dataset") in AVAILABLE else "dev")
 ss.setdefault("flash", None)
 L = ss.lang
 RTL = L == "ar"
@@ -111,12 +116,12 @@ def esc(x) -> str:
 
 # ------------------------------------------------------------------------------------------ data
 @st.cache_resource(show_spinner=False)
-def load_context(name: str) -> DataContext:
-    return DataContext.load(name)
+def load_context(name: str):
+    return TeamContext.load(name) if name in TEAM_DATASETS else DataContext.load(name)
 
 
 def get_investigation(ctx, alert, engine, lang):
-    key = (alert.alert_id, engine, lang)
+    key = (ctx.name, alert.alert_id, engine, lang)
     store = ss.setdefault("inv_cache", {})
     if key not in store:
         store[key] = investigate(ctx, alert, mode="local" if engine == "local" else "template", language=lang)
@@ -124,7 +129,8 @@ def get_investigation(ctx, alert, engine, lang):
 
 
 def decision_log() -> DecisionLog:
-    return DecisionLog(config.dataset_dir(DATASET) / "workspace" / "decisions.jsonl")
+    base = config.SYNTH / DATASET if DATASET in TEAM_DATASETS else config.dataset_dir(DATASET)
+    return DecisionLog(base / "workspace" / "decisions.jsonl")
 
 
 # ------------------------------------------------------------------------------------------ header
@@ -133,7 +139,12 @@ st.markdown(f'<div class="wj-banner">{esc(t("banner", L))}</div>', unsafe_allow_
 st.markdown(f'<div class="wj-head"><span class="wj-mark">WASHEEJ<span class="bar">|</span>وشيج</span>'
             f'<span class="wj-tag">{esc(t("tagline", L))}</span></div>', unsafe_allow_html=True)
 
-with st.spinner(t("loading", L)):
+DATASET = st.selectbox(t("dataset", L), AVAILABLE, index=AVAILABLE.index(ss.dataset), key="dataset_ctl",
+                       format_func=lambda k: t("ds_" + k, L))
+if DATASET != ss.dataset:
+    ss.dataset, ss.selected = DATASET, None
+MONTHLY = DATASET in TEAM_DATASETS
+with st.spinner(t("loading_team" if MONTHLY else "loading", L)):
     ctx = load_context(DATASET)
 
 rms = sorted(ctx.customers.rm_id.unique())
@@ -144,7 +155,7 @@ with c1:
 with c2:
     counts = pd.Series([a.as_of for a in ctx.alerts if ctx.customer(a.customer_id).rm_id == rm]).value_counts()
     default_week = counts.idxmax() if len(counts) else weeks[-1]   # busiest week for this RM
-    wk = st.selectbox(t("week", L), weeks, index=weeks.index(default_week), key=f"week_{rm}",
+    wk = st.selectbox(t("month" if MONTHLY else "week", L), weeks, index=weeks.index(default_week), key=f"week_{DATASET}_{rm}",
                       format_func=lambda d: f"{d:%d %b %Y}  ({int(counts.get(d, 0))})")
 with c3:
     eng = st.segmented_control(t("engine", L), ["template", "local"], default=ss.engine, key="engine_ctl",
@@ -169,6 +180,57 @@ def sector_name(s: str) -> str:
 
 
 # ------------------------------------------------------------------------------------------ chart
+def monthly_chart(alert, dx):
+    """Monthly team-schema data: the measure behind the case, its expected value and range."""
+    cid, meas = alert.customer_id, _trigger(alert)
+    pred = ctx.preds[PRIMARY]
+    s = pred[(pred.customer_id == cid) & (pred.measure == meas)].sort_values("week_start")
+    start = pd.Timestamp(alert.window.start) - pd.DateOffset(months=14)
+    end = pd.Timestamp(alert.as_of)       # what the RM could know on the case date; later months belong to the outcome panel
+    s = s[(s.week_start >= start) & (s.week_start <= end)]
+    fig = go.Figure()
+    for m in pd.date_range(start, end, freq="MS"):
+        if events_in_window(m, m + pd.offsets.MonthEnd(0)):
+            fig.add_vrect(x0=m, x1=m + pd.offsets.MonthEnd(0), fillcolor=GOLD, opacity=0.28, line_width=0, layer="below")
+    fig.add_vrect(x0=pd.Timestamp(alert.window.start), x1=pd.Timestamp(alert.window.end), fillcolor=VCOL[dx.verdict.value],
+                  opacity=0.14, line_width=0, layer="below")
+    e = s.dropna(subset=["yhat"])
+    if len(e):
+        upper = np.maximum(np.exp(e.yhat + e.sigma) - e.c, 0)
+        fig.add_trace(go.Scatter(x=e.week_start, y=upper, line=dict(width=0), hoverinfo="skip", showlegend=False))
+        fig.add_trace(go.Scatter(x=e.week_start, y=e.lower_sar, fill="tonexty", fillcolor="rgba(47,111,222,0.12)", line=dict(width=0),
+                                 name=t("chart_band", L), hoverinfo="skip"))
+        fig.add_trace(go.Scatter(x=e.week_start, y=e.expected_sar, line=dict(color=BLUE, width=1.5, dash="dot"), name=t("chart_expected_m", L)))
+    if meas == "inflow_amount":
+        out = ctx.panel[(ctx.panel.customer_id == cid) & (ctx.panel.measure == "operating_out") & (ctx.panel.week_start >= start)
+                        & (ctx.panel.week_start <= end)]
+        fig.add_trace(go.Scatter(x=out.week_start, y=out.value_sar, line=dict(color="#B86E00", width=1.2), opacity=0.75, name=t("chart_out", L)))
+    fig.add_trace(go.Scatter(x=s.week_start, y=s.value_sar, mode="lines+markers", line=dict(color=INK, width=2.2),
+                             name=MEAS_NAME.get(meas, meas)))
+    fig.update_layout(height=290, margin=dict(l=10, r=10, t=10, b=10), plot_bgcolor="#fff", paper_bgcolor="#fff",
+                      legend=dict(orientation="h", y=-0.18, x=0, font=dict(size=11)), hovermode="x unified",
+                      font=dict(family="Arial, Segoe UI, sans-serif", color=INK, size=11))
+    fig.update_yaxes(gridcolor="#EEF2F7", tickformat="~s", title=None, zeroline=False)
+    fig.update_xaxes(gridcolor="#F5F7FA")
+    return fig
+
+
+def interactions_html(alert) -> str:
+    """Original Arabic text (right-to-left) next to WASHEEJ's reading of it. Text is shown, never altered."""
+    e = ctx.events_upto(alert.customer_id, alert.as_of, days=120)
+    if e.empty:
+        return f'<div class="wj-sheet"><div class="wj-h">{esc(t("interactions", L))}</div><div class="wj-sub">{esc(t("int_none", L))}</div></div>'
+    rows = []
+    for r in e.itertuples():
+        flag = f' &middot; <b style="color:#7E1F15">{esc(t("other_bank", L))}</b>' if r.other_bank_reference else ""
+        rows.append(f'<div class="wj-item"><div dir="rtl" lang="ar" style="text-align:right;unicode-bidi:isolate;font-size:.95rem">{esc(r.text_ar)}</div>'
+                    f'<div class="wj-prov"><span class="wj-id">{esc(r.event_id)}</span><span><bdi>{r.event_date:%Y-%m-%d}</bdi></span>'
+                    f'<span class="wj-tool">{esc(r.event_type)}</span><span>{esc(r.intent)} / {esc(r.sentiment)}{flag}</span>'
+                    f'<span class="wj-str">workbook: {esc(r.sentiment_workbook)}</span></div></div>')
+    return (f'<div class="wj-sheet" style="margin-top:.6rem"><div class="wj-h">{esc(t("interactions", L))}</div>'
+            f'<div class="wj-sub">{esc(t("int_cols", L))}</div>' + "".join(rows) + "</div>")
+
+
 def activity_chart(alert, dx):
     cid = alert.customer_id
     pred = ctx.preds[PRIMARY]
@@ -349,9 +411,12 @@ with tab_work:
                 st.markdown(hypotheses_html(dx), unsafe_allow_html=True)
             with h2:
                 st.markdown(gate_html(inv), unsafe_allow_html=True)
-            st.markdown(f'<div class="wj-h" style="margin-top:.8rem">{esc(t("chart", L))}</div>', unsafe_allow_html=True)
-            st.plotly_chart(activity_chart(alert, dx), use_container_width=True, config={"displayModeBar": False})
-            st.markdown(f'<div class="wj-sub" style="margin:-.4rem 0 .7rem 0">{esc(t("chart_events", L))}</div>', unsafe_allow_html=True)
+            title = t("chart_m", L, m=MEAS_NAME.get(_trigger(alert), "")) if MONTHLY else t("chart", L)
+            st.markdown(f'<div class="wj-h" style="margin-top:.8rem">{esc(title)}</div>', unsafe_allow_html=True)
+            st.plotly_chart(monthly_chart(alert, dx) if MONTHLY else activity_chart(alert, dx), use_container_width=True,
+                            config={"displayModeBar": False})
+            st.markdown(f'<div class="wj-sub" style="margin:-.4rem 0 .7rem 0">{esc(t("chart_events_m" if MONTHLY else "chart_events", L))}</div>',
+                        unsafe_allow_html=True)
             st.markdown(ledger_html(dx), unsafe_allow_html=True)
             a1, a2 = st.columns([0.5, 0.5], gap="small")
             with a1:
@@ -359,6 +424,13 @@ with tab_work:
             rc = recommendation_context(ctx, alert, dx, rep)
             with a2:
                 st.markdown(action_html(rc), unsafe_allow_html=True)
+            if MONTHLY:
+                st.markdown(interactions_html(alert), unsafe_allow_html=True)
+                o = outcome_after_monthly(ctx, alert)
+                line = t("outcome_line", L, status=o.status, m=MEAS_NAME.get(_trigger(alert), ""), pre=o.pre_change_pct,
+                         post=o.post_change_pct, n=o.follow_up_weeks_available)
+                st.markdown(f'<div class="wj-sheet" style="margin-top:.6rem"><div class="wj-h">{esc(t("outcome", L))}</div>'
+                            f'<div class="wj-sub">{esc(line)} {esc(o.note)}</div></div>', unsafe_allow_html=True)
 
             st.markdown(f'<div class="wj-h" style="margin-top:.9rem">{esc(t("decide", L))}</div>', unsafe_allow_html=True)
             with st.form(key=f"decide_{alert.alert_id}", border=True):
@@ -411,10 +483,26 @@ with tab_port:
 
 # ------------------------------------------------------------------------------------------ validation
 with tab_bench:
-    st.markdown(f'<div class="wj-h">{esc(t("bench_title", L))}</div><div class="wj-sub">{esc(t("bench_note", L))}</div>',
-                unsafe_allow_html=True)
+    st.markdown(f'<div class="wj-h">{esc(t("bench_title", L))}</div>'
+                f'<div class="wj-sub">{esc(t("bench_note_team" if MONTHLY else "bench_note", L))}</div>', unsafe_allow_html=True)
     f = config.RESULTS / "synthetic_detection_dev.json.txt"
-    if f.exists():
+    if MONTHLY:
+        rows = []
+        for n in TEAM_DATASETS:
+            fp = config.RESULTS / "team" / f"team_eval_{n}.json"
+            if fp.exists():
+                r = json.loads(fp.read_text(encoding="utf-8"))
+                rows.append(dict(dataset=n, customers=r["customers"], early_flag_by_onset=r.get("early_flag_by_onset"),
+                                 deterioration_by_onset=r["early_recall_by_onset"], deterioration_by_onset_3m=r["recall_by_onset_plus_3m"],
+                                 false_alarm_alert_tier=r["false_alarm_alert_tier"],
+                                 false_det_or_contraction=r["false_alarm_deterioration_or_contraction"], gate_pass=r["gate_pass_rate"]))
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        vr = config.SYNTH / DATASET / "meta" / "validation_report.json"
+        if vr.exists():
+            st.dataframe(pd.DataFrame(json.loads(vr.read_text(encoding="utf-8"))["checks"]), hide_index=True, use_container_width=True)
+        st.caption("deliverables/stage2/07_Evaluation_Report.md")
+    elif f.exists():
         txt = f.read_text(encoding="utf-8")
         res = json.loads(txt[txt.index("{"):])
         rows = [dict(method=m, precision=r["precision"], recall=r["recall"], false_alert_rate=r["fpr"],

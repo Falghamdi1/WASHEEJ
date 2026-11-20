@@ -364,8 +364,10 @@ TOOLS: dict[str, Callable[[DataContext, Alert], list[EvidenceItem]]] = {
 
 
 def run_all(ctx: DataContext, alert: Alert) -> list[EvidenceItem]:
+    """Run every evidence tool of the context. A context may bring its own registry (`ctx.tools`), e.g. the
+    monthly team-schema tools in washeej/team/tools.py; the weekly ledger uses TOOLS."""
     items = []
-    for name, fn in TOOLS.items():
+    for name, fn in getattr(ctx, "tools", TOOLS).items():
         try:
             items += fn(ctx, alert)
         except Exception as e:  # a failing tool must not sink the investigation; it becomes missing evidence

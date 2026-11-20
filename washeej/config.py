@@ -21,7 +21,10 @@ POS_TOTAL_CSV = ORIGINAL / "pos_total_value_weekly.csv"
 DATASETS = {"dev": 101, "holdout": 202}
 
 # Files a detector, diagnosis or agent module must never open. Enforced by tests/test_separation.py.
-HIDDEN_FILES = ("scenarios_hidden.parquet", "dq_injections_hidden.parquet", "sim_params_hidden.json")
+HIDDEN_FILES = ("scenarios_hidden.parquet", "dq_injections_hidden.parquet", "sim_params_hidden.json",
+                # team-schema datasets (washeej/team/load.py writes them to <dataset>/hidden/)
+                "labels_hidden.parquet", "truth_hidden.parquet", "alerts_sim_hidden.parquet",
+                "product_close_reasons_hidden.parquet", "scenario_catalogue_hidden.parquet", "sim_trace_hidden")
 
 LLM_MODE = os.environ.get("LLM_MODE", "template")  # "template" (deterministic) or "local" (open-weight model on a local inference server)
 

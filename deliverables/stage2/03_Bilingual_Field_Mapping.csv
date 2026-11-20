@@ -1,0 +1,75 @@
+﻿source_sheet,source_field,arabic_label,internal_table,internal_field,dtype,unit,role,note,arabic_description,arabic_allowed_values
+العملاء,client_id,معرّف العميل,customers,customer_id,string,,input,key; CL-00001,معرّف فريد يربط كل الجداول.,CL-00001
+العملاء,company_name,اسم الشركة,customers,company_name,string,,input,"fictional Arabic name; UI only, never sent to the LLM",اسم الشركة المعروض في الواجهة (وهمي لحماية الخصوصية).,اسم وهمي
+العملاء,sector,القطاع,customers,sector,category:sector,,input,,يحدد الموسمية والسلوك الطبيعي، ويُقارن العميل بمتوسط قطاعه.,تجزئة، مقاولات، صناعة، لوجستيات، أغذية ومطاعم، تقنية، صحة، عقار، تجارة جملة
+العملاء,segment,الشريحة,customers,size_band,category:segment,,input,micro/small/medium/large,الشركات الصغيرة تغلق بالكامل غالبًا، والكبيرة تقلّص تدريجيًا.,متناهية الصغر، صغيرة، متوسطة، كبيرة
+العملاء,onboarding_date,تاريخ بدء العلاقة,customers,onboard_date,date,,input,,لحساب مدة العلاقة؛ العملاء الجدد أعلى احتمالًا للمغادرة.,YYYY-MM-DD
+العملاء,annual_revenue_band,نطاق الإيراد السنوي,customers,revenue_band,category:band,SAR,input,,يُستخدم لتقدير حصة البنك من أعمال العميل (Share of Wallet).,أقل من 3 ملايين، 3–40 مليون، 40–200 مليون، أكثر من 200 مليون ريال
+العملاء,employees_count,عدد الموظفين,customers,employees_count,int,people,input,"static value; can be below payroll_employees for growing firms (flagged, not an error)",العدد الفعلي للموظفين؛ يُقارن بـ payroll_employees لكشف نقل الرواتب.,1–5000
+العملاء,service_model,نموذج الخدمة,customers,service_model,category:service,,input,,يحدد قناة التدخل: رسالة رقمية أو اتصال مباشر.,رقمي ذاتي، مدير علاقة مخصص
+العملاء,rm_id,مدير العلاقة,customers,rm_id,string,,input,,لتوجيه التنبيه لمدير العلاقة المسؤول.,RM-001
+العملاء,stc_group_customer,عميل لدى مجموعة stc,customers,stc_group_customer,bool,,input,,ميزة خاصة بـ STC Bank: العميل المرتبط بخدمات مجموعة stc غالبًا أكثر ارتباطًا.,TRUE / FALSE
+العملاء,other_banks_count,عدد البنوك الأخرى,customers,other_banks_count,int,,input,,كلما زاد عدد البنوك الأخرى سهل على العميل نقل أعماله.,0–5
+المنتجات,product_id,معرّف المنتج,products,product_id,string,,input,key,معرّف فريد لكل منتج.,PR-000001
+المنتجات,client_id,معرّف العميل,products,customer_id,string,,input,,يربط المنتج بالعميل.,CL-00001
+المنتجات,product_type,نوع المنتج,products,product_code,category:product,,input,,الخدمات الأساسية التي تقدمها البنوك للشركات. عدد المنتجات يقيس عمق العلاقة.,حساب جارٍ، وديعة/مرابحة لأجل، تمويل رأس مال عامل، تمويل أصول/مشاريع، بطاقة شركات، نقاط البيع، بوابة الدفع الإلكتروني، الرواتب (مدد/WPS)، المدفوعات الجماعية، خطاب ضمان، اعتماد مستندي
+المنتجات,open_date,تاريخ الفتح,products,open_date,date,,input,,تاريخ فتح المنتج.,YYYY-MM-DD
+المنتجات,status,الحالة,products,status_at_extract,category:pstatus,,restricted,status on the extract date; detection derives status as of each month from open/close dates,حالة المنتج حاليًا.,نشط، مجمّد، مغلق
+المنتجات,close_date,تاريخ الإغلاق,products,close_date,date,,input,used only when close_date <= as_of,تاريخ الإغلاق.,فارغ إذا كان نشطًا
+المنتجات,close_reason,سبب الإغلاق,products,close_reason,category:close_reason,,truth,"'moved_to_competitor' appears only in decline scenarios: it is the answer, so detection never reads it",الإغلاق قبل الاستحقاق بطلب العميل إشارة قوية جدًا.,انتهاء طبيعي، طلب العميل، انتقال لمنافس، قرار البنك، غير معروف
+اللقطة الشهرية,client_id,معرّف العميل,monthly,customer_id,string,,input,,,CL-00001
+اللقطة الشهرية,snapshot_month,الشهر,monthly,month,date,,input,first day of month,client_id + snapshot_month مفتاح فريد للصف.,أول يوم في الشهر، 24 شهرًا
+اللقطة الشهرية,avg_balance,متوسط الرصيد,monthly,avg_balance,float,SAR,input,,أهم مؤشر للسيولة المحتفظ بها في البنك.,≥ 0
+اللقطة الشهرية,eom_balance,رصيد نهاية الشهر,monthly,eom_balance,float,SAR,input,,فرقه عن المتوسط يكشف سحب السيولة في نهاية الشهر.,≥ 0
+اللقطة الشهرية,inflow_count,عدد العمليات الداخلة,monthly,inflow_count,int,count,input,,عدد الحوالات والإيداعات الواردة.,≥ 0
+اللقطة الشهرية,inflow_amount,قيمة الداخل,monthly,inflow_amount,float,SAR,input,money in = collections proxy,يعكس كم من إيرادات الشركة يمر عبر البنك.,≥ 0
+اللقطة الشهرية,outflow_count,عدد العمليات الخارجة,monthly,outflow_count,int,count,input,,عدد المدفوعات الصادرة (موردين، سداد، حوالات).,≥ 0
+اللقطة الشهرية,outflow_amount,قيمة الخارج,monthly,outflow_amount,float,SAR,input,includes self-transfers,إجمالي المدفوعات الصادرة.,≥ 0
+اللقطة الشهرية,self_transfer_out_amount,تحويلات لحسابات الشركة في بنوك أخرى,monthly,own_transfer_out_other_banks,float,SAR,input,ownership is ASSUMED by the generator (no verification field),أقوى إشارة: تحويلات إلى حسابات باسم الشركة نفسها في بنوك أخرى (تُعرف من اسم المستفيد/IBAN).,≥ 0
+اللقطة الشهرية,payroll_employees,عدد موظفي الرواتب,monthly,payroll_employees,int,people,input,,عدد الموظفين الذين صرفت رواتبهم عبر البنك هذا الشهر.,≥ 0
+اللقطة الشهرية,payroll_amount,مبلغ الرواتب,monthly,payroll_amount,float,SAR,input,,إجمالي الرواتب المصروفة.,≥ 0
+اللقطة الشهرية,pos_volume,مبيعات نقاط البيع,monthly,pos_volume,float,SAR,input,,مبيعات نقاط البيع المسوّاة عبر البنك.,≥ 0
+اللقطة الشهرية,ecom_volume,مبيعات الدفع الإلكتروني,monthly,ecom_volume,float,SAR,input,,مبيعات بوابة الدفع الإلكتروني.,≥ 0
+اللقطة الشهرية,active_pos_terminals,أجهزة نقاط البيع النشطة,monthly,active_pos_terminals,int,count,input,,انخفاض عدد الأجهزة النشطة يسبق نقل التحصيل.,≥ 0
+اللقطة الشهرية,loan_outstanding,رصيد التمويل القائم,monthly,loan_outstanding,float,SAR,input,,المتبقي من التمويل؛ الانخفاض المفاجئ = سداد مبكر.,≥ 0
+اللقطة الشهرية,utilization_pct,نسبة استخدام الحد,monthly,utilization,float,fraction 0-1,input,dictionary says 0-100%; values are stored as a 0-1 fraction,نسبة استخدام حد التمويل.,0–100%
+اللقطة الشهرية,dpd_days,أيام التأخر,monthly,dpd_days,int,days,input,,أيام التأخر في السداد؛ للتفريق بين الضائقة المالية والهجرة.,0–180
+اللقطة الشهرية,active_products,عدد المنتجات النشطة,monthly,active_products,int,count,input,,عمق العلاقة؛ العميل بمنتج واحد أسهل في المغادرة.,0–11
+اللقطة الشهرية,digital_logins,مرات الدخول الرقمي,monthly,digital_logins,int,count,input,,مرات الدخول لبوابة الأعمال أو التطبيق.,≥ 0
+اللقطة الشهرية,active_users,المستخدمون النشطون,monthly,active_users,int,count,input,,إلغاء مستخدمين من البوابة مؤشر على الانسحاب الصامت.,≥ 0
+اللقطة الشهرية,failed_txn_count,العمليات الفاشلة,monthly,failed_txn_count,int,count,input,,عمليات فشلت بسبب البنك؛ مؤشر تجربة سيئة.,≥ 0
+اللقطة الشهرية,bank_revenue,إيراد البنك من العميل,monthly,bank_revenue,float,SAR,input,probably derived by the generator; UI/priority only,إيراد البنك (أرباح تمويل + رسوم)؛ يُحسب منه الإيراد المعرّض للخطر.,≥ 0
+الأحداث والتفاعلات,event_id,معرّف الحدث,events,event_id,string,,input,,,EV-000001
+الأحداث والتفاعلات,client_id,معرّف العميل,events,customer_id,string,,input,,,CL-00001
+الأحداث والتفاعلات,event_date,التاريخ,events,event_date,date,,input,,لبناء الخط الزمني (Timeline) في صفحة العميل.,YYYY-MM-DD
+الأحداث والتفاعلات,channel,القناة,events,channel,category:channel,,input,,مصدر التفاعل.,مركز الاتصال، التطبيق، بوابة الأعمال، البريد، اجتماع مدير العلاقة، مصدر خارجي
+الأحداث والتفاعلات,event_type,نوع الحدث,events,event_type,category:event_type,,input,,طلب المخالصة وكشف الحساب الطويل والاستعلام الائتماني غالبًا تسبق الانتقال لبنك آخر.,شكوى، استفسار، طلب خطاب مخالصة، طلب كشف حساب طويل، تفاوض على الأسعار، ذكر عرض منافس، إلغاء مستخدم، تغيير المفوضين، تعطل خدمة، اجتماع، استعلام ائتماني من بنك آخر، تغيير إداري، ترسية عقد
+الأحداث والتفاعلات,text,النص,events,text_ar,string,,input,"original Arabic text, kept verbatim for evidence and audit",نص الشكوى أو ملاحظة الاجتماع؛ يحلله LLM لاستخراج النية والمشاعر وذكر المنافسين.,عربي، 1–3 جمل
+الأحداث والتفاعلات,ai_sentiment,المشاعر - مخرجات AI,events,sentiment_workbook,category:sentiment,"pre-filled by the generator (one fixed value per template text), NOT AI output; WASHEEJ recomputes sentiment",restricted,,يُملأ آليًا من تحليل النص؛ لا يُولَّد يدويًا.,سلبي، محايد، إيجابي
+الأحداث والتفاعلات,status,الحالة,events,status,category:estatus,,input,,الشكوى المفتوحة مدة طويلة تزيد الخطر.,مفتوح، محلول
+الأحداث والتفاعلات,resolution_days,أيام الحل,events,resolution_days,float,days,input,"blank = unknown, never 0",مدة حل الشكوى أو الطلب.,0–60
+التسميات,client_id,معرّف العميل,labels,customer_id,string,,truth,,,CL-00001
+التسميات,as_of_month,شهر المراقبة,labels,as_of_month,date,,truth,,شهر المراقبة: الميزات من هذا الشهر وما قبله فقط.,أول يوم في الشهر
+التسميات,relationship_state,حالة العلاقة,labels,relationship_state,category:state,,truth,,حالة العلاقة في الـ 90 يومًا التالية (للتصنيف متعدد الفئات).,مستقر، تراجع جزئي، تراجع حاد، خروج كامل، خامل
+التسميات,decline_next_90d,تراجع خلال 90 يوم - الهدف,labels,decline_next_90d,int,,truth,,متغير الهدف الذي يتنبأ به النموذج (التعريف في ورقة اقرأني).,0 أو 1
+التسميات,decline_type,نوع التراجع,labels,decline_type,category:dtype,,truth,,أي جزء من العلاقة يتراجع.,رواتب، سيولة، تحصيل، تمويل، شامل، لا ينطبق
+التسميات,decline_start_month,شهر بدء التراجع,labels,change_onset_month,date,,truth,"for S09 this is the DISTRESS onset, not a decline; see onset_kind",لقياس مدة الإنذار المسبق (Lead Time) للنظام.,فارغ إذا لا يوجد تراجع
+التسميات,root_cause,السبب الجذري,labels,root_cause,category:root,,truth,,لتدريب النظام على تفسير السبب وليس التنبؤ فقط.,عرض منافس، جودة الخدمة، أسعار ورسوم، ضائقة مالية، تغيير إداري، نقص منتج، موسمي، لا ينطبق
+التسميات,scenario_id,السيناريو,labels,scenario_id,string,,truth,,السيناريو الذي وُلّد به العميل؛ لا يدخل في التدريب.,S01–S11
+التنبيهات,alert_id,معرّف التنبيه,alerts_sim,alert_id,string,,ui_example,,,AL-000001
+التنبيهات,client_id,معرّف العميل,alerts_sim,customer_id,string,,ui_example,,,CL-00001
+التنبيهات,alert_date,تاريخ التنبيه,alerts_sim,alert_date,date,,ui_example,,تاريخ إطلاق التنبيه.,YYYY-MM-DD
+التنبيهات,risk_score,درجة الخطر 0-100,alerts_sim,risk_score,int,,ui_example,,احتمال التراجع من النموذج × 100؛ يُعرض كمؤشر دائري.,0–100
+التنبيهات,risk_level,مستوى الخطر,alerts_sim,risk_level,category:level,,ui_example,,لتلوين البطاقات والفلترة.,منخفض (0–39)، متوسط (40–59)، مرتفع (60–79)، حرج (80–100)
+التنبيهات,score_change,التغير عن الشهر السابق,alerts_sim,score_change,int,,ui_example,,يظهر بسهم ↑↓ حتى يرى المدير العملاء الذين يسوء وضعهم بسرعة.,-100 – +100
+التنبيهات,detected_scenario,السيناريو المكتشف,alerts_sim,detected_scenario,string,,ui_example,,السيناريو الذي يراه النظام الأقرب.,S01–S11
+التنبيهات,top_drivers,أهم 3 أسباب,alerts_sim,top_drivers_ar,string,,ui_example,,أهم 3 أسباب من SHAP؛ تُعرض كشرائح أسباب.,مثال: الرواتب -35% | تحويلات لبنك آخر +60% | 3 شكاوى
+التنبيهات,ai_explanation,تفسير الذكاء الاصطناعي,alerts_sim,explanation_ar,string,,ui_example,,شرح من LLM بلغة مدير العلاقة: ماذا يحدث، ولماذا، وما المطلوب.,2–3 جمل بالعربي
+التنبيهات,revenue_at_risk,الإيراد المعرّض للخطر,alerts_sim,revenue_at_risk,float,,ui_example,,لترتيب التنبيهات حسب الأثر المالي وليس الاحتمال فقط.,≥ 0
+التنبيهات,recommended_action,الإجراء المقترح,alerts_sim,recommended_action_ar,string,,ui_example,,الإجراء التالي الأفضل (Next Best Action).,من عمود الإجراء في ورقة السيناريوهات
+التنبيهات,priority,الأولوية,alerts_sim,priority,string,,ui_example,,الأولوية = درجة الخطر × الإيراد المعرّض للخطر.,P1، P2، P3
+التنبيهات,assigned_rm,مدير العلاقة المكلّف,alerts_sim,assigned_rm,string,,ui_example,,,RM-001
+التنبيهات,alert_status,حالة التنبيه,alerts_sim,alert_status,category:astatus,,ui_example,,لمسار العمل (Kanban) في الواجهة.,جديد، قيد المعالجة، تم التواصل، مغلق
+التنبيهات,rm_feedback,تقييم مدير العلاقة,alerts_sim,rm_feedback,category:feedback,,ui_example,,حلقة التعلم: تقلل الإنذارات الكاذبة مع الوقت.,تنبيه صحيح، إنذار كاذب، غير متأكد
+التنبيهات,outcome,النتيجة النهائية,alerts_sim,outcome,category:outcome,,ui_example,,لقياس نجاح النظام: الإيراد الذي تم إنقاذه.,تم الاحتفاظ، خروج جزئي، خروج كامل، لا ينطبق
+التنبيهات,closed_date,تاريخ الإغلاق,alerts_sim,closed_date,date,,ui_example,,لحساب سرعة استجابة الفريق.,YYYY-MM-DD

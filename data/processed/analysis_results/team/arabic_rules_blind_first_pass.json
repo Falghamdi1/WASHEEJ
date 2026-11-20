@@ -1,0 +1,2 @@
+{"note": "SYNTHETIC validation phrases. First pass of the rule classifier, written BEFORE the 48-phrase validation set was scored. Recorded before any rule was changed; after this the set was used to fix rules, so later rule scores on it are optimistic.",
+ "date": "2026-11-20", "n": 48, "intent_accuracy": 0.688, "sentiment_accuracy": 0.833, "other_bank_reference_accuracy": 0.917}

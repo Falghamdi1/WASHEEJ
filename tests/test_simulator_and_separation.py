@@ -10,14 +10,18 @@ from washeej import config
 ROOT = config.ROOT
 # Code that must never touch ground truth: everything in washeej/ except the simulator and config,
 # plus the UI. Only eval/ may read hidden files.
+# The team-workbook loader and its validator are ingestion code that must SPLIT the workbook into public
+# and hidden parts (and prove the labels are temporally sound), so they are the only other writers.
+TRUTH_WRITERS = {ROOT / "washeej" / "team" / "load.py", ROOT / "washeej" / "team" / "validate.py"}
 GUARDED = [p for p in (ROOT / "washeej").rglob("*.py") if "sim" not in p.relative_to(ROOT / "washeej").parts
-           and p.name != "config.py"] + list((ROOT / "app").rglob("*.py"))
+           and p.name != "config.py" and p not in TRUTH_WRITERS] + list((ROOT / "app").rglob("*.py"))
 
 
 @pytest.mark.parametrize("path", GUARDED, ids=lambda p: str(p.relative_to(ROOT)))
 def test_guarded_code_never_reads_hidden_truth(path):
     src = path.read_text(encoding="utf-8")
-    for name in config.HIDDEN_FILES + ("scenarios_hidden", "dq_injections_hidden", "sim_params_hidden", "HIDDEN_FILES"):
+    for name in config.HIDDEN_FILES + ("scenarios_hidden", "dq_injections_hidden", "sim_params_hidden", "HIDDEN_FILES",
+                                       '"hidden"', "'hidden'", "/hidden", "\\hidden", "_hidden.parquet"):
         assert name not in src, f"{path} references hidden ground truth ({name})"
     for node in ast.walk(ast.parse(src)):
         if isinstance(node, ast.ImportFrom) and node.module and node.module.startswith("washeej.sim"):

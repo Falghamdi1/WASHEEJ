@@ -1,0 +1,49 @@
+id,group,text,intent,sentiment,other_bank_reference,note
+AR01,negative_complaint,التحويلات الدولية تتأخر كل مرة أكثر من أسبوع ولا أحد يعطينا تحديث,service_failure,negative,false,
+AR02,negative_complaint,للمرة الثالثة يتعطل رفع ملف الرواتب في بوابة الأعمال,service_failure,negative,false,
+AR03,negative_complaint,العميل مستاء جداً من طريقة التعامل في الفرع ويطلب مقابلة المدير,complaint,negative,false,
+AR04,negative_complaint,رُفضت دفعة الموردين بسبب خطأ تقني وتأخر الحل يومين,service_failure,negative,false,
+AR05,negative_complaint,الخدمة صارت سيئة وما أحد يرد على الإيميلات,service_failure,negative,false,dialect mix
+AR06,negative_complaint,تسوية مبالغ نقاط البيع تتأخر ونحتاج السيولة لدفع الموردين,service_failure,negative,false,
+AR07,negative_complaint,غير راضين عن مستوى الخدمة في الشهور الأخيرة,complaint,negative,false,
+AR08,negative_complaint,التطبيق ما يشتغل من الصباح والموظفين ما قدروا يعتمدون الحوالات,service_failure,negative,false,Gulf dialect
+AR09,neutral_request,نرجو تزويدنا بشهادة رصيد لتقديمها في منافسة حكومية,statement_request,neutral,false,'منافسة' = tender; must not be read as competitor
+AR10,neutral_request,كيف أضيف مستخدم جديد في بوابة الأعمال؟,inquiry,neutral,false,
+AR11,neutral_request,نبي نعرف حدود التحويل اليومية وهل نقدر نرفعها مؤقتاً,inquiry,neutral,false,'مؤقتاً' here is not a seasonal explanation
+AR12,neutral_request,طلب نسخة من عقد التمويل للمراجعة الداخلية,inquiry,neutral,false,
+AR13,neutral_request,المدير المالي يسأل عن مدة وصول الرواتب لحسابات الموظفين,inquiry,neutral,false,
+AR14,neutral_request,طلب تحديث بيانات المفوضين بالتوقيع بعد تعيين مدير مالي جديد,management_change,neutral,false,
+AR15,neutral_request,نرغب في كشف حساب مختوم لآخر ثلاث سنوات مع قائمة الرسوم,statement_request,neutral,false,ambiguous: can precede a move
+AR16,competitor_reference,بنك آخر عرض علينا صرف الرواتب مجاناً مع هامش تمويل أقل,external_offer,negative,true,
+AR17,competitor_reference,إذا ما طابقتوا عرض البنك الثاني بننقل الحسابات الشهر الجاي,exit_signal,negative,true,Gulf dialect
+AR18,competitor_reference,حصلنا على عائد مرابحة أعلى عند بنك ثاني ونطلب مراجعة العائد,external_offer,negative,true,
+AR19,competitor_reference,مزود آخر يعرض تسوية نقاط البيع في نفس اليوم برسوم أقل,external_offer,negative,true,
+AR20,competitor_reference,بدأنا ننقل جزء من الموظفين لبنك آخر بسبب العرض,exit_signal,negative,true,
+AR21,competitor_reference,نطلب خطاب مخالصة لسداد التمويل كاملاً قبل الاستحقاق,exit_signal,negative,false,no bank named but a strong exit signal
+AR22,competitor_reference,ظهر استعلام ائتماني جديد على الشركة من بنك آخر في سمة,inquiry,neutral,true,external data event; referenced bank but no intent to leave stated
+AR23,competitor_reference,العميل يقارن رسومنا ببنوك أخرى ويقول إنها أعلى من السوق,price_negotiation,negative,true,
+AR24,price,نطلب تخفيض رسوم الحوالات الجماعية لأن حجم عملياتنا كبير,price_negotiation,negative,false,
+AR25,price,رسوم MDR مرتفعة مقارنة بحجم مبيعاتنا,price_negotiation,negative,false,
+AR26,price,كم رسوم إصدار خطاب الضمان؟,inquiry,neutral,false,fee question is not a negotiation
+AR27,ambiguous,لا توجد مؤشرات على تعامل الشركة مع بنك آخر والانخفاض بسبب تراجع المبيعات,distress,negative,false,negated other-bank reference
+AR28,ambiguous,العميل يقول إن الانخفاض مؤقت ويرجع طبيعي بعد العيد,seasonal_explanation,neutral,false,
+AR29,ambiguous,نشاطنا يقل كل صيف كالمعتاد وما فيه شي جديد,seasonal_explanation,neutral,false,dialect
+AR30,ambiguous,العميل لم يذكر أي بنك آخر لكنه طلب قائمة بكل المنتجات والرسوم,statement_request,neutral,false,negated reference
+AR31,ambiguous,الإدارة الجديدة تراجع كل العلاقات البنكية للشركة,management_change,neutral,false,ambiguous risk signal
+AR32,ambiguous,ما عندنا مشكلة مع البنك بس نبي نفهم ليش الرسوم زادت,price_negotiation,negative,false,partly negated complaint
+AR33,distress,الشركة تواجه تأخر في مستحقاتها لدى العملاء وتطلب إعادة جدولة الأقساط,distress,negative,false,
+AR34,distress,المبيعات انخفضت بشكل كبير هذا الربع وعندنا صعوبات مالية,distress,negative,false,
+AR35,distress,ما قدرنا نسدد القسط هذا الشهر بسبب تأخر التحصيل,distress,negative,false,dialect
+AR36,positive,العميل راضٍ عن سرعة تنفيذ الحوالات ويخطط لفتح فرع جديد,expansion_positive,positive,false,
+AR37,positive,تمت ترسية مشروع حكومي جديد على الشركة ونحتاج خطابات ضمان إضافية,expansion_positive,positive,false,
+AR38,positive,شكراً على سرعة حل المشكلة، الخدمة ممتازة,expansion_positive,positive,false,mentions a problem but resolved
+AR39,mixed_language,the payroll file upload failed again في بوابة الأعمال,service_failure,negative,false,code-switching
+AR40,mixed_language,we are considering moving our accounts لبنك آخر,exit_signal,negative,true,code-switching
+AR41,mixed_language,نحتاج statement لآخر 24 شهر,statement_request,neutral,false,code-switching
+AR42,exit,نبي نقفل حساب الودائع ونحول المبلغ,exit_signal,negative,false,dialect; destination not stated
+AR43,exit,العميل يفكر جدياً في تغيير البنك بعد تكرار المشاكل,exit_signal,negative,false,
+AR44,exit,طلب إلغاء صلاحيات ثلاثة مستخدمين من بوابة الأعمال,inquiry,neutral,false,ambiguous; recorded as neutral request
+AR45,ambiguous,عرضنا على العميل باقة الرواتب الجديدة وأبدى اهتمامه,expansion_positive,positive,false,offer by OUR bank: not external
+AR46,ambiguous,العميل سأل هل عندكم عرض مثل عروض البنوك الأخرى على المرابحة,external_offer,neutral,true,question; mild
+AR47,negative_complaint,٣ شكاوى خلال شهر بدون أي حل,complaint,negative,false,Arabic-Indic digits
+AR48,neutral_request,اجتماع دوري مع المدير المالي لمراجعة احتياجات الربع القادم,inquiry,neutral,false,routine meeting

@@ -1,0 +1,668 @@
+{
+ "dataset": "team_v1",
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "customers": 120,
+ "alerts": 196,
+ "gate_pass_rate": 1.0,
+ "scenario_counts": {
+  "S01": 6,
+  "S02": 6,
+  "S03": 6,
+  "S04": 6,
+  "S05": 6,
+  "S06": 6,
+  "S07": 6,
+  "S08": 6,
+  "S09": 6,
+  "S10": 14,
+  "S11": 52
+ },
+ "decline_customers": 48,
+ "early_recall_by_onset": 0.625,
+ "early_flag_by_onset": 1.0,
+ "recall_by_onset_plus_3m": 0.917,
+ "median_days_before_onset_month_end": 31.0,
+ "median_days_after_first_visible_change": 45.0,
+ "recall_by_scenario": {
+  "S01": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S02": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S03": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.83,
+   "by_onset_3m": 1.0
+  },
+  "S04": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.5,
+   "by_onset_3m": 1.0
+  },
+  "S05": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.33,
+   "by_onset_3m": 1.0
+  },
+  "S06": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.17,
+   "by_onset_3m": 1.0
+  },
+  "S07": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.17,
+   "by_onset_3m": 0.33
+  },
+  "S08": {
+   "n": 6,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  }
+ },
+ "non_decline_customers": 66,
+ "false_alarm_alert_tier": 0.061,
+ "false_alarm_deterioration_or_contraction": 0.0,
+ "false_alarms_by_scenario": {
+  "S10": {
+   "n": 14,
+   "any_case": 0.36,
+   "alert_tier": 0.29,
+   "det_or_con": 0.0
+  },
+  "S11": {
+   "n": 52,
+   "any_case": 0.08,
+   "alert_tier": 0.0,
+   "det_or_con": 0.0
+  }
+ },
+ "distress_S09": {
+  "n": 6,
+  "contraction": 1.0,
+  "deterioration": 0.0
+ },
+ "customer_precision_deterioration": 1.0,
+ "alert_verdict_by_scenario": {
+  "S01": {
+   "contraction": 0,
+   "deterioration": 18,
+   "inconclusive": 0,
+   "seasonal": 1
+  },
+  "S02": {
+   "contraction": 0,
+   "deterioration": 24,
+   "inconclusive": 2,
+   "seasonal": 1
+  },
+  "S03": {
+   "contraction": 0,
+   "deterioration": 17,
+   "inconclusive": 2,
+   "seasonal": 0
+  },
+  "S04": {
+   "contraction": 0,
+   "deterioration": 14,
+   "inconclusive": 4,
+   "seasonal": 0
+  },
+  "S05": {
+   "contraction": 0,
+   "deterioration": 12,
+   "inconclusive": 7,
+   "seasonal": 0
+  },
+  "S06": {
+   "contraction": 0,
+   "deterioration": 12,
+   "inconclusive": 7,
+   "seasonal": 0
+  },
+  "S07": {
+   "contraction": 0,
+   "deterioration": 14,
+   "inconclusive": 10,
+   "seasonal": 1
+  },
+  "S08": {
+   "contraction": 0,
+   "deterioration": 18,
+   "inconclusive": 0,
+   "seasonal": 0
+  },
+  "S09": {
+   "contraction": 18,
+   "deterioration": 0,
+   "inconclusive": 0,
+   "seasonal": 0
+  },
+  "S10": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 6,
+   "seasonal": 3
+  },
+  "S11": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 4
+  }
+ },
+ "month_level_vs_decline_next_90d": {
+  "tp": 37,
+  "fp": 0,
+  "fn": 107,
+  "precision": 1.0,
+  "recall": 0.257,
+  "note": "label months stop at onset for S01-S08, so cases opened after onset are not counted as FP here"
+ },
+ "detection_only_baselines": {
+  "lag12 (same months last year)": {
+   "recall_by_onset": 0.271,
+   "recall_by_onset_3m": 0.812,
+   "false_alarm_customers": 0.03
+  },
+  "level6 (own recent level, no calendar)": {
+   "recall_by_onset": 0.604,
+   "recall_by_onset_3m": 1.0,
+   "false_alarm_customers": 0.136
+  },
+  "level6_sector (+ sector peers, WASHEEJ primary)": {
+   "recall_by_onset": 0.562,
+   "recall_by_onset_3m": 0.938,
+   "false_alarm_customers": 0.076
+  }
+ }
+}
+{
+ "dataset": "team_gen_dev",
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "customers": 148,
+ "alerts": 291,
+ "gate_pass_rate": 1.0,
+ "scenario_counts": {
+  "S01": 8,
+  "S02": 8,
+  "S03": 8,
+  "S04": 8,
+  "S05": 8,
+  "S06": 8,
+  "S07": 8,
+  "S08": 8,
+  "S09": 8,
+  "S10": 12,
+  "S11": 40,
+  "S12": 8,
+  "S13": 8,
+  "S14": 8
+ },
+ "decline_customers": 64,
+ "early_recall_by_onset": 0.562,
+ "early_flag_by_onset": 0.984,
+ "recall_by_onset_plus_3m": 0.875,
+ "median_days_before_onset_month_end": 61.0,
+ "median_days_after_first_visible_change": 61.0,
+ "recall_by_scenario": {
+  "S01": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S02": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S03": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.38,
+   "by_onset_3m": 1.0
+  },
+  "S04": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S05": {
+   "n": 8,
+   "flag_by_onset": 0.88,
+   "by_onset": 0.0,
+   "by_onset_3m": 0.38
+  },
+  "S06": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.0,
+   "by_onset_3m": 0.62
+  },
+  "S07": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.12,
+   "by_onset_3m": 1.0
+  },
+  "S08": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  }
+ },
+ "non_decline_customers": 68,
+ "false_alarm_alert_tier": 0.044,
+ "false_alarm_deterioration_or_contraction": 0.0,
+ "false_alarms_by_scenario": {
+  "S10": {
+   "n": 12,
+   "any_case": 0.67,
+   "alert_tier": 0.08,
+   "det_or_con": 0.0
+  },
+  "S11": {
+   "n": 40,
+   "any_case": 0.12,
+   "alert_tier": 0.02,
+   "det_or_con": 0.0
+  },
+  "S12": {
+   "n": 8,
+   "any_case": 1.0,
+   "alert_tier": 0.12,
+   "det_or_con": 0.0
+  },
+  "S13": {
+   "n": 8,
+   "any_case": 0.25,
+   "alert_tier": 0.0,
+   "det_or_con": 0.0
+  }
+ },
+ "distress_S09": {
+  "n": 8,
+  "contraction": 1.0,
+  "deterioration": 0.0
+ },
+ "warning_then_recovery_S14": {
+  "n": 8,
+  "warned": 1.0
+ },
+ "customer_precision_deterioration": 1.0,
+ "alert_verdict_by_scenario": {
+  "S01": {
+   "contraction": 0,
+   "deterioration": 22,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "S02": {
+   "contraction": 0,
+   "deterioration": 27,
+   "inconclusive": 0,
+   "seasonal": 1
+  },
+  "S03": {
+   "contraction": 0,
+   "deterioration": 19,
+   "inconclusive": 5,
+   "seasonal": 0
+  },
+  "S04": {
+   "contraction": 0,
+   "deterioration": 8,
+   "inconclusive": 0,
+   "seasonal": 1
+  },
+  "S05": {
+   "contraction": 0,
+   "deterioration": 14,
+   "inconclusive": 16,
+   "seasonal": 0
+  },
+  "S06": {
+   "contraction": 0,
+   "deterioration": 17,
+   "inconclusive": 11,
+   "seasonal": 0
+  },
+  "S07": {
+   "contraction": 0,
+   "deterioration": 20,
+   "inconclusive": 12,
+   "seasonal": 0
+  },
+  "S08": {
+   "contraction": 0,
+   "deterioration": 23,
+   "inconclusive": 2,
+   "seasonal": 1
+  },
+  "S09": {
+   "contraction": 27,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 1
+  },
+  "S10": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 10,
+   "seasonal": 4
+  },
+  "S11": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 4,
+   "seasonal": 1
+  },
+  "S12": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 18,
+   "seasonal": 0
+  },
+  "S13": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 0,
+   "seasonal": 2
+  },
+  "S14": {
+   "contraction": 0,
+   "deterioration": 21,
+   "inconclusive": 2,
+   "seasonal": 0
+  }
+ },
+ "month_level_vs_decline_next_90d": {
+  "tp": 48,
+  "fp": 0,
+  "fn": 144,
+  "precision": 1.0,
+  "recall": 0.25,
+  "note": "label months stop at onset for S01-S08, so cases opened after onset are not counted as FP here"
+ },
+ "detection_only_baselines": {
+  "lag12 (same months last year)": {
+   "recall_by_onset": 0.344,
+   "recall_by_onset_3m": 0.719,
+   "false_alarm_customers": 0.088
+  },
+  "level6 (own recent level, no calendar)": {
+   "recall_by_onset": 0.578,
+   "recall_by_onset_3m": 0.797,
+   "false_alarm_customers": 0.132
+  },
+  "level6_sector (+ sector peers, WASHEEJ primary)": {
+   "recall_by_onset": 0.578,
+   "recall_by_onset_3m": 0.766,
+   "false_alarm_customers": 0.029
+  }
+ },
+ "missing_data_S13": {
+  "customers": 8,
+  "cases_during_gap_with_coverage": 0,
+  "cases_during_gap_trusting_zeros": 11,
+  "verdicts_trusting_zeros": {
+   "deterioration": 8,
+   "inconclusive": 3
+  }
+ }
+}
+{
+ "dataset": "team_gen_holdout",
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "customers": 148,
+ "alerts": 266,
+ "gate_pass_rate": 1.0,
+ "scenario_counts": {
+  "S01": 8,
+  "S02": 8,
+  "S03": 8,
+  "S04": 8,
+  "S05": 8,
+  "S06": 8,
+  "S07": 8,
+  "S08": 8,
+  "S09": 8,
+  "S10": 12,
+  "S11": 40,
+  "S12": 8,
+  "S13": 8,
+  "S14": 8
+ },
+ "decline_customers": 64,
+ "early_recall_by_onset": 0.578,
+ "early_flag_by_onset": 0.922,
+ "recall_by_onset_plus_3m": 0.859,
+ "median_days_before_onset_month_end": 59.0,
+ "median_days_after_first_visible_change": 61.0,
+ "recall_by_scenario": {
+  "S01": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S02": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S03": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.5,
+   "by_onset_3m": 1.0
+  },
+  "S04": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  },
+  "S05": {
+   "n": 8,
+   "flag_by_onset": 0.75,
+   "by_onset": 0.0,
+   "by_onset_3m": 0.38
+  },
+  "S06": {
+   "n": 8,
+   "flag_by_onset": 0.62,
+   "by_onset": 0.0,
+   "by_onset_3m": 0.5
+  },
+  "S07": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 0.12,
+   "by_onset_3m": 1.0
+  },
+  "S08": {
+   "n": 8,
+   "flag_by_onset": 1.0,
+   "by_onset": 1.0,
+   "by_onset_3m": 1.0
+  }
+ },
+ "non_decline_customers": 68,
+ "false_alarm_alert_tier": 0.059,
+ "false_alarm_deterioration_or_contraction": 0.015,
+ "false_alarms_by_scenario": {
+  "S10": {
+   "n": 12,
+   "any_case": 0.42,
+   "alert_tier": 0.17,
+   "det_or_con": 0.0
+  },
+  "S11": {
+   "n": 40,
+   "any_case": 0.1,
+   "alert_tier": 0.02,
+   "det_or_con": 0.0
+  },
+  "S12": {
+   "n": 8,
+   "any_case": 1.0,
+   "alert_tier": 0.12,
+   "det_or_con": 0.12
+  },
+  "S13": {
+   "n": 8,
+   "any_case": 0.12,
+   "alert_tier": 0.0,
+   "det_or_con": 0.0
+  }
+ },
+ "distress_S09": {
+  "n": 8,
+  "contraction": 1.0,
+  "deterioration": 0.0
+ },
+ "warning_then_recovery_S14": {
+  "n": 8,
+  "warned": 1.0
+ },
+ "customer_precision_deterioration": 0.986,
+ "alert_verdict_by_scenario": {
+  "S01": {
+   "contraction": 0,
+   "deterioration": 24,
+   "inconclusive": 0,
+   "seasonal": 0
+  },
+  "S02": {
+   "contraction": 0,
+   "deterioration": 25,
+   "inconclusive": 2,
+   "seasonal": 1
+  },
+  "S03": {
+   "contraction": 0,
+   "deterioration": 19,
+   "inconclusive": 5,
+   "seasonal": 0
+  },
+  "S04": {
+   "contraction": 0,
+   "deterioration": 8,
+   "inconclusive": 0,
+   "seasonal": 0
+  },
+  "S05": {
+   "contraction": 0,
+   "deterioration": 15,
+   "inconclusive": 12,
+   "seasonal": 0
+  },
+  "S06": {
+   "contraction": 0,
+   "deterioration": 12,
+   "inconclusive": 9,
+   "seasonal": 0
+  },
+  "S07": {
+   "contraction": 0,
+   "deterioration": 16,
+   "inconclusive": 9,
+   "seasonal": 0
+  },
+  "S08": {
+   "contraction": 0,
+   "deterioration": 20,
+   "inconclusive": 2,
+   "seasonal": 0
+  },
+  "S09": {
+   "contraction": 27,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "S10": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 7,
+   "seasonal": 3
+  },
+  "S11": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 4,
+   "seasonal": 2
+  },
+  "S12": {
+   "contraction": 0,
+   "deterioration": 1,
+   "inconclusive": 19,
+   "seasonal": 0
+  },
+  "S13": {
+   "contraction": 0,
+   "deterioration": 0,
+   "inconclusive": 1,
+   "seasonal": 0
+  },
+  "S14": {
+   "contraction": 0,
+   "deterioration": 19,
+   "inconclusive": 3,
+   "seasonal": 0
+  }
+ },
+ "month_level_vs_decline_next_90d": {
+  "tp": 50,
+  "fp": 0,
+  "fn": 142,
+  "precision": 1.0,
+  "recall": 0.26,
+  "note": "label months stop at onset for S01-S08, so cases opened after onset are not counted as FP here"
+ },
+ "detection_only_baselines": {
+  "lag12 (same months last year)": {
+   "recall_by_onset": 0.344,
+   "recall_by_onset_3m": 0.703,
+   "false_alarm_customers": 0.059
+  },
+  "level6 (own recent level, no calendar)": {
+   "recall_by_onset": 0.531,
+   "recall_by_onset_3m": 0.75,
+   "false_alarm_customers": 0.074
+  },
+  "level6_sector (+ sector peers, WASHEEJ primary)": {
+   "recall_by_onset": 0.531,
+   "recall_by_onset_3m": 0.766,
+   "false_alarm_customers": 0.088
+  }
+ },
+ "missing_data_S13": {
+  "customers": 8,
+  "cases_during_gap_with_coverage": 0,
+  "cases_during_gap_trusting_zeros": 15,
+  "verdicts_trusting_zeros": {
+   "inconclusive": 8,
+   "deterioration": 7
+  }
+ }
+}
