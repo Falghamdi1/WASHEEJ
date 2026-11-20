@@ -154,3 +154,28 @@ def llm_classify(text: str, backend) -> dict:
     d = json.loads(res.content)
     return {"intent": d["intent"], "sentiment": d["sentiment"], "other_bank_reference": bool(d["other_bank_reference"]),
             "seconds": res.seconds}
+
+
+# ------------------------------------------------------------------------------------------------ renewal notes (detection loop, iteration 2)
+RENEW_CUES = _n(["جدد", "تجديد", "تمديد"])                     # renewed / renewal / extension (diacritics are removed by normalise)
+FACILITY_WORDS = _n(["التسهيل", "تسهيل", "تسهيلات", "التمويل", "تمويل", "الائتماني", "الحد التمويلي", "الخط الائتماني"])
+RENEW_NEGATORS = _n(["لن ", "لا ", "لم ", "ما ", "رفض", "يرفض", "عدم", "بدون", "بلا", "مو "])
+
+
+def mentions_renewal(text: str) -> bool:
+    """True if the note records that a facility was renewed or extended: a renewal word next to a facility word, not negated
+    ('will not renew', 'refused the renewal', 'no intention to renew'). General Arabic; deterministic."""
+    t = normalise(text)
+    if not t or not any(f in t for f in FACILITY_WORDS):
+        return False
+    for cue in RENEW_CUES:
+        start = 0
+        while True:
+            i = t.find(cue, start)
+            if i < 0:
+                break
+            before = t[max(0, i - 14):i]
+            if not any(n in before for n in RENEW_NEGATORS):
+                return True
+            start = i + 1
+    return False

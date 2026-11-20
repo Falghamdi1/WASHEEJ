@@ -241,9 +241,18 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
                 eco_txt = f"e-commerce {_r(eco_c)}%" if eco_c is not None else "no e-commerce channel"
                 ev.add("deterioration", "for", s, v, f"POS sales changed {_r(pos_c)}% with {eco_txt} "
                        f"(total card sales {_r(card_c)}%); active terminals {v['active_terminals_now']} against a usual {v['active_terminals_usual']}.")
+    # a recent RM note that records a facility renewal or extension (detection loop, iteration 2): the repayment and the closure of
+    # that facility are then a renewal, not a move. The notes are cited so the RM can read them.
+    en = ctx.events_upto(cid, alert.as_of, days=120)
+    ren = en[en.renewal_reference.fillna(False).astype(bool)] if "renewal_reference" in en.columns and len(en) else en.iloc[0:0]
+    renewed = len(ren) > 0
+    if renewed:
+        ev.add("deterioration", "against", 0.5, {"renewal_notes": int(len(ren)), "note_ids": ", ".join(ren.event_id.head(3))},
+               f"{len(ren)} recent note(s) record that a facility was renewed or extended ({', '.join(ren.event_id.head(3))}): "
+               "a closed or repaid facility is then a renewal, not a sign of moving.")
     # financing: full early repayment with no arrears
     lo_w, lo_b = _avg(m, "loan_outstanding", w[-1:]), _avg(m, "loan_outstanding", base)
-    if lo_b and lo_b > 0 and lo_w is not None and lo_w <= 0.2 * lo_b and (_avg(m, "dpd_days", w) or 0) == 0:
+    if not renewed and lo_b and lo_b > 0 and lo_w is not None and lo_w <= 0.2 * lo_b and (_avg(m, "dpd_days", w) or 0) == 0:
         ev.add("deterioration", "for", 0.5, {"financing_outstanding_now_sar": _r(lo_w, 0), "financing_outstanding_usual_sar": _r(lo_b, 0)},
                f"Financing outstanding fell to SAR {_r(lo_w, 0):,.0f} from a usual SAR {_r(lo_b, 0):,.0f} with no arrears: "
                "an early full repayment, which can mean refinancing elsewhere.")
@@ -251,6 +260,8 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
     pr = ctx.products[(ctx.products.customer_id == cid) & ctx.products.close_date.notna()]
     rec = pr[(pr.close_date <= end + pd.offsets.MonthEnd(0)) & (pr.close_date > end - pd.DateOffset(months=6))]
     rec = rec[rec.product_code.isin(["PAYROLL", "POS", "ECOM", "WCF", "CARD", "BULK_PAY", "ASSET_FIN"])]
+    if renewed:                                   # a renewal note excuses a closed FACILITY only, never another product
+        rec = rec[~rec.product_code.isin(["WCF", "ASSET_FIN"])]
     if len(rec):
         ev.add("deterioration", "for", _clip(0.25 * len(rec), 0, 0.5),
                {"products_closed_last_6_months": int(len(rec)), "lookback_months": 6, "closed_products": ", ".join(sorted(rec.product_code))},

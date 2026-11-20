@@ -43,6 +43,8 @@ def classify_events(ev: pd.DataFrame) -> pd.DataFrame:
     ev["sentiment"] = cls_.map(lambda x: x["sentiment"])
     ev["other_bank_reference"] = cls_.map(lambda x: x["other_bank_reference"])
     ev["cues"] = cls_.map(lambda x: ", ".join(x["cues"]))
+    from washeej.team.arabic import mentions_renewal      # detection loop, iteration 2: a note that records a facility renewal
+    ev["renewal_reference"] = ev.text_ar.map(mentions_renewal)
     return ev
 
 
