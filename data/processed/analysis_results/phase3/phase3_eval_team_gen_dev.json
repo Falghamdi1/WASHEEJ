@@ -1,0 +1,322 @@
+{
+ "dataset": "team_gen_dev",
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "customers": 148,
+ "cases": 293,
+ "concern_distribution": {
+  "high_priority": 81,
+  "early_warning": 80,
+  "monitor": 55,
+  "inconclusive": 50,
+  "contextual_change": 27
+ },
+ "warning_by_onset": 0.438,
+ "warning_by_onset_3m": 0.75,
+ "rm_case_by_onset": 0.672,
+ "median_days_before_onset_month_end": 61.0,
+ "median_days_first_change_to_warning": 120.0,
+ "non_decline_with_rm_case": 0.0,
+ "non_decline_with_warning": 0.0,
+ "customer_precision_warning": 1.0,
+ "suppressed_cases": 27,
+ "decline_customers_with_suppression_near_onset": 0,
+ "inconclusive_cases": 50,
+ "distress_S09": {
+  "n": 8,
+  "contraction_warning": 1.0,
+  "deterioration_warning": 0.0
+ },
+ "gate_pass": 1.0,
+ "explanation_check_pass": 1.0,
+ "by_scenario": {
+  "S01": {
+   "n": 8,
+   "warn_by_onset": 0.62,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 0
+  },
+  "S02": {
+   "n": 8,
+   "warn_by_onset": 0.62,
+   "any_rm": 1.0,
+   "any_warn": 0.62,
+   "suppressed": 1
+  },
+  "S03": {
+   "n": 8,
+   "warn_by_onset": 0.25,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 0
+  },
+  "S04": {
+   "n": 8,
+   "warn_by_onset": 1.0,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 1
+  },
+  "S05": {
+   "n": 8,
+   "warn_by_onset": 0.0,
+   "any_rm": 1.0,
+   "any_warn": 0.88,
+   "suppressed": 0
+  },
+  "S06": {
+   "n": 8,
+   "warn_by_onset": 0.0,
+   "any_rm": 1.0,
+   "any_warn": 0.88,
+   "suppressed": 0
+  },
+  "S07": {
+   "n": 8,
+   "warn_by_onset": 0.0,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 0
+  },
+  "S08": {
+   "n": 8,
+   "warn_by_onset": 1.0,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 1
+  },
+  "S09": {
+   "n": 8,
+   "warn_by_onset": 0.5,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 1
+  },
+  "S10": {
+   "n": 12,
+   "warn_by_onset": 0.0,
+   "any_rm": 0.0,
+   "any_warn": 0.0,
+   "suppressed": 4
+  },
+  "S11": {
+   "n": 40,
+   "warn_by_onset": 0.0,
+   "any_rm": 0.0,
+   "any_warn": 0.0,
+   "suppressed": 1
+  },
+  "S12": {
+   "n": 8,
+   "warn_by_onset": 0.0,
+   "any_rm": 0.0,
+   "any_warn": 0.0,
+   "suppressed": 17
+  },
+  "S13": {
+   "n": 8,
+   "warn_by_onset": 0.0,
+   "any_rm": 0.0,
+   "any_warn": 0.0,
+   "suppressed": 1
+  },
+  "S14": {
+   "n": 8,
+   "warn_by_onset": 1.0,
+   "any_rm": 1.0,
+   "any_warn": 1.0,
+   "suppressed": 0
+  }
+ },
+ "concern_by_scenario": {
+  "S01": {
+   "contextual_change": 0,
+   "early_warning": 14,
+   "high_priority": 5,
+   "inconclusive": 1,
+   "monitor": 3
+  },
+  "S02": {
+   "contextual_change": 1,
+   "early_warning": 11,
+   "high_priority": 0,
+   "inconclusive": 0,
+   "monitor": 16
+  },
+  "S03": {
+   "contextual_change": 0,
+   "early_warning": 14,
+   "high_priority": 4,
+   "inconclusive": 5,
+   "monitor": 1
+  },
+  "S04": {
+   "contextual_change": 1,
+   "early_warning": 0,
+   "high_priority": 8,
+   "inconclusive": 0,
+   "monitor": 0
+  },
+  "S05": {
+   "contextual_change": 0,
+   "early_warning": 0,
+   "high_priority": 12,
+   "inconclusive": 4,
+   "monitor": 15
+  },
+  "S06": {
+   "contextual_change": 0,
+   "early_warning": 1,
+   "high_priority": 12,
+   "inconclusive": 10,
+   "monitor": 5
+  },
+  "S07": {
+   "contextual_change": 0,
+   "early_warning": 2,
+   "high_priority": 16,
+   "inconclusive": 12,
+   "monitor": 2
+  },
+  "S08": {
+   "contextual_change": 1,
+   "early_warning": 5,
+   "high_priority": 18,
+   "inconclusive": 1,
+   "monitor": 1
+  },
+  "S09": {
+   "contextual_change": 1,
+   "early_warning": 21,
+   "high_priority": 0,
+   "inconclusive": 1,
+   "monitor": 6
+  },
+  "S10": {
+   "contextual_change": 4,
+   "early_warning": 0,
+   "high_priority": 0,
+   "inconclusive": 10,
+   "monitor": 0
+  },
+  "S11": {
+   "contextual_change": 1,
+   "early_warning": 0,
+   "high_priority": 0,
+   "inconclusive": 4,
+   "monitor": 0
+  },
+  "S12": {
+   "contextual_change": 17,
+   "early_warning": 0,
+   "high_priority": 0,
+   "inconclusive": 1,
+   "monitor": 0
+  },
+  "S13": {
+   "contextual_change": 1,
+   "early_warning": 0,
+   "high_priority": 0,
+   "inconclusive": 1,
+   "monitor": 0
+  },
+  "S14": {
+   "contextual_change": 0,
+   "early_warning": 12,
+   "high_priority": 6,
+   "inconclusive": 0,
+   "monitor": 6
+  }
+ },
+ "explanation_accuracy": {
+  "S09": {
+   "cases": 29,
+   "expected": "financial_distress",
+   "share_matching": 0.97,
+   "most_common": "financial_distress"
+  },
+  "S10": {
+   "cases": 14,
+   "expected": "seasonal",
+   "share_matching": 0.29,
+   "most_common": "business_contraction"
+  },
+  "S12": {
+   "cases": 18,
+   "expected": "channel_migration",
+   "share_matching": 0.94,
+   "most_common": "channel_migration"
+  },
+  "S13": {
+   "cases": 2,
+   "expected": "incomplete_data",
+   "share_matching": 0.5,
+   "most_common": "seasonal"
+  },
+  "S01": {
+   "cases": 23,
+   "expected": "migration_to_other_provider",
+   "share_matching": 1.0,
+   "most_common": "migration_to_other_provider"
+  },
+  "S02": {
+   "cases": 28,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.96,
+   "most_common": "migration_to_other_provider"
+  },
+  "S03": {
+   "cases": 24,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.83,
+   "most_common": "migration_to_other_provider"
+  },
+  "S04": {
+   "cases": 9,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.89,
+   "most_common": "migration_to_other_provider"
+  },
+  "S05": {
+   "cases": 31,
+   "expected": "operational_problem|migration_to_other_provider",
+   "share_matching": 0.84,
+   "most_common": "migration_to_other_provider"
+  },
+  "S06": {
+   "cases": 28,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.64,
+   "most_common": "migration_to_other_provider"
+  },
+  "S07": {
+   "cases": 32,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.62,
+   "most_common": "migration_to_other_provider"
+  },
+  "S08": {
+   "cases": 26,
+   "expected": "migration_to_other_provider",
+   "share_matching": 0.88,
+   "most_common": "migration_to_other_provider"
+  }
+ },
+ "timing": {
+  "detect_seconds": 2.62,
+  "investigate_assess_median_ms": 56.5,
+  "engine_days": 731,
+  "engine_total_seconds": 43.4,
+  "engine_day_p50_ms": 1.8,
+  "engine_snapshot_day_p95_ms": 2.7,
+  "engine_max_ms": 3976.0
+ },
+ "stage2_for_comparison": {
+  "early_recall_by_onset": 0.562,
+  "recall_by_onset_plus_3m": 0.875,
+  "early_flag_by_onset": 0.984,
+  "false_alarm_alert_tier": 0.044,
+  "false_alarm_deterioration_or_contraction": 0.0,
+  "median_days_after_first_visible_change": 61.0
+ }
+}

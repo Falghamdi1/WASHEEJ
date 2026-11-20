@@ -30,7 +30,8 @@ from washeej import config
 from washeej.calendar import _hijri
 
 TEMPLATE = config.ROOT / "data" / "team" / "approved_v1" / "STC_Bank_Dataset_Template_empty.xlsx"
-SEEDS = {"team_gen_dev": 11, "team_gen_holdout": 29}
+SEEDS = {"team_gen_dev": 11, "team_gen_holdout": 29, "team_gen_holdout2": 47}   # holdout2: Phase 3, scored once
+ID_BASE = {"team_gen_dev": 90000, "team_gen_holdout": 95000, "team_gen_holdout2": 97000}
 MONTHS = pd.date_range("2024-11-01", "2026-10-01", freq="MS")
 N_PER_SCENARIO = {**{f"S{i:02d}": 8 for i in range(1, 10)}, "S10": 12, "S11": 40, "S12": 8, "S13": 8, "S14": 8}
 
@@ -126,7 +127,7 @@ def generate(name: str, out_dir: Path | None = None, n_per: dict | None = None) 
                 sector = ["تجزئة", "أغذية ومطاعم", "صحة"][rng.integers(3)]
             seg = int(rng.choice(4, p=[0.25, 0.4, 0.25, 0.1]))
             onset = None if scen in ("S10", "S11") else int(rng.integers(12, 21))   # month index; >= 12 months of history
-            c = Cust(f"CL-{90000 + k:05d}" if name.endswith("dev") else f"CL-{95000 + k:05d}", scen, sector, seg, onset)
+            c = Cust(f"CL-{ID_BASE.get(name, 97000) + k:05d}", scen, sector, seg, onset)
             c.trace.append(f"1 profile: sector {sector}, segment {SEG_AR[seg]}, seed {seed}")
             _simulate(c, rng, T)
             custs.append(c)

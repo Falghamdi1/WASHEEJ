@@ -287,6 +287,33 @@ def interaction_events(events: pd.DataFrame, months: pd.DatetimeIndex) -> pd.Dat
     return pd.DataFrame(out, columns=cols)
 
 
+def service_events(monthly: pd.DataFrame, coverage: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Service-failure signal that opens a WATCH case (Phase 3): the 3-month average of failed transactions is
+    at least 2.5x the customer's usual level (median of months t-14..t-3, >= 6 months) and at least 3 a month,
+    two months running. DESIGN CHOICE from the approved data audit (S05 leads with failed transactions)."""
+    cols = ["customer_id", "product_code", "week_start", "months_used_before", "kind"]
+    out = []
+    for cid, m in monthly.sort_values("month").groupby("customer_id"):
+        x = m.failed_txn_count.to_numpy(dtype=float)
+        r3 = pd.Series(x).rolling(3, min_periods=3).mean().to_numpy()
+        prev = False
+        for i in range(len(x)):
+            lo, hi = max(0, i - 14), i - 2
+            if hi - lo < 6:
+                continue
+            usual = np.nanmedian(x[lo:hi])
+            hit = bool(np.isfinite(r3[i]) and r3[i] >= max(3.0, 2.5 * max(usual, 0.5)))
+            if hit and prev:
+                out.append(dict(customer_id=cid, product_code="FAILED_TXN", week_start=m.month.iloc[i], months_used_before=2,
+                                kind="service_signal"))
+                break
+            prev = hit
+    return pd.DataFrame(out, columns=cols)
+
+
+WATCH_KINDS = ("interaction_signal", "service_signal")   # can open a watch, never an alert on their own
+
+
 def _month_end(ts) -> pd.Timestamp:
     return pd.Timestamp(ts) + pd.offsets.MonthEnd(0)
 
@@ -308,7 +335,7 @@ def detect_monthly(preds: dict[str, pd.DataFrame], events: pd.DataFrame, cfg: De
     fs = bs[bs.fire].groupby(["customer_id", "week_start"]).agg(s=("core", "size"), sc=("core", "sum"))
     ev = pd.concat([fp, fs], axis=1).fillna(0).reset_index()
     if len(events):
-        k = events.assign(strong=events.kind != "interaction_signal")
+        k = events.assign(strong=~events.kind.isin(WATCH_KINDS))
         d = k.groupby(["customer_id", "week_start"]).agg(d=("strong", "sum"), di=("strong", lambda x: int((~x).sum()))).reset_index()
         ev = ev.merge(d, on=["customer_id", "week_start"], how="outer").fillna(0)
     else:
@@ -325,9 +352,9 @@ def detect_monthly(preds: dict[str, pd.DataFrame], events: pd.DataFrame, cfg: De
         bt = bp if (r.p > 0 or r.s == 0) else bs
         evs = events
         if r.d == 0 and r.p == 0 and r.s == 0:            # interaction-only case: cite the interaction signal
-            evs = events[events.kind == "interaction_signal"]
+            evs = events[events.kind.isin(WATCH_KINDS)]
         elif r.d > 0:
-            evs = events[events.kind != "interaction_signal"]
+            evs = events[~events.kind.isin(WATCH_KINDS)]
         name = f"persistent_breach_monthly_v1[{PRIMARY_METHOD if bt is bp else SECONDARY_METHOD}]"
         a = _make_alert(len(alerts) + 1, cid, mo, bt, evs, cfg, name)
         a.tier = tier
@@ -360,7 +387,7 @@ def _make_alert(n, cid, mo, bt, events, cfg, name) -> Alert:
     else:
         trig = f"{dorm.kind.iloc[0]}:{dorm.product_code.iloc[0]}"
         score = float(dorm.months_used_before.iloc[0])
-        det = "interaction_signal_v1" if dorm.kind.iloc[0] == "interaction_signal" else "product_stop_monthly_v1"
+        det = {"interaction_signal": "interaction_signal_v1", "service_signal": "service_signal_v1"}.get(dorm.kind.iloc[0], "product_stop_monthly_v1")
     # SAR priority basis: shortfall in money in over the window; if money in is not short, the shortfall
     # in the flagged SAR measure (synthetic, for ordering only; not revenue and not an ROI figure)
     rar = None

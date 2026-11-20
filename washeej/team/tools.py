@@ -354,6 +354,38 @@ def interactions_check(ctx, alert: Alert) -> list[EvidenceItem]:
     return ev.items
 
 
+def service_quality_check(ctx, alert: Alert) -> list[EvidenceItem]:
+    """Operational problems (Phase 3): failed transactions against the customer's own usual level, and
+    recorded complaints that stay unresolved. In the approved data failed transactions run 2.5 to 4.4 times
+    their usual level for the 4 months before a service-driven exit (S05), so this is a LEADING signal.
+    Failed transactions are small counts, so a rise must be at least 2.5x AND at least 3 a month."""
+    ev = _Ev("service_quality_check", alert)
+    cid = alert.customer_id
+    end, w, base, _ = _months(alert)
+    m = ctx.upto(cid, end)
+    long_base = pd.date_range(end - pd.DateOffset(months=14), end - pd.DateOffset(months=3), freq="MS")
+    f_w, f_b = _avg(m, "failed_txn_count", w), _avg(m, "failed_txn_count", long_base)
+    e = ctx.events_upto(cid, end + pd.offsets.MonthEnd(0), days=120)
+    svc = e[e.intent.isin(["service_failure", "complaint"])] if len(e) else e
+    unresolved = int((svc.status == "open").sum()) if len(svc) else 0
+    res = svc.resolution_days.dropna() if len(svc) else pd.Series(dtype=float)
+    if f_w is None or f_b is None:
+        ev.add("deterioration", "neutral", 0, {}, "Failed-transaction history too short to compare.", available=False)
+        return ev.items
+    ratio = f_w / max(f_b, 0.5)
+    v = {"failed_txn_monthly_avg": _r(f_w), "failed_txn_usual_monthly_avg": _r(f_b), "failed_txn_ratio": _r(min(ratio, 99.0), 2),
+         "service_complaints_120d": int(len(svc)), "unresolved_complaints": unresolved,
+         "median_resolution_days": None if res.empty else _r(float(res.median())), "window_days": 120}
+    if ratio >= 2.5 and f_w >= 3:
+        s_ = _clip((min(ratio, 6) - 1.5) / 4) * 0.6 + (0.1 if unresolved else 0)
+        ev.add("deterioration", "for", s_, v, f"Failed transactions average {_r(f_w)} a month, {_r(min(ratio, 99.0), 2)} times the usual "
+               f"{_r(f_b)}; {len(svc)} service complaint(s) in the last 120 days, {unresolved} unresolved. Repeated service problems "
+               "often come before a customer moves activity.")
+    elif ratio <= 1.5 and _relationship_wide_trigger(alert):
+        ev.add("deterioration", "against", 0.1, v, f"Failed transactions are at their usual level ({_r(f_w)} a month against {_r(f_b)}).")
+    return ev.items
+
+
 def persistence_check(ctx, alert: Alert) -> list[EvidenceItem]:
     from washeej.context import PRIMARY
     ev = _Ev("persistence_check", alert)
@@ -411,8 +443,10 @@ TEAM_TOOLS: dict[str, Callable] = {
     "engagement_check": engagement_check,
     "interactions_check": interactions_check,
     "persistence_check": persistence_check,
+    "service_quality_check": service_quality_check,
 }
 TEAM_TOOL_DESCRIPTIONS = {
+    "service_quality_check": "Failed transactions vs the customer's usual level, and unresolved service complaints (operational problems).",
     "data_coverage_check": "Whether every month behind the alert was received; a feed gap is not customer behaviour.",
     "baseline_calendar_check": "Change vs own level, vs sector peers in the same months, and vs the same months last year; Hijri events.",
     "sector_compare": "Customer change vs the median of sector peers in the same months.",

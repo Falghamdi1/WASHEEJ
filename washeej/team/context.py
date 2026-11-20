@@ -21,15 +21,42 @@ from washeej.schemas import Alert
 from washeej.team.arabic import classify
 from washeej.team.fieldmap import PRODUCT_TO_TAXONOMY
 from washeej.team.monthly import (LAG_METHOD, MONTHLY_DETECT, PRIMARY_METHOD, SECONDARY_METHOD, MonthlyConfig, detect_monthly,
-                                  interaction_events, long_panel, predict_monthly, product_events)
+                                  interaction_events, long_panel, predict_monthly, product_events,
+                                  service_events)
 from washeej.team.tools import TEAM_TOOL_DESCRIPTIONS, TEAM_TOOLS
 
 LAG = "lag12"
-TEAM_DATASETS = ("team_v1", "team_gen_dev", "team_gen_holdout")
+TEAM_DATASETS = ("team_v1", "team_gen_dev", "team_gen_holdout", "team_gen_holdout2")
 
 
 def team_dataset_dir(name: str) -> Path:
     return config.SYNTH / name
+
+
+def classify_events(ev: pd.DataFrame) -> pd.DataFrame:
+    """Add WASHEEJ's reading of each Arabic interaction; the original text is never changed."""
+    ev = ev.copy()
+    cls_ = ev.text_ar.map(classify)
+    ev["intent"] = cls_.map(lambda x: x["intent"])
+    ev["sentiment"] = cls_.map(lambda x: x["sentiment"])
+    ev["other_bank_reference"] = cls_.map(lambda x: x["other_bank_reference"])
+    ev["cues"] = cls_.map(lambda x: ", ".join(x["cues"]))
+    return ev
+
+
+def read_public(name: str, ds_dir: Path | None = None, ignore_coverage: bool = False) -> dict[str, pd.DataFrame | None]:
+    """The PUBLIC tables of a team-schema dataset, typed for computation. Never opens the hidden folder."""
+    d = Path(ds_dir or team_dataset_dir(name)) / "public"
+    cu = pd.read_parquet(d / "customers.parquet")
+    cu["region"] = "not recorded"
+    cu["employees_count"] = cu.employees_count.astype("float64")
+    cu["onboard_date"] = pd.to_datetime(cu["onboard_date"]).dt.date
+    mo = pd.read_parquet(d / "monthly.parquet")
+    num = mo.select_dtypes("number").columns          # nullable Int64 -> float64 (NaN stays missing, never 0)
+    mo[num] = mo[num].astype("float64")
+    cov = None if ignore_coverage or not (d / "data_coverage.parquet").exists() else pd.read_parquet(d / "data_coverage.parquet")
+    return {"customers": cu, "products": pd.read_parquet(d / "products.parquet"), "monthly": mo,
+            "events": classify_events(pd.read_parquet(d / "events.parquet")), "coverage": cov}
 
 
 @dataclass
@@ -55,24 +82,15 @@ class TeamContext:
     # ------------------------------------------------------------------ load
     @classmethod
     def load(cls, name: str, ds_dir: Path | None = None, run_detection: bool = True, ignore_coverage: bool = False) -> "TeamContext":
-        d = Path(ds_dir or team_dataset_dir(name)) / "public"
-        cu = pd.read_parquet(d / "customers.parquet")
-        cu["region"] = "not recorded"
-        pr = pd.read_parquet(d / "products.parquet")
-        mo = pd.read_parquet(d / "monthly.parquet")
-        num = mo.select_dtypes("number").columns          # nullable Int64 -> float64 (NaN stays missing, never 0)
-        mo[num] = mo[num].astype("float64")
-        cu["employees_count"] = cu.employees_count.astype("float64")
-        ev = pd.read_parquet(d / "events.parquet")
-        cls_ = ev.text_ar.map(classify)
-        ev["intent"] = cls_.map(lambda x: x["intent"])
-        ev["sentiment"] = cls_.map(lambda x: x["sentiment"])
-        ev["other_bank_reference"] = cls_.map(lambda x: x["other_bank_reference"])
-        ev["cues"] = cls_.map(lambda x: ", ".join(x["cues"]))
-        cov = None if ignore_coverage or not (d / "data_coverage.parquet").exists() else pd.read_parquet(d / "data_coverage.parquet")
-        for c in ("onboard_date",):
-            cu[c] = pd.to_datetime(cu[c]).dt.date
-        ctx = cls(name=name, ds_dir=d.parent, customers=cu, products=pr, monthly=mo, events=ev, coverage=cov)
+        f = read_public(name, ds_dir, ignore_coverage)
+        return cls.from_frames(name, f, run_detection, ds_dir=Path(ds_dir or team_dataset_dir(name)))
+
+    @classmethod
+    def from_frames(cls, name: str, f: dict, run_detection: bool = True, ds_dir: Path | None = None) -> "TeamContext":
+        """Build a context from in-memory public tables (used by the chronological engine, which only ever
+        passes the records delivered so far)."""
+        ctx = cls(name=name, ds_dir=Path(ds_dir or team_dataset_dir(name)), customers=f["customers"], products=f["products"],
+                  monthly=f["monthly"], events=f["events"], coverage=f.get("coverage"))
         if run_detection:
             ctx.run_detection()
         return ctx
@@ -86,7 +104,7 @@ class TeamContext:
             miss = self.coverage[self.coverage.status != "received"][["customer_id", "month"]].assign(_m=1)
             mo = mo.merge(miss, on=["customer_id", "month"], how="left")
             mo = mo[mo._m.isna()].drop(columns="_m")
-        self.product_stops = pd.concat([product_events(mo, self.products),
+        self.product_stops = pd.concat([product_events(mo, self.products), service_events(mo),
                                         interaction_events(self.events, pd.DatetimeIndex(sorted(self.monthly.month.unique())))],
                                        ignore_index=True)
         self.alerts = detect_monthly({PRIMARY_METHOD: pm[PRIMARY_METHOD], SECONDARY_METHOD: pm[SECONDARY_METHOD]},
