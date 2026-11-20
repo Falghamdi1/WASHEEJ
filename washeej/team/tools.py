@@ -181,7 +181,7 @@ def transfer_destination_check(ctx, alert: Alert) -> list[EvidenceItem]:
         ev.add("deterioration", "neutral", 0, {}, "No baseline to compare transfers to the customer's own accounts at other banks.", available=False)
         return ev.items
     ratio = a_w / a_b if a_b > 0 else (99.0 if a_w > 0 else 1.0)
-    material = a_w >= 0.02 * inflow_b
+    material = (a_w - a_b) >= 0.02 * inflow_b      # the INCREASE must be material (detection loop, iteration 3); it was the level
     v = {"own_transfers_other_banks_monthly_avg_sar": _r(a_w, 0), "baseline_monthly_avg_sar": _r(a_b, 0),
          "ratio_to_baseline": _r(min(ratio, 99.0), 2), "share_of_usual_money_in_pct": _r(a_w / inflow_b * 100)}
     if ratio >= 1.5 and material:
@@ -210,7 +210,7 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
         v = {"payroll_employees_now": int(round(pe_w)), "payroll_employees_usual": int(round(pe_b)),
              "payroll_headcount_change_pct": _r(ch), "recorded_employees": int(cust.employees_count)}
         dpd = _avg(m, "dpd_days", w) or 0
-        if ch is not None and ch <= -25:
+        if ch is not None and ch <= -25 and (pe_b - pe_w) >= 2:      # at least 2 employees: one person leaving is turnover (iteration 3)
             if dpd < 30:
                 ev.add("deterioration", "for", _clip(-ch / 60) * 0.7, v,
                        f"Payroll through this bank now covers {int(round(pe_w))} employees against a usual {int(round(pe_b))} "
@@ -308,6 +308,9 @@ def engagement_check(ctx, alert: Alert) -> list[EvidenceItem]:
     if lg is None:
         return ev.items
     v = {"digital_logins_change_pct": _r(lg), "active_users_change_pct": _r(us)}
+    users_b = _avg(m, "active_users", base)
+    if users_b is not None and users_b < 3:     # fewer than 3 usual users: one person leaving is not a pattern (iteration 3)
+        return ev.items
     if lg <= -30 and (us is not None and us <= -20):
         ev.add("deterioration", "for", _clip(-lg / 80) * 0.6, v, f"Digital logins changed {_r(lg)}% and active portal users {_r(us)}% "
                "with no matching complaint: quiet disengagement from the bank's channels.")
