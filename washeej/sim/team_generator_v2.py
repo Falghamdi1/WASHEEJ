@@ -60,7 +60,14 @@ MECHANISM = {
     "L01": "lumpy project payments", "L02": "one-off inflow", "L03": "growth then settles", "L04": "surge then normalises",
     "L05": "cost-cutting layoffs", "L06": "treasury sweep change", "L07": "late government payment",
     "L08": "dormant product closed", "L09": "very noisy customer", "L10": "resolved complaints", "L11": "temporary disruption",
+    "L12": "facility closed and reopened (renewal)", "L13": "change of main payer", "L14": "payroll frequency change",
+    "L15": "supplier change",
 }
+LOOKALIKE_EXT = ("L12", "L13", "L14", "L15")
+
+
+def _lookalike_weights(cfg) -> dict:
+    return {**LOOKALIKE_WEIGHT, **({s: 1.0 for s in LOOKALIKE_EXT} if cfg.extended_lookalikes else {})}
 NOISE_SIGMA = {"moderate": 0.17, "high": 0.30}      # median stationary sd of log money-in; log-change spread is about 1.2x this
 SECTOR_VOL = {"مقاولات": 1.8, "عقار": 1.3, "لوجستيات": 1.25, "تجارة جملة": 1.25, "تقنية": 1.1, "أغذية ومطاعم": 1.0,
               "تجزئة": 0.9, "صناعة": 0.9, "صحة": 0.8}
@@ -82,6 +89,9 @@ class V2Config:
     p_benign_ecom_opening: float = 0.08
     p_benign_dpd: float = 0.05
     p_background_event: float = 0.22
+    # Detection loop: four more harmless look-alikes (facility renewal, payer change, payroll-frequency change, supplier
+    # change). Off by default so every earlier dataset stays reproducible byte for byte.
+    extended_lookalikes: bool = False
 
 
 # ============================================================================================ calendar
@@ -197,6 +207,14 @@ TXT: dict[str, list[tuple[str, str]]] = {
     "disruption": [("اجتماع", "توقف المصنع مؤقتاً للصيانة وتأخرت الشحنات، والعودة المتوقعة الشهر القادم."),
                    ("استفسار", "تعطلت عمليات التوريد بسبب إغلاق الطريق وسيعوضون خلال أسابيع.")],
     "project_gap": [("استفسار", "بين مشروعين حالياً وينتظرون ترسية جديدة، والمبالغ الواردة متقطعة.")],
+    "facility_renewal": [("اجتماع", "العميل جدّد التسهيل بشروط جديدة وأُغلق العقد القديم، والتوقيع تم هذا الأسبوع."),
+                         ("استفسار", "سؤال عن موعد تفعيل التسهيل المجدد بعد إغلاق العقد السابق.")],
+    "payer_change": [("استفسار", "أحد العملاء الرئيسيين غيّر جهة السداد ونتولى مطابقة الفواتير مع الشركة الجديدة."),
+                     ("اجتماع", "العميل يوضح أن مشتري كبير انتقل لشركة شقيقة وسيتأخر ورود دفعاتهم قليلاً.")],
+    "payroll_freq": [("استفسار", "الشركة تغيّر دورة صرف الرواتب من نصف شهرية إلى شهرية ابتداءً من هذا الشهر."),
+                     ("استفسار", "سؤال عن جدولة ملف الرواتب بعد توحيد الدورة، ولا تغيير في عدد الموظفين.")],
+    "supplier_change": [("اجتماع", "الشركة تنقل جزءاً من مشترياتها إلى مورد جديد وتؤجل بعض الدفعات هذا الشهر."),
+                        ("استفسار", "العميل يسأل عن ترتيب دفعة مقدمة لمورد جديد بعد تغيير المورد الرئيسي.")],
 }
 NEGATIVE = {"service_fail", "price", "mdr", "payroll_offer", "deposit_rate", "clearance", "distress", "minor_complaint", "late_gov"}
 POSITIVE = {"positive", "recovery_meeting", "expansion"}
@@ -238,11 +256,11 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     base = inflow_med * float(rng.lognormal(0, 0.45))
     o, m, L = c.onset, c.m, max(c.ramp, 2)
     kk = np.arange(T) - (o if o is not None else 10_000)
-    forced_pay = s in ("S01", "S08", "S14", "S16", "L05")
+    forced_pay = s in ("S01", "S08", "S14", "S16", "L05", "L14")
     has_pos = s in ("S03", "S12") or (sector in ("تجزئة", "أغذية ومطاعم", "صحة") and rng.random() < 0.8) or rng.random() < 0.1
     has_ecom = s == "S12" or (has_pos and rng.random() < 0.35) or (sector == "تقنية" and rng.random() < 0.6)
     has_pay = forced_pay or rng.random() < 0.85
-    has_wcf = s in ("S04", "S09", "S15") or rng.random() < 0.45
+    has_wcf = s in ("S04", "S09", "S15", "L12") or rng.random() < 0.45
     has_card = s == "L08" or rng.random() < 0.4
     multibank = bool(rng.random() < cfg.multibank_share)
     c.flags["multibank"] = multibank
@@ -304,7 +322,8 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     bal_noise = np.exp(np.cumsum(rng.normal(0, 0.05, T)) * 0.6 + rng.normal(0, 0.12, T))
     bal_mult = np.ones(T)
     act = np.ones(T)
-    closures, ev_plan = [], []
+    pay_mult, out_mult = np.ones(T), np.ones(T)      # only the extended look-alikes change these
+    closures, ev_plan, reopens = [], [], []
     c.trace.append(f"2 profile: sector {sector}, segment {TG.SEG_AR[seg]}, {emp} employees, usual money in about SAR {base:,.0f}; "
                    f"noise sigma {sigma:.2f} (regime {cfg.noise_regime}), AR phi {phi:.2f}{', multi-bank' if multibank else ''}")
 
@@ -425,6 +444,22 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     elif s == "L11":
         inflow = inflow * (1 - rng.uniform(0.3, 0.55) * (ramp(0, 0) * (1 - ramp(2, 2))))
         ev("disruption", o, 0.8)
+    elif s == "L12":                                  # a facility is closed and a renewed one opened: financing blips, relationship intact
+        util[o] = 0.0
+        closures.append(("WCF", o)); reopens.append(("WCF", o + 1))
+        ev("facility_renewal", o, 0.8)
+    elif s == "L13":                                  # main payer changes: money in dips for 2-3 months, then returns
+        gl = int(rng.integers(2, 4))
+        inflow[o:o + gl] *= rng.uniform(0.55, 0.75)
+        inflow[o + gl:] *= rng.uniform(1.0, 1.12)
+        ev("payer_change", o, 0.7)
+    elif s == "L14":                                  # payroll every two weeks becomes monthly: the amount swings, headcount does not
+        pay_mult[o:o + 4] = [1.5, 0.5, 1.5, 0.5]
+        ev("payroll_freq", o, 0.8)
+    elif s == "L15":                                  # supplier change: payments dip and rebound, money in unchanged
+        out_mult[o:o + 2] *= rng.uniform(0.6, 0.75)
+        out_mult[o + 2] *= 1.15
+        ev("supplier_change", o, 0.6)
     if s in ("S05", "S06", "S07") and m >= 0.8:
         closures += [(p, o + 2) for p, h in (("PAYROLL", has_pay), ("POS", has_pos), ("WCF", has_wcf)) if h]
     if o is not None:
@@ -448,12 +483,12 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     vat = 1 + 0.04 * CAL["vat"] * (rng.random() < 0.8) + 0.06 * CAL["zakat"] * (seg >= 2)
     prev = np.r_[inflow[0], inflow[:-1]]
     ratio = rng.uniform(0.85, 0.98) * np.exp(np.cumsum(rng.normal(0, 0.01, T)) + rng.normal(0, 0.04, T))
-    outflow = (0.6 * inflow + 0.4 * prev) * ratio * vat * np.exp(rng.normal(0, 0.05, T)) + own
+    outflow = ((0.6 * inflow + 0.4 * prev) * ratio * vat * np.exp(rng.normal(0, 0.05, T)) + own) * out_mult
     mo = pd.DataFrame(dict(
         client_id=c.cid, snapshot_month=MONTHS, avg_balance=bal, eom_balance=bal * np.exp(rng.normal(0, 0.10, T)),
         inflow_count=np.maximum(inflow / 7_500, 0), inflow_amount=inflow, outflow_count=np.maximum(outflow / 9_000, 0),
         outflow_amount=outflow, self_transfer_out_amount=own, payroll_employees=pe,
-        payroll_amount=pe * salary * (1 + 0.12 * CAL["eid"] + 0.06 * CAL["dec"]) * np.exp(rng.normal(0, 0.01, T)),
+        payroll_amount=pe * salary * (1 + 0.12 * CAL["eid"] + 0.06 * CAL["dec"]) * np.exp(rng.normal(0, 0.01, T)) * pay_mult,
         pos_volume=pos, ecom_volume=eco, active_pos_terminals=np.where(act < 0.1, 0, terms), loan_outstanding=loan,
         utilization_pct=util, dpd_days=dpd, active_products=0, digital_logins=logins * np.where(act < 0.1, 0.02, 1),
         active_users=np.where(act < 0.1, 0, users), failed_txn_count=failed, bank_revenue=inflow * 0.004 + loan * 0.006 / 12))
@@ -479,6 +514,10 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
                               close_date=MONTHS[t] + pd.Timedelta(days=int(rng.integers(0, 27))), close_reason="طلب العميل"))
         else:
             prods.append(dict(client_id=c.cid, product_type=PRODUCT_AR[code], open_date=od, status="نشط", close_date=pd.NaT, close_reason=None))
+    for code, t in reopens:                           # a renewed product: a second, active row opened after the closure
+        if t < T:
+            prods.append(dict(client_id=c.cid, product_type=PRODUCT_AR[code], open_date=MONTHS[t] + pd.Timedelta(days=int(rng.integers(0, 20))),
+                              status="نشط", close_date=pd.NaT, close_reason=None))
     c.rows["products"] = prods
     mend = MONTHS + pd.offsets.MonthEnd(0)
     mo["active_products"] = [sum(1 for p in prods if p["open_date"] <= x and (pd.isna(p["close_date"]) or p["close_date"] > x)) for x in mend]
@@ -553,7 +592,7 @@ def _allocate(cfg: V2Config) -> list[tuple[str, str]]:
     n_dec, n_dis, n_rec, n_look = (int(round(x * n)) for x in (cfg.decline_share, cfg.distress_share, cfg.recovery_share, cfg.lookalike_share))
     out = [(s, "decline") for s, k in _split(n_dec, DECLINE_WEIGHT).items() for _ in range(k)]
     out += [("S09", "distress")] * n_dis + [("S14", "recovery")] * n_rec
-    out += [(s, "lookalike") for s, k in _split(n_look, LOOKALIKE_WEIGHT).items() for _ in range(k)]
+    out += [(s, "lookalike") for s, k in _split(n_look, _lookalike_weights(cfg)).items() for _ in range(k)]
     out += [("S11", "normal")] * (n - len(out))
     return out
 
@@ -648,12 +687,13 @@ if __name__ == "__main__":
     ap.add_argument("--n", type=int, default=1000)
     ap.add_argument("--decline-share", type=float, default=0.08)
     ap.add_argument("--noise", choices=sorted(NOISE_SIGMA), default="moderate")
+    ap.add_argument("--extended", action="store_true", help="add the four extended healthy look-alikes L12-L15")
     ap.add_argument("--explain", default=None)
     a = ap.parse_args()
     if a.explain:
         print(explain(config.SYNTH / "_workbooks" / "v2", a.name, a.explain))
     else:
-        cfg = V2Config(n_customers=a.n, decline_share=a.decline_share, noise_regime=a.noise)
+        cfg = V2Config(n_customers=a.n, decline_share=a.decline_share, noise_regime=a.noise, extended_lookalikes=a.extended)
         g = generate_v2(a.name, a.seed, cfg)
         m = build_dataset(a.name, g)
         print(json.dumps(dict(dataset=a.name, seed=a.seed, customers=g["customers"], status=m["status"], rows=m["rows"]), indent=1))
