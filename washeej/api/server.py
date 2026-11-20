@@ -12,6 +12,7 @@ from __future__ import annotations
 import asyncio
 import json
 import math
+import os
 import threading
 import time
 from pathlib import Path
@@ -120,17 +121,28 @@ class Simulation:
                 self.thread.join(timeout=30)
         self.running = False
 
+    def _settle(self) -> None:
+        with self.engine.lock:
+            if not self.engine.finished:
+                self.engine.status = "paused"
+
     def step(self, days: int = 1) -> None:
         self.pause()
         for _ in range(max(1, days)):
             self.engine.step_day()
+        self._settle()
 
     def run_to(self, until: str) -> None:
         self.pause()
         self.engine.run_until(until)
+        self._settle()
 
 
 SIM = Simulation("team_v1" if (config.SYNTH / "team_v1" / "public" / "monthly.parquet").exists() else "team_gen_dev")
+# Optional: open the demo with the engine already advanced to a date (WASHEEJ_PRERUN=2026-01-01). Every step is
+# still processed day by day by the same engine and logged as events; Live Monitoring can reset to the start.
+if os.environ.get("WASHEEJ_PRERUN"):
+    SIM.run_to(os.environ["WASHEEJ_PRERUN"])
 app = FastAPI(title="WASHEEJ API", description=SIM_LABEL, version="3.0")
 
 

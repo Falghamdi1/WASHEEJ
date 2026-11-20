@@ -21,3 +21,6 @@ node_modules/
 .hyperframes/
 renders/
 ~$*
+# frontend build and dependencies (rebuild with: cd web && npm install && npm run build)
+web/node_modules/
+web/dist/

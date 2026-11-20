@@ -1,0 +1,95 @@
+import { useState } from 'react'
+import { NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { BarChart3, CalendarDays, FlaskConical, FolderKanban, LayoutDashboard, PanelLeftClose, PanelLeftOpen, Pause, Play, RadioTower, Users } from 'lucide-react'
+import { fmtDate } from './api'
+import { useT, type Key } from './i18n'
+import { useSim } from './sim'
+import Overview from './pages/Overview'
+import Live from './pages/Live'
+import Timeline from './pages/Timeline'
+import Cases from './pages/Cases'
+import CaseView from './pages/CaseView'
+import Customers from './pages/Customers'
+import CustomerView from './pages/CustomerView'
+import Lab from './pages/Lab'
+import Evaluation from './pages/Evaluation'
+
+const NAV: { group: Key; items: { to: string; key: Key; icon: React.ReactNode }[] }[] = [
+  { group: 'g_work', items: [
+    { to: '/', key: 'nav_overview', icon: <LayoutDashboard size={18} /> },
+    { to: '/cases', key: 'nav_cases', icon: <FolderKanban size={18} /> },
+    { to: '/customers', key: 'nav_customers', icon: <Users size={18} /> },
+  ] },
+  { group: 'g_engine', items: [
+    { to: '/live', key: 'nav_live', icon: <RadioTower size={18} /> },
+    { to: '/timeline', key: 'nav_timeline', icon: <CalendarDays size={18} /> },
+  ] },
+  { group: 'g_assure', items: [
+    { to: '/lab', key: 'nav_lab', icon: <FlaskConical size={18} /> },
+    { to: '/evaluation', key: 'nav_eval', icon: <BarChart3 size={18} /> },
+  ] },
+]
+
+export default function App() {
+  const { t, lang, setLang } = useT()
+  const { state, connected, control, toasts } = useSim()
+  const loc = useLocation()
+  const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('wj.rail') === '1' } catch { return false } })
+  const toggleRail = () => { setCollapsed((c) => { try { localStorage.setItem('wj.rail', c ? '0' : '1') } catch { /* */ } return !c }) }
+  const status = !connected ? 'offline' : state?.status ?? 'ready'
+  const running = !!state?.running
+  return (
+    <div className={`shell${collapsed ? ' collapsed' : ''}`}>
+      <aside className="rail">
+        <div className="mark"><span className="txt"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></span>
+          {collapsed && <span className="ar" style={{ fontSize: 18 }}>و</span>}</div>
+        <nav className="nav" aria-label="Main">
+          {NAV.map((g) => (
+            <div key={g.group} style={{ display: 'contents' }}>
+              <div className="group">{t(g.group)}</div>
+              {g.items.map((n) => (
+                <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) =>
+                  isActive || (n.to === '/cases' && loc.pathname.startsWith('/cases')) || (n.to === '/customers' && loc.pathname.startsWith('/customers')) ? 'active' : ''}
+                  title={t(n.key)}>{n.icon}<span>{t(n.key)}</span></NavLink>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="rail-foot">
+          <button onClick={toggleRail} aria-label="Collapse navigation">{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>
+          <span className="txt">{t('tagline')}</span>
+        </div>
+      </aside>
+      <header className="top">
+        <span className="simlabel" role="note">{t('sim_label')}</span>
+        {state && <span className="small muted" style={{ whiteSpace: 'nowrap' }}>{t('dataset')}: <b style={{ color: 'var(--ink-2)' }}>{state.dataset}</b></span>}
+        <div className="clock">
+          <span className="lbl">{t('sim_date')}</span>
+          <span className="date num">{state ? fmtDate(state.today, lang) : '–'}</span>
+        </div>
+        <span className="status"><span className={`dot ${running ? 'running' : status}`} />{t(`st_${running ? 'running' : status}` as Key)}</span>
+        <button className="btn sm" onClick={() => control({ action: running ? 'pause' : 'start' })} disabled={!connected || state?.status === 'completed'}
+          aria-label={running ? t('pause') : t('play')}>{running ? <Pause size={14} /> : <Play size={14} />}{running ? t('pause') : t('play')}</button>
+        <div className="seg" role="group" aria-label="Language">
+          <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>EN</button>
+          <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')}>عربي</button>
+        </div>
+      </header>
+      <main className="main" key={loc.pathname.split('/')[1]}>
+        {!connected && !state && <div className="page"><div className="gate block">{t('error')}</div></div>}
+        <Routes>
+          <Route path="/" element={<Overview />} />
+          <Route path="/live" element={<Live />} />
+          <Route path="/timeline" element={<Timeline />} />
+          <Route path="/cases" element={<Cases />} />
+          <Route path="/cases/:id" element={<CaseView />} />
+          <Route path="/customers" element={<Customers />} />
+          <Route path="/customers/:id" element={<CustomerView />} />
+          <Route path="/lab" element={<Lab />} />
+          <Route path="/evaluation" element={<Evaluation />} />
+        </Routes>
+      </main>
+      <div className="toasts" aria-live="polite">{toasts.map((x) => <div className="toast" key={x.id}>{x.msg}</div>)}</div>
+    </div>
+  )
+}

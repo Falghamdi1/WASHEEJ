@@ -1,0 +1,83 @@
+# DESIGN.md: WASHEEJ Navy world (web app, `web/`)
+
+These are the durable visual decisions for the WASHEEJ web app. Product truth lives in PRODUCT.md, and the surface strategy lives in `.impeccable/surfaces/web-app.md`. Tokens are defined in `web/src/styles.css` (`:root`) and mirrored in `.impeccable/design.json`.
+
+## Character
+
+A case-handling instrument for a relationship desk:
+- **quiet and dense** in Operate mode;
+- **readable when projected**;
+- **time is always visible**: the simulated date and engine status sit in the top bar on every page;
+- **"synthetic data simulation"** is always labelled.
+
+It refuses the KPI-tile-and-donut dashboard and the neon ops console.
+
+## Colour (strategy: restrained)
+
+| Role | Token | Value | Use |
+|---|---|---|---|
+| Rail | `--navy` | #0B1F3A | left navigation, toasts, chart tooltips |
+| Rail hover / active | `--navy-2` / `--navy-3` | #12294A / #1C3760 | nav states; active item gets a 2px blue inset |
+| Workspace | `--panel` | #F3F5F8 | page ground |
+| Sheet | `--sheet` | #FFFFFF | every content section; 1px `--rule` #D9E0EA, radius 6px, no shadow |
+| Ink | `--ink` / `--ink-2` / `--slate` / `--muted` | #0F172A / #334155 / #5B6B80 / #6B7A8F | text hierarchy |
+| Action | `--blue` | #2F6FDE | primary buttons, selection, focus ring, links (`--blue-ink` #1D4FB0) |
+| Simulation label | `--banner` / `--banner-ink` | #FFF4E0 / #5C3A00 | the synthetic-data pill only |
+
+**Meaning colours:**
+- **Concern ramp**, one red hue for escalation:
+  - High-priority: solid #A3241A;
+  - Early warning: #F6D4D0 fill;
+  - Monitor: white with a red outline.
+- **Non-escalation:**
+  - Contextual change: teal #0E9384 on #E2F4F1;
+  - Inconclusive: slate #5B6B80 on #ECEFF3.
+- **Charts** use the same ramp: #A3241A, #D9574A, #F0B4AC, #A7B3C2, #5FBCB0.
+- **Verdict colours** (PRODUCT.md) appear only as 8px dots:
+  - seasonal #0E9384;
+  - contraction #B86E00;
+  - deterioration #C0392B;
+  - inconclusive #5B6B80.
+
+## Type
+
+- **Faces.** IBM Plex Sans with IBM Plex Sans Arabic, self-hosted through @fontsource for offline use. They are one family with matched Latin and Arabic metrics, chosen because RTL parity matters more than novelty.
+- **Scale.** h1 20px / h2 15 / h3 13, body 14, labels 12, micro 11. Weights 400 / 500 / 600.
+- **Numerals.** `font-variant-numeric: tabular-nums` everywhere.
+- **Arabic data** (company names, interaction text) is always set in the Arabic face, `dir="rtl"`, with line-height 1.7.
+- **Monospace** is used only for identifiers (case, event and evidence IDs).
+
+## Components
+
+- **Ledger strip.** One horizontal row of labelled figures divided by hairlines. It replaces KPI tiles.
+- **Concern pill.** The six levels; one size in tables, a larger size in case headers.
+- **Score bar.** Name / track / value: 8px track, filled by status (supported red, possible pale red, not supported grey).
+- **Evidence item.** Text, then a provenance row: ID tag, tool name, strength.
+- **Event row.** Processing date, icon by type, message, then dataset date and type. For interactions, the Arabic text sits right-aligned under the message, and customer and case ID tags are links.
+- **Pipeline strip.** Seven stages with engine counters. The stage of the latest event gets a 2px blue underline while running.
+- **Calendar.** Month rows by 31 day cells. Each cell is coloured by what happened that day: snapshot, interactions or case. Future days are dashed outlines.
+- **Gate stamp.** Green pass or red block, with a shield icon.
+- **Buttons.** 32px, radius 4px. Primary is blue; others are white with a hairline border.
+- **Segmented controls.** Speed, language, feed filter and tabs.
+
+## Layout
+
+- **Desktop.** Navy rail 232px (collapsible to 64px) and a 52px top bar. Pages use a max width of 1680px with a 24px gutter.
+- **Grids.** `g-2-1` (trend and attention), `g-3`, and `g-case`: three columns of what changed / competing explanations / assessment and decision.
+- **Under 1280px**, the case's third column drops below.
+- **Under 860px**, the rail becomes a top icon bar, ledgers become 2-column, and the pipeline becomes 2-column. There is no horizontal page scroll (verified at 390px).
+- **RTL.** Logical properties throughout. The rail moves to the right, and the active inset and chevrons mirror.
+
+## Motion
+
+- **Duration.** 150–250 ms with the ease-out `cubic-bezier(.16,1,.3,1)`.
+- **Uses:** page enter (fade + 3px rise), new feed rows (a brief blue wash), score fill (scaleX), the running dot pulse, and skeleton shimmer.
+- **Not used:** layout-property animation and decorative motion.
+- **Reduced motion.** All of it is disabled under `prefers-reduced-motion`.
+
+## Browser surfaces
+
+- Selection #CFDEFA.
+- Focus ring 2px blue with a 2px offset.
+- Thin custom scrollbars in #C4CDD9.
+- Link underline offset 3px, shown on hover.

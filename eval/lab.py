@@ -29,6 +29,24 @@ def _run(dataset: str):
 
 
 def lab_report(dataset: str, scenario: str | None = None) -> dict:
+    """Cached on disk per dataset (the full engine run takes about 40 s); filtered by scenario on read."""
+    import json
+    cache = config.RESULTS / "phase3" / f"lab_{dataset}.json"
+    if cache.exists():
+        full = json.loads(cache.read_text(encoding="utf-8"))
+    else:
+        full = _compute(dataset)
+        cache.parent.mkdir(parents=True, exist_ok=True)
+        cache.write_text(json.dumps(full, default=str), encoding="utf-8")
+    if not scenario:
+        return full
+    out = dict(full)
+    out["customers"] = [r for r in full["customers"] if r["scenario"] == scenario]
+    out["summary"] = [r for r in full["summary"] if r["scenario"] == scenario]
+    return out
+
+
+def _compute(dataset: str, scenario: str | None = None) -> dict:
     e = _run(dataset)
     truth = pd.read_parquet(config.SYNTH / dataset / "hidden" / "truth_hidden.parquet")
     cases = pd.DataFrame([dict(case_id=c.case_id, customer_id=c.customer_id, month=c.data_month, concern=c.concern, verdict=c.verdict,

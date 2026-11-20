@@ -237,7 +237,9 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
                 ev.add("contraction", "against", 0.3, v, f"Total card sales held up ({_r(card_c)}%), which does not fit a shrinking business.")
             else:
                 s = _clip(-pos_c / 60) * 0.6 + (0.15 if term_w is not None and term_b and term_w < term_b * 0.75 else 0)
-                ev.add("deterioration", "for", s, v, f"POS sales changed {_r(pos_c)}% and e-commerce {_r(_chg(eco_w, eco_b))}% "
+                eco_c = _chg(eco_w, eco_b)
+                eco_txt = f"e-commerce {_r(eco_c)}%" if eco_c is not None else "no e-commerce channel"
+                ev.add("deterioration", "for", s, v, f"POS sales changed {_r(pos_c)}% with {eco_txt} "
                        f"(total card sales {_r(card_c)}%); active terminals {v['active_terminals_now']} against a usual {v['active_terminals_usual']}.")
     # financing: full early repayment with no arrears
     lo_w, lo_b = _avg(m, "loan_outstanding", w[-1:]), _avg(m, "loan_outstanding", base)

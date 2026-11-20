@@ -1,0 +1,128 @@
+import { useEffect, useMemo, useState } from 'react'
+import { ChevronsRight, FastForward, Pause, Play, RotateCcw, SkipForward, Square } from 'lucide-react'
+import { fmtDate, fmtMonth, fmtNum, get } from '../api'
+import { useT } from '../i18n'
+import { useSim } from '../sim'
+import { axisStyle, Chart, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Sheet } from '../ui'
+
+const SPEEDS = [1, 4, 15, 60, 0]
+const STAGE_OF: Record<string, number> = {
+  'record.snapshot': 0, 'record.interaction': 0, 'baseline.updated': 1, 'detection.candidate': 2, 'investigation.started': 3,
+  'investigation.hypotheses': 3, 'investigation.contradiction': 3, 'gate.checked': 4, 'concern.assessed': 5, 'case.created': 6,
+  'case.suppressed': 6, 'recommendation.generated': 6,
+}
+
+export default function Live() {
+  const { t, lang } = useT()
+  const { state, events, control, connected } = useSim()
+  const [filter, setFilter] = useState<'all' | 'cases' | 'records' | 'dq'>('all')
+  const [datasets, setDatasets] = useState<string[]>([])
+  const [ds, setDs] = useState('')
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  useEffect(() => { get<{ datasets: string[] }>('/api/meta').then((m) => setDatasets(m.datasets)).catch(() => {}) }, [])
+  useEffect(() => { if (state && !ds) { setDs(state.dataset); setFrom(state.start); setTo(state.end) } }, [state, ds])
+
+  const s = state?.stats
+  const hot = events.length ? STAGE_OF[events[events.length - 1].type] : -1
+  const shown = useMemo(() => {
+    const f = events.filter((e) => filter === 'all' ? true : filter === 'cases' ? (e.case_id != null) : filter === 'records' ? e.type.startsWith('record.') || e.type === 'baseline.updated' : e.type.startsWith('dq.'))
+    return f.slice(-250).reverse()
+  }, [events, filter])
+  // cases per month and concern, built from the live events only
+  const perMonth = useMemo(() => {
+    const m: Record<string, Record<string, number>> = {}
+    for (const e of events) if (e.type === 'concern.assessed' && e.data_date) {
+      const k = e.data_date.slice(0, 7)
+      m[k] = m[k] || {}
+      const c = String(e.data.concern)
+      m[k][c] = (m[k][c] || 0) + 1
+    }
+    return m
+  }, [events])
+  const months = Object.keys(perMonth).sort()
+  const opt = {
+    grid: { left: 30, right: 8, top: 10, bottom: 22 },
+    xAxis: { type: 'category', data: months.map((m) => fmtMonth(m, lang)), ...axisStyle, splitLine: { show: false } },
+    yAxis: { type: 'value', minInterval: 1, ...axisStyle },
+    series: [...CONCERN_ORDER].reverse().map((c) => ({ type: 'bar', stack: 'c', barMaxWidth: 16, itemStyle: { color: CONCERN_COLOR[c] }, data: months.map((m) => perMonth[m][c] || 0) })),
+  }
+  const running = !!state?.running
+  const done = state?.status === 'completed'
+  const dqEvents = events.filter((e) => e.type.startsWith('dq.')).slice(-6).reverse()
+  const stages = [
+    ['p_records', s?.records_processed, `${fmtNum(s?.snapshots)} snapshots · ${fmtNum(s?.interactions)} interactions`],
+    ['p_baselines', s?.checks, `${fmtNum(s?.snapshots)} monthly reviews`],
+    ['p_detect', s?.candidates, 'persistent breach · product stop · signals'],
+    ['p_invest', s?.candidates, '11 evidence tools each'],
+    ['p_gate', s?.candidates, 'numbers traced to evidence'],
+    ['p_concern', s?.candidates, '8 explanations · breadth'],
+    ['p_cases', s?.cases_open, `${fmtNum(s?.cases_suppressed)} suppressed · ${fmtNum(s?.cases_inconclusive)} listed`],
+  ] as const
+  return (
+    <div className="page">
+      <div className="page-head">
+        <div><h1>{t('live_title')}</h1><div className="sub">{t('live_sub')}</div></div>
+      </div>
+      <div className="stack">
+        <section className="sheet" aria-label="Simulation controls">
+          <div className="bd row" style={{ gap: 12, alignItems: 'flex-end' }}>
+            <div className="row" style={{ gap: 6 }}>
+              <button className="btn primary" disabled={!connected || done} onClick={() => control({ action: running ? 'pause' : 'start' })}>
+                {running ? <Pause size={15} /> : <Play size={15} />}{running ? t('pause') : t('play')}</button>
+              <button className="btn" disabled={!connected || done || running} onClick={() => control({ action: 'step', days: 1 })}><SkipForward size={15} />{t('step_day')}</button>
+              <button className="btn" disabled={!connected || done || running} onClick={() => {
+                const d = new Date((state?.today || '') + 'T00:00:00'); const n = new Date(d.getFullYear(), d.getMonth() + 1, 1)
+                control({ action: 'run_to', until: `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-01` })
+              }}><ChevronsRight size={15} />{t('step_month')}</button>
+              <button className="btn" disabled={!connected || done || running} onClick={() => control({ action: 'run_all' })}><FastForward size={15} />{t('run_all')}</button>
+              <button className="btn ghost" disabled={!connected || !running} onClick={() => control({ action: 'stop' })}><Square size={14} />{t('stop')}</button>
+            </div>
+            <div className="sep" />
+            <label className="f">{t('speed')} ({t('days_per_s')})
+              <div className="seg">{SPEEDS.map((v) => <button key={v} className={state?.speed === v ? 'on' : ''} onClick={() => control({ action: 'speed', speed: v })}>{v === 0 ? t('max') : v}</button>)}</div>
+            </label>
+            <div className="sep" />
+            <label className="f">{t('dataset')}<select value={ds} onChange={(e) => setDs(e.target.value)}>{datasets.map((d) => <option key={d}>{d}</option>)}</select></label>
+            <label className="f">{t('from')}<input type="date" value={from} onChange={(e) => setFrom(e.target.value)} /></label>
+            <label className="f">{t('to')}<input type="date" value={to} onChange={(e) => setTo(e.target.value)} /></label>
+            <button className="btn" onClick={() => control({ action: 'load', dataset: ds, start: from || undefined, end: to || undefined })}><RotateCcw size={15} />{t('reset')}</button>
+          </div>
+        </section>
+
+        <div className="pipe" aria-label="Pipeline">
+          {stages.map(([k, v, d], i) => (
+            <div key={k} className={running && hot === i ? 'hot' : ''}>
+              <div className="k">{t(k)}</div><div className="v num">{fmtNum(v as number)}</div><div className="d">{d}</div>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid g-2-1">
+          <Sheet flush title={t('feed')} meta={
+            <div className="seg">{(['all', 'cases', 'records', 'dq'] as const).map((f) =>
+              <button key={f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>{t(f === 'all' ? 'filter_all' : f === 'cases' ? 'filter_cases' : f === 'records' ? 'filter_records' : 'filter_dq')}</button>)}</div>}>
+            <div className="feed" style={{ height: 'calc(100vh - 360px)', minHeight: 420 }}>
+              {shown.length ? shown.map((e) => <EventRow key={e.seq} e={e} />) : <Empty title={t('feed_empty')} />}
+            </div>
+          </Sheet>
+          <div className="stack">
+            <Sheet title={t('sim_date')}>
+              <div style={{ fontSize: 26, fontWeight: 600 }} className="num">{fmtDate(state?.today, lang)}</div>
+              <div className="provenance" style={{ marginTop: 8 }}>
+                <span>{t('delivered_to')} <b>{fmtMonth(state?.last_delivered_month, lang)}</b></span>
+                <span>{t('throughput')} <b className="num">{fmtNum(state?.records_per_second)} rec/s</b></span>
+                <span>{fmtNum(s?.days_processed)} days</span>
+              </div>
+              {state?.last_event && <div className="small" style={{ marginTop: 10 }}><span className="muted">{t('last_event')}: </span>{state.last_event.message}</div>}
+            </Sheet>
+            <Sheet title={t('trend')}>{months.length ? <Chart option={opt} height={170} /> : <Empty title={t('feed_empty')} />}</Sheet>
+            <Sheet title={t('dq')} meta={fmtNum(s?.dq_warnings)} flush>
+              {dqEvents.length ? <div className="feed">{dqEvents.map((e) => <EventRow key={e.seq} e={e} compact />)}</div> : <Empty title="–" />}
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

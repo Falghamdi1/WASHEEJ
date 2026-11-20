@@ -1,0 +1,18 @@
+{
+  "world": "WASHEEJ Navy",
+  "surface": "web/",
+  "colorStrategy": "restrained",
+  "tokens": {
+    "color": {
+      "navy": "#0B1F3A", "navy-2": "#12294A", "navy-3": "#1C3760", "panel": "#F3F5F8", "sheet": "#FFFFFF", "rule": "#D9E0EA",
+      "ink": "#0F172A", "ink-2": "#334155", "slate": "#5B6B80", "muted": "#6B7A8F", "blue": "#2F6FDE", "blue-ink": "#1D4FB0",
+      "banner": "#FFF4E0", "banner-ink": "#5C3A00",
+      "concern": { "high_priority": "#A3241A", "early_warning": "#D9574A", "monitor": "#F0B4AC", "inconclusive": "#A7B3C2", "contextual_change": "#5FBCB0" },
+      "verdict": { "seasonal": "#0E9384", "contraction": "#B86E00", "deterioration": "#C0392B", "inconclusive": "#5B6B80" }
+    },
+    "type": { "family": "IBM Plex Sans", "familyArabic": "IBM Plex Sans Arabic", "scale": { "h1": 20, "h2": 15, "h3": 13, "body": 14, "label": 12, "micro": 11 }, "numerals": "tabular" },
+    "radius": { "sheet": 6, "control": 4, "pill": 999 },
+    "layout": { "rail": 232, "railCollapsed": 64, "top": 52, "maxWidth": 1680, "gutter": 24 },
+    "motion": { "durationMs": [150, 250], "easing": "cubic-bezier(0.16,1,0.3,1)" }
+  }
+}
