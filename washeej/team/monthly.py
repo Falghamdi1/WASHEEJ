@@ -20,6 +20,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+import warnings
+
 import numpy as np
 import pandas as pd
 
@@ -56,6 +58,7 @@ class MonthlyConfig:
     min_peers: int = 4
     sigma_floor: float = 0.05
     min_history_months: int = 6
+    offset_from: str = "history"     # "full" = Stage 2 behaviour (log offset from the whole series)
 
 
 def long_panel(monthly: pd.DataFrame, products: pd.DataFrame, coverage: pd.DataFrame | None = None) -> pd.DataFrame:
@@ -88,66 +91,131 @@ def _robust_sd(x: np.ndarray, floor: float) -> float:
     return float(max(1.4826 * np.median(np.abs(x - np.median(x))), floor))
 
 
+def _nanmedian_rows(w: np.ndarray, min_count: int) -> np.ndarray:
+    """Row-wise median ignoring NaN; NaN where fewer than `min_count` values (w: rows x window)."""
+    cnt = np.isfinite(w).sum(axis=1)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        med = np.nanmedian(w, axis=1)
+    med[cnt < min_count] = np.nan
+    return med
+
+
+def _lagged_window(Y: np.ndarray, lags) -> np.ndarray:
+    """Stack Y shifted by each lag: (S, T, len(lags)); positions before the series start are NaN."""
+    S, T = Y.shape
+    lags = list(lags)
+    out = np.full((S, T, len(lags)), np.nan)
+    for j, k in enumerate(lags):
+        if k < T:
+            out[:, k:, j] = Y[:, :T - k]
+    return out
+
+
 def predict_monthly(panel: pd.DataFrame, customers: pd.DataFrame, cfg: MonthlyConfig = MonthlyConfig()) -> dict[str, pd.DataFrame]:
-    """Predictions for the three methods; columns match washeej.baselines.predict so the weekly
-    detector, tools and UI can read them (`week_start` holds the month start; `history_weeks` holds months)."""
-    p = panel[panel.measure != "operating_out"].copy()
-    p["sector"] = p.customer_id.map(customers.set_index("customer_id").sector)
-    c = p.groupby(["customer_id", "measure"]).value_sar.transform(lambda s: max(1.0, 0.05 * float(s[s > 0].median())) if (s > 0).any() else 1.0)
-    p["c"] = c
-    p["y"] = np.log(p.value_sar + p.c)
-    g = p.groupby(["customer_id", "measure"], sort=False)
-    p["k"] = g.cumcount()
-    p["history_weeks"] = g.value_sar.transform(lambda s: s.notna().cumsum().shift(1).fillna(0)).astype(int)
+    """Predictions for the three methods; columns match washeej.baselines.predict so the weekly detector,
+    tools and UI can read them (`week_start` holds the month start; `history_weeks` holds months).
+
+    Vectorised over a (series x month) matrix (Phase 3). tests/reference/monthly_reference.py keeps the
+    original row-by-row version and tests prove both give the same predictions.
+    The log offset c comes from the series' first `min_history_months` observed months only, so a later
+    month never changes an earlier prediction (no future information; a chronological run gives the same
+    result as a batch run). cfg.offset_from="full" reproduces the Stage 2 behaviour."""
+    p = panel[panel.measure != "operating_out"]
+    sector_of = customers.set_index("customer_id").sector
+    keys = p[["customer_id", "measure"]].drop_duplicates().sort_values(["customer_id", "measure"]).reset_index(drop=True)
+    months = pd.DatetimeIndex(sorted(p.week_start.unique()))
+    idx = pd.MultiIndex.from_frame(keys)
+    V = (p.pivot_table(index=["customer_id", "measure"], columns="week_start", values="value_sar", aggfunc="first", dropna=False)
+         .reindex(idx).reindex(columns=months).to_numpy(dtype=float))
+    present = (p.assign(_one=1).pivot_table(index=["customer_id", "measure"], columns="week_start", values="_one", aggfunc="first")
+               .reindex(idx).reindex(columns=months).notna().to_numpy())
+    S, T = V.shape
+    if cfg.offset_from == "full":
+        pos = np.where(V > 0, V, np.nan)
+    else:
+        order = np.cumsum(np.isfinite(V), axis=1)
+        pos = np.where((V > 0) & (order <= cfg.min_history_months), V, np.nan)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        medpos = np.nanmedian(pos, axis=1)
+    c = np.where(np.isfinite(medpos), np.maximum(1.0, 0.05 * medpos), 1.0)
+    Y = np.log(V + c[:, None])
+    hist = np.concatenate([np.zeros((S, 1)), np.cumsum(np.isfinite(V), axis=1)[:, :-1]], axis=1).astype(int)
     L, G = cfg.level_months, cfg.gap_months
-    lag = lambda s, k: s.shift(k)
-    lvl = []
-    for (_, _), s in g.y:
-        win = pd.concat([lag(s, G + 1 + i) for i in range(L)], axis=1)
-        med = win.median(axis=1, skipna=True)
-        med[win.notna().sum(axis=1) < cfg.min_obs] = np.nan
-        lvl.append(med)
-    p["yhat_level"] = pd.concat(lvl)
-    # sector same-month deviation, customer excluded
-    p["dev"] = p.y - p.yhat_level
-    def loo_median(d: pd.Series) -> pd.Series:      # leave-one-out: the customer never sets its own baseline
-        v = d.to_numpy()
-        ok = np.isfinite(v)
-        out = np.full(len(v), np.nan)
-        for i in range(len(v)):
-            others = v[ok & (np.arange(len(v)) != i)]
-            if len(others) >= cfg.min_peers:
-                out[i] = np.median(others)
-        return pd.Series(out, index=d.index)
-    p["sector_dev"] = p.groupby(["sector", "measure", "week_start"]).dev.transform(loo_median)
-    p["yhat_sector"] = p.yhat_level + p.sector_dev.fillna(0.0)
-    p.loc[p.sector_dev.isna(), "yhat_sector"] = p.yhat_level      # no peers: fall back to level (flagged below)
+    lvl = _nanmedian_rows(_lagged_window(Y, range(G + 1, G + 1 + L)).reshape(S * T, L), cfg.min_obs).reshape(S, T)
+    # sector same-month deviation, leave-one-out: the customer never sets its own baseline
+    dev = Y - lvl
+    sec = np.array([sector_of.get(cid) for cid in keys.customer_id], dtype=object)
+    meas = keys.measure.to_numpy()
+    sdev = np.full((S, T), np.nan)
+    groups = pd.DataFrame({"s": sec, "m": meas}).groupby(["s", "m"]).indices
+    for _, gi in groups.items():
+        D = dev[gi]
+        k = len(gi)
+        for t in range(T):
+            v = D[:, t]
+            ok = np.isfinite(v)
+            if ok.sum() < cfg.min_peers:
+                continue
+            for j in range(k):
+                others = v[ok & (np.arange(k) != j)]
+                if len(others) >= cfg.min_peers:
+                    sdev[gi[j], t] = np.median(others)
+    ysec = np.where(np.isfinite(sdev), lvl + sdev, lvl)
     # lag12: same month last year + growth of trailing 3 months vs the same 3 months a year earlier
-    l12 = []
-    for _, s in g.y:
-        grow = s.shift(1).rolling(3, min_periods=2).median() - s.shift(13).rolling(3, min_periods=2).median()
-        l12.append(s.shift(12) + grow.clip(-0.7, 0.7))
-    p["yhat_lag12"] = pd.concat(l12)
+    grow = (_nanmedian_rows(_lagged_window(Y, range(1, 4)).reshape(S * T, 3), 2)
+            - _nanmedian_rows(_lagged_window(Y, range(13, 16)).reshape(S * T, 3), 2)).reshape(S, T)
+    y12 = np.full((S, T), np.nan)
+    if T > 12:
+        y12[:, 12:] = Y[:, :T - 12]
+    y12 = y12 + np.clip(grow, -0.7, 0.7)
+    # fallback sigma: spread of the trailing window (pandas rolling(L, min_periods=min_obs) semantics)
+    fbw = _lagged_window(Y, range(0, L))
+    avail = np.minimum(np.arange(T) + 1, L)[None, :]
+    nan_inside = np.isnan(fbw).sum(axis=2) > (L - avail)
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)
+        med = np.nanmedian(fbw, axis=2, keepdims=True)
+        mad = np.nanmedian(np.abs(fbw - med), axis=2)
+    fb = np.maximum(1.4826 * mad, cfg.sigma_floor)
+    fb[np.broadcast_to(avail < cfg.min_obs, fb.shape) | nan_inside] = np.nan
+    fbs = np.full((S, T), np.nan)
+    sh = G + 1
+    if T > sh:
+        fbs[:, sh:] = fb[:, :T - sh]
+    rows = pd.DataFrame({"customer_id": np.repeat(keys.customer_id.to_numpy(), T), "measure": np.repeat(meas, T),
+                         "sector": np.repeat(sec, T), "week_start": np.tile(months, S)})
+    young = hist < cfg.min_history_months
     out = {}
-    for method, col in ((SECONDARY_METHOD, "yhat_level"), (PRIMARY_METHOD, "yhat_sector"), (LAG_METHOD, "yhat_lag12")):
-        q = p[["customer_id", "measure", "sector", "week_start", "value_sar", "y", "c", "history_weeks", col]].rename(columns={col: "yhat"})
-        q["resid"] = q.y - q.yhat
-        sig = []
-        for _, s in q.groupby(["customer_id", "measure"], sort=False).resid:
-            arr = s.to_numpy()
-            sig.append(pd.Series([_robust_sd(arr[:i], cfg.sigma_floor) for i in range(len(arr))], index=s.index))
-        q["sigma"] = pd.concat(sig)
-        # too few past residuals: use the spread of the baseline window itself
-        fb = q.groupby(["customer_id", "measure"]).y.transform(
-            lambda s: s.rolling(cfg.level_months, min_periods=cfg.min_obs).apply(lambda w: _robust_sd(w - np.median(w), cfg.sigma_floor), raw=True).shift(cfg.gap_months + 1))
-        q["sigma"] = q.sigma.fillna(fb).fillna(0.15).clip(lower=cfg.sigma_floor)
-        q["expected_sar"] = np.exp(q.yhat) - q.c
-        q["lower_sar"] = np.maximum(np.exp(q.yhat - q.sigma) - q.c, 0)
-        q["z"] = (q.y - q.yhat) / q.sigma
-        q.loc[q.history_weeks < cfg.min_history_months, ["yhat", "expected_sar", "lower_sar", "z"]] = np.nan
+    for method, YH in ((SECONDARY_METHOD, lvl), (PRIMARY_METHOD, ysec), (LAG_METHOD, y12)):
+        R = Y - YH
+        sig = np.full((S, T), np.nan)
+        for t in range(1, T):                       # expanding robust SD of PAST residuals only
+            past = R[:, :t]
+            cnt = np.isfinite(past).sum(axis=1)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", RuntimeWarning)
+                m = np.nanmedian(past, axis=1)
+                md = np.nanmedian(np.abs(past - m[:, None]), axis=1)
+            v = np.maximum(1.4826 * md, cfg.sigma_floor)
+            v[cnt < 4] = np.nan
+            sig[:, t] = v
+        sig = np.where(np.isfinite(sig), sig, fbs)
+        sig = np.maximum(np.where(np.isfinite(sig), sig, 0.15), cfg.sigma_floor)
+        q = rows.copy()
+        q["value_sar"] = V.ravel()
+        q["y"] = Y.ravel()
+        q["c"] = np.repeat(c, T)
+        q["history_weeks"] = hist.ravel()
+        q["yhat"] = np.where(young, np.nan, YH).ravel()
+        q["sigma"] = sig.ravel()
+        q["expected_sar"] = np.where(young, np.nan, np.exp(YH) - c[:, None]).ravel()
+        q["lower_sar"] = np.where(young, np.nan, np.maximum(np.exp(YH - sig) - c[:, None], 0)).ravel()
+        q["z"] = np.where(young, np.nan, (Y - YH) / sig).ravel()
         q["method"] = method
         q["event"] = 0
-        out[method] = q.drop(columns=["resid"]).reset_index(drop=True)
+        out[method] = q[present.ravel()].reset_index(drop=True)
     return out
 
 
@@ -198,20 +266,25 @@ def interaction_events(events: pd.DataFrame, months: pd.DatetimeIndex) -> pd.Dat
        EXIT_OR_OFFER       an interaction classified exit_signal or external_offer in the last 90 days
        SERVICE_COMPLAINTS  >= 3 service failures / complaints in the last 90 days
     Uses the classifier output (washeej.team.arabic), never the workbook's pre-filled sentiment.
-    DESIGN CHOICE from the team scenario catalogue (S05, S06 lead with interactions)."""
+    DESIGN CHOICE from the team scenario catalogue (S05, S06 lead with interactions). First month only."""
+    cols = ["customer_id", "product_code", "week_start", "months_used_before", "kind"]
     out = []
+    if events.empty:
+        return pd.DataFrame(out, columns=cols)
+    months = pd.DatetimeIndex(months)
+    ends = (months + pd.offsets.MonthEnd(0)).to_numpy()
+    lo = ends - np.timedelta64(90, "D")
     e = events.assign(event_date=pd.to_datetime(events.event_date))
-    for cid, g in e.groupby("customer_id"):
-        done = set()
-        for mo in months:
-            end = mo + pd.offsets.MonthEnd(0)
-            w = g[(g.event_date <= end) & (g.event_date > end - pd.Timedelta(days=90))]
-            for code, hit in (("EXIT_OR_OFFER", w.intent.isin(["exit_signal", "external_offer"]).any()),
-                              ("SERVICE_COMPLAINTS", w.intent.isin(["service_failure", "complaint"]).sum() >= 3)):
-                if hit and code not in done:
-                    done.add(code)
-                    out.append(dict(customer_id=cid, product_code=code, week_start=mo, months_used_before=1, kind="interaction_signal"))
-    return pd.DataFrame(out, columns=["customer_id", "product_code", "week_start", "months_used_before", "kind"])
+    for code, intents, need in (("EXIT_OR_OFFER", ["exit_signal", "external_offer"], 1),
+                                ("SERVICE_COMPLAINTS", ["service_failure", "complaint"], 3)):
+        for cid, g in e[e.intent.isin(intents)].groupby("customer_id"):
+            d = np.sort(g.event_date.to_numpy())
+            n = np.searchsorted(d, ends, side="right") - np.searchsorted(d, lo, side="right")   # events in (end-90d, end]
+            first = np.flatnonzero(n >= need)
+            if len(first):
+                out.append(dict(customer_id=cid, product_code=code, week_start=months[first[0]], months_used_before=1,
+                                kind="interaction_signal"))
+    return pd.DataFrame(out, columns=cols)
 
 
 def _month_end(ts) -> pd.Timestamp:
