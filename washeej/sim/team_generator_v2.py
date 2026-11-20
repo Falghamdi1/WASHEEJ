@@ -62,12 +62,15 @@ MECHANISM = {
     "L08": "dormant product closed", "L09": "very noisy customer", "L10": "resolved complaints", "L11": "temporary disruption",
     "L12": "facility closed and reopened (renewal)", "L13": "change of main payer", "L14": "payroll frequency change",
     "L15": "supplier change",
+    "L16": "healthy contraction (shrinking firm, no distress)", "L17": "payroll split across banks",
 }
 LOOKALIKE_EXT = ("L12", "L13", "L14", "L15")
+LOOKALIKE_STRESS = ("L16", "L17")          # early-detection experiment E2; only with V2Config.stress
 
 
 def _lookalike_weights(cfg) -> dict:
-    return {**LOOKALIKE_WEIGHT, **({s: 1.0 for s in LOOKALIKE_EXT} if cfg.extended_lookalikes else {})}
+    return {**LOOKALIKE_WEIGHT, **({s: 1.0 for s in LOOKALIKE_EXT} if cfg.extended_lookalikes else {}),
+            **({s: 2.0 for s in LOOKALIKE_STRESS} if cfg.stress else {})}
 NOISE_SIGMA = {"moderate": 0.17, "high": 0.30}      # median stationary sd of log money-in; log-change spread is about 1.2x this
 SECTOR_VOL = {"مقاولات": 1.8, "عقار": 1.3, "لوجستيات": 1.25, "تجارة جملة": 1.25, "تقنية": 1.1, "أغذية ومطاعم": 1.0,
               "تجزئة": 0.9, "صناعة": 0.9, "صحة": 0.8}
@@ -92,6 +95,12 @@ class V2Config:
     # Detection loop: four more harmless look-alikes (facility renewal, payer change, payroll-frequency change, supplier
     # change). Off by default so every earlier dataset stays reproducible byte for byte.
     extended_lookalikes: bool = False
+    # Early-detection experiments E1 and E2 (deliverables/early_detection_impl/00_Protocol.md). Off by default, and when off
+    # no random number is drawn differently, so every earlier dataset stays reproducible byte for byte.
+    #   E1  every customer that is not declining also writes risk, price and complaint notes at stated base rates, using the
+    #       same texts as the declining customers (a note carries no wording advantage);
+    #   E2  two more harmless look-alikes: L16 a shrinking business without distress, L17 payroll split across banks.
+    stress: bool = False
 
 
 # ============================================================================================ calendar
@@ -256,7 +265,7 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     base = inflow_med * float(rng.lognormal(0, 0.45))
     o, m, L = c.onset, c.m, max(c.ramp, 2)
     kk = np.arange(T) - (o if o is not None else 10_000)
-    forced_pay = s in ("S01", "S08", "S14", "S16", "L05", "L14")
+    forced_pay = s in ("S01", "S08", "S14", "S16", "L05", "L14", "L16", "L17")
     has_pos = s in ("S03", "S12") or (sector in ("تجزئة", "أغذية ومطاعم", "صحة") and rng.random() < 0.8) or rng.random() < 0.1
     has_ecom = s == "S12" or (has_pos and rng.random() < 0.35) or (sector == "تقنية" and rng.random() < 0.6)
     has_pay = forced_pay or rng.random() < 0.85
@@ -460,6 +469,16 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
         out_mult[o:o + 2] *= rng.uniform(0.6, 0.75)
         out_mult[o + 2] *= 1.15
         ev("supplier_change", o, 0.6)
+    elif s == "L16":                                  # a shrinking business, no distress: everything falls together, staff are cut
+        f = 1 - rng.uniform(0.30, 0.55) * ramp(0, 4)
+        inflow = inflow * f; pos = pos * f; eco = eco * f
+        if rng.random() < 0.7:
+            pe *= 1 - rng.uniform(0.15, 0.35) * ramp(0, 4)
+        bal_mult *= f
+        ev("costcut", o + 1, 0.5); ev("project_gap", o + 1, 0.3)
+    elif s == "L17":                                  # payroll split across banks: headcount and payroll fall, money in does not
+        pe *= 1 - rng.uniform(0.20, 0.40) * ramp(0, 1)
+        ev("payroll_offer", o, 0.4)
     if s in ("S05", "S06", "S07") and m >= 0.8:
         closures += [(p, o + 2) for p, h in (("PAYROLL", has_pay), ("POS", has_pos), ("WCF", has_wcf)) if h]
     if o is not None:
@@ -541,6 +560,20 @@ def _simulate(c: Cust, rng: np.random.Generator, cfg: V2Config) -> None:
     for kind, t, p in ev_plan:
         if 0 <= t < T and rng.random() < p:
             evs.append((kind, t))
+    if cfg.stress and c.group != "decline":          # E1: base rates of risk, price and complaint notes in customers that are not declining
+        r2 = np.random.default_rng(int(rng.integers(0, 2 ** 31 - 1)))
+        u = r2.random((T, 5))
+        for t in range(T):
+            if u[t, 0] < 0.010:
+                evs.append(("price", t))             # fee or price negotiation, or an outside offer: about 12% a year
+            if u[t, 1] < 0.004:
+                evs.append(("deposit_rate", t))      # about 5% a year
+            if u[t, 2] < 0.002:
+                evs.append(("payroll_offer", t))     # a mention of moving some payroll to another party: about 2.4% a year
+            if u[t, 3] < 0.012:
+                evs.append(("service_fail", t))      # a single service complaint: about 14% a year
+            if u[t, 4] < 0.005 and t + 1 < T:
+                evs += [("service_fail", t), ("service_fail", t + 1)]      # a cluster of two: about 6% a year
     rows = []
     for kind, t in evs:
         etype, text = compose(kind, rng)
@@ -688,12 +721,13 @@ if __name__ == "__main__":
     ap.add_argument("--decline-share", type=float, default=0.08)
     ap.add_argument("--noise", choices=sorted(NOISE_SIGMA), default="moderate")
     ap.add_argument("--extended", action="store_true", help="add the four extended healthy look-alikes L12-L15")
+    ap.add_argument("--stress", action="store_true", help="early-detection experiments E1 and E2: base-rate notes and look-alikes L16-L17")
     ap.add_argument("--explain", default=None)
     a = ap.parse_args()
     if a.explain:
         print(explain(config.SYNTH / "_workbooks" / "v2", a.name, a.explain))
     else:
-        cfg = V2Config(n_customers=a.n, decline_share=a.decline_share, noise_regime=a.noise, extended_lookalikes=a.extended)
+        cfg = V2Config(n_customers=a.n, decline_share=a.decline_share, noise_regime=a.noise, extended_lookalikes=a.extended, stress=a.stress)
         g = generate_v2(a.name, a.seed, cfg)
         m = build_dataset(a.name, g)
         print(json.dumps(dict(dataset=a.name, seed=a.seed, customers=g["customers"], status=m["status"], rows=m["rows"]), indent=1))

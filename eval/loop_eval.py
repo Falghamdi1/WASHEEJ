@@ -38,6 +38,10 @@ GROUPS = {
     "v1": dict(decline=[f"S0{i}" for i in range(1, 9)], healthy=["S10", "S11", "S12", "S13"], other=["S09", "S14"]),
     "v2": dict(decline=["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S15", "S16"],
                healthy=["S10", "S11", "S12", "S13"] + [f"L{i:02d}" for i in range(1, 16)], other=["S09", "S14"]),
+    # stress data (early-detection experiments E1/E2): L16 a healthy contraction joins the healthy group; L17 a payroll split
+    # across banks is a partial move whose label is a judgement, so it is reported apart (protocol 00_Protocol.md)
+    "v2s": dict(decline=["S01", "S02", "S03", "S04", "S05", "S06", "S07", "S08", "S15", "S16"],
+                healthy=["S10", "S11", "S12", "S13"] + [f"L{i:02d}" for i in range(1, 17)], other=["S09", "S14", "L17"]),
 }
 
 
