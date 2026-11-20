@@ -42,7 +42,7 @@ It refuses the KPI-tile-and-donut dashboard and the neon ops console.
 ## Type
 
 - **Faces.** IBM Plex Sans with IBM Plex Sans Arabic, self-hosted through @fontsource for offline use. They are one family with matched Latin and Arabic metrics, chosen because RTL parity matters more than novelty.
-- **Scale.** h1 20px / h2 15 / h3 13, body 14, labels 12, micro 11. Weights 400 / 500 / 600.
+- **Scale.** h1 24px (briefing and case title 28 to 30px) / h2 14 / h3 13, body 14, labels 12, micro 11. Weights 400 / 500 / 600.
 - **Numerals.** `font-variant-numeric: tabular-nums` everywhere.
 - **Arabic data** (company names, interaction text) is always set in the Arabic face, `dir="rtl"`, with line-height 1.7.
 - **Monospace** is used only for identifiers (case, event and evidence IDs).
@@ -50,6 +50,13 @@ It refuses the KPI-tile-and-donut dashboard and the neon ops console.
 ## Components
 
 - **Ledger strip.** One horizontal row of labelled figures divided by hairlines. It replaces KPI tiles.
+- **Time track (signature).** In the top bar on every page: the simulated date, then a 6px track from the dataset's first to last month with year ticks, a pale-blue fill up to today and a 12px blue "now" dot that pulses while the engine runs. It mirrors in RTL.
+- **Briefing heading.** Overview opens with one plain sentence as the h1 ("15 customers need your review", the count in the high-priority red), a supporting sentence with the other levels, and the two next actions. It replaces the figure strip on Overview.
+- **Queue row.** Level pill and Arabic company name, then the plain trigger, explanation and month; the weighted shortfall sits right-aligned. The whole row is the link.
+- **Level rows.** One clickable row per level (swatch, name, proportional bar, count), each opening the matching Cases view.
+- **Pinned decision bar.** On the case page the suggested step and Approve / Different step / Not an issue stay pinned to the bottom of the viewport while the RM reads the evidence (static on phones).
+- **Underline tabs.** `.seg.tabs` are text tabs with a 2px blue underline on the active tab; they scroll sideways on phones.
+- **Rail badge.** Cases shows how many review-level cases are waiting for a decision.
 - **Concern pill.** The six levels; one size in tables, a larger size in case headers.
 - **Score bar.** Name / track / value: 8px track, filled by status (supported red, possible pale red, not supported grey).
 - **Evidence item.** Text, then a provenance row: ID tag, tool name, strength.
@@ -62,7 +69,7 @@ It refuses the KPI-tile-and-donut dashboard and the neon ops console.
 
 ## Layout
 
-- **Desktop.** Navy rail 232px (collapsible to 64px) and a 52px top bar. Pages use a max width of 1680px with a 24px gutter.
+- **Desktop.** Navy rail 232px (collapsible to 64px) and a 60px top bar. Pages use a max width of 1680px with a 28px gutter.
 - **Grids.** `g-2-1` (trend and attention), `g-3`, and `g-case`: three columns of what changed / competing explanations / assessment and decision.
 - **Under 1280px**, the case's third column drops below.
 - **Under 860px**, the rail becomes a top icon bar, ledgers become 2-column, and the pipeline becomes 2-column. There is no horizontal page scroll (verified at 390px).

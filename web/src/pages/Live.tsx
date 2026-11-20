@@ -66,9 +66,9 @@ export default function Live() {
       </div>
       <div className="stack">
         <section className="sheet" aria-label="Simulation controls">
-          <div className="bd row" style={{ gap: 12, alignItems: 'flex-end' }}>
+          <div className="bd transport">
             <div className="row" style={{ gap: 6 }}>
-              <button className="btn primary" disabled={!connected || done} onClick={() => control({ action: running ? 'pause' : 'start' })}>
+              <button className="btn primary play" disabled={!connected || done} onClick={() => control({ action: running ? 'pause' : 'start' })}>
                 {running ? <Pause size={15} /> : <Play size={15} />}{running ? t('pause') : t('play')}</button>
               <button className="btn" disabled={!connected || done || running} onClick={() => control({ action: 'step', days: 1 })}><SkipForward size={15} />{t('step_day')}</button>
               <button className="btn" disabled={!connected || done || running} onClick={() => {
@@ -79,7 +79,7 @@ export default function Live() {
               <button className="btn ghost" disabled={!connected || !running} onClick={() => control({ action: 'stop' })}><Square size={14} />{t('stop')}</button>
             </div>
             <div className="sep" />
-            <label className="f">{t('speed')}
+            <label className="row" style={{ gap: 8, fontSize: 12, color: 'var(--slate)' }}>{t('speed')}
               <div className="seg">{SPEEDS.map(([v, k]) => <button key={v} title={v ? `${v} ${t('days_per_s')}` : ''} className={state?.speed === v ? 'on' : ''} onClick={() => control({ action: 'speed', speed: v })}>{t(k)}</button>)}</div>
             </label>
             <details className="settings">
@@ -111,14 +111,13 @@ export default function Live() {
             </div>
           </Sheet>
           <div className="stack">
-            <Sheet title={t('sim_date')}>
-              <div style={{ fontSize: 26, fontWeight: 600 }} className="num">{fmtDate(state?.today, lang)}</div>
-              <div className="provenance" style={{ marginTop: 8 }}>
+            <Sheet title={lang === 'ar' ? 'الآن' : 'Right now'} meta={<span className="num">{fmtDate(state?.today, lang)}</span>}>
+              {state?.last_event ? <p className="nowline">{state.last_event.message}</p> : <p className="nowline muted">{t('feed_empty')}</p>}
+              <div className="provenance" style={{ marginTop: 10 }}>
                 <span>{t('delivered_to')} <b>{fmtMonth(state?.last_delivered_month, lang)}</b></span>
                 <span>{t('throughput')} <b className="num">{fmtNum(state?.records_per_second)} rec/s</b></span>
-                <span>{fmtNum(s?.days_processed)} days</span>
+                <span><b className="num">{fmtNum(s?.days_processed)}</b> {lang === 'ar' ? 'يوماً عولجت' : 'days processed'}</span>
               </div>
-              {state?.last_event && <div className="small" style={{ marginTop: 10 }}><span className="muted">{t('last_event')}: </span>{state.last_event.message}</div>}
             </Sheet>
             <Sheet title={t('trend')}>{months.length ? <Chart option={opt} height={170} /> : <Empty title={t('feed_empty')} />}</Sheet>
             <Sheet title={t('dq')} meta={fmtNum(s?.dq_warnings)} flush>

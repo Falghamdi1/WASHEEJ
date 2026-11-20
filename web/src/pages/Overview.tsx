@@ -1,17 +1,20 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { FolderOpen, Play, RadioTower, UserCheck, X } from 'lucide-react'
+import { ArrowRight, ChevronRight, FolderOpen, Play, RadioTower, UserCheck, X } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineEvent, type Stats } from '../api'
-import { SECTOR, useT, type Key } from '../i18n'
+import { useT, type Key } from '../i18n'
+import { trigger } from '../plain'
 import { useSim } from '../sim'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Expl, Sheet, Skel, SkelRows, useData } from '../ui'
 
 type OverviewData = {
   today: string; stats: Stats; customers: number; cases: number; by_concern?: Record<string, number>; customer_concern?: Record<string, number>
-  trend?: Record<string, number | string>[]; sector_concern?: Record<string, number | string>[]; attention?: CaseRow[]
+  trend?: Record<string, number | string>[]; attention?: CaseRow[]
   explanations?: Record<string, number>; activity?: { month: string; actual: number | null; expected: number | null }[]
-  recent_events?: EngineEvent[]; unmonitored_customers?: number
+  recent_events?: EngineEvent[]
 }
+// which Cases view each level opens
+const VIEW_OF: Record<string, string> = { high_priority: 'review', early_warning: 'review', monitor: 'watching', inconclusive: 'quiet', contextual_change: 'quiet' }
 
 export default function Overview() {
   const { t, lang } = useT()
@@ -24,11 +27,16 @@ export default function Overview() {
   const cc = data?.customer_concern || {}
   const withCase = Object.values(cc).reduce((a, b) => a + b, 0)
   const noCase = Math.max((data?.customers || 0) - withCase, 0)
-  const split = [...CONCERN_ORDER.map((c) => ({ c, n: cc[c] || 0 })), { c: 'normal', n: noCase }]
-  const warn = (cc.high_priority || 0) + (cc.early_warning || 0)
+  const high = cc.high_priority || 0, early = cc.early_warning || 0, watch = cc.monitor || 0
+  const quiet = (cc.inconclusive || 0) + (cc.contextual_change || 0)
+  const review = high + early
+  const dq = data?.stats?.dq_warnings || 0
+  const levels = [...CONCERN_ORDER.map((c) => ({ c, n: cc[c] || 0 })), { c: 'normal', n: noCase }]
+  const lvMax = Math.max(1, ...levels.map((l) => l.n))
+
   const months = (data?.trend || []).map((r) => String(r.month))
   const trendOpt = {
-    grid: { left: 36, right: 12, top: 16, bottom: 24 },
+    grid: { left: 32, right: 8, top: 12, bottom: 24 },
     xAxis: { type: 'category', data: months.map((m) => fmtMonth(m, lang)), ...axisStyle, splitLine: { show: false } },
     yAxis: { type: 'value', minInterval: 1, ...axisStyle },
     series: [...CONCERN_ORDER].reverse().map((c) => ({
@@ -39,7 +47,7 @@ export default function Overview() {
   }
   const act = data?.activity || []
   const actOpt = {
-    grid: { left: 52, right: 12, top: 16, bottom: 24 },
+    grid: { left: 52, right: 12, top: 12, bottom: 24 },
     xAxis: { type: 'category', data: act.map((a) => fmtMonth(a.month, lang)), ...axisStyle, splitLine: { show: false } },
     yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => fmtSAR(v) } },
     series: [
@@ -49,84 +57,103 @@ export default function Overview() {
   }
   const ex = Object.entries(data?.explanations || {}).sort((a, b) => b[1] - a[1])
   const exMax = Math.max(1, ...ex.map((e) => e[1]))
-  const s = data?.stats
+  const date = fmtDate(data?.today || state?.today, lang)
+
   return (
     <div className="page">
-      <div className="page-head">
+      {/* ------------------------------------------------ the briefing is the heading */}
+      <header className="brief">
         <div>
-          <h1>{t('ov_title')} · {fmtDate(data?.today || state?.today, lang)}</h1>
-          <div className="sub">{t('ov_sub')}</div>
+          {loading ? <><Skel h={34} w="60%" /><div style={{ height: 12 }} /><Skel h={16} w="80%" /></> : review > 0 ? <>
+            <h1>{ar ? <><em className="num">{fmtNum(review)}</em> عميلاً بحاجة إلى مراجعتك</> : <><em className="num">{fmtNum(review)}</em> customers need your review</>}</h1>
+            <p>{ar
+              ? <><b>{high}</b> منها عالية الأولوية و<b>{early}</b> إنذار مبكر. يُتابَع <b>{watch}</b> آخرون، و<b>{quiet}</b> تغيّراً له سبب طبيعي أو أدلته غير كافية، و<b>{noCase}</b> عميلاً بلا أي تغيّر. حتى {date} (تاريخ محاكى){dq ? `، مع ${dq} تنبيه جودة بيانات` : ''}.</>
+              : <><b>{high}</b> are high priority and <b>{early}</b> are early warnings. <b>{watch}</b> more are being watched, <b>{quiet}</b> changes had a normal reason or too little evidence, and <b>{noCase}</b> customers show no change. As of {date}, simulated{dq ? `, with ${dq} data-quality warning${dq > 1 ? 's' : ''}` : ''}.</>}</p>
+          </> : <>
+            <h1>{ar ? 'لا يوجد عملاء بحاجة إلى مراجعة بعد' : 'No customers need review yet'}</h1>
+            <p>{ar ? `حتى ${date}. شغّل المحاكاة ليعالج وشيج نشاط العملاء شهراً بعد شهر.` : `As of ${date}. Press Play and WASHEEJ will process customer activity month by month.`}</p>
+          </>}
         </div>
-        {!guide && <div className="right"><button className="btn primary" onClick={() => nav('/live')}><RadioTower size={15} />{t('start_sim')}</button></div>}
-      </div>
+        <div className="brief-actions">
+          {review > 0 && <Link className="btn primary" to="/cases">{ar ? 'افتح قائمة المراجعة' : 'Open the review queue'}<ArrowRight size={15} className="flip" /></Link>}
+          <button className={`btn${review > 0 ? '' : ' primary'}`} onClick={() => nav('/live')}><RadioTower size={15} />{t('start_sim')}</button>
+        </div>
+      </header>
+
+      {guide && (
+        <section className="guide" aria-label={ar ? 'كيف تستخدم وشيج' : 'How to use WASHEEJ'}>
+          <div><span className="gi"><Play size={15} /></span><div><b>{ar ? 'شغّل المحاكاة' : 'Run the simulation'}</b>
+            <span className="small muted">{ar ? 'يعالج وشيج نشاط العملاء يوماً بيوم ويفتح حالات عند ظهور مؤشرات.' : 'WASHEEJ processes customer activity day by day and opens cases when signs appear.'}</span>
+            <div style={{ marginTop: 8 }}><button className="btn sm" onClick={() => { control({ action: 'start' }); nav('/live') }}><Play size={13} />{ar ? 'تشغيل' : 'Play'}</button></div></div></div>
+          <div><span className="gi"><FolderOpen size={15} /></span><div><b>{ar ? 'افتح حالة' : 'Open a case'}</b>
+            <span className="small muted">{ar ? 'كل حالة تقول ما الذي تغيّر، ولماذا، وما قد يفسره أيضاً.' : 'Each case says what changed, why we think so, and what else could explain it.'}</span></div></div>
+          <div><span className="gi"><UserCheck size={15} /></span><div><b>{ar ? 'قرّر أنت' : 'You decide'}</b>
+            <span className="small muted">{ar ? 'اعتمد الخطوة المقترحة أو غيّرها أو ارفضها. لا يُتصل بالعميل تلقائياً.' : 'Approve the suggested step, change it, or dismiss it. Nothing contacts the customer automatically.'}</span></div></div>
+          <div><button className="btn ghost sm" onClick={hideGuide} aria-label={ar ? 'إخفاء الدليل' : 'Hide guide'}><X size={15} /></button></div>
+        </section>)}
 
       <div className="stack">
-        {guide && (
-          <section className="guide" aria-label={ar ? 'كيف تستخدم وشيج' : 'How to use WASHEEJ'}>
-            <div><span className="gi"><Play size={15} /></span><div><b>{ar ? 'شغّل المحاكاة' : 'Run the simulation'}</b>
-              <span className="small muted">{ar ? 'يعالج وشيج نشاط العملاء يوماً بيوم ويفتح حالات عند ظهور مؤشرات.' : 'WASHEEJ processes customer activity day by day and opens cases when signs appear.'}</span>
-              <div style={{ marginTop: 8 }}><button className="btn sm primary" onClick={() => { control({ action: 'start' }); nav('/live') }}><Play size={13} />{ar ? 'تشغيل' : 'Play'}</button></div></div></div>
-            <div><span className="gi"><FolderOpen size={15} /></span><div><b>{ar ? 'افتح حالة' : 'Open a case'}</b>
-              <span className="small muted">{ar ? 'كل حالة تقول ما الذي تغيّر، ولماذا، وما قد يفسره أيضاً.' : 'Each case says what changed, why we think so, and what else could explain it.'}</span>
-              <div style={{ marginTop: 8 }}><Link className="btn sm" to="/cases">{ar ? 'الحالات' : 'Go to cases'}</Link></div></div></div>
-            <div><span className="gi"><UserCheck size={15} /></span><div><b>{ar ? 'قرّر أنت' : 'You decide'}</b>
-              <span className="small muted">{ar ? 'اعتمد الخطوة المقترحة أو غيّرها أو ارفضها. لا يُتصل بالعميل تلقائياً.' : 'Approve the suggested step, change it, or dismiss it. Nothing contacts the customer automatically.'}</span></div></div>
-            <div><button className="btn ghost sm" onClick={hideGuide} aria-label={ar ? 'إخفاء' : 'Hide guide'}><X size={15} /></button></div>
-          </section>)}
-        <div className="ledger" aria-label="Portfolio figures">
-          <div><div className="k">{t('customers')}</div><div className="v">{loading ? <Skel h={24} w={60} /> : fmtNum(data?.customers)}</div></div>
-          <div><div className="k">{t('warnings')}</div><div className="v" style={{ color: warn ? 'var(--c-high)' : undefined }}>{fmtNum(warn)}</div></div>
-          <div><div className="k">{ar ? 'تحت المتابعة' : 'Watching'}</div><div className="v">{fmtNum(cc.monitor || 0)}</div></div>
-          <div><div className="k">{t('suppressed')}</div><div className="v">{fmtNum((s?.cases_suppressed || 0) + (s?.cases_inconclusive || 0))}</div></div>
-          <div><div className="k">{t('dq')}</div><div className="v">{fmtNum(s?.dq_warnings)}</div></div>
-        </div>
+        <div className="grid g-2-1">
+          {/* ------------------------------------------------ the queue */}
+          <Sheet title={ar ? 'الأهم أولاً' : 'Most urgent first'} meta={ar ? 'حسب المستوى ثم النقص المرجّح' : 'by level, then weighted shortfall'} flush>
+            {loading ? <SkelRows n={8} /> : (data?.attention || []).length === 0 ? <Empty title={t('attention_empty')} /> : <>
+              <div className="queue">
+                {(data?.attention || []).map((c) => (
+                  <Link key={c.case_id} to={`/cases/${c.case_id}`} className="qrow">
+                    <div className="who"><Concern c={c.concern} /><span className="co" dir="rtl">{c.company_name}</span></div>
+                    <div className="amt">{c.shortfall_sar
+                      ? <><b className="num">SAR {fmtSAR(c.shortfall_sar)}</b><span>{ar ? 'دون المتوقع' : 'below expected'}</span></>
+                      : <><b className="num">SAR {fmtSAR(c.priority_sar)}</b><span>{ar ? 'الأولوية' : 'priority'}</span></>}</div>
+                    <ChevronRight size={16} className="go flip" aria-hidden />
+                    <div className="why"><b>{trigger(c.trigger, lang)}</b> · <Expl e={c.primary_explanation} /> · <span className="num">{fmtMonth(c.data_month, lang)}</span></div>
+                  </Link>))}
+              </div>
+              <div className="sheet-foot"><span className="muted">{ar ? `أعلى ${(data?.attention || []).length} من ${review}` : `Top ${(data?.attention || []).length} of ${review}`}</span>
+                <Link to="/cases">{ar ? 'كل الحالات التي تحتاج مراجعة' : 'All cases that need review'}</Link></div>
+            </>}
+          </Sheet>
 
-        <Sheet title={t('portfolio_split')} meta={`${fmtNum(data?.customers)} ${t('customers')}`}>
-          <div className="cbar" role="img" aria-label={t('portfolio_split')}>
-            {split.map(({ c, n }) => <i key={c} title={`${c === 'normal' ? t('no_case') : t(c as Key)}: ${n}`} style={{ flexGrow: n, background: CONCERN_COLOR[c] }} />)}
+          <div className="stack">
+            {/* ------------------------------------------------ where the portfolio stands */}
+            <Sheet title={ar ? 'وضع المحفظة' : 'Where the portfolio stands'} meta={`${fmtNum(data?.customers)} ${t('customers')}`}>
+              {loading ? <SkelRows n={6} /> : <nav className="lv" aria-label={ar ? 'العملاء حسب المستوى' : 'Customers by level'}>
+                {levels.map(({ c, n }, i) => (
+                  <div key={c} style={{ display: 'contents' }}>
+                    {i === 5 && <hr />}
+                    <Link to={c === 'normal' ? '/customers' : `/cases?view=${VIEW_OF[c]}`}>
+                      <span className="nm"><i style={{ background: CONCERN_COLOR[c] }} />{c === 'normal' ? (ar ? 'بلا تغيّر' : 'No change') : t(c as Key)}</span>
+                      <span className="tr"><i style={{ width: `${(100 * n) / lvMax}%`, background: CONCERN_COLOR[c] }} /></span>
+                      <span className="n num">{n}</span>
+                    </Link>
+                  </div>))}
+              </nav>}
+            </Sheet>
+            <Sheet title={ar ? 'لماذا تتغيّر الحسابات' : 'Why accounts are changing'} meta={ar ? 'التفسير الأرجح لكل حالة' : 'most likely explanation per case'}>
+              <div className="bars stacked">
+                {ex.map(([k, v]) => (
+                  <div className="bar" key={k}><span className="nm"><Expl e={k} /></span>
+                    <div className="track"><div className="fill" style={{ width: `${(100 * v) / exMax}%`, background: k === 'migration_to_other_provider' ? '#a3241a' : '#8796ab' }} /></div>
+                    <span className="st num">{v}</span></div>
+                ))}
+                {!ex.length && <Empty title={t('attention_empty')} />}
+              </div>
+            </Sheet>
           </div>
-          <div className="legend">
-            {split.map(({ c, n }) => <span key={c}><i style={{ background: CONCERN_COLOR[c] }} />{c === 'normal' ? t('no_case') : t(c as Key)} <b className="num">{n}</b></span>)}
-          </div>
-        </Sheet>
+        </div>
 
         <div className="grid g-2-1">
-          <div className="stack">
-            <Sheet title={t('trend')}>{loading ? <Skel h={220} /> : months.length ? <Chart option={trendOpt} height={230} /> : <Empty title={t('attention_empty')} />}</Sheet>
-            <Sheet title={t('activity')} meta={`SAR · ${t('actual')} / ${t('expected')}`}>{act.length ? <Chart option={actOpt} height={200} /> : <Skel h={200} />}</Sheet>
-          </div>
-          <Sheet title={t('attention')} meta={<Link to="/cases">{ar ? 'كل الحالات' : 'All cases'}</Link>} flush>
-            {loading ? <SkelRows n={7} /> : (data?.attention || []).length === 0 ? <Empty title={t('attention_empty')} /> :
-              <div>
-                {(data?.attention || []).map((c) => (
-                  <Link key={c.case_id} to={`/cases/${c.case_id}`} className="attn" style={{ display: 'block', padding: '10px 16px', borderBottom: '1px solid var(--rule-2)', color: 'inherit' }}>
-                    <div className="row" style={{ justifyContent: 'space-between', gap: 8 }}>
-                      <Concern c={c.concern} />
-                      <span className="small muted num">{fmtMonth(c.data_month, lang)} · SAR {fmtSAR(c.priority_sar)}</span>
-                    </div>
-                    <div style={{ marginTop: 6, fontWeight: 600 }} className="ar">{c.company_name}</div>
-                    <div className="small muted"><span className="num">{c.customer_id}</span> · {(SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]} · <Expl e={c.primary_explanation} /></div>
-                  </Link>
-                ))}
-              </div>}
+          <Sheet title={t('trend')}>
+            {loading ? <Skel h={220} /> : months.length ? <Chart option={trendOpt} height={240} /> : <Empty title={t('attention_empty')} />}
+            <div className="legend">{CONCERN_ORDER.map((c) => <span key={c}><i style={{ background: CONCERN_COLOR[c] }} />{t(c as Key)}</span>)}</div>
+          </Sheet>
+          <Sheet title={t('recent')} flush meta={<Link to="/live">{t('nav_live')}</Link>}>
+            <div className="feed" style={{ maxHeight: 300 }}>{(data?.recent_events || []).length ? (data?.recent_events || []).map((e) => <EventRow key={e.seq} e={e} compact />) : <Empty title={t('feed_empty')} />}</div>
           </Sheet>
         </div>
 
-        <div className="grid g-1-1">
-          <Sheet title={t('explanations')}>
-            <div className="bars">
-              {ex.map(([k, v]) => (
-                <div className="bar" key={k}><span className="nm"><Expl e={k} /></span>
-                  <div className="track"><div className="fill" style={{ width: `${100 * v / exMax}%`, background: '#5b6b80' }} /></div>
-                  <span className="st num">{v}</span></div>
-              ))}
-              {!ex.length && <Empty title={t('attention_empty')} />}
-            </div>
-          </Sheet>
-          <Sheet title={t('recent')} flush meta={<Link to="/live">{t('nav_live')}</Link>}>
-            <div className="feed" style={{ maxHeight: 340 }}>{(data?.recent_events || []).map((e) => <EventRow key={e.seq} e={e} compact />)}</div>
-          </Sheet>
-        </div>
+        <Sheet title={t('activity')} meta={<span className="legend" style={{ marginTop: 0 }}><span><i style={{ background: '#0f172a' }} />{t('actual')}</span><span><i style={{ background: '#2f6fde' }} />{t('expected')}</span><span>SAR</span></span>}>
+          {act.length ? <Chart option={actOpt} height={210} /> : <Skel h={200} />}
+        </Sheet>
       </div>
     </div>
   )

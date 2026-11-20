@@ -36,10 +36,8 @@ export function Expl({ e }: { e: string | null | undefined }) {
 export function Breadth({ n }: { n: number | null | undefined }) {
   const k = n ?? 0
   return (
-    <span className="row" style={{ gap: 3 }} title={`${k} signal families`}>
-      {Array.from({ length: 5 }).map((_, i) => (
-        <i key={i} style={{ width: 6, height: 12, borderRadius: 1, background: i < k ? '#c0392b' : '#e3e8ef', display: 'inline-block' }} />
-      ))}
+    <span className="breadth" title={`${k} independent signal families`} aria-label={`${k} of 5 signal families`}>
+      {Array.from({ length: 5 }).map((_, i) => <i key={i} className={i < k ? 'on' : ''} />)}
     </span>
   )
 }
@@ -122,7 +120,7 @@ const ICON: Record<string, ReactNode> = {
 export function EventRow({ e, compact }: { e: EngineEvent; compact?: boolean }) {
   const { t, lang } = useT()
   return (
-    <div className={`ev ${e.severity}`}>
+    <div className={`ev ${e.severity}${compact ? ' compact' : ''}`}>
       <div className="when">{e.sim_date}</div>
       <div className="ic">{ICON[e.type] || <Activity size={15} />}</div>
       <div className="msg">

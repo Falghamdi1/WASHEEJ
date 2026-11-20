@@ -43,7 +43,7 @@ export default function CustomerView() {
   const sector = (SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]
   return (
     <div className="page">
-      <div className="row" style={{ marginBottom: 10 }}><Link to="/customers" className="btn ghost sm"><ArrowLeft size={14} />{t('nav_customers')}</Link></div>
+      <nav className="crumbs" aria-label="Breadcrumb"><Link to="/customers"><ArrowLeft size={14} className="flip" />{t('nav_customers')}</Link><span aria-hidden>/</span><span className="ar">{c.company_name}</span></nav>
       <div className="page-head">
         <div>
           <h1 className="ar">{c.company_name}</h1>

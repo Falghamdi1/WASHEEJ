@@ -507,4 +507,5 @@ if WEB.exists():
         f = WEB / path
         if path and f.exists() and f.is_file():
             return FileResponse(f)
-        return FileResponse(WEB / "index.html")
+        # the page shell must never be cached: after a rebuild it names new hashed asset files
+        return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})

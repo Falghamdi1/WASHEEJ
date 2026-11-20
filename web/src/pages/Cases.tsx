@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { ChevronRight, Search } from 'lucide-react'
-import { fmtMonth, type CaseRow } from '../api'
+import { fmtMonth, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { LEVEL_HELP, decided, trigger } from '../plain'
-import { Concern, CONCERN_ORDER, Empty, Expl, SkelRows, useData } from '../ui'
+import { Breadth, Concern, CONCERN_ORDER, Empty, Expl, SkelRows, useData } from '../ui'
 
 type View = 'review' | 'watching' | 'quiet' | 'all'
 const VIEWS: Record<View, string[]> = {
@@ -16,7 +16,10 @@ export default function Cases() {
   const { t, lang } = useT()
   const ar = lang === 'ar'
   const nav = useNavigate()
-  const [view, setView] = useState<View>(() => { try { return (localStorage.getItem('wj.caseview') as View) || 'review' } catch { return 'review' } })
+  const [params, setParams] = useSearchParams()
+  const fromUrl = params.get('view') as View | null
+  const [view, setViewState] = useState<View>(() => { if (fromUrl && fromUrl in VIEWS) return fromUrl; try { return (localStorage.getItem('wj.caseview') as View) || 'review' } catch { return 'review' } })
+  const setView = (v: View) => { setViewState(v); setParams({ view: v }, { replace: true }) }
   const [sector, setSector] = useState('')
   const [q, setQ] = useState('')
   const [help, setHelp] = useState(false)
@@ -59,13 +62,15 @@ export default function Cases() {
         <div className="tablewrap">
           {loading ? <SkelRows n={10} /> : rows.length === 0 ? <Empty title={empty[view]} /> :
             <table className="t">
-              <thead><tr><th>{t('col_concern')}</th><th>{t('col_customer')}</th><th>{t('col_expl')}</th><th>{t('col_month')}</th><th>{ar ? 'قرارك' : 'Your decision'}</th><th aria-hidden /></tr></thead>
+              <thead><tr><th>{t('col_concern')}</th><th>{t('col_customer')}</th><th>{t('col_expl')}</th><th>{ar ? 'الإشارات' : 'Signals'}</th><th className="r">{ar ? 'دون المتوقع' : 'Below expected'}</th><th>{t('col_month')}</th><th>{ar ? 'قرارك' : 'Your decision'}</th><th aria-hidden /></tr></thead>
               <tbody>
                 {rows.map((r) => (
                   <tr key={r.case_id} className="click" onClick={() => nav(`/cases/${r.case_id}`)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && nav(`/cases/${r.case_id}`)}>
                     <td><Concern c={r.concern} /></td>
-                    <td><div className="ar" style={{ fontWeight: 600 }}>{r.company_name}</div><div className="small muted">{(SECTOR[r.sector] || [r.sector, r.sector])[ar ? 1 : 0]} · <span className="num">{r.rm_id}</span></div></td>
+                    <td><div className="ar" style={{ fontWeight: 600, fontSize: 14 }}>{r.company_name}</div><div className="small muted">{(SECTOR[r.sector] || [r.sector, r.sector])[ar ? 1 : 0]} · <span className="num">{r.rm_id}</span></div></td>
                     <td><div>{trigger(r.trigger, lang)}</div><div className="small muted"><Expl e={r.primary_explanation} /></div></td>
+                    <td><Breadth n={r.breadth} /></td>
+                    <td className="r num">{r.shortfall_sar ? `SAR ${fmtSAR(r.shortfall_sar)}` : '-'}</td>
                     <td className="num">{fmtMonth(r.data_month, lang)}</td>
                     <td>{r.decision ? <span className="pill normal">{decided(r.decision, lang)}</span> : r.status === 'open' ? <span className="small" style={{ color: 'var(--blue-ink)', fontWeight: 600 }}>{ar ? 'بانتظار قرارك' : 'Waiting for you'}</span> : <span className="small muted">{ar ? 'لا إجراء' : 'No action'}</span>}</td>
                     <td className="r"><ChevronRight size={16} className="muted flip" /></td>

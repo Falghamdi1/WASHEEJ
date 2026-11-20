@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { ArrowLeft, Bot, CheckCircle2, CircleHelp, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, Wrench } from 'lucide-react'
+import { ArrowLeft, Bot, CheckCircle2, CircleHelp, HelpCircle, Info, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, TrendingDown, Wrench, Scale } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
 import { useSim } from '../sim'
-import { axisStyle, Chart, Concern, Empty, EventRow, Expl, Sheet, SkelRows, useData, VERDICT_COLOR } from '../ui'
+import { axisStyle, Breadth, Chart, Concern, Empty, EventRow, Expl, Sheet, SkelRows, useData, VERDICT_COLOR } from '../ui'
 
 type Ev = { evidence_id: string; tool: string; hypothesis: string; direction: string; strength: number; values: Record<string, unknown>; text: string; available: boolean }
 type ExplScore = { name: string; label: string; rolls_up_to: string; support: number; against: number; score: number; status: string; evidence_for: string[]; evidence_against: string[] }
@@ -95,7 +95,7 @@ export default function CaseView() {
     try { setLlm(await post(`/api/cases/${d.case.case_id}/local_report`, { lang: lng })) } catch (e) { toast(String(e)); setLlm(null) }
   }
   const evText = (e: Ev, tech = false) => (
-    <div className="evi" key={e.evidence_id}>
+    <div className="evi" key={e.evidence_id} dir="auto">
       <div>{tech ? e.text : stripIds(e.text)}</div>
       {tech && <div className="prov"><span className="tag">{e.evidence_id}</span><span className="small muted">{e.tool}</span><span className="str">weight {e.strength.toFixed(2)}</span></div>}
     </div>)
@@ -106,29 +106,32 @@ export default function CaseView() {
   ]
   return (
     <div className="page">
-      <div className="row" style={{ marginBottom: 12 }}>
-        <Link to="/cases" className="btn ghost sm"><ArrowLeft size={14} />{t('nav_cases')}</Link>
-      </div>
+      <nav className="crumbs" aria-label="Breadcrumb">
+        <Link to="/cases"><ArrowLeft size={14} className="flip" />{t('nav_cases')}</Link><span aria-hidden>/</span>
+        <span className="ar">{d.customer.company_name}</span>
+      </nav>
 
       {/* ------------------------------------------------ the answer, first */}
       <section className="sheet case-hero">
         <div className="bd">
-          <div className="case-who">
-            <Link to={`/customers/${d.customer.customer_id}`} className="ar case-name">{d.customer.company_name}</Link>
-            <span className="muted small">{sector} · {d.customer.rm_id} · {ar ? 'شهر البيانات' : 'Data for'} {fmtMonth(d.case.data_month, lang)}</span>
-          </div>
-          <div className="case-verdict">
+          <div>
             <Concern c={d.case.concern} lg />
-            <div>
-              <h1 className="case-title"><Expl e={primary} /></h1>
-              <p className="case-explain">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
-              <p className="small muted">{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
-            </div>
+            <h1 className="case-title"><Expl e={primary} /></h1>
+            <p className="case-explain">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
+            <p className="levelnote"><Info size={14} />{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
           </div>
+          <dl className="facts">
+            <dt>{ar ? 'العميل' : 'Customer'}</dt><dd className="name"><Link to={`/customers/${d.customer.customer_id}`}>{d.customer.company_name}</Link></dd>
+            <dt>{t('sector')}</dt><dd>{sector} · {d.customer.size_band}</dd>
+            <dt>{t('rm')}</dt><dd className="num">{d.customer.rm_id}</dd>
+            <dt>{ar ? 'شهر البيانات' : 'Data for'}</dt><dd className="num">{fmtMonth(d.case.data_month, lang)}</dd>
+            <dt>{ar ? 'عولجت في' : 'Processed on'}</dt><dd className="num">{fmtDate(d.case.opened_on, lang)}</dd>
+            <dt>{ar ? 'الإشارات' : 'Signals'}</dt><dd><Breadth n={a?.breadth} /> <span className="small muted">{ar ? `${a?.breadth ?? 0} من 5 عائلات` : `${a?.breadth ?? 0} of 5 families`}</span></dd>
+          </dl>
         </div>
         <div className="case-three">
           <div>
-            <h3>{ar ? 'ما الذي تغيّر' : 'What changed'}</h3>
+            <h3><TrendingDown size={15} />{ar ? 'ما الذي تغيّر' : 'What changed'}</h3>
             {d.case.trigger.includes(':') && <p className="lead">{trigger(d.case.trigger, lang)}</p>}
             <ul className="plain">
               {drops.slice(0, 3).map((m) => <li key={m.measure}><b>{measure(m.measure, lang)}</b> <span className="num neg">{m.change_pct}%</span> <span className="muted small">{ar ? 'عن المتوقع' : 'vs expected'}</span></li>)}
@@ -136,53 +139,18 @@ export default function CaseView() {
             </ul>
           </div>
           <div>
-            <h3>{ar ? 'لماذا نعتقد ذلك' : 'Why we think so'}</h3>
-            {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(e.text)}</p>)}
+            <h3><Scale size={15} />{ar ? 'لماذا نعتقد ذلك' : 'Why we think so'}</h3>
+            {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt" dir="auto">{stripIds(e.text)}</p>)}
             {!fors.length && <p className="muted">{ar ? 'لا دليل قوي بعد.' : 'No strong evidence yet.'}</p>}
             {a && a.families.length > 0 && <p className="small muted">{ar ? 'إشارات من' : 'Signals from'}: {a.families.map((f) => family(f, lang)).join(', ')}</p>}
           </div>
           <div>
-            <h3>{ar ? 'ما قد يفسره أيضاً' : 'What else could explain it'}</h3>
-            {against.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(e.text)}</p>)}
+            <h3><HelpCircle size={15} />{ar ? 'ما قد يفسره أيضاً' : 'What else could explain it'}</h3>
+            {against.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt" dir="auto">{stripIds(e.text)}</p>)}
             {!against.length && <p className="muted">{ar ? 'لا شيء يشير في الاتجاه الآخر.' : 'Nothing points the other way.'}</p>}
             {missing.length > 0 && <p className="small muted">{ar ? 'غير معروف' : 'Not known'}: {missing[0]}</p>}
           </div>
         </div>
-      </section>
-
-      {/* ------------------------------------------------ the decision */}
-      <section className="sheet decide-bar">
-        <div className="bd">
-          {a?.suppressed ? (
-            <div className="row" style={{ gap: 12 }}><CheckCircle2 size={20} color="var(--ok)" />
-              <div><b>{ar ? 'لا يلزم إجراء' : 'No action needed'}</b><div className="small muted">{a.suppression_reason}. {ar ? 'محفوظة للتقييم.' : 'Kept for evaluation.'}</div></div></div>
-          ) : <>
-            <div className="decide-action">
-              <div className="small muted">{ar ? 'الخطوة المقترحة (القرار لك)' : 'Suggested next step (you decide)'}</div>
-              <div className="lead">{d.recommendation.action_title}</div>
-              <div className="small">{d.recommendation.steps[0]}</div>
-            </div>
-            {last ? (
-              <div className="decided"><CheckCircle2 size={18} color="var(--ok)" />
-                <div><b>{decided(last.decision, lang)}</b><div className="small muted">{reasonLabel(last.reason, lang)} · {fmtDate(last.decided_at.slice(0, 10), lang)}</div></div>
-                <button className="btn sm ghost" onClick={() => setChoice('approve')}>{ar ? 'تغيير' : 'Change'}</button></div>
-            ) : null}
-            {(!last || choice) && (
-              <div className="decide-buttons" role="group" aria-label={t('decide')}>
-                <button className={`btn${choice === 'approve' ? ' primary' : ''}`} onClick={() => { setChoice('approve'); setReason('evidence_convincing') }}><ThumbsUp size={15} />{ar ? 'اعتماد الخطوة' : 'Approve step'}</button>
-                <button className={`btn${choice === 'edit' ? ' primary' : ''}`} onClick={() => { setChoice('edit'); setReason('action_adjusted') }}><Wrench size={15} />{ar ? 'خطوة أخرى' : 'Different step'}</button>
-                <button className={`btn${choice === 'dismiss' ? ' primary' : ''}`} onClick={() => { setChoice('dismiss'); setReason('known_seasonal_or_one_off') }}><ThumbsDown size={15} />{ar ? 'ليست مشكلة' : 'Not an issue'}</button>
-              </div>)}
-          </>}
-        </div>
-        {choice && (
-          <div className="bd decide-form">
-            <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
-            {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>}
-            <label className="f" style={{ flex: 1 }}>{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-            <button className="btn primary" disabled={busy} onClick={decide}><CheckCircle2 size={15} />{t('record')}</button>
-            <button className="btn ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button>
-          </div>)}
       </section>
 
       {/* ------------------------------------------------ details on demand */}
@@ -192,7 +160,7 @@ export default function CaseView() {
           <div className="small muted" style={{ marginTop: 4 }}>{ar ? 'الخط الأسود: الفعلي. المتقطع: ما توقعناه من سجل العميل وقطاعه. الظل: فترة الحالة.' : 'Black: actual. Dashed: what we expected from this customer\'s own history and its sector. Shaded: the months behind this case.'}</div>
         </Sheet>
         <Sheet title={ar ? 'الخطوة المقترحة بالتفصيل' : 'The suggested step in full'}>
-          <ol className="steps">{d.recommendation.steps.map((x) => <li key={x}>{x}</li>)}</ol>
+          <ol className="steps" dir="auto">{d.recommendation.steps.map((x) => <li key={x}>{x}</li>)}</ol>
           <div className="never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {d.recommendation.never.join('. ')}.</div>
           <div className="small muted" style={{ marginTop: 10 }}>{ar ? 'بعد الحالة' : 'After the case'}: <b>{outcome(d.outcome.status, lang)}</b>{d.outcome.post_change_pct != null && <> ({d.outcome.post_change_pct}%)</>}. {t('outcome_note')}</div>
         </Sheet>
@@ -206,7 +174,7 @@ export default function CaseView() {
           {tab === 'evidence' && <div className="grid g-3">
             <div><h3 className="colh">{ar ? 'يدعم' : 'Supports this'} ({fors.length})</h3>{fors.length ? fors.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
             <div><h3 className="colh">{ar ? 'يعارض' : 'Points the other way'} ({against.length})</h3>{against.length ? against.map((e) => evText(e)) : <p className="muted small">-</p>}</div>
-            <div><h3 className="colh">{ar ? 'غير معروف' : 'Not known'} ({missing.length})</h3>{missing.map((m, i) => <div className="evi" key={i}>{m}</div>)}</div>
+            <div><h3 className="colh">{ar ? 'غير معروف' : 'Not known'} ({missing.length})</h3>{missing.map((m, i) => <div className="evi" key={i} dir="auto">{m}</div>)}</div>
           </div>}
           {tab === 'explanations' && a && <div className="bars" style={{ maxWidth: 820 }}>
             <p className="small muted" style={{ marginBottom: 6 }}>{ar ? 'كل حالة تُختبر مقابل ثمانية تفسيرات. الأقوى يظهر أولاً. هذا توازن أدلة وليس احتمالاً.' : 'Every case is tested against eight explanations. The strongest is first. This is a balance of evidence, not a probability.'}</p>
@@ -262,6 +230,41 @@ export default function CaseView() {
           </div>}
         </div>
       </section>
+      {/* ------------------------------------------------ the decision */}
+      <section className="sheet decide-bar">
+        <div className="bd">
+          {a?.suppressed ? (
+            <div className="row" style={{ gap: 12 }}><CheckCircle2 size={20} color="var(--ok)" />
+              <div><b>{ar ? 'لا يلزم إجراء' : 'No action needed'}</b><div className="small muted">{a.suppression_reason}. {ar ? 'محفوظة للتقييم.' : 'Kept for evaluation.'}</div></div></div>
+          ) : <>
+            <div className="decide-action">
+              <div className="small muted">{ar ? 'الخطوة المقترحة. القرار لك' : 'Suggested next step. You decide'}</div>
+              <div className="lead">{d.recommendation.action_title}</div>
+              <div className="small">{d.recommendation.steps[0]}</div>
+            </div>
+            {last ? (
+              <div className="decided"><CheckCircle2 size={18} color="var(--ok)" />
+                <div><b>{decided(last.decision, lang)}</b><div className="small muted">{reasonLabel(last.reason, lang)} · {fmtDate(last.decided_at.slice(0, 10), lang)}</div></div>
+                <button className="btn sm ghost" onClick={() => setChoice('approve')}>{ar ? 'تغيير' : 'Change'}</button></div>
+            ) : null}
+            {(!last || choice) && (
+              <div className="decide-buttons" role="group" aria-label={t('decide')}>
+                <button className={`btn${choice === 'approve' ? ' primary' : ''}`} onClick={() => { setChoice('approve'); setReason('evidence_convincing') }}><ThumbsUp size={15} />{ar ? 'اعتماد الخطوة' : 'Approve step'}</button>
+                <button className={`btn${choice === 'edit' ? ' primary' : ''}`} onClick={() => { setChoice('edit'); setReason('action_adjusted') }}><Wrench size={15} />{ar ? 'خطوة أخرى' : 'Different step'}</button>
+                <button className={`btn${choice === 'dismiss' ? ' primary' : ''}`} onClick={() => { setChoice('dismiss'); setReason('known_seasonal_or_one_off') }}><ThumbsDown size={15} />{ar ? 'ليست مشكلة' : 'Not an issue'}</button>
+              </div>)}
+          </>}
+        </div>
+        {choice && (
+          <div className="bd decide-form">
+            <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
+            {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{p}</option>)}</select></label>}
+            <label className="f" style={{ flex: 1 }}>{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+            <button className="btn primary" disabled={busy} onClick={decide}><CheckCircle2 size={15} />{t('record')}</button>
+            <button className="btn ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button>
+          </div>)}
+      </section>
+
       <p className="small muted" style={{ marginTop: 12, display: 'flex', gap: 6, alignItems: 'center' }}><CircleHelp size={14} />
         {ar ? 'كل الأرقام من بيانات اصطناعية. لا يُتصل بالعميل تلقائياً؛ أنت من يقرر.' : 'All figures come from synthetic data. Nothing contacts the customer automatically; you decide.'}</p>
     </div>

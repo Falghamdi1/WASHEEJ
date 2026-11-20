@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fmtDate, fmtMonth, fmtSAR, type EngineEvent } from '../api'
 import { useT } from '../i18n'
+import { measure } from '../plain'
 import { useSim } from '../sim'
 import { Concern, Empty, EventRow, Sheet, SkelRows, useData } from '../ui'
 
@@ -9,10 +10,6 @@ type Day = { date: string; events: number; interactions: number; snapshot: boole
 type DayDetail = {
   day: string; processed: boolean; events: EngineEvent[]
   snapshot: null | { month: string; rows: number; totals: Record<string, number>; previous_totals: Record<string, number> | null; note: string }
-}
-const LABEL: Record<string, string> = {
-  inflow_amount: 'Money in', payroll_amount: 'Payroll', pos_volume: 'POS sales', ecom_volume: 'E-commerce sales', avg_balance: 'Average balance',
-  own_transfer_out_other_banks: 'Own transfers to other banks',
 }
 
 export default function Timeline() {
@@ -41,8 +38,8 @@ export default function Timeline() {
       <div className="stack">
         <Sheet title={fmtMonth(state?.start, lang) + ' - ' + fmtMonth(state?.end, lang)} meta={
           <span className="legend" style={{ marginTop: 0 }}>
-            <span><i style={{ background: '#cfdcf2' }} />snapshot day</span><span><i style={{ background: '#e3e9f3' }} />interactions</span>
-            <span><i style={{ background: '#f2b9b1' }} />case opened</span></span>}>
+            <span><i style={{ background: '#cfdcf2' }} />{lang === 'ar' ? 'وصول أرقام شهرية' : 'monthly figures arrived'}</span><span><i style={{ background: '#e3e9f3' }} />{lang === 'ar' ? 'رسائل عملاء' : 'customer messages'}</span>
+            <span><i style={{ background: '#f2b9b1' }} />{lang === 'ar' ? 'فُتحت حالة' : 'case opened'}</span></span>}>
           <div className="cal" role="grid" aria-label="Simulation days">
             {months.map((m) => {
               const n = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate()
@@ -75,13 +72,13 @@ export default function Timeline() {
             {loading ? <SkelRows /> : <>
               {det?.snapshot && (
                 <div style={{ padding: '4px 16px 12px', borderBottom: '1px solid var(--rule-2)' }}>
-                  <div className="small muted">{t('dataset_date')}: {fmtMonth(det.snapshot.month, lang)} · {det.snapshot.rows} rows</div>
+                  <div className="small muted">{t('dataset_date')}: {fmtMonth(det.snapshot.month, lang)} · {det.snapshot.rows} {lang === 'ar' ? 'صفاً' : 'rows'}</div>
                   <table className="t" style={{ marginTop: 6 }}>
-                    <thead><tr><th>Measure</th><th className="r">SAR</th><th className="r">{t('vs_prev')}</th></tr></thead>
+                    <thead><tr><th>{lang === 'ar' ? 'المقياس' : 'Measure'}</th><th className="r">SAR</th><th className="r">{t('vs_prev')}</th></tr></thead>
                     <tbody>{Object.entries(det.snapshot.totals).map(([k, v]) => {
                       const p = det.snapshot?.previous_totals?.[k]
                       const ch = p ? (v / p - 1) * 100 : null
-                      return <tr key={k}><td>{LABEL[k] || k}</td><td className="r num">{fmtSAR(v)}</td>
+                      return <tr key={k}><td>{measure(k, lang)}</td><td className="r num">{fmtSAR(v)}</td>
                         <td className="r num" style={{ color: ch != null && ch < -5 ? 'var(--c-early)' : undefined }}>{ch == null ? '-' : `${ch > 0 ? '+' : ''}${ch.toFixed(1)}%`}</td></tr>
                     })}</tbody>
                   </table>

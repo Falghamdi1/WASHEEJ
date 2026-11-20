@@ -16,6 +16,7 @@ const MEASURE: Record<string, Pair> = {
   inflow_amount: ['Money coming in', 'الأموال الواردة'], payroll_amount: ['Payroll paid through the bank', 'الرواتب عبر البنك'],
   card_sales: ['Card sales', 'مبيعات البطاقات'], pos_volume: ['In-store card sales', 'مبيعات نقاط البيع'], ecom_volume: ['Online sales', 'المبيعات الإلكترونية'],
   avg_balance: ['Average balance', 'متوسط الرصيد'], digital_logins: ['Online banking logins', 'الدخول للخدمات الرقمية'], operating_out: ['Payments to suppliers', 'المدفوعات للموردين'],
+  own_transfer_out_other_banks: ['Own transfers to other banks', 'تحويلات لحسابات العميل في بنوك أخرى'],
 }
 export const measure = (m: string, lang: L) => pick(MEASURE[m], lang, m.replace(/_/g, ' '))
 
