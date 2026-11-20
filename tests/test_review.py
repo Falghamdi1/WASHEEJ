@@ -1,10 +1,9 @@
-"""High-specificity signs, the REVIEW tier (candidate A) and reassessment inside suppression (candidate B). SYNTHETIC DATA."""
+"""High-specificity signs used to evaluate candidates A and B (evaluation code only). SYNTHETIC DATA."""
 import numpy as np
 import pandas as pd
 import pytest
 
-from washeej import config
-from washeej.team import review as RV
+from eval import early_signs as RV
 
 MONTHS = pd.date_range("2024-11-01", periods=16, freq="MS")
 
@@ -53,41 +52,7 @@ def test_notes_count_in_the_trailing_ninety_days_by_the_reader_intent():
     assert p.loc["2025-04-01"].n_complaints == 1 and not p.loc["2025-04-01"].x2
 
 
-def test_review_lists_the_first_month_and_the_numbers_behind_it():
-    notes = [("C1", "2026-01-03", "service_failure"), ("C1", "2026-01-20", "complaint")]     # the same month the headcount drop is confirmed
-    p = panel_for([10] * 12 + [8, 8, 8, 8], notes)
-    r = RV.review_flags(p, "X4")
-    assert len(r) == 1 and "x1" in r.iloc[0].signs
-    text = " ".join(r.iloc[0].evidence)
-    assert "10 to 8" in text and "-20.0%" in text
-    assert RV.review_flags(p, "X5").iloc[0].month == r.iloc[0].month
-    assert RV.review_flags(panel_for([10] * 16), "X4").empty
-
-
 def test_variants_are_fixed():
     assert RV.VARIANTS["X4"] == ("x1", "x2", "x3") and RV.VARIANTS["X5"] == ("x1", "x2") and RV.VARIANTS["X1"] == ("x1",)
-
-
-# ---- candidate B -------------------------------------------------------------------------------------------------------
-pytestmark_data = pytest.mark.skipif(not (config.SYNTH / "team_v1" / "public" / "monthly.parquet").exists(), reason="team_v1 not loaded")
-
-
-@pytestmark_data
-def test_reassessment_is_off_by_default_and_only_ever_adds_alerts_inside_the_window():
-    from washeej.team.context import TeamContext
-    off = TeamContext.load("team_v1")
-    assert off.reassess_on_specific is False
-    on = TeamContext.load("team_v1", run_detection=False)
-    on.reassess_on_specific = True
-    on.run_detection()
-    key = lambda a: (a.customer_id, a.tier, str(a.as_of))
-    k_off, k_on = {key(a) for a in off.alerts}, {key(a) for a in on.alerts}
-    assert k_off <= k_on                                        # nothing that was raised before disappears
-    added = sorted(k_on - k_off)
-    sm = RV.specific_sign_months(RV.sign_panel(on.monthly, on.events, on.coverage))
-    for cid, tier, as_of in added:
-        mo = pd.Timestamp(as_of).to_period("M").to_timestamp()
-        assert mo in sm.get(cid, set())                         # a high-specificity sign is present in that month
-        earlier = [pd.Timestamp(a.as_of).to_period("M").to_timestamp() for a in off.alerts if a.customer_id == cid and a.tier == tier
-                   and pd.Timestamp(a.as_of).to_period("M").to_timestamp() < mo]
-        assert earlier and mo < max(earlier) + pd.DateOffset(months=3)     # and it falls inside the suppression window
+    p = panel_for([10] * 12 + [8, 8, 8, 8], [("C1", "2026-01-03", "price_negotiation")])
+    assert RV.variant_flags(p, "X4").iloc[-1] and not RV.variant_flags(panel_for([10] * 16), "X4").any()

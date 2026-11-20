@@ -10,7 +10,6 @@ preds keys: PRIMARY holds the 'level6_sector' baseline, SECONDARY the naive 'lev
 """
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -83,8 +82,6 @@ class TeamContext:
     tools: dict = field(default_factory=lambda: dict(TEAM_TOOLS))
     tool_descriptions: dict = field(default_factory=lambda: dict(TEAM_TOOL_DESCRIPTIONS))
     _m: dict = field(default_factory=dict, repr=False)
-    # Candidate B (deliverables/early_detection_impl): reassess inside the suppression window when a new high-specificity sign appears
-    reassess_on_specific: bool = field(default_factory=lambda: os.environ.get("WASHEEJ_REASSESS", "") == "1")
 
     # ------------------------------------------------------------------ load
     @classmethod
@@ -114,12 +111,8 @@ class TeamContext:
         self.product_stops = pd.concat([product_events(mo, self.products), service_events(mo),
                                         interaction_events(self.events, pd.DatetimeIndex(sorted(self.monthly.month.unique())))],
                                        ignore_index=True)
-        specific = None
-        if self.reassess_on_specific:
-            from washeej.team.review import sign_panel, specific_sign_months
-            specific = specific_sign_months(sign_panel(self.monthly, self.events, self.coverage))
         self.alerts = detect_monthly({PRIMARY_METHOD: pm[PRIMARY_METHOD], SECONDARY_METHOD: pm[SECONDARY_METHOD]},
-                                     self.product_stops, self.det, specific)
+                                     self.product_stops, self.det)
         return self.alerts
 
     # ------------------------------------------------------------------ point-in-time accessors

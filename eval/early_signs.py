@@ -1,16 +1,13 @@
-"""High-specificity signs and the REVIEW tier. SYNTHETIC DATA.
+"""High-specificity signs (X1, X2, X3), for evaluation only. SYNTHETIC DATA.
 
-Three signs are rare in customers that are not declining and common before a customer moves business:
-  X1  payroll headcount down 15% or more, and by at least 2 people     (payroll leaving the bank)
+  X1  payroll headcount down 15% or more, and by at least 2 people
   X2  two or more service complaints or failures in 90 days
-  X3  an exit, outside-offer or price-negotiation note in 90 days        (read by WASHEEJ's Arabic rule reader)
-They are defined in deliverables/early_detection_impl/00_Protocol.md and measured in 01_Results.md. Walk-forward: the value for
-data month t uses only data up to month t, and a month whose feed was not received is unknown, never zero.
+  X3  an exit, outside-offer or price-negotiation note in 90 days (read by WASHEEJ's Arabic rule reader)
+Defined in deliverables/early_detection_impl/00_Protocol.md and measured in 01_Results.md. Walk-forward: the value for data month t
+uses only data up to month t, and a month whose feed was not received is unknown, never zero.
 
-Two uses, both OFF unless asked for:
-  * B  `specific_sign_months` lets the detector reassess a customer inside its suppression window when a sign appears that was
-       not present at the last alert (`TeamContext.reassess_on_specific`, env WASHEEJ_REASSESS=1).
-  * A  `review_flags` is the REVIEW tier: a separate list for an RM to look at, never a warning, never a case.
+This module is NOT part of the product. Candidate A (a REVIEW tier from these signs) failed its preregistered test and was not built;
+candidate B (reassessment inside suppression) was rejected and its patch is kept in deliverables/early_detection_impl/rejected/.
 """
 from __future__ import annotations
 
@@ -23,9 +20,6 @@ RISK_OR_PRICE = ("exit_signal", "external_offer", "price_negotiation")
 COMPLAINTS = ("service_failure", "complaint")
 MIN_BASE_EMPLOYEES, MIN_PEOPLE_DROP, HEADCOUNT_RATIO = 3, 2, 0.85
 NOTE_WINDOW_DAYS = 90
-SIGN_TEXT = {"x1": "Payroll headcount through the bank fell {change}% ({base} to {now} employees).",
-             "x2": "{n} service complaints or failures in the last 90 days.",
-             "x3": "{n} exit, outside-offer or price-negotiation note(s) in the last 90 days."}
 
 
 def _note_counts(panel: pd.DataFrame, events: pd.DataFrame, intents) -> np.ndarray:
@@ -68,28 +62,3 @@ def sign_panel(monthly: pd.DataFrame, events: pd.DataFrame, coverage: pd.DataFra
 def variant_flags(panel: pd.DataFrame, variant: str = "X4") -> pd.Series:
     cols = VARIANTS[variant]
     return panel[list(cols)].any(axis=1)
-
-
-def specific_sign_months(panel: pd.DataFrame, signs=SIGNS) -> dict[str, set]:
-    """customer -> set of data months in which at least one of the signs is true (used by candidate B)."""
-    f = panel[panel[list(signs)].any(axis=1)]
-    return {cid: set(g.month) for cid, g in f.groupby("customer_id")}
-
-
-def review_flags(panel: pd.DataFrame, variant: str = "X4") -> pd.DataFrame:
-    """The REVIEW tier: the first data month in which each customer shows the variant's sign, with the evidence behind it.
-    A REVIEW is a prompt for an RM to look; it is not a warning and not a case, and it says nothing about why."""
-    flags = panel[variant_flags(panel, variant)]
-    rows = []
-    for cid, g in flags.groupby("customer_id"):
-        r = g.sort_values("month").iloc[0]
-        signs = [s for s in VARIANTS[variant] if bool(r[s])]
-        lines = []
-        if r.x1 and "x1" in signs:
-            lines.append(SIGN_TEXT["x1"].format(change=round((r.now / r.base - 1) * 100, 1), base=int(round(r.base)), now=int(round(r.now))))
-        if r.x2 and "x2" in signs:
-            lines.append(SIGN_TEXT["x2"].format(n=int(r.n_complaints)))
-        if r.x3 and "x3" in signs:
-            lines.append(SIGN_TEXT["x3"].format(n=int(r.n_risk_price)))
-        rows.append(dict(customer_id=cid, month=r.month, signs=signs, evidence=lines))
-    return pd.DataFrame(rows, columns=["customer_id", "month", "signs", "evidence"])

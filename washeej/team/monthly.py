@@ -318,15 +318,10 @@ def _month_end(ts) -> pd.Timestamp:
     return pd.Timestamp(ts) + pd.offsets.MonthEnd(0)
 
 
-def detect_monthly(preds: dict[str, pd.DataFrame], events: pd.DataFrame, cfg: DetectConfig = MONTHLY_DETECT,
-                   specific: dict | None = None) -> list[Alert]:
+def detect_monthly(preds: dict[str, pd.DataFrame], events: pd.DataFrame, cfg: DetectConfig = MONTHLY_DETECT) -> list[Alert]:
     """Two-tier monthly detection, same rule as washeej.detect.detect_tiered:
        alert = both baselines fire in the same month, or a regularly used product stopped
-       watch = only one baseline fires. Suppression per (customer, tier) for cfg.suppress_weeks MONTHS.
-       Candidate B (off unless `specific` is given): inside that window a candidate month is still allowed when a high-specificity
-       sign (washeej.team.review) is true in it and was not true in the month of the last alert for the same customer and tier. The extra alert does not
-       restart the suppression clock, so B only ever adds alerts.
-       `specific` maps customer -> set of data months in which a sign is true."""
+       watch = only one baseline fires. Suppression per (customer, tier) for cfg.suppress_weeks MONTHS."""
     from dataclasses import replace
     scfg = replace(cfg, material=SUPPORT_MATERIAL)
 
@@ -351,14 +346,9 @@ def detect_monthly(preds: dict[str, pd.DataFrame], events: pd.DataFrame, cfg: De
         cid, mo = r.customer_id, pd.Timestamp(r.week_start)
         tier = "alert" if ((r.pc > 0 and r.sc > 0) or r.d > 0) else "watch"   # both baselines on a CORE measure, or a product stop
         key = (cid, tier)
-        reassess = False
         if key in last and mo < last[key] + pd.DateOffset(months=cfg.suppress_weeks):
-            sm = specific.get(cid, ()) if specific else ()
-            if not (mo in sm and last[key] not in sm):
-                continue
-            reassess = True                                   # allowed by candidate B; it does not restart the suppression clock,
-        if not reassess:                                      # so B can only add alerts, never remove one that was raised before
-            last[key] = mo
+            continue
+        last[key] = mo
         bt = bp if (r.p > 0 or r.s == 0) else bs
         evs = events
         if r.d == 0 and r.p == 0 and r.s == 0:            # interaction-only case: cite the interaction signal

@@ -3,7 +3,7 @@
   python -m eval.impl_early signs <dataset> [...]          # walk-forward sign panel per dataset (no hidden data)
   python -m eval.impl_early cases <dataset> [...] [--reassess]   # per-alert case table; --reassess turns candidate B on
   python -m eval.impl_early review --groups v2s --datasets d1 d2 --tag name     # E1/E2: variants of the REVIEW tier
-  python -m eval.impl_early b --groups v2 --base d1 d2 --tag name               # candidate B against the same code with B off
+  python -m eval.impl_early b --groups v2 --base d1 d2 --tag name               # candidate B (needs the rejected patch applied) against the same code with B off
 
 Hidden truth is joined only in the evaluation steps, after every case and sign has been produced.
 """
@@ -20,7 +20,7 @@ from eval import benchmark as B
 from eval import loop_eval as L
 from eval import research_early as R
 from washeej import config
-from washeej.team import review as RV
+from eval import early_signs as RV
 
 OUT = config.RESULTS / "early_impl"
 
@@ -38,7 +38,10 @@ def build_cases(ds: str, reassess: bool) -> None:
     from washeej.team.context import TeamContext
     OUT.mkdir(parents=True, exist_ok=True)
     ctx = TeamContext.load(ds, run_detection=False)
-    ctx.reassess_on_specific = reassess
+    if reassess:
+        if not hasattr(ctx, "reassess_on_specific"):
+            raise SystemExit("candidate B was rejected and reverted: apply deliverables/early_detection_impl/rejected/B_reassess_on_specific.patch first")
+        ctx.reassess_on_specific = True
     ctx.run_detection()
     R.case_table(ctx).to_parquet(OUT / f"cases_{ds}{'_B' if reassess else ''}.parquet", index=False)
     print(f"  cases {ds} reassess={reassess}: {len(ctx.alerts)} alerts", flush=True)
