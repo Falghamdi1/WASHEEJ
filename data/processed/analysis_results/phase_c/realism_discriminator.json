@@ -1,0 +1,241 @@
+{
+ "Berka vs v1 synthetic (healthy)": {
+  "all_features": {
+   "n_each": 340,
+   "auc": 0.998,
+   "top_features": {
+    "sd_dlog": 0.76,
+    "ac1_dlog": 0.132,
+    "skew_dlog": 0.079,
+    "tail30": 0.022
+   }
+  },
+  "shape_features": {
+   "n_each": 340,
+   "auc": 1.0,
+   "top_features": {
+    "tail70": 0.64,
+    "ratio_min_mean": 0.119,
+    "skew_dlog": 0.085,
+    "cv_level": 0.066
+   }
+  },
+  "volatility_matched": {
+   "n_each": 60,
+   "auc": 0.983,
+   "top_features": {
+    "skew_dlog": 0.756,
+    "cv_level": 0.117,
+    "ratio_min_mean": 0.063,
+    "max_drop": 0.058
+   },
+   "n_real": 2052,
+   "n_synth": 60
+  }
+ },
+ "UCI vs v1 synthetic (healthy)": {
+  "all_features": {
+   "n_each": 258,
+   "auc": 1.0,
+   "top_features": {
+    "sd_dlog": 1.0,
+    "ac1_dlog": 0.0,
+    "tail30": 0.0,
+    "tail70": 0.0
+   }
+  },
+  "shape_features": {
+   "n_each": 258,
+   "auc": 0.997,
+   "top_features": {
+    "cv_level": 0.992,
+    "max_drop": 0.006,
+    "tail70": 0.002,
+    "ac1_dlog": 0.0
+   }
+  },
+  "volatility_matched": {
+   "n_each": 60,
+   "auc": 0.983,
+   "top_features": {
+    "cv_level": 1.0,
+    "ac1_dlog": 0.0,
+    "tail70": 0.0,
+    "zero_share": 0.0
+   },
+   "n_real": 61,
+   "n_synth": 60
+  }
+ },
+ "Berka vs v2 moderate noise (healthy)": {
+  "all_features": {
+   "n_each": 890,
+   "auc": 0.998,
+   "top_features": {
+    "ratio_min_mean": 0.789,
+    "skew_dlog": 0.076,
+    "max_drop": 0.041,
+    "sd_dlog": 0.038
+   }
+  },
+  "shape_features": {
+   "n_each": 890,
+   "auc": 0.998,
+   "top_features": {
+    "ratio_min_mean": 0.788,
+    "skew_dlog": 0.078,
+    "max_drop": 0.069,
+    "cv_level": 0.037
+   }
+  },
+  "volatility_matched": {
+   "n_each": 692,
+   "auc": 0.996,
+   "top_features": {
+    "skew_dlog": 0.497,
+    "ratio_min_mean": 0.423,
+    "cv_level": 0.062,
+    "max_drop": 0.008
+   },
+   "n_real": 2052,
+   "n_synth": 692
+  }
+ },
+ "UCI vs v2 moderate noise (healthy)": {
+  "all_features": {
+   "n_each": 258,
+   "auc": 0.984,
+   "top_features": {
+    "ratio_min_mean": 0.764,
+    "cv_level": 0.095,
+    "tail70": 0.038,
+    "ac1_dlog": 0.028
+   }
+  },
+  "shape_features": {
+   "n_each": 258,
+   "auc": 0.981,
+   "top_features": {
+    "ratio_min_mean": 0.773,
+    "cv_level": 0.113,
+    "tail70": 0.048,
+    "max_drop": 0.028
+   }
+  },
+  "volatility_matched": {
+   "n_each": 61,
+   "auc": 0.959,
+   "top_features": {
+    "cv_level": 0.835,
+    "max_drop": 0.069,
+    "ratio_min_mean": 0.064,
+    "skew_dlog": 0.014
+   },
+   "n_real": 61,
+   "n_synth": 692
+  }
+ },
+ "Berka vs v2 high noise (healthy)": {
+  "all_features": {
+   "n_each": 890,
+   "auc": 0.996,
+   "top_features": {
+    "ratio_min_mean": 0.668,
+    "skew_dlog": 0.193,
+    "sd_dlog": 0.076,
+    "max_drop": 0.023
+   }
+  },
+  "shape_features": {
+   "n_each": 890,
+   "auc": 0.997,
+   "top_features": {
+    "ratio_min_mean": 0.681,
+    "skew_dlog": 0.194,
+    "max_drop": 0.07,
+    "cv_level": 0.038
+   }
+  },
+  "volatility_matched": {
+   "n_each": 630,
+   "auc": 0.997,
+   "top_features": {
+    "skew_dlog": 0.492,
+    "ratio_min_mean": 0.449,
+    "cv_level": 0.05,
+    "tail70": 0.003
+   },
+   "n_real": 2052,
+   "n_synth": 630
+  }
+ },
+ "UCI vs v2 high noise (healthy)": {
+  "all_features": {
+   "n_each": 258,
+   "auc": 0.963,
+   "top_features": {
+    "ratio_min_mean": 0.823,
+    "ac1_dlog": 0.048,
+    "cv_level": 0.029,
+    "max_drop": 0.026
+   }
+  },
+  "shape_features": {
+   "n_each": 258,
+   "auc": 0.966,
+   "top_features": {
+    "ratio_min_mean": 0.827,
+    "ac1_dlog": 0.057,
+    "max_drop": 0.038,
+    "cv_level": 0.036
+   }
+  },
+  "volatility_matched": {
+   "n_each": 61,
+   "auc": 0.908,
+   "top_features": {
+    "ratio_min_mean": 0.742,
+    "cv_level": 0.083,
+    "ac1_dlog": 0.066,
+    "tail70": 0.063
+   },
+   "n_real": 61,
+   "n_synth": 630
+  }
+ },
+ "Berka vs UCI (two real sources)": {
+  "all_features": {
+   "n_each": 258,
+   "auc": 0.992,
+   "top_features": {
+    "zero_share": 0.718,
+    "sd_dlog": 0.146,
+    "max_drop": 0.053,
+    "tail70": 0.033
+   }
+  },
+  "shape_features": {
+   "n_each": 258,
+   "auc": 0.988,
+   "top_features": {
+    "zero_share": 0.72,
+    "max_drop": 0.169,
+    "tail70": 0.035,
+    "cv_level": 0.032
+   }
+  },
+  "volatility_matched": {
+   "n_each": 61,
+   "auc": 0.947,
+   "top_features": {
+    "cv_level": 0.805,
+    "tail70": 0.088,
+    "ratio_min_mean": 0.054,
+    "skew_dlog": 0.04
+   },
+   "n_real": 2052,
+   "n_synth": 61
+  }
+ },
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data vs real foreign data (not Saudi, not corporate banking)"
+}

@@ -1,0 +1,243 @@
+{
+ "Berka (real, Czech retail accounts)": {
+  "sd_dlog": {
+   "median": 0.561,
+   "p25": 0.281,
+   "p75": 0.92
+  },
+  "ac1_dlog": {
+   "median": -0.357,
+   "p25": -0.481,
+   "p75": -0.09
+  },
+  "tail30": {
+   "median": 0.348,
+   "p25": 0.276,
+   "p75": 0.467
+  },
+  "tail70": {
+   "median": 0.033,
+   "p25": 0.015,
+   "p75": 0.111
+  },
+  "zero_share": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "cv_level": {
+   "median": 0.249,
+   "p25": 0.179,
+   "p75": 0.429
+  },
+  "skew_dlog": {
+   "median": 2.847,
+   "p25": -0.029,
+   "p75": 4.587
+  },
+  "max_drop": {
+   "median": -0.426,
+   "p25": -0.95,
+   "p75": -0.402
+  },
+  "ratio_min_mean": {
+   "median": 0.062,
+   "p25": 0.018,
+   "p75": 0.343
+  },
+  "n_series": 4451
+ },
+ "UCI Online Retail II (real, UK wholesale customers)": {
+  "sd_dlog": {
+   "median": 0.78,
+   "p25": 0.605,
+   "p75": 0.963
+  },
+  "ac1_dlog": {
+   "median": -0.477,
+   "p25": -0.618,
+   "p75": -0.299
+  },
+  "tail30": {
+   "median": 0.667,
+   "p25": 0.543,
+   "p75": 0.787
+  },
+  "tail70": {
+   "median": 0.372,
+   "p25": 0.25,
+   "p75": 0.474
+  },
+  "zero_share": {
+   "median": 0.167,
+   "p25": 0.08,
+   "p75": 0.238
+  },
+  "cv_level": {
+   "median": 0.807,
+   "p25": 0.669,
+   "p75": 0.917
+  },
+  "skew_dlog": {
+   "median": 0.006,
+   "p25": -0.358,
+   "p75": 0.24
+  },
+  "max_drop": {
+   "median": -1.304,
+   "p25": -1.809,
+   "p75": -1.001
+  },
+  "ratio_min_mean": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "n_series": 258
+ },
+ "v1 synthetic (healthy)": {
+  "sd_dlog": {
+   "median": 0.101,
+   "p25": 0.085,
+   "p75": 0.134
+  },
+  "ac1_dlog": {
+   "median": -0.494,
+   "p25": -0.598,
+   "p75": -0.367
+  },
+  "tail30": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.043
+  },
+  "tail70": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "zero_share": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "cv_level": {
+   "median": 0.082,
+   "p25": 0.068,
+   "p75": 0.125
+  },
+  "skew_dlog": {
+   "median": -0.211,
+   "p25": -0.637,
+   "p75": 0.135
+  },
+  "max_drop": {
+   "median": -0.204,
+   "p25": -0.333,
+   "p75": -0.154
+  },
+  "ratio_min_mean": {
+   "median": 0.835,
+   "p25": 0.731,
+   "p75": 0.878
+  },
+  "n_series": 340
+ },
+ "v2 moderate noise (healthy)": {
+  "sd_dlog": {
+   "median": 0.27,
+   "p25": 0.192,
+   "p75": 0.4
+  },
+  "ac1_dlog": {
+   "median": -0.363,
+   "p25": -0.48,
+   "p75": -0.229
+  },
+  "tail30": {
+   "median": 0.261,
+   "p25": 0.087,
+   "p75": 0.431
+  },
+  "tail70": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.087
+  },
+  "zero_share": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "cv_level": {
+   "median": 0.233,
+   "p25": 0.163,
+   "p75": 0.343
+  },
+  "skew_dlog": {
+   "median": -0.028,
+   "p25": -0.365,
+   "p75": 0.277
+  },
+  "max_drop": {
+   "median": -0.564,
+   "p25": -0.843,
+   "p75": -0.371
+  },
+  "ratio_min_mean": {
+   "median": 0.611,
+   "p25": 0.474,
+   "p75": 0.722
+  },
+  "n_series": 890
+ },
+ "v2 high noise (healthy)": {
+  "sd_dlog": {
+   "median": 0.439,
+   "p25": 0.306,
+   "p75": 0.61
+  },
+  "ac1_dlog": {
+   "median": -0.34,
+   "p25": -0.454,
+   "p75": -0.199
+  },
+  "tail30": {
+   "median": 0.478,
+   "p25": 0.304,
+   "p75": 0.609
+  },
+  "tail70": {
+   "median": 0.087,
+   "p25": 0.0,
+   "p75": 0.261
+  },
+  "zero_share": {
+   "median": 0.0,
+   "p25": 0.0,
+   "p75": 0.0
+  },
+  "cv_level": {
+   "median": 0.374,
+   "p25": 0.261,
+   "p75": 0.538
+  },
+  "skew_dlog": {
+   "median": 0.008,
+   "p25": -0.28,
+   "p75": 0.291
+  },
+  "max_drop": {
+   "median": -0.852,
+   "p25": -1.184,
+   "p75": -0.581
+  },
+  "ratio_min_mean": {
+   "median": 0.449,
+   "p25": 0.295,
+   "p75": 0.588
+  },
+  "n_series": 890
+ },
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data vs real foreign data (not Saudi, not corporate banking)"
+}
