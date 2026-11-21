@@ -156,6 +156,8 @@ SIM = Simulation("team_v1" if (config.SYNTH / "team_v1" / "public" / "monthly.pa
 if os.environ.get("WASHEEJ_PRERUN"):
     SIM.run_to(os.environ["WASHEEJ_PRERUN"])
 app = FastAPI(title="WASHEEJ API", description=SIM_LABEL, version="3.0")
+from washeej.api import auth as _auth  # noqa: E402
+_auth.install(app)   # no-op unless WASHEEJ_AUTH=on (see washeej/api/auth.py)
 
 
 # ---------------------------------------------------------------------------------------------- helpers on engine state

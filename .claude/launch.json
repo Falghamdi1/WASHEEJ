@@ -4,8 +4,21 @@
     {
       "name": "washeej-platform",
       "runtimeExecutable": ".venv/Scripts/uvicorn.exe",
-      "runtimeArgs": ["washeej.api.server:app", "--port", "8600"],
+      "runtimeArgs": [
+        "washeej.api.server:app",
+        "--port",
+        "8600"
+      ],
       "port": 8600
+    },
+    {
+      "name": "washeej-demo",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "washeej.demo"
+      ],
+      "port": 8601
     }
   ]
 }

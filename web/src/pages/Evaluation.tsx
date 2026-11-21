@@ -62,7 +62,7 @@ export default function Evaluation() {
     [['Distress (S09) → deterioration warning', 'الضائقة (S09) ← إنذار تراجع علاقة'], (r) => pct(r.distress_S09?.deterioration_warning), ['should be 0%', 'يجب أن يكون 0%']],
     [['Suppressed cases (logged)', 'حالات لم تُحَل للمراجعة (مسجلة)'], (r) => String(r.suppressed_cases), ['', '']],
     [['Decline customers with a suppression near onset', 'عملاء تراجع لم تُحَل حالتهم قرب البدء'], (r) => String(r.decline_customers_with_suppression_near_onset), ['wrong suppressions', 'استبعاد خاطئ']],
-    [['Inconclusive cases', 'حالات غير حاسمة'], (r) => String(r.inconclusive_cases), ['', '']],
+    [['Inconclusive cases', 'حالات غير محسومة'], (r) => String(r.inconclusive_cases), ['', '']],
     [['Evidence gate pass (template reports)', 'اجتياز بوابة الأدلة (تقارير القالب)'], (r) => pct(r.gate_pass), ['', '']],
     [['10-question explanation check pass', 'اجتياز فحص الأسئلة العشرة'], (r) => pct(r.explanation_check_pass), ['numbers traced to evidence', 'الأرقام مربوطة بالأدلة']],
   ]

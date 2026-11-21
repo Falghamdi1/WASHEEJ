@@ -111,7 +111,7 @@ export default function Overview() {
         </div>
       </header>
 
-      {guide && (
+      {guide && !ui2 && (
         <section className="guide" aria-label={ar ? 'كيف تستخدم وشيج' : 'How to use WASHEEJ'}>
           <div><span className="gi"><Play size={15} /></span><div><b>{ar ? 'شغّل المحاكاة' : 'Run the simulation'}</b>
             <span className="small muted">{ar ? 'يعالج وشيج نشاط العملاء يوماً بيوم ويفتح حالات عند ظهور مؤشرات.' : 'WASHEEJ processes customer activity day by day and opens cases when signs appear.'}</span>

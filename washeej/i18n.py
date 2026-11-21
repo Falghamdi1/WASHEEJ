@@ -62,13 +62,13 @@ VALUES: dict[str, str] = {
     "pos_volume": "مبيعات نقاط البيع", "ecom_volume": "المبيعات الإلكترونية", "avg_balance": "متوسط الرصيد",
     "digital_logins": "الدخول إلى الخدمات الرقمية",
     # verdicts, hypotheses, explanations, levels
-    "seasonal": "موسمي", "contraction": "انكماش النشاط", "deterioration": "تراجع العلاقة", "inconclusive": "غير حاسم",
+    "seasonal": "موسمي", "contraction": "انكماش النشاط", "deterioration": "تراجع العلاقة", "inconclusive": "غير محسوم",
     "business_contraction": "انكماش النشاط", "financial_distress": "ضائقة مالية", "channel_migration": "انتقال بين القنوات داخل البنك",
     "temporary_disruption": "اضطراب مؤقت", "operational_problem": "مشكلات تشغيلية أو خدمية",
     "migration_to_other_provider": "انتقال النشاط إلى مزود آخر", "incomplete_data": "بيانات ناقصة",
     "insufficient_evidence": "أدلة غير كافية",
-    "normal": "طبيعي", "contextual_change": "تغيّر له سياق", "monitor": "مراقبة", "early_warning": "إنذار مبكر",
-    "high_priority": "تحقيق عالي الأولوية",
+    "normal": "طبيعي", "contextual_change": "تغيّر له سبب معتاد", "monitor": "مراقبة", "early_warning": "إنذار مبكر",
+    "high_priority": "أولوية عالية",
     "supported": "مدعوم", "possible": "محتمل", "not supported": "غير مدعوم", "insufficient": "لا أدلة",
     "high": "عالية", "low": "منخفضة", "n/a": "غير متاحة",
     # triggers
@@ -129,32 +129,32 @@ PHRASES: dict[str, str] = {
     "Operational / service problems": "مشكلات تشغيلية أو خدمية", "Activity moving to another provider": "انتقال النشاط إلى مزود آخر",
     "Incomplete data": "بيانات ناقصة", "Normal variation": "تذبذب طبيعي",
     # levels (concern.LEVEL_LABEL)
-    "Normal": "طبيعي", "Contextual change": "تغيّر له سياق", "Monitor": "مراقبة", "Early warning": "إنذار مبكر",
-    "High-priority investigation": "تحقيق عالي الأولوية", "Inconclusive": "غير حاسم",
+    "Normal": "طبيعي", "Contextual change": "تغيّر له سبب معتاد", "Monitor": "مراقبة", "Early warning": "إنذار مبكر",
+    "High-priority investigation": "أولوية عالية", "Inconclusive": "غير محسوم",
     # level rules (concern.RULES)
     "R1 Incomplete data supported (missing months behind the case) -> Inconclusive; no RM case.":
-        "ق1: بيانات ناقصة مدعومة (أشهر مفقودة خلف الحالة) ← غير حاسم؛ لا حالة لمدير العلاقة.",
+        "ق1: بيانات ناقصة مدعومة (أشهر مفقودة خلف الحالة) ← غير محسوم؛ لا حالة لمدير العلاقة.",
     "R2 Seasonal verdict, or seasonality / channel migration / temporary disruption supported, stronger than contraction, "
     "distress and service problems, while a move away is not (score < 0.3) -> Contextual change; suppressed (no RM case), "
     "reason logged.":
         "ق2: نتيجة موسمية، أو موسمية أو انتقال بين القنوات أو اضطراب مؤقت مدعوم وأقوى من الانكماش والضائقة ومشكلات الخدمة، "
-        "بينما الانتقال إلى جهة أخرى غير مدعوم (الدرجة أقل من 0.3) ← تغيّر له سياق؛ لا حالة لمدير العلاقة، ويُسجَّل السبب.",
+        "بينما الانتقال إلى جهة أخرى غير مدعوم (الدرجة أقل من 0.3) ← تغيّر له سبب معتاد؛ لا حالة لمدير العلاقة، ويُسجَّل السبب.",
     "R3 Deterioration with breadth >= 3, an alert-tier case and high confidence -> High-priority investigation.":
-        "ق3: تراجع بعدد إشارات مستقلة 3 أو أكثر، وحالة من مستوى التنبيه، وثقة عالية ← تحقيق عالي الأولوية.",
+        "ق3: تراجع بعدد إشارات مستقلة 3 أو أكثر، وحالة من مستوى التنبيه، وثقة عالية ← أولوية عالية.",
     "R4 Deterioration with breadth >= 2, or high confidence on an alert-tier case -> Early warning.":
         "ق4: تراجع بعدد إشارات مستقلة 2 أو أكثر، أو ثقة عالية في حالة من مستوى التنبيه ← إنذار مبكر.",
     "R5 Contraction with financial distress supported -> Early warning (business-health review, credit team).":
         "ق5: انكماش مع ضائقة مالية مدعومة ← إنذار مبكر (مراجعة سلامة النشاط مع فريق الائتمان).",
     "R6 Any other deterioration or contraction, or an inconclusive case where a move away or a service problem is "
     "possible (>= 0.3) -> Monitor.":
-        "ق6: أي تراجع أو انكماش آخر، أو حالة غير حاسمة يُحتمل فيها انتقال إلى جهة أخرى أو مشكلة خدمة (0.3 أو أكثر) ← مراقبة.",
+        "ق6: أي تراجع أو انكماش آخر، أو حالة غير محسومة يُحتمل فيها انتقال إلى جهة أخرى أو مشكلة خدمة (0.3 أو أكثر) ← مراقبة.",
     "R7 Otherwise -> Inconclusive (evidence too thin); listed, not queued.":
-        "ق7: غير ذلك ← غير حاسم (أدلة ضعيفة)؛ تُدرج ولا تُحال للمراجعة.",
+        "ق7: غير ذلك ← غير محسوم (أدلة ضعيفة)؛ تُدرج ولا تُحال للمراجعة.",
     "Cap: a watch-tier case (one baseline, or an interaction / service signal alone) is at most Early warning; breadth 1 is at most Monitor.":
         "سقف: حالة مستوى المراقبة (أساس واحد، أو إشارة تفاعل أو خدمة وحدها) لا تتجاوز الإنذار المبكر؛ والحالة بعدد إشارات مستقلة 1 لا تتجاوز المراقبة.",
     # playbook (playbook.PLAYBOOK)
     "No action: seasonal pattern": "لا إجراء: نمط موسمي", "Business-health check-in": "متابعة سلامة النشاط",
-    "RM relationship review (relationship-wide)": "مراجعة العلاقة من مدير العلاقة (على مستوى العلاقة)",
+    "RM relationship review (relationship-wide)": "مراجعة شاملة للعلاقة من مدير العلاقة",
     "Product-level review": "مراجعة على مستوى المنتج", "Monitor and gather missing evidence": "المراقبة واستكمال الأدلة الناقصة",
     "Close the alert as seasonal": "إغلاق التنبيه بوصفه موسمياً",
     "Re-check automatically after the calendar event ends": "إعادة الفحص تلقائياً بعد انتهاء المناسبة",
@@ -188,8 +188,8 @@ PHRASES: dict[str, str] = {
         "يبدو النشاط مستمراً بينما لم يعد جزء منه يمر عبر هذا البنك؛ والسبب غير معروف.",
     "The evidence does not clearly favour one explanation.": "لا ترجّح الأدلة تفسيراً واحداً بوضوح.",
     "Seasonal movement, no action needed": "حركة موسمية، لا حاجة لإجراء", "Likely business contraction": "انكماش محتمل في النشاط",
-    "Possible relationship deterioration": "تراجع محتمل في العلاقة", "Inconclusive: more evidence needed": "غير حاسم: نحتاج أدلة إضافية",
-    "Inconclusive: the draft report was blocked by the evidence gate": "غير حاسم: حجبت بوابة الأدلة مسودة التقرير",
+    "Possible relationship deterioration": "تراجع محتمل في العلاقة", "Inconclusive: more evidence needed": "غير محسوم: نحتاج أدلة إضافية",
+    "Inconclusive: the draft report was blocked by the evidence gate": "غير محسوم: حجبت بوابة الأدلة مسودة التقرير",
     "The draft explanation contained claims that could not be traced to evidence, so it was withheld. The underlying evidence "
     "remains available for review.":
         "تضمنت مسودة التفسير ادعاءات لا يمكن ربطها بالأدلة، فحُجبت. الأدلة الأصلية ما زالت متاحة للمراجعة.",
@@ -226,7 +226,7 @@ PHRASES: dict[str, str] = {
         "اكتمال تغذية البيانات غير مسجل في هذه البيانات: تُعامل الأصفار المبلّغ عنها على أنها أصفار فعلية.",
     "Checked that every number in the explanation is backed by evidence: passed.": "تم التحقق من أن كل رقم في التفسير مدعوم بدليل: اجتاز الفحص.",
     "An unsupported claim was blocked; the explanation was replaced by an inconclusive one.":
-        "حُجب ادعاء غير مدعوم، واستُبدل التفسير بتفسير غير حاسم.",
+        "حُجب ادعاء غير مدعوم، واستُبدل التفسير بتفسير غير محسوم.",
     "Not enough evidence either way, so no case for the RM yet. Checked again next month.":
         "الأدلة غير كافية في أي اتجاه، فلا حالة لمدير العلاقة بعد. يُعاد الفحص الشهر القادم.",
     "SYNTHETIC DATA SIMULATION: synthetic records replayed in time order. Not a live STC Bank connection.":
@@ -260,7 +260,7 @@ PHRASES: dict[str, str] = {
     # scenario lab: expected behaviour (eval/lab.py)
     "warning (early warning or high priority) by the onset month": "إنذار (مبكر أو عالي الأولوية) بحلول شهر بدء السيناريو",
     "contraction-type warning (financial distress), never a move": "إنذار من نوع الانكماش (ضائقة مالية)، وليس انتقالاً أبداً",
-    "no RM case (contextual change or nothing)": "لا حالة لمدير العلاقة (تغيّر له سياق أو لا شيء)",
+    "no RM case (contextual change or nothing)": "لا حالة لمدير العلاقة (تغيّر له سبب معتاد أو لا شيء)",
     "no RM case": "لا حالة لمدير العلاقة", "no RM case (channel migration named)": "لا حالة لمدير العلاقة (مع تسمية الانتقال بين القنوات)",
     "no RM case during the gap (incomplete data)": "لا حالة لمدير العلاقة خلال الفجوة (بيانات ناقصة)",
     "warning, then recovery measured": "إنذار، ثم قياس التعافي",
@@ -418,7 +418,7 @@ TEMPLATES: list[tuple[str, str]] = [
      "monthly data). Not evidence that the action caused it.",
      "ما لوحظ في {t} خلال {n} أشهر بعد الإجراء مقارنة بالمستوى قبل التنبيه. وليس دليلاً على أن الإجراء تسبب فيه."),
     ("verdict if top score >= {p1} and margin >= {p2}; else inconclusive",
-     "تُعتمد النتيجة إذا بلغت أعلى درجة {p1} أو أكثر وتفوقت بفارق {p2} أو أكثر؛ وإلا فالنتيجة غير حاسمة"),
+     "تُعتمد النتيجة إذا بلغت أعلى درجة {p1} أو أكثر وتفوقت بفارق {p2} أو أكثر؛ وإلا فالنتيجة غير محسومة"),
     ("label months stop at onset for S{n1}-S{n2} so cases opened after onset are not counted as FP here",
      "تتوقف أشهر التسمية عند بدء السيناريو للسيناريوهات S{n1} إلى S{n2}، فلا تُحسب هنا الحالات المفتوحة بعد البدء إنذاراتٍ خاطئة"),
     ("{t} (Stage {n})", "{t} (المرحلة {n})"), ("{t} (Phase {n}, scored once)", "{t} (المرحلة {n}، قُيّمت مرة واحدة)"),

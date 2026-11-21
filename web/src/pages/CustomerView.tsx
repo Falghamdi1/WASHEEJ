@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
@@ -56,6 +57,7 @@ export default function CustomerView() {
   const ar = lang === 'ar'
   const { data: d, loading, error } = useData<Profile>(`/api/customers/${id}`, [id])
   const ui2 = useUiV2()
+  const [ctab, setCtab] = useState<'overview' | 'cases' | 'messages' | 'data'>('overview')
   if (error) return <div className="page"><Empty title={errorText(error, lang)} /></div>
   if (loading || !d) return <div className="page"><SkelRows n={12} /></div>
   const c = d.customer
@@ -73,22 +75,30 @@ export default function CustomerView() {
         <div className="right"><span className="small muted">{t('delivered_to')} <b>{fmtMonth(d.last_delivered_month, lang)}</b></span></div>
       </div>
       {ui2 && <CustomerSummary series={d.series} />}
+      {ui2 && (
+        <div className="seg tabs" role="tablist" style={{ marginBottom: 14, width: 'fit-content', maxWidth: '100%', overflowX: 'auto' }}>
+          {([['overview', ar ? 'نظرة على العلاقة' : 'Relationship overview'], ['cases', `${ar ? 'التحقيقات السابقة' : 'Past investigations'} (${d.cases.length})`],
+            ['messages', `${ar ? 'ملاحظات ورسائل' : 'Notes and messages'} (${d.interactions.length})`], ['data', ar ? 'البيانات الشهرية' : 'Monthly data']] as const).map(([k, label]) => (
+            <button key={k} role="tab" aria-selected={ctab === k} className={ctab === k ? 'on' : ''} onClick={() => setCtab(k)}>{label}</button>))}
+        </div>)}
       <div className="stack">
+        {(!ui2 || ctab === 'overview') && (<>
         <section className="sheet"><div className="bd row" style={{ gap: 8 }}>
           <span className="small muted" style={{ marginInlineEnd: 6 }}>{t('products')}</span>
           {d.products.map((p) => <span key={p.product_code} className={`chip${p.active ? ' on' : ''}`} title={ar ? `${p.product_ar} · فُتح في ${fmtDate(p.open_date, lang)}${p.closed ? ` · أُغلق في ${fmtDate(p.closed, lang)}` : ''}` : `${v(p.product_code)} · opened ${fmtDate(p.open_date, lang)}${p.closed ? ` · closed ${fmtDate(p.closed, lang)}` : ''}`}
             style={p.closed ? { textDecoration: 'line-through', color: 'var(--muted)' } : undefined}>{v(p.product_code)}</span>)}
         </div></section>
         <div className="grid g-3">{Object.entries(d.series).map(([k, pts]) => <Small key={k} pts={pts} title={measureLabel(k, lang)} caseMonths={caseMonths} />)}</div>
-        <div className="grid g-1-1">
-          <Sheet title={t('history')} flush meta={d.cases.length}>
+        </>)}
+        <div className={ui2 ? 'stack' : 'grid g-1-1'}>
+          {(!ui2 || ctab === 'cases') && <Sheet title={t('history')} flush meta={d.cases.length}>
             {d.cases.length ? <table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_expl')}</th><th>{t('col_case')}</th></tr></thead>
               <tbody>{d.cases.slice().sort((a, b) => a.data_month.localeCompare(b.data_month)).map((k) => (
                 <tr key={k.case_id}><td className="num">{fmtMonth(k.data_month, lang)}</td><td><Concern c={k.concern} /></td>
                   <td><Expl e={k.primary_explanation} /></td><td><Link className="tag link" to={`/cases/${k.case_id}`}>{k.case_id}</Link></td></tr>))}</tbody></table>
               : <Empty title={t('no_case')} />}
-          </Sheet>
-          <Sheet title={t('all_interactions')} flush meta={d.interactions.length}>
+          </Sheet>}
+          {(!ui2 || ctab === 'messages') && <Sheet title={t('all_interactions')} flush meta={d.interactions.length}>
             <div style={{ padding: '0 16px 6px', maxHeight: 420, overflow: 'auto' }}>
               {d.interactions.map((x) => (
                 <div key={x.event_id} className="int"><div className="txt" lang="ar">{x.text_ar}</div>
@@ -96,16 +106,16 @@ export default function CustomerView() {
                     {x.other_bank_reference && <span className="flag">{ar ? 'يذكر بنكاً أو مزوداً آخر' : 'mentions another bank or provider'}</span>}</div></div>))}
               {!d.interactions.length && <Empty title="-" />}
             </div>
-          </Sheet>
+          </Sheet>}
         </div>
-        <details className="sheet dr" style={{ borderTop: '1px solid var(--rule)' }}>
+        {(!ui2 || ctab === 'data') && <details className="sheet dr" style={{ borderTop: '1px solid var(--rule)' }} open={ui2 || undefined}>
           <summary>{t('monthly')} · {d.monthly.length}</summary>
           <div className="tablewrap" style={{ maxHeight: 420 }}>
             <table className="t"><thead><tr>{Object.keys(d.monthly[0] || {}).map((k) => <th key={k} className={k === 'month' ? '' : 'r'}>{k === 'month' ? '' : measureLabel(k, lang)}</th>)}</tr></thead>
               <tbody>{d.monthly.slice().reverse().map((r) => <tr key={String(r.month)}>{Object.entries(r).map(([k, v]) =>
                 <td key={k} className={k === 'month' ? 'num' : 'r num'}>{k === 'month' ? fmtMonth(String(v), lang) : typeof v === 'number' ? (Math.abs(v) >= 1000 ? fmtSAR(v, lang) : fmtNum(v, 2)) : '-'}</td>)}</tr>)}</tbody></table>
           </div>
-        </details>
+        </details>}
       </div>
     </div>
   )

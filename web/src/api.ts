@@ -23,6 +23,7 @@ export type CaseRow = {
 const undash = (_k: string, v: unknown) => (typeof v === 'string' ? v.replace(/\s*[–—]\s*/g, ' - ') : v)
 export async function get<T>(path: string): Promise<T> {
   const r = await fetch(path)
+  if (r.status === 401) window.dispatchEvent(new Event('wj-unauth'))
   if (!r.ok) throw new Error(r.status === 404 ? 'not-found' : `${r.status} ${await r.text()}`)
   const d = JSON.parse(await r.text(), undash)
   learn(d)
@@ -30,6 +31,7 @@ export async function get<T>(path: string): Promise<T> {
 }
 export async function post<T>(path: string, body: unknown): Promise<T> {
   const r = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+  if (r.status === 401) window.dispatchEvent(new Event('wj-unauth'))
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`)
   const d = await r.json()
   learn(d)

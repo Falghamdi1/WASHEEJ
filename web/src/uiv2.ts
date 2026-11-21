@@ -14,6 +14,9 @@ function read(): boolean {
 }
 
 let current = typeof window === 'undefined' ? false : read()
+let forced = false     // the new app shell turns this on for itself (also when sign-in is required) without touching the saved choice
+
+export function forceNewUi(on: boolean) { forced = on; subs.forEach((f) => f()) }
 
 export function setUiV2(on: boolean) {
   current = on
@@ -22,5 +25,5 @@ export function setUiV2(on: boolean) {
 }
 
 export function useUiV2(): boolean {
-  return useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => current, () => false)
+  return useSyncExternalStore((f) => { subs.add(f); return () => { subs.delete(f) } }, () => current || forced, () => false)
 }
