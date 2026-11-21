@@ -1,0 +1,140 @@
+[
+ {
+  "id": 1,
+  "sentences": [
+   {
+    "file": "audio/en/s1_0.mp3",
+    "text": "Corporate banking relationships rarely vanish overnight.",
+    "sub": "العلاقات البنكية للشركات لا تختفي فجأة.",
+    "seconds": 3.48
+   },
+   {
+    "file": "audio/en/s1_1.mp3",
+    "text": "They weaken through small signals: payroll slipping, money moving.",
+    "sub": "تضعف بإشارات صغيرة: رواتب تتراجع، وأموال تنتقل.",
+    "seconds": 4.584
+   },
+   {
+    "file": "audio/en/s1_2.mp3",
+    "text": "Unexplained, they become a lost relationship.",
+    "sub": "وإذا لم تُفهم، ضاعت العلاقة.",
+    "seconds": 3.264
+   }
+  ],
+  "total": 11.33
+ },
+ {
+  "id": 2,
+  "sentences": [
+   {
+    "file": "audio/en/s2_0.mp3",
+    "text": "Traditional monitoring flags each change in isolation, but cannot explain it.",
+    "sub": "أنظمة المتابعة التقليدية تنبّه إلى كل تغيّر بمعزل عن غيره، ولا تفسّره.",
+    "seconds": 5.28
+   },
+   {
+    "file": "audio/en/s2_1.mp3",
+    "text": "Worldwide, nearly all corporates review their banking split every year. Saudi Arabia has over a million active enterprises.",
+    "sub": "عالمياً، تعيد معظم الشركات توزيع تعاملاتها البنكية كل عام. وفي السعودية، أكثر من مليون منشأة نشطة.",
+    "seconds": 8.688
+   },
+   {
+    "file": "audio/en/s2_2.mp3",
+    "text": "Seeing a change is not understanding it.",
+    "sub": "رصد التغيّر لا يعني فهمه.",
+    "seconds": 2.616
+   }
+  ],
+  "total": 16.58
+ },
+ {
+  "id": 3,
+  "sentences": [
+   {
+    "file": "audio/en/s3_0.mp3",
+    "text": "Meet WASHEEJ. Understand the relationship before it weakens.",
+    "sub": "وشيج. نفهم العلاقة قبل أن تتراجع.",
+    "seconds": 4.368
+   },
+   {
+    "file": "audio/en/s3_1.mp3",
+    "text": "It detects the change, investigates why, and recommends the next step. The relationship manager decides.",
+    "sub": "يرصد التغيّر، ويحقق في أسبابه، ويقترح الخطوة، والقرار لمدير العلاقة.",
+    "seconds": 7.104
+   }
+  ],
+  "total": 11.47
+ },
+ {
+  "id": 4,
+  "sentences": [
+   {
+    "file": "audio/en/s4_0.mp3",
+    "text": "A synthetic demo case.",
+    "sub": "حالة تجريبية ببيانات اصطناعية.",
+    "seconds": 1.92
+   },
+   {
+    "file": "audio/en/s4_1.mp3",
+    "text": "A food company: payroll through the bank is down nineteen percent, while money in is steady.",
+    "sub": "شركة أغذية: رواتبها عبر البنك انخفضت تسعة عشر بالمئة، وأموالها الواردة مستقرة.",
+    "seconds": 5.736
+   },
+   {
+    "file": "audio/en/s4_2.mp3",
+    "text": "WASHEEJ compares activity with the customer's own pattern, sector and calendar, and finds transfers to other banks over five times the usual.",
+    "sub": "يقارن وشيج النشاط بنمط العميل وقطاعه والتقويم، فيجد تحويلات إلى بنوك أخرى تفوق المعتاد بأكثر من خمسة أضعاف.",
+    "seconds": 9.168
+   },
+   {
+    "file": "audio/en/s4_3.mp3",
+    "text": "It weighs eight explanations. The evidence points to a move, but it is not confirmed, and some facts are still unknown.",
+    "sub": "ويوازن بين ثمانية تفسيرات: الأدلة ترجّح الانتقال، لكنه ليس مؤكداً، وبعض الحقائق لا تزال غير معروفة.",
+    "seconds": 8.04
+   },
+   {
+    "file": "audio/en/s4_4.mp3",
+    "text": "The recommendation: review the relationship. The relationship manager decides.",
+    "sub": "والتوصية: مراجعة العلاقة، والقرار لمدير العلاقة.",
+    "seconds": 5.16
+   }
+  ],
+  "total": 30.02
+ },
+ {
+  "id": 5,
+  "sentences": [
+   {
+    "file": "audio/en/s5_0.mp3",
+    "text": "WASHEEJ doesn't just flag a customer.",
+    "sub": "وشيج لا يكتفي بالإشارة إلى عميل.",
+    "seconds": 2.472
+   },
+   {
+    "file": "audio/en/s5_1.mp3",
+    "text": "It runs eleven evidence checks, weighs competing explanations, validates every number, then hands the recommendation to the relationship manager.",
+    "sub": "يجري أحد عشر فحصاً على الأدلة، ويوازن بين التفسيرات، ويتحقق من كل رقم، ثم يرفع التوصية لمدير العلاقة.",
+    "seconds": 9.672
+   },
+   {
+    "file": "audio/en/s5_2.mp3",
+    "text": "On the roadmap: multi-step investigation and smarter tool selection.",
+    "sub": "وفي خارطة الطريق: تحقيق متعدد الخطوات واختيار أذكى للأدوات.",
+    "seconds": 4.68
+   }
+  ],
+  "total": 16.82
+ },
+ {
+  "id": 6,
+  "sentences": [
+   {
+    "file": "audio/en/s6_0.mp3",
+    "text": "WASHEEJ. Understand the relationship before it weakens.",
+    "sub": "وشيج. نفهم العلاقة قبل أن تتراجع.",
+    "seconds": 4.056
+   }
+  ],
+  "total": 4.06
+ }
+]

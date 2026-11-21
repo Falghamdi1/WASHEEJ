@@ -1,0 +1,167 @@
+{
+ "note": "Each narration sentence has a subtitle sentence in the OTHER language at the same index. Edit here; run tools/narration.py to regenerate audio and timings.",
+ "voices": {
+  "ar": "ar-SA-HamedNeural",
+  "en": "en-US-AndrewNeural"
+ },
+ "scenes": [
+  {
+   "id": 1,
+   "ar": {
+    "narration": [
+     "العلاقة البنكية لا تنتهي فجأة.",
+     "تبدأ بإشارات صغيرة: رواتب تتراجع، وتحويلات تتغيّر.",
+     "فإن لم تُفهم، ضاعت العلاقة."
+    ],
+    "sub": [
+     "Banking relationships rarely end overnight.",
+     "They begin with small signals: payroll slipping, flows shifting.",
+     "If they are not understood, the relationship is lost."
+    ]
+   },
+   "en": {
+    "narration": [
+     "Corporate banking relationships rarely vanish overnight.",
+     "They weaken through small signals: payroll slipping, money moving.",
+     "Unexplained, they become a lost relationship."
+    ],
+    "sub": [
+     "العلاقات البنكية للشركات لا تختفي فجأة.",
+     "تضعف بإشارات صغيرة: رواتب تتراجع، وأموال تنتقل.",
+     "وإذا لم تُفهم، ضاعت العلاقة."
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "ar": {
+    "narration": [
+     "المتابعة التقليدية ترصد كل تغيّر على حدة، ولا تفسّره.",
+     "عالمياً، تعيد معظم الشركات توزيع تعاملاتها البنكية كل عام. وفي السعودية، أكثر من مليون منشأة نشطة.",
+     "رصد التغيّر شيء، وفهم سببه شيء آخر."
+    ],
+    "sub": [
+     "Traditional monitoring flags each change on its own and cannot explain it.",
+     "Worldwide, nearly all corporates review their banking split every year. Saudi Arabia has over a million active enterprises.",
+     "Seeing a change is not understanding it."
+    ]
+   },
+   "en": {
+    "narration": [
+     "Traditional monitoring flags each change in isolation, but cannot explain it.",
+     "Worldwide, nearly all corporates review their banking split every year. Saudi Arabia has over a million active enterprises.",
+     "Seeing a change is not understanding it."
+    ],
+    "sub": [
+     "أنظمة المتابعة التقليدية تنبّه إلى كل تغيّر بمعزل عن غيره، ولا تفسّره.",
+     "عالمياً، تعيد معظم الشركات توزيع تعاملاتها البنكية كل عام. وفي السعودية، أكثر من مليون منشأة نشطة.",
+     "رصد التغيّر لا يعني فهمه."
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "ar": {
+    "narration": [
+     "وَشِيج. نفهم العلاقة قبل أن تتراجع.",
+     "يرصد التغيّر، ويحقق في أسبابه، ويقترح الخطوة، والقرار لمدير العلاقة."
+    ],
+    "sub": [
+     "WASHEEJ. Understand the relationship before it weakens.",
+     "It detects the change, investigates why, and suggests the next step. The relationship manager decides."
+    ]
+   },
+   "en": {
+    "narration": [
+     "Meet WASHEEJ. Understand the relationship before it weakens.",
+     "It detects the change, investigates why, and recommends the next step. The relationship manager decides."
+    ],
+    "sub": [
+     "وشيج. نفهم العلاقة قبل أن تتراجع.",
+     "يرصد التغيّر، ويحقق في أسبابه، ويقترح الخطوة، والقرار لمدير العلاقة."
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "ar": {
+    "narration": [
+     "حالة تجريبية ببيانات اصطناعية.",
+     "شركة أغذية: رواتبها عبر البنك انخفضت تسعة عشر بالمئة، وأموالها الواردة مستقرة.",
+     "يقارن وشيج النشاط بنمط العميل وقطاعه والتقويم، فيجد تحويلات إلى بنوك أخرى تفوق المعتاد بأكثر من خمسة أضعاف.",
+     "ثم يوازن بين ثمانية تفسيرات: الأدلة ترجّح الانتقال، لكنه ليس مؤكداً.",
+     "والتوصية: مراجعة العلاقة، والقرار لمدير العلاقة."
+    ],
+    "sub": [
+     "A demonstration case on synthetic data.",
+     "A food company: payroll through the bank is down nineteen percent, while money in is steady.",
+     "WASHEEJ compares activity with the customer's own pattern, sector and calendar, and finds transfers to other banks more than five times the usual.",
+     "It then weighs eight explanations: the evidence points to a move, but it is not confirmed.",
+     "The recommendation: review the relationship. The relationship manager decides."
+    ]
+   },
+   "en": {
+    "narration": [
+     "A synthetic demo case.",
+     "A food company: payroll through the bank is down nineteen percent, while money in is steady.",
+     "WASHEEJ compares activity with the customer's own pattern, sector and calendar, and finds transfers to other banks over five times the usual.",
+     "It weighs eight explanations. The evidence points to a move, but it is not confirmed, and some facts are still unknown.",
+     "The recommendation: review the relationship. The relationship manager decides."
+    ],
+    "sub": [
+     "حالة تجريبية ببيانات اصطناعية.",
+     "شركة أغذية: رواتبها عبر البنك انخفضت تسعة عشر بالمئة، وأموالها الواردة مستقرة.",
+     "يقارن وشيج النشاط بنمط العميل وقطاعه والتقويم، فيجد تحويلات إلى بنوك أخرى تفوق المعتاد بأكثر من خمسة أضعاف.",
+     "ويوازن بين ثمانية تفسيرات: الأدلة ترجّح الانتقال، لكنه ليس مؤكداً، وبعض الحقائق لا تزال غير معروفة.",
+     "والتوصية: مراجعة العلاقة، والقرار لمدير العلاقة."
+    ]
+   }
+  },
+  {
+   "id": 5,
+   "ar": {
+    "narration": [
+     "وشيج لا يكتفي بالإشارة إلى عميل.",
+     "يجري أحد عشر فحصاً، ويقارن التفسيرات، ويتحقق من كل رقم، ثم يرفع التوصية لمدير العلاقة.",
+     "وفي خارطة الطريق: تحقيق متعدد الخطوات."
+    ],
+    "sub": [
+     "WASHEEJ doesn't just flag a customer.",
+     "It runs eleven checks, compares explanations, validates every number, then hands the recommendation to the relationship manager.",
+     "On the roadmap: multi-step investigation."
+    ]
+   },
+   "en": {
+    "narration": [
+     "WASHEEJ doesn't just flag a customer.",
+     "It runs eleven evidence checks, weighs competing explanations, validates every number, then hands the recommendation to the relationship manager.",
+     "On the roadmap: multi-step investigation and smarter tool selection."
+    ],
+    "sub": [
+     "وشيج لا يكتفي بالإشارة إلى عميل.",
+     "يجري أحد عشر فحصاً على الأدلة، ويوازن بين التفسيرات، ويتحقق من كل رقم، ثم يرفع التوصية لمدير العلاقة.",
+     "وفي خارطة الطريق: تحقيق متعدد الخطوات واختيار أذكى للأدوات."
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "ar": {
+    "narration": [
+     "وشيج. نفهم العلاقة قبل أن تتراجع."
+    ],
+    "sub": [
+     "WASHEEJ. Understand the relationship before it weakens."
+    ]
+   },
+   "en": {
+    "narration": [
+     "WASHEEJ. Understand the relationship before it weakens."
+    ],
+    "sub": [
+     "وشيج. نفهم العلاقة قبل أن تتراجع."
+    ]
+   }
+  }
+ ]
+}

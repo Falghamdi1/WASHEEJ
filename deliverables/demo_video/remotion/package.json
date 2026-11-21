@@ -1,0 +1,22 @@
+{
+  "name": "washeej-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WASHEEJ product demo videos (Arabic and English). SYNTHETIC DATA.",
+  "scripts": {
+    "studio": "remotion studio",
+    "render:ar": "remotion render src/index.ts DemoAR out/WASHEEJ_Arabic_Demo.mp4 --codec=h264 --crf=18",
+    "render:en": "remotion render src/index.ts DemoEN out/WASHEEJ_English_Demo.mp4 --codec=h264 --crf=18"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.545",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "remotion": "4.0.545"
+  },
+  "devDependencies": {
+    "@types/react": "19.1.8",
+    "puppeteer-core": "^24.0.0",
+    "typescript": "5.8.3"
+  }
+}
