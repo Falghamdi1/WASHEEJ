@@ -16,6 +16,7 @@ GAP = 0.22
 CFG = {1: (0.7, 0.3, 13.5), 2: (0.4, 0.3, 15.5), 3: (0.7, 0.3, 13.5), 4: (0.4, 1.8, 35), 5: (0.5, 0.3, 19), 6: (0.6, 2.8, 9.5)}
 VOICE_TARGET = -20.0                    # dBFS RMS of speech, every clip
 MUSIC_UNDER, MUSIC_PAUSE = 17.0, 7.0    # music rms below the voice during speech / in pauses longer than 0.35 s
+MUSIC_ON = 0.0                          # 0 = no music bed (narration and effects only), 1 = with the music bed
 FX_REF = -6.0                           # dB: earshot parts are rendered near -14 LUFS; cue gains below are relative to this (about 17 dB under the voice for a note, 12 for a tap)
 
 
@@ -174,7 +175,7 @@ def build(lang, picture, final):
     tgt = np.where(active, VOICE_TARGET - MUSIC_UNDER, VOICE_TARGET - MUSIC_PAUSE)
     tg = smooth_gain(tgt, attack=0.25, release=0.6, rate=rate)
     g = 10 ** (np.interp(np.arange(n) / SR, np.arange(m) / rate, tg) / 20)
-    mix = voice + fx * 10 ** (FX_REF / 20) + bed * g
+    mix = voice + fx * 10 ** (FX_REF / 20) + bed * g * MUSIC_ON
     mix = mix[: int(total * SR)]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"cues_{lang}.json").write_text(json.dumps(sorted(cues)), encoding="utf-8")
