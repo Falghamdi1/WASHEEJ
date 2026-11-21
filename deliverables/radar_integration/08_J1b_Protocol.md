@@ -38,3 +38,12 @@ If the rule fails, the model is not adopted in any form and the label-free produ
 
 ## Protection
 No change to the detector, tools, diagnosis, gate, agent, model or UI. Radar runs in its own environment and data directory; no Radar code enters the repository.
+
+## Amendment 1 (written after the training run failed, before any J1b result existed)
+**Why:** Radar refused to train on the workbook cut at 2025-12 with labels to 2025-09 ("positives in the training period fewer than 8"). It needs at least 6 labelled months with 9 months of history before it can split train from test, and the cut left 3. Nothing was scored: no J1b metric had been computed for any arm.
+**Changes (these replace the numbers above; everything else stands):**
+- Training workbook cut: snapshots and events up to **2026-03**, product close dates after 2026-03 removed, labels only for as-of months up to **2025-12** (known by 2026-03).
+- Scoring period: fires from **2026-04-01**. Declining customers with onset at or after **2026-07-01** (full 3-month pre-onset window inside the scoring period).
+- Because that leaves only about 14 qualifying declining customers per file, the fresh test set grows to six files: `j4`-`j9`, seeds 9104-9109, noise moderate, moderate, high, moderate, moderate, high. Training files unchanged.
+- The decision rule, arms, metrics and thresholds are unchanged.
+**Power note:** about 85 declining customers pooled, so a 15-point coverage difference has a wide interval (roughly ±10 points); a pass is evidence, not proof.
