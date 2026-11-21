@@ -60,3 +60,9 @@ Decision needed: confirm navy for the film, or ask for purple to match the new i
 5. **Wording of the predictive claim** as in section 1 (no predictive model claimed).
 6. **Film colours:** navy (as planned) or purple.
 7. **Music:** original synthesised score (as the earlier videos); no licensing risk, simpler texture than a produced track.
+
+## 9. Timing finding from the voice samples (21 Nov 2026)
+The script lengths in `01_Scripts_AR_EN.md` were estimated at 2.3 (Arabic) and 2.4 (English) words a second. **Measured on the samples they are slower:** the Arabic hook (26 words) takes 18.7 s with the Saudi neural voice (about 1.4 words a second) and 21.8 s with Piper; the English hook (25 words) takes 13.2 s with the neural voice (about 1.9 a second). At those speeds the full scripts would run about 150 s in Arabic and 130 s in English, **over the 2:00 limit**. Before production both scripts will be cut (target about 150 Arabic words and 200 English words in total, with scene 4 carrying the most) and re-timed from generated audio. The storyboard scene boundaries stay; the narration gets shorter, not faster.
+
+## 10. Samples
+`deliverables/demo_video/samples/`: option A (`edge-tts` 7.3.1, Microsoft neural: `ar-SA-HamedNeural`, `ar-SA-ZariyahNeural`, `en-US-AndrewNeural`, `en-US-GuyNeural`) and option B (Piper 1.x offline: `ar_JO-kareem-medium` with hand-added vowel marks, `en_US-ryan-high`), the hook (scene 1) and the brand line (scene 3). Script: `tools/make_voice_samples.py`. I cannot judge pronunciation by ear; please listen, especially to "وَشِيج".
