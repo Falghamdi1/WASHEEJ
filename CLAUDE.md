@@ -8,7 +8,7 @@ Read `README.md`, then `PRODUCT_REQUIREMENTS.md`, `TECHNICAL_ARCHITECTURE.md` an
 3. **One investigation agent.** Do not turn it into a multi-agent product. Subagents are for *building* the repo, not part of the product.
 4. **INCONCLUSIVE is a valid answer.** Never force a verdict.
 5. **Human decides.** No automatic client contact. Actions come only from the fixed playbook.
-6. **Simulator and detector stay separate.** Modelling, diagnosis and agent code must not read `scenarios_hidden.parquet` or simulator parameters. Only `eval/` joins hidden labels, and only after prediction.
+6. **Simulator and detector stay separate.** Modelling, diagnosis and agent code must not read `scenarios_hidden.parquet` or simulator parameters. Only `eval/` joins hidden labels, and only after prediction. **Amendment D1 (approved by the user, 21 Nov 2026):** an optional, flag-gated supervised signal may be trained offline on *historical outcomes* (`decline_next_90d` with its known-at date) held in a training-only table, with a strict as-of cutoff and a manifest. It must never use `scenario_id`, product close reasons, text annotations or future decline dates, and the investigation, diagnosis, gate and agent must never read it as evidence of cause (see `deliverables/radar_integration/04_Integration_Proposal.md`). The label-free path stays the default and must stay byte-identical with the flag off.
 7. **Report baselines honestly.** Always include lag-52 and Gregorian-only baselines, including where they win.
 8. **No ROI claims** and no claim that the idea is globally novel (C3 AI and others exist).
 
