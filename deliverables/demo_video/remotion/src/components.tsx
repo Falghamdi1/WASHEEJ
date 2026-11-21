@@ -66,7 +66,7 @@ export const Subtitles: React.FC<{ lang: Lang; sentences: Sentence[] }> = ({ lan
   const o = Math.min(clamp01((t - cur.start + 0.05) / 0.2), clamp01((cur.end + 0.25 - t) / 0.2))
   return (
     <div style={{ position: 'absolute', left: 0, right: 0, bottom: 52, display: 'flex', justifyContent: 'center', opacity: o }}>
-      <div style={{ maxWidth: 1560, padding: '12px 26px', borderRadius: 12, background: 'rgba(7,17,33,0.72)' }}>
+      <div style={{ maxWidth: 1560, padding: '12px 26px', borderRadius: 12, background: 'rgba(26,0,44,0.78)' }}>
         <T lang={sub} size={36} weight={500} color={C.white} align="center">{cur.sub}</T>
       </div>
     </div>

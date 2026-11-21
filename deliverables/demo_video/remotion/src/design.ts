@@ -1,7 +1,7 @@
-// Design system shared by both videos. Navy ground, restrained blue, verdict colours only for meaning.
+// Design system shared by both videos. Purple matches the app (v3: #34005b / #4f008c); gold and verdict colours only for meaning.
 export const C = {
-  navy: '#0B1F3A', panel: '#12294A', panel2: '#1C3760', blue: '#2F6FDE', blueSoft: '#5B9BFF', ice: '#D6E4FB', ink: '#0F172A',
-  white: '#FFFFFF', red: '#C0392B', redSoft: '#E5736A', teal: '#0E9384', amber: '#B86E00', gold: '#F1C27D', slate: '#8EA3C2',
+  navy: '#2A0049', panel: '#3E0068', panel2: '#5A1B8C', blue: '#9A5BE0', blueSoft: '#C29BF5', ice: '#EADCF7', ink: '#1D252D',
+  white: '#FFFFFF', red: '#C0392B', redSoft: '#E5736A', teal: '#0E9384', amber: '#B86E00', gold: '#F1C27D', slate: '#C4A6E3',
 }
 export const FPS = 30
 export const W = 1920

@@ -42,7 +42,7 @@ export const Scene1Hook: React.FC<{ lang: Lang }> = ({ lang }) => {
           const p = ease((f - ln.at) / 1.5)
           return (
             <g key={ln.key} opacity={clamp01((f - ln.at + 0.2) / 0.4)}>
-              <line x1={x0} x2={x1} y1={y0 + laneH} y2={y0 + laneH} stroke="rgba(142,163,194,0.25)" strokeWidth={1} />
+              <line x1={x0} x2={x1} y1={y0 + laneH} y2={y0 + laneH} stroke="rgba(196,166,227,0.28)" strokeWidth={1} />
               <path d={d} fill="none" stroke={C.blueSoft} strokeWidth={4} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={len} strokeDashoffset={len * (1 - p)} />
               {p > 0.98 && <circle cx={pts[n - 1][0]} cy={pts[n - 1][1]} r={7} fill={C.white} />}
             </g>

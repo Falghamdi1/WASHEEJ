@@ -33,7 +33,7 @@ export const Scene3Reveal: React.FC<{ lang: Lang; sc: SceneT }> = ({ lang, sc })
           const p = ease((f - tFlow - i * 0.55) / 0.5)
           return (
             <React.Fragment key={i}>
-              <div style={{ padding: '18px 44px', borderRadius: 999, border: `2px solid ${C.blue}`, background: 'rgba(47,111,222,0.14)', opacity: p, transform: `translateY(${(1 - p) * 18}px)` }}>
+              <div style={{ padding: '18px 44px', borderRadius: 999, border: `2px solid ${C.blue}`, background: 'rgba(154,91,224,0.18)', opacity: p, transform: `translateY(${(1 - p) * 18}px)` }}>
                 <T lang={lang} size={lang === 'ar' ? 42 : 34} weight={700} color={C.white} style={{ letterSpacing: lang === 'ar' ? 0 : 3 }}>{n}</T>
               </div>
               <svg width="60" height="24" viewBox="0 0 60 24" style={{ opacity: p, transform: rtl ? 'scaleX(-1)' : undefined }}><path d="M2 12 H50 M40 3 L52 12 L40 21" stroke={C.slate} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg>

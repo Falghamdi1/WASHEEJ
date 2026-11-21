@@ -35,7 +35,7 @@ const Callout: React.FC<{ lang: Lang; box: Box; label: string; at: number; to?: 
   const lblTop = below || box.y < 130 ? box.y + box.h + pad + 14 / z : box.y - pad - lblH - 10
   return (
     <>
-      <div style={{ position: 'absolute', left: box.x - pad, top: box.y - pad, width: box.w + pad * 2, height: box.h + pad * 2, border: `${Math.max(3, 5 / z)}px solid ${C.gold}`, borderRadius: 14, background: 'rgba(241,194,125,0.10)', boxShadow: '0 0 0 9999px rgba(7,17,33,0.16)', opacity: p }} />
+      <div style={{ position: 'absolute', left: box.x - pad, top: box.y - pad, width: box.w + pad * 2, height: box.h + pad * 2, border: `${Math.max(3, 5 / z)}px solid ${C.gold}`, borderRadius: 14, background: 'rgba(241,194,125,0.10)', boxShadow: '0 0 0 9999px rgba(26,0,44,0.16)', opacity: p }} />
       <div style={{ position: 'absolute', top: lblTop, [rtl ? 'right' : 'left']: rtl ? 1920 - (box.x + box.w) - pad : box.x - pad, padding: `${fs * 0.3}px ${fs * 0.6}px`, borderRadius: 10, background: C.navy, border: `2px solid ${C.gold}`, opacity: p, transform: `translateY(${(1 - p) * 10}px)`, maxWidth: 1500 }}>
         <T lang={lang} size={fs} weight={600} color={C.white}>{label}</T>
       </div>

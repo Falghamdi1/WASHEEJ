@@ -29,7 +29,7 @@ export const Scene5Agentic: React.FC<{ lang: Lang; sc: SceneT }> = ({ lang, sc }
           return (
             <React.Fragment key={i}>
               <div style={{ width: 252, padding: '26px 16px', borderRadius: 16, background: C.panel, border: `2px solid ${i === 5 ? C.gold : C.blue}`, opacity: p, transform: `translateY(${(1 - p) * 24}px)`, textAlign: 'center' }}>
-                <T lang={lang} size={lang === 'ar' ? 36 : 28} weight={700} color={i === 5 ? C.gold : C.white} align="center">{a}</T>
+                <T lang={lang} size={lang === 'ar' ? 36 : 26} weight={700} color={i === 5 ? C.gold : C.white} align="center">{a}</T>
                 <T lang={lang} size={lang === 'ar' ? 24 : 22} weight={400} color={C.ice} align="center" style={{ marginTop: 10 }}>{b}</T>
               </div>
               {i < 5 && <div style={{ alignSelf: 'center', opacity: p }}><svg width="26" height="24" viewBox="0 0 26 24" style={{ transform: rtl ? 'scaleX(-1)' : undefined }}><path d="M2 12 H20 M13 4 L22 12 L13 20" stroke={C.slate} strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" /></svg></div>}
@@ -39,7 +39,7 @@ export const Scene5Agentic: React.FC<{ lang: Lang; sc: SceneT }> = ({ lang, sc }
       </div>
       {/* the optional local model is only the report writer */}
       <div style={{ position: 'absolute', top: 535, left: 0, right: 0, display: 'flex', justifyContent: 'center', opacity: ease((f - 3.9) / 0.6) }}>
-        <div style={{ padding: '10px 26px', borderRadius: 999, border: `1px solid ${C.slate}`, background: 'rgba(142,163,194,0.10)' }}>
+        <div style={{ padding: '10px 26px', borderRadius: 999, border: `1px solid ${C.slate}`, background: 'rgba(196,166,227,0.12)' }}>
           <T lang={lang} size={26} weight={500} color={C.ice}>{lang === 'ar' ? 'نموذج محلي اختياري (دون اتصال) يساعد في كتابة التقرير. الحكم والأرقام من الشيفرة والأدلة.' : 'An optional local model (offline) helps write the report. The verdict and every number come from code and evidence.'}</T>
         </div>
       </div>
