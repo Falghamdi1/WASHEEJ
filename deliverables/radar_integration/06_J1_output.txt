@@ -1,0 +1,43 @@
+j1 {'alerts_now': 2089, 'alerts_saved': 2089, 'identical': True, 'investigated_dev': {'model_alerts': 58, 'not_investigable': 0, 'concern': {'inconclusive': 27, 'monitor': 16, 'early_warning': 11, 'high_priority': 4}}, 'investigated_x': {'model_alerts': 233, 'not_investigable': 0, 'concern': {'incon
+j2 {'alerts_now': 2140, 'alerts_saved': 2140, 'identical': True, 'investigated_dev': {'model_alerts': 52, 'not_investigable': 0, 'concern': {'inconclusive': 30, 'monitor': 14, 'early_warning': 6, 'high_priority': 1, 'contextual_change': 1}}, 'investigated_x': {'model_alerts': 240, 'not_investigable'
+j3 {'alerts_now': 2506, 'alerts_saved': 2506, 'identical': True, 'investigated_dev': {'model_alerts': 63, 'not_investigable': 0, 'concern': {'inconclusive': 36, 'monitor': 14, 'early_warning': 9, 'high_priority': 3, 'contextual_change': 1}}, 'investigated_x': {'model_alerts': 227, 'not_investigable'
+
+===== J1 pooled (arms: W warning, WA any-RM, M model, JA/JB joint; x = model trained on Radar's own file) =====
+W    pre90  22.9% [18-29] (55/240)  healthy flagged   1.4% [1-2] (38/2670)  precision 0.77  median lead 1.0
+WA   pre90  38.8% [33-45] (93/240)  healthy flagged  10.7% [10-12] (285/2670)  precision 0.39  median lead 2.0
+M    pre90  54.6% [48-61] (131/240)  healthy flagged   0.7% [0-1] (18/2670)  precision 0.89  median lead 2.0
+JA   pre90  21.2% [17-27] (51/240)  healthy flagged   0.4% [0-1] (10/2670)  precision 0.85  median lead 2.0
+JB   pre90  53.8% [47-60] (129/240)  healthy flagged   0.7% [0-1] (18/2670)  precision 0.89  median lead 2.0
+Mx   pre90  30.8% [25-37] (74/240)  healthy flagged  20.0% [19-22] (534/2670)  precision 0.19  median lead 2.0
+JAx  pre90  11.7% [8-16] (28/240)  healthy flagged   1.4% [1-2] (38/2670)  precision 0.62  median lead 2.0
+JBx  pre90  30.8% [25-37] (74/240)  healthy flagged  19.3% [18-21] (516/2670)  precision 0.20  median lead 2.0
+
+per scenario pre-onset % (n):
+arm          W    WA     M    JA    JB    Mx   JAx   n
+scenario                                              
+S01       63.0  78.0  63.0  33.0  63.0  37.0  11.0  27
+S02       22.0  59.0  63.0  37.0  59.0  59.0  37.0  27
+S03       19.0  30.0  56.0  22.0  56.0  41.0  11.0  27
+S04        0.0   0.0  59.0   0.0  59.0  15.0   0.0  27
+S05       12.0  54.0  46.0  29.0  46.0  12.0  12.0  24
+S06        0.0   4.0  71.0  12.0  71.0   8.0   0.0  24
+S07        0.0   0.0  38.0   0.0  38.0  33.0   0.0  24
+S08       46.0  50.0  38.0   8.0  38.0  46.0  25.0  24
+S15       28.0  56.0  44.0  33.0  39.0  11.0   6.0  18
+S16       44.0  67.0  67.0  44.0  67.0  39.0  11.0  18
+
+healthy/other flagged % by kind:
+arm             W     WA     M    JA    JB    Mx   JAx     n
+kind                                                        
+S09          95.0   98.3   0.0   0.0   0.0  13.3  10.0    60
+S10           1.3   10.3   0.0   0.0   0.0  11.5   1.3    78
+S11           0.2    5.7   0.0   0.0   0.0  17.5   0.6  1770
+S14          96.7  100.0  33.3  33.3  33.3  46.7  36.7    30
+look-alikes   4.0   21.4   2.2   1.2   2.2  26.2   3.3   822
+
+(a) share of the model's seasonal (S10) false alarms closed by the investigation: 100%  (M 0 -> JA 0 of 78)
+(b) share of the model's pre-onset catches on S03-S07 that JA keeps: 24% (16/68)
+(c) share of investigated model alerts ending inconclusive: 54%; not investigable (no baseline row): 0/173
+(d) label-free path unchanged: {'j1': True, 'j2': True, 'j3': True}
+
+DECISION RULE: {"r1_pre90_ge_M_minus_5pts": false, "r2_healthy_le_half_of_M": false, "r3_pre90_ge_W_plus_10pts": false, "r4_healthy_le_5pct": true, "r5_label_free_unchanged": true, "ADOPT_joint_tier": false}
