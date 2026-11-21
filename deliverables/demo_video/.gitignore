@@ -1,1 +1,3 @@
 *.mp4
+audio_review/after/*.wav
+audio_review/cand/
