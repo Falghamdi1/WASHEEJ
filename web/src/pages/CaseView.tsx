@@ -6,6 +6,7 @@ import { errorText } from '../plain'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
 import { useSim } from '../sim'
+import { useUiV2 } from '../uiv2'
 import { axisStyle, Breadth, Chart, Concern, Empty, EventRow, Expl, Sheet, SkelRows, useData, VERDICT_COLOR } from '../ui'
 
 type Ev = { evidence_id: string; tool: string; hypothesis: string; direction: string; strength: number; values: Record<string, unknown>; text: string; available: boolean }
@@ -48,6 +49,7 @@ export default function CaseView() {
   const { data: d, loading, error } = useData<Detail>(`/api/cases/${id}`, [id])
   const { data: meta } = useData<{ playbook: Record<string, { title: string }> }>('/api/meta', [], true)
   const [tab, setTab] = useState<Tab>('evidence')
+  const ui2 = useUiV2()
   const [choice, setChoice] = useState<'approve' | 'edit' | 'dismiss' | null>(null)
   const [reason, setReason] = useState('')
   const [note, setNote] = useState('')
@@ -107,7 +109,7 @@ export default function CaseView() {
     ['technical', ar ? 'تفاصيل تقنية' : 'Technical details'],
   ]
   return (
-    <div className="page">
+    <div className={`page${ui2 ? ' case-page' : ''}`}>
       <nav className="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <Link to="/cases"><ArrowLeft size={14} className="flip" />{t('nav_cases')}</Link><span aria-hidden>/</span>
         <span className="ar">{d.customer.company_name}</span>
@@ -122,6 +124,10 @@ export default function CaseView() {
             <h1 className="case-title"><Expl e={primary} /></h1>
             <p className="case-explain">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
             <p className="levelnote"><Info size={14} />{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
+            {ui2 && <p className={`conf ${d.diagnosis.confidence}`}><span>{ar ? 'الثقة في التشخيص' : 'Confidence in this reading'}</span><b>{v(d.diagnosis.confidence)}</b>
+              <span className="muted">{ar
+                ? `${a?.breadth ?? 0} من 5 عائلات إشارات · الأدلة: ${fors.length} تدعم، ${against.length} تعارض، ${missing.length} غير معروفة`
+                : `${a?.breadth ?? 0} of 5 signal families · evidence: ${fors.length} for, ${against.length} against, ${missing.length} not known`}</span></p>}
           </div>
           <dl className="facts">
             <dt>{ar ? 'العميل' : 'Customer'}</dt><dd className="name"><Link to={`/customers/${d.customer.customer_id}`}>{d.customer.company_name}</Link></dd>

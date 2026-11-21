@@ -5,6 +5,7 @@ import { fmtDate, fmtMoney, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineE
 import { useT, type Key } from '../i18n'
 import { trigger } from '../plain'
 import { useSim } from '../sim'
+import { useUiV2 } from '../uiv2'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Expl, Sheet, Skel, SkelRows, useData } from '../ui'
 
 type OverviewData = {
@@ -23,6 +24,7 @@ export default function Overview() {
   const [guide, setGuide] = useState(() => { try { return localStorage.getItem('wj.guide') !== 'off' } catch { return true } })
   const hideGuide = () => { setGuide(false); try { localStorage.setItem('wj.guide', 'off') } catch { /* */ } }
   const nav = useNavigate()
+  const ui2 = useUiV2()
   const { data, loading } = useData<OverviewData>('/api/overview')
   const cc = data?.customer_concern || {}
   const withCase = Object.values(cc).reduce((a, b) => a + b, 0)
@@ -59,6 +61,35 @@ export default function Overview() {
   const exMax = Math.max(1, ...ex.map((e) => e[1]))
   const date = fmtDate(data?.today || state?.today, lang)
 
+  const whySheet = (
+            <Sheet title={ar ? 'لماذا تتغيّر الحسابات' : 'Why accounts are changing'} meta={ar ? 'التفسير الأرجح لكل حالة' : 'most likely explanation per case'}>
+              <div className="bars stacked">
+                {ex.map(([k, v]) => (
+                  <div className="bar" key={k}><span className="nm"><Expl e={k} /></span>
+                    <div className="track"><div className="fill" style={{ width: `${(100 * v) / exMax}%`, background: k === 'migration_to_other_provider' ? '#a3241a' : '#8796ab' }} /></div>
+                    <span className="st num">{v}</span></div>
+                ))}
+                {!ex.length && <Empty title={t('attention_empty')} />}
+              </div>
+            </Sheet>
+  )
+  const secondary = (
+    <>
+        <div className="grid g-2-1">
+          <Sheet title={t('trend')}>
+            {loading ? <Skel h={220} /> : months.length ? <Chart option={trendOpt} height={240} /> : <Empty title={t('attention_empty')} />}
+            <div className="legend">{CONCERN_ORDER.map((c) => <span key={c}><i style={{ background: CONCERN_COLOR[c] }} />{t(c as Key)}</span>)}</div>
+          </Sheet>
+          <Sheet title={t('recent')} flush meta={<Link to="/live">{t('nav_live')}</Link>}>
+            <div className="feed" style={{ maxHeight: 300 }}>{(data?.recent_events || []).length ? (data?.recent_events || []).map((e) => <EventRow key={e.seq} e={e} compact />) : <Empty title={t('feed_empty')} />}</div>
+          </Sheet>
+        </div>
+
+        <Sheet title={t('activity')} meta={<span className="legend" style={{ marginTop: 0 }}><span><i style={{ background: '#0f172a' }} />{t('actual')}</span><span><i style={{ background: '#2f6fde' }} />{t('expected')}</span><span>{ar ? 'ريال' : 'SAR'}</span></span>}>
+          {act.length ? <Chart option={actOpt} height={210} /> : <Skel h={200} />}
+        </Sheet>
+    </>
+  )
   return (
     <div className="page">
       {/* ------------------------------------------------ the briefing is the heading */}
@@ -98,7 +129,7 @@ export default function Overview() {
           <Sheet title={ar ? 'الأهم أولاً' : 'Most urgent first'} meta={ar ? 'حسب المستوى ثم النقص المرجّح' : 'by level, then weighted shortfall'} flush>
             {loading ? <SkelRows n={8} /> : (data?.attention || []).length === 0 ? <Empty title={t('attention_empty')} /> : <>
               <div className="queue">
-                {(data?.attention || []).map((c) => (
+                {(data?.attention || []).slice(0, ui2 ? 5 : undefined).map((c) => (
                   <Link key={c.case_id} to={`/cases/${c.case_id}`} className="qrow">
                     <div className="who"><Concern c={c.concern} /><span className="co" dir="rtl">{c.company_name}</span></div>
                     <div className="amt">{c.shortfall_sar
@@ -108,7 +139,7 @@ export default function Overview() {
                     <div className="why"><b>{trigger(c.trigger, lang)}</b> · <Expl e={c.primary_explanation} /> · <span className="num">{fmtMonth(c.data_month, lang)}</span></div>
                   </Link>))}
               </div>
-              <div className="sheet-foot"><span className="muted">{ar ? `أعلى ${(data?.attention || []).length} من ${review}` : `Top ${(data?.attention || []).length} of ${review}`}</span>
+              <div className="sheet-foot"><span className="muted">{ar ? `أعلى ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} من ${review}` : `Top ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} of ${review}`}</span>
                 <Link to="/cases">{ar ? 'كل الحالات التي تحتاج مراجعة' : 'All cases that need review'}</Link></div>
             </>}
           </Sheet>
@@ -128,32 +159,16 @@ export default function Overview() {
                   </div>))}
               </nav>}
             </Sheet>
-            <Sheet title={ar ? 'لماذا تتغيّر الحسابات' : 'Why accounts are changing'} meta={ar ? 'التفسير الأرجح لكل حالة' : 'most likely explanation per case'}>
-              <div className="bars stacked">
-                {ex.map(([k, v]) => (
-                  <div className="bar" key={k}><span className="nm"><Expl e={k} /></span>
-                    <div className="track"><div className="fill" style={{ width: `${(100 * v) / exMax}%`, background: k === 'migration_to_other_provider' ? '#a3241a' : '#8796ab' }} /></div>
-                    <span className="st num">{v}</span></div>
-                ))}
-                {!ex.length && <Empty title={t('attention_empty')} />}
-              </div>
-            </Sheet>
+            {!ui2 && whySheet}
           </div>
         </div>
 
-        <div className="grid g-2-1">
-          <Sheet title={t('trend')}>
-            {loading ? <Skel h={220} /> : months.length ? <Chart option={trendOpt} height={240} /> : <Empty title={t('attention_empty')} />}
-            <div className="legend">{CONCERN_ORDER.map((c) => <span key={c}><i style={{ background: CONCERN_COLOR[c] }} />{t(c as Key)}</span>)}</div>
-          </Sheet>
-          <Sheet title={t('recent')} flush meta={<Link to="/live">{t('nav_live')}</Link>}>
-            <div className="feed" style={{ maxHeight: 300 }}>{(data?.recent_events || []).length ? (data?.recent_events || []).map((e) => <EventRow key={e.seq} e={e} compact />) : <Empty title={t('feed_empty')} />}</div>
-          </Sheet>
-        </div>
-
-        <Sheet title={t('activity')} meta={<span className="legend" style={{ marginTop: 0 }}><span><i style={{ background: '#0f172a' }} />{t('actual')}</span><span><i style={{ background: '#2f6fde' }} />{t('expected')}</span><span>{ar ? 'ريال' : 'SAR'}</span></span>}>
-          {act.length ? <Chart option={actOpt} height={210} /> : <Skel h={200} />}
-        </Sheet>
+        {!ui2 && secondary}
+        {ui2 && (
+          <details className="more">
+            <summary>{ar ? 'مزيد من التفاصيل' : 'More detail'} <span className="muted">{ar ? 'التفسيرات، الاتجاه، النشاط' : 'explanations, trend, activity'}</span></summary>
+            <div className="stack">{whySheet}{secondary}</div>
+          </details>)}
       </div>
     </div>
   )

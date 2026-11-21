@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { errorText, intent as intentLabel, measure as measureLabel } from '../plain'
+import { useUiV2 } from '../uiv2'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData } from '../ui'
 
 type Pt = { month: string; actual: number | null; expected: number | null; lower: number | null; upper: number | null }
@@ -31,11 +32,30 @@ function Small({ pts, title, caseMonths }: { pts: Pt[]; title: string; caseMonth
   return <Sheet title={title}><Chart option={opt} height={160} /></Sheet>
 }
 
+// UI v2: one plain sentence above the charts, computed only from the plotted series (latest month with both an actual and an expected value)
+function CustomerSummary({ series }: { series: Record<string, Pt[]> }) {
+  const { lang } = useT()
+  const ar = lang === 'ar'
+  const moves = Object.entries(series).map(([k, pts]) => {
+    const p = [...pts].reverse().find((x) => x.actual != null && x.expected != null && x.expected !== 0)
+    return p ? { k, ch: ((p.actual as number) / (p.expected as number) - 1) * 100, month: p.month } : null
+  }).filter((x): x is { k: string; ch: number; month: string } => !!x && Math.abs(x.ch) >= 10).sort((a, b) => Math.abs(b.ch) - Math.abs(a.ch))
+  return (
+    <p className="cust-summary" role="note">
+      {moves.length
+        ? <>{ar ? 'الأحدث مقابل المتوقع: ' : 'Latest month against what we expected: '}
+            {moves.slice(0, 3).map((m, i) => <span key={m.k}>{i ? (ar ? '، ' : ', ') : ''}<b>{measureLabel(m.k, lang)}</b> <span className="num">{m.ch > 0 ? '+' : ''}{Math.round(m.ch)}%</span></span>)}
+            {ar ? '. باقي المؤشرات ضمن النطاق المتوقع.' : '. The other figures are within their expected range.'}</>
+        : (ar ? 'كل المؤشرات المتابَعة ضمن النطاق المتوقع في آخر شهر.' : 'Every tracked figure is within its expected range in the latest month.')}
+    </p>)
+}
+
 export default function CustomerView() {
   const { id } = useParams()
   const { t, lang, v } = useT()
   const ar = lang === 'ar'
   const { data: d, loading, error } = useData<Profile>(`/api/customers/${id}`, [id])
+  const ui2 = useUiV2()
   if (error) return <div className="page"><Empty title={errorText(error, lang)} /></div>
   if (loading || !d) return <div className="page"><SkelRows n={12} /></div>
   const c = d.customer
@@ -52,6 +72,7 @@ export default function CustomerView() {
         </div>
         <div className="right"><span className="small muted">{t('delivered_to')} <b>{fmtMonth(d.last_delivered_month, lang)}</b></span></div>
       </div>
+      {ui2 && <CustomerSummary series={d.series} />}
       <div className="stack">
         <section className="sheet"><div className="bd row" style={{ gap: 8 }}>
           <span className="small muted" style={{ marginInlineEnd: 6 }}>{t('products')}</span>

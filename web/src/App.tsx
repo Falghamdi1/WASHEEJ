@@ -5,6 +5,7 @@ import { fmtDate, fmtMonth, type CaseRow, type SimState } from './api'
 import { useT, type Key } from './i18n'
 import { useSim } from './sim'
 import { useData } from './ui'
+import { useUiV2 } from './uiv2'
 import Overview from './pages/Overview'
 import Live from './pages/Live'
 import Timeline from './pages/Timeline'
@@ -35,6 +36,7 @@ export default function App() {
   const { t, lang, setLang } = useT()
   const { state, connected, control, toasts } = useSim()
   const loc = useLocation()
+  const ui2 = useUiV2()
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('wj.rail') === '1' } catch { return false } })
   const toggleRail = () => { setCollapsed((c) => { try { localStorage.setItem('wj.rail', c ? '0' : '1') } catch { /* */ } return !c }) }
   const status = !connected ? 'offline' : state?.status ?? 'ready'
@@ -42,22 +44,33 @@ export default function App() {
   const { data: cs } = useData<{ cases: CaseRow[] }>('/api/cases')
   const waiting = useMemo(() => (cs?.cases || []).filter((c) => (c.concern === 'high_priority' || c.concern === 'early_warning') && c.status === 'open' && !c.decision).length, [cs])
   return (
-    <div className={`shell${collapsed ? ' collapsed' : ''}`}>
+    <div className={`shell${collapsed ? ' collapsed' : ''}${ui2 ? ' ui2' : ''}`}>
       <aside className="rail">
         <div className="mark"><span className="txt"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></span>
           {collapsed && <span className="ar" style={{ fontSize: 18 }}>و</span>}</div>
         <nav className="nav" aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Main'}>
-          {NAV.map((g) => (
-            <div key={g.group} style={{ display: 'contents' }}>
-              <div className="group">{t(g.group)}</div>
-              {g.items.map((n) => (
-                <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) =>
-                  isActive || (n.to === '/cases' && loc.pathname.startsWith('/cases')) || (n.to === '/customers' && loc.pathname.startsWith('/customers')) ? 'active' : ''}
-                  title={t(n.key)}>{n.icon}<span>{t(n.key)}</span>
-                  {n.to === '/cases' && waiting > 0 && <b className="badge" aria-label={`${waiting} ${lang === 'ar' ? 'بانتظار قرارك' : 'waiting for you'}`}>{waiting}</b>}</NavLink>
-              ))}
-            </div>
-          ))}
+          {NAV.map((g, gi) => {
+            const links = g.items.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.to === '/'} className={({ isActive }) =>
+                isActive || (n.to === '/cases' && loc.pathname.startsWith('/cases')) || (n.to === '/customers' && loc.pathname.startsWith('/customers')) ? 'active' : ''}
+                title={t(n.key)}>{n.icon}<span>{t(n.key)}</span>
+                {n.to === '/cases' && waiting > 0 && <b className="badge" aria-label={`${waiting} ${lang === 'ar' ? 'بانتظار قرارك' : 'waiting for you'}`}>{waiting}</b>}</NavLink>
+            ))
+            // UI v2: the daily-work group stays visible; the evidence and system pages fold into one entry that opens by itself when you are inside it
+            if (ui2 && !collapsed && gi === 1) {
+              const inside = g.items.some((n) => loc.pathname.startsWith(n.to))
+              return (
+                <details key={g.group} className="navmore" open={inside || undefined}>
+                  <summary>{lang === 'ar' ? 'الأدلة والنظام' : 'Evidence and system'}</summary>
+                  <div>{links}</div>
+                </details>)
+            }
+            return (
+              <div key={g.group} style={{ display: 'contents' }}>
+                <div className="group">{t(g.group)}</div>
+                {links}
+              </div>)
+          })}
         </nav>
         <div className="rail-foot">
           <button onClick={toggleRail} aria-label={lang === 'ar' ? (collapsed ? 'توسيع القائمة' : 'طي القائمة') : (collapsed ? 'Expand navigation' : 'Collapse navigation')}>{collapsed ? <PanelLeftOpen size={16} /> : <PanelLeftClose size={16} />}</button>

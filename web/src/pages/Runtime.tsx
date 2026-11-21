@@ -1,5 +1,6 @@
 import { CheckCircle2, CircleHelp, ShieldAlert, ShieldCheck } from 'lucide-react'
 import { useT } from '../i18n'
+import { setUiV2, useUiV2 } from '../uiv2'
 import { Empty, Sheet, SkelRows, useData } from '../ui'
 
 type Rt = {
@@ -15,6 +16,7 @@ type Rt = {
 export default function Runtime() {
   const { lang, tx } = useT()
   const ar = lang === 'ar'
+  const ui2 = useUiV2()
   const { data: d, error, loading } = useData<Rt>('/api/runtime', [], true)
   if (error) return <div className="page"><Empty title={ar ? 'تعذّر قراءة حالة التشغيل.' : 'Could not read the runtime status.'} /></div>
   if (loading || !d) return <div className="page"><SkelRows n={8} /></div>
@@ -68,6 +70,15 @@ export default function Runtime() {
           <div className="gate" style={{ background: 'var(--panel)' }}><CircleHelp size={16} /><div>{ar ? 'الحارس غير مفعّل. شغّل الخادم مع WASHEEJ_OFFLINE=1 ليحجب ويحصي أي اتصال خارجي.' : 'The guard is off. Start the server with WASHEEJ_OFFLINE=1 to block and count every outside connection.'}</div></div>
         )}
         <p className="small muted" style={{ marginTop: 10 }}>{tx(d.not_covered)}</p>
+      </Sheet>
+      <Sheet title={ar ? 'شكل الواجهة' : 'Interface'}>
+        <div className="ui-switch">
+          <div className="seg" role="group" aria-label={ar ? 'شكل الواجهة' : 'Interface'}>
+            <button className={!ui2 ? 'on' : ''} aria-pressed={!ui2} onClick={() => setUiV2(false)}>{ar ? 'الكلاسيكية' : 'Classic'}</button>
+            <button className={ui2 ? 'on' : ''} aria-pressed={ui2} onClick={() => setUiV2(true)}>{ar ? 'المبسّطة (تجريبية)' : 'Simplified (preview)'}</button>
+          </div>
+          <span className="small muted">{ar ? 'تطوي الصفحات الداعمة في قائمة واحدة، وتُبقي في النظرة العامة الأهم فقط، وتضيف الثقة وجملة ملخّصة. لا يتغير أي رقم.' : 'Folds the supporting pages into one menu, keeps only the essentials on the overview, and adds a confidence line and a one-sentence customer summary. No figure changes.'}</span>
+        </div>
       </Sheet>
       <p className="small muted" style={{ marginTop: 12 }}>{tx(d.label)}</p>
     </div>

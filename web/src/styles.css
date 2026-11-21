@@ -633,3 +633,31 @@ table.rp-t { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 4px
 .prov-chip { display: inline-flex; gap: 5px; align-items: flex-start; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 10px; line-height: 1.35; background: var(--panel);
   color: var(--ink-2); font-size: 12px; font-weight: 500; text-decoration: none; }
 .prov-chip:hover { border-color: #b4c0d1; color: var(--blue-ink); }
+
+/* ---------------------------------------------------------------- UI v2 (opt-in; nothing here applies unless the shell carries .ui2) */
+.ui2 .nav details.navmore { margin-top: 4px; }
+.ui2 .nav details.navmore > summary { list-style: none; cursor: pointer; font-size: 11px; font-weight: 600; color: var(--navy-dim); padding: 18px 10px 6px; letter-spacing: .05em; display: flex; align-items: center; gap: 8px; white-space: nowrap; }
+html[dir="rtl"] .ui2 .nav details.navmore > summary { letter-spacing: 0; }
+.ui2 .nav details.navmore > summary::-webkit-details-marker { display: none; }
+.ui2 .nav details.navmore > summary::after { content: ""; width: 6px; height: 6px; border-inline-end: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin-inline-start: auto; transition: transform .15s var(--ease); }
+.ui2 .nav details.navmore[open] > summary::after { transform: rotate(-135deg); }
+.ui2 .nav details.navmore > summary:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 6px; }
+.ui2 .nav details.navmore > div { display: flex; flex-direction: column; gap: 2px; }
+.shell.collapsed.ui2 .nav details.navmore > summary { display: none; }
+.ui2 details.more { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper, #fff); }
+.ui2 details.more > summary { cursor: pointer; list-style: none; padding: 12px 16px; font-weight: 600; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.ui2 details.more > summary::-webkit-details-marker { display: none; }
+.ui2 details.more > summary::before { content: ""; width: 7px; height: 7px; border-inline-end: 1.5px solid var(--slate); border-bottom: 1.5px solid var(--slate); transform: rotate(-45deg); transition: transform .15s var(--ease); }
+html[dir="rtl"] .ui2 details.more > summary::before { transform: rotate(45deg); }
+.ui2 details.more[open] > summary::before { transform: rotate(45deg); }
+.ui2 details.more > summary .muted { font-weight: 400; font-size: 12.5px; }
+.ui2 details.more > .stack { padding: 0 16px 16px; }
+.ui2 .conf { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
+.ui2 .conf b { padding: 1px 9px; border-radius: 999px; background: var(--blue-weak, #e8f0fd); color: var(--blue-ink, #1d4ed8); font-weight: 600; }
+.ui2 .conf.low b { background: #fdf0e0; color: #8a5a00; }
+.ui2 .conf.high b { background: #e3f4ec; color: #136b46; }
+.ui2 .cust-summary { margin: 4px 0 14px; font-size: 15px; line-height: 1.6; max-width: 80ch; }
+.ui2 .cust-summary b { font-weight: 600; }
+.ui2 .case-page { padding-bottom: 150px; }              /* the sticky decision bar no longer covers the last content */
+.ui-switch { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+@media (max-width: 760px) { .ui2 .case-page { padding-bottom: 210px; } }
