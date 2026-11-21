@@ -81,13 +81,14 @@ export const AudioBed: React.FC<{ tl: Timeline }> = ({ tl }) => {
     <>
       <Audio src={staticFile('music/bed.wav')} volume={(f) => {
         const t = f / fps
-        const speaking = tl.sentences.some((s) => t >= s.start - 0.25 && t <= s.end + 0.35)
-        const duck = interpolate(speaking ? 1 : 0, [0, 1], [0.34, 0.15])
+                // smooth ducking: gain follows distance to the nearest sentence (0.5 s ramps) instead of stepping per frame
+        const near = Math.min(...tl.sentences.map((s) => (t < s.start ? s.start - t : t > s.end ? t - s.end : 0)))
+        const duck = 0.15 + (0.26 - 0.15) * clamp01((near - 0.3) / 0.6)
         const out = clamp01((tl.total - t) / 5)
         return duck * out
       }} />
       {tl.sentences.map((s, i) => (
-        <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.ceil(s.seconds * fps) + 6}><Audio src={staticFile(s.file)} volume={1} /></Sequence>
+        <Sequence key={i} from={Math.round(s.start * fps)} durationInFrames={Math.ceil(s.seconds * fps) + 6}><Audio src={staticFile(s.file)} volume={(f) => Math.min(1, f / (fps * 0.04), Math.max(0, (Math.ceil(s.seconds * fps) + 6 - f) / (fps * 0.12)))} /></Sequence>
       ))}
     </>
   )

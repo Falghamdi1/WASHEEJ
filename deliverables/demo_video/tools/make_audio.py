@@ -52,12 +52,14 @@ for bar in range(int(DUR // 8) + 1):
         for det in (-0.6, 0.0, 0.7):
             seg = note(f * (1 + det / 1000), 9.5, amp=0.045, a=2.5, d=3.0)
             i = int(f0 * SR); j = min(n, i + len(seg)); music[i:j] += seg[: j - i]
-SCALE = [440.0, 523.25, 587.33, 659.25, 783.99, 880.0]
-for k in range(0, int(DUR / 2.0)):
-    if rng.random() < 0.55:
-        f = SCALE[rng.integers(0, len(SCALE))]; seg = note(f, 2.4, "bell", amp=0.05, a=0.004, d=2.2)
-        i = int((k * 2.0 + rng.random() * 0.6) * SR); j = min(n, i + len(seg)); music[i:j] += seg[: j - i]
-music = lowpass(music, 3200)
+# soft bell only on chord tones (root, fifth, octave of the current chord), once per bar: never clashes with the pad
+for bar in range(int(DUR // 8) + 1):
+    ch = CH[bar % 4]
+    for k, f in enumerate((ch[0] * 4, ch[1] * 2, ch[0] * 4)):
+        seg = note(f, 3.2, "bell", amp=0.022, a=0.02, d=3.0)
+        i = int((bar * 8 + 1.0 + k * 2.0) * SR); j = min(n, i + len(seg))
+        if i < n: music[i:j] += seg[: j - i]
+music = lowpass(music, 1800)
 music *= np.minimum(1, t(DUR) / 3.0) * np.minimum(1, (DUR - t(DUR)) / 7.0)
 music /= np.max(np.abs(music)) / 0.5
 write(ROOT / "music" / "bed.wav", music)

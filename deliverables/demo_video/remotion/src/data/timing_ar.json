@@ -6,22 +6,22 @@
     "file": "audio/ar/s1_0.mp3",
     "text": "العلاقة البنكية لا تنتهي فجأة.",
     "sub": "Banking relationships rarely end overnight.",
-    "seconds": 3.504
+    "seconds": 3.214
    },
    {
     "file": "audio/ar/s1_1.mp3",
     "text": "تبدأ بإشارات صغيرة: رواتب تتراجع، وتحويلات تتغيّر.",
     "sub": "They begin with small signals: payroll slipping, flows shifting.",
-    "seconds": 6.504
+    "seconds": 6.166
    },
    {
     "file": "audio/ar/s1_2.mp3",
     "text": "فإن لم تُفهم، ضاعت العلاقة.",
     "sub": "If they are not understood, the relationship is lost.",
-    "seconds": 3.456
+    "seconds": 3.19
    }
   ],
-  "total": 13.46
+  "total": 12.57
  },
  {
   "id": 2,
@@ -30,22 +30,22 @@
     "file": "audio/ar/s2_0.mp3",
     "text": "المتابعة التقليدية ترصد كل تغيّر على حدة، ولا تفسّره.",
     "sub": "Traditional monitoring flags each change on its own and cannot explain it.",
-    "seconds": 6.0
+    "seconds": 5.723
    },
    {
     "file": "audio/ar/s2_1.mp3",
     "text": "عالمياً، تعيد معظم الشركات توزيع تعاملاتها البنكية كل عام. وفي السعودية، أكثر من مليون منشأة نشطة.",
     "sub": "Worldwide, nearly all corporates review their banking split every year. Saudi Arabia has over a million active enterprises.",
-    "seconds": 10.8
+    "seconds": 10.328
    },
    {
     "file": "audio/ar/s2_2.mp3",
     "text": "رصد التغيّر شيء، وفهم سببه شيء آخر.",
     "sub": "Seeing a change is not understanding it.",
-    "seconds": 4.752
+    "seconds": 4.424
    }
   ],
-  "total": 21.55
+  "total": 20.47
  },
  {
   "id": 3,
@@ -54,16 +54,16 @@
     "file": "audio/ar/s3_0.mp3",
     "text": "وَشِيج. نفهم العلاقة قبل أن تتراجع.",
     "sub": "WASHEEJ. Understand the relationship before it weakens.",
-    "seconds": 5.208
+    "seconds": 4.662
    },
    {
     "file": "audio/ar/s3_1.mp3",
     "text": "يرصد التغيّر، ويحقق في أسبابه، ويقترح الخطوة، والقرار لمدير العلاقة.",
     "sub": "It detects the change, investigates why, and suggests the next step. The relationship manager decides.",
-    "seconds": 7.728
+    "seconds": 7.43
    }
   ],
-  "total": 12.94
+  "total": 12.09
  },
  {
   "id": 4,
@@ -72,34 +72,34 @@
     "file": "audio/ar/s4_0.mp3",
     "text": "حالة تجريبية ببيانات اصطناعية.",
     "sub": "A demonstration case on synthetic data.",
-    "seconds": 3.84
+    "seconds": 3.604
    },
    {
     "file": "audio/ar/s4_1.mp3",
     "text": "شركة أغذية: رواتبها عبر البنك انخفضت تسعة عشر بالمئة، وأموالها الواردة مستقرة.",
     "sub": "A food company: payroll through the bank is down nineteen percent, while money in is steady.",
-    "seconds": 7.824
+    "seconds": 7.59
    },
    {
     "file": "audio/ar/s4_2.mp3",
     "text": "يقارن وشيج النشاط بنمط العميل وقطاعه والتقويم، فيجد تحويلات إلى بنوك أخرى تفوق المعتاد بأكثر من خمسة أضعاف.",
     "sub": "WASHEEJ compares activity with the customer's own pattern, sector and calendar, and finds transfers to other banks more than five times the usual.",
-    "seconds": 10.632
+    "seconds": 10.269
    },
    {
     "file": "audio/ar/s4_3.mp3",
     "text": "ثم يوازن بين ثمانية تفسيرات: الأدلة ترجّح الانتقال، لكنه ليس مؤكداً.",
     "sub": "It then weighs eight explanations: the evidence points to a move, but it is not confirmed.",
-    "seconds": 7.776
+    "seconds": 7.538
    },
    {
     "file": "audio/ar/s4_4.mp3",
     "text": "والتوصية: مراجعة العلاقة، والقرار لمدير العلاقة.",
     "sub": "The recommendation: review the relationship. The relationship manager decides.",
-    "seconds": 5.64
+    "seconds": 5.341
    }
   ],
-  "total": 35.71
+  "total": 34.34
  },
  {
   "id": 5,
@@ -108,22 +108,22 @@
     "file": "audio/ar/s5_0.mp3",
     "text": "وشيج لا يكتفي بالإشارة إلى عميل.",
     "sub": "WASHEEJ doesn't just flag a customer.",
-    "seconds": 3.816
+    "seconds": 3.496
    },
    {
     "file": "audio/ar/s5_1.mp3",
     "text": "يجري أحد عشر فحصاً، ويقارن التفسيرات، ويتحقق من كل رقم، ثم يرفع التوصية لمدير العلاقة.",
     "sub": "It runs eleven checks, compares explanations, validates every number, then hands the recommendation to the relationship manager.",
-    "seconds": 9.552
+    "seconds": 9.296
    },
    {
     "file": "audio/ar/s5_2.mp3",
     "text": "وفي خارطة الطريق: تحقيق متعدد الخطوات.",
     "sub": "On the roadmap: multi-step investigation.",
-    "seconds": 4.944
+    "seconds": 4.697
    }
   ],
-  "total": 18.31
+  "total": 17.49
  },
  {
   "id": 6,
@@ -132,9 +132,9 @@
     "file": "audio/ar/s6_0.mp3",
     "text": "وشيج. نفهم العلاقة قبل أن تتراجع.",
     "sub": "WASHEEJ. Understand the relationship before it weakens.",
-    "seconds": 5.208
+    "seconds": 4.664
    }
   ],
-  "total": 5.21
+  "total": 4.66
  }
 ]

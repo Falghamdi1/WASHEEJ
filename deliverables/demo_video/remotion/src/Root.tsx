@@ -17,15 +17,11 @@ const Demo: React.FC<{ lang: Lang }> = ({ lang }) => {
   const cues: { t: number; name: string; v?: number }[] = []
   const s1 = sc(0), s2 = sc(1), s3 = sc(2), s4 = sc(3), s5 = sc(4), s6 = sc(5)
   cues.push({ t: 0.2, name: 'swell', v: 0.5 })
-  ;[0.9, 2.6, 4.3, 6.0].forEach((x) => cues.push({ t: s1.start + x, name: 'tick', v: 0.45 }))
-  cues.push({ t: s1.start + 9.2, name: 'hit', v: 0.55 })
-  ;[0.6, 1.3, 2.0].forEach((x) => cues.push({ t: s2.start + x, name: 'click', v: 0.5 }))
-  cues.push({ t: s2.sents[1].start, name: 'hit', v: 0.45 }, { t: s2.sents[2].start, name: 'tick', v: 0.5 })
-  cues.push({ t: s3.start + 0.3, name: 'hit', v: 0.7 }, { t: s3.start + 1.4, name: 'whoosh', v: 0.4 })
-  ;[0, 1, 2, 3].forEach((i) => cues.push({ t: s3.sents[1].start + i * 0.55, name: 'node', v: 0.45 }))
-  s4.sents.forEach((s, i) => { if (i > 0) cues.push({ t: s.start - 0.05, name: 'click', v: 0.5 }); cues.push({ t: s.start + 0.55, name: 'tick', v: 0.4 }) })
-  ;[0, 1, 2, 3, 4, 5].forEach((i) => cues.push({ t: s5.start + 0.6 + i * 0.5 + (i >= 3 ? 0.2 : 0), name: 'node', v: 0.38 }))
-  cues.push({ t: s6.start + 0.4, name: 'end', v: 0.55 })
+  cues.push({ t: s1.start + 9.2, name: 'hit', v: 0.3 })
+  cues.push({ t: s3.start + 0.3, name: 'hit', v: 0.4 }, { t: s3.start + 1.4, name: 'whoosh', v: 0.25 })
+  ;[0, 1, 2, 3].forEach((i) => cues.push({ t: s3.sents[1].start + i * 0.55, name: 'node', v: 0.22 }))
+  ;[0, 1, 2, 3, 4, 5].forEach((i) => cues.push({ t: s5.start + 0.6 + i * 0.5 + (i >= 3 ? 0.2 : 0), name: 'node', v: 0.2 }))
+  cues.push({ t: s6.start + 0.4, name: 'end', v: 0.4 })
   const frag = (id: number, el: React.ReactNode) => (
     <Sequence key={id} from={Math.round(sc(id - 1).start * FPS)} durationInFrames={Math.ceil(sc(id - 1).dur * FPS)}>
       <Fade dur={sc(id - 1).dur}>{el}</Fade>
