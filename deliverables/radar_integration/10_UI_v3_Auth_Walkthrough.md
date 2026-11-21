@@ -5,7 +5,7 @@
 ## How to run it
 - **Presentation mode:** `.venv\Scripts\python.exe -m washeej.demo`, then open http://localhost:8601. Sign-in is required, one-click demo access is on, the engine starts at 2 Jan 2026, every outside connection is blocked and counted, no external API is used.
 - **Real accounts:** `python -m washeej.api.auth add <email> <name>` (asks for a password of 10+ characters). There are no built-in credentials.
-- **Classic UI, unchanged:** run the server as before (auth off); the new interface is opt-in with `?ui=v2`, or automatic whenever the server requires sign-in.
+- **Default (approved 21 Nov 2026):** the new interface. **Classic, unchanged:** `?ui=v1` in the address (remembered) or Settings > Language and interface > Classic (not offered when the server requires sign-in, which exists only in the new interface).
 
 ## Information architecture (5 destinations, from 8 plus top-bar controls)
 | New destination | Replaces | Notes |
@@ -37,8 +37,8 @@ Wording review of high-visibility terms in the client and server catalogs, in th
 - **Not tested:** screen readers; keyboard-only run of every page; contrast measured only by design values (not scanned); phone layout of every page (only login, overview and case pages were seen at 390 px); Safari and Firefox; the login with a real account through the browser UI (covered by the server-level run); an automated visual test (none exists); dark mode (not built).
 
 ## Limits and open decisions
-1. **Default interface.** The new one is opt-in (or forced by sign-in). Making it the default is one line in `web/src/uiv2.ts`; I did not do it without your approval.
-2. **Brand colour change** (above) needs your approval.
+1. **Default interface.** The new one, approved by the user; classic is one switch away.
+2. **Brand colour change** (above) is approved for the new interface; classic keeps navy.
 3. **Walkthrough speed.** Frames load the real pages, so a slide takes a second or two to fill; offline use is fine.
 4. **No predictive risk in the UI.** The relationship between prediction and investigation (alerts "predictive risk" versus "observed evidence") is not shown because the model is shelved.
 5. **Pages inside tabs** (Live, Timeline, Lab, Evaluation, System) keep their original internal layout; only their frame changed.
