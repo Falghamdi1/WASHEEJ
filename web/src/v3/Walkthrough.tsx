@@ -80,7 +80,7 @@ export default function Walkthrough() {
     <div className={`tour-page${cover ? ' cover' : ''}`} role="region" aria-roledescription="presentation" aria-label={ar ? 'جولة تعريفية بوشيج' : 'WASHEEJ guided demo'}>
       <header className="tour-top">
         <div className="lb-top"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></div>
-        <div className="tour-count num" aria-live="polite">{i + 1} / {n}</div>
+        <div className="tour-count num" dir="ltr" aria-live="polite" aria-label={ar ? `الشريحة ${i + 1} من ${n}` : `Slide ${i + 1} of ${n}`}>{i + 1} / {n}</div>
         <button className="btn ghost sm tour-skip" onClick={done}><X size={15} />{ar ? 'تخطي المقدمة' : 'Skip introduction'}</button>
       </header>
       <div className={`tour-slide ${dir > 0 ? 'fwd' : 'back'}`} key={s.id}>
