@@ -24,3 +24,5 @@ renders/
 # frontend build and dependencies (rebuild with: cd web && npm install && npm run build)
 web/node_modules/
 web/dist/
+# early-detection v3 scoring cache (rebuilt from code + data)
+data/processed/analysis_results/early_v3/cache/
