@@ -39,3 +39,18 @@ Acceptance (protocol section 5): A1 early60 +5 points and McNemar p < 0.05; A2 h
 - The gain is concentrated in the three scenarios whose mechanism is a payroll move plus scripted notes (S01, S08, S16). Per-scenario n is 18–27, so each of those is ±15–20 points.
 - Notes carry part of it: C3-LR without notes finds a similar early60 but costs +0.8 points of false positives, mainly L05 and L16 (staff-cut look-alikes). With notes the same threshold-level false positives are kept down. The notes are the generator's scripted texts, so real-world transfer is untested.
 - It does not move the structurally hidden scenarios (S02–S07, S15): there is no signal 60 days ahead in the data (`01_Stage1_Report.md` section 6).
+
+## Decision (user, 24 Nov 2026): C3b-LR stays rejected
+
+- A4 is not waived. The original engine remains the system for `main` and the onsite demo. Nothing from C1, C2, C3 or C3b is in the product path.
+- No sealed test data was generated: it is generated only for a frozen final candidate, and none was accepted.
+- C3b-LR is kept as a documented, near-passing research result (`eval/early_model.py`, `USE_NOTES = True`, logistic, threshold 0.957).
+  A future version needs a new preregistered protocol and fresh seeds. The validation set (`team_v3_val1`–`val3`) is now seen for C3 and C3b.
+
+## What can be said at the onsite (SYNTHETIC data)
+
+1. **The strict measurement is the contribution.** Under a 60-calendar-day lead before ground-truth onset, the original system warns 6.9% of decliners early on the 4,000-customer seen holdout (22 of 320), against the 33.1% a looser month-based window had shown. Precision (S09 counted true) is 68.5%; healthy false positives 1.7% (3.2% on stress data).
+2. **Distress is detected, not early:** S09 is caught in 96% of cases, 0% 60 days ahead.
+3. **Early warning has a measured price.** On fresh stress validation data, a score-based second trigger raised early60 from 3.8% to 10.8% with unchanged false positives and precision, but it missed one preregistered rule (a staff-cut look-alike, 3 customers of 39) and was not adopted.
+4. **A ceiling, not a model, limits 75%:** an oracle that knows each scenario's key metric finds a signal 60 days ahead for about 49% of decliners; S02–S07 and S15 show nothing usable that early in this generator.
+5. **Do not claim:** prediction of attrition, 75% early recall, any STC figure, or that recovery follows a documented intervention.
