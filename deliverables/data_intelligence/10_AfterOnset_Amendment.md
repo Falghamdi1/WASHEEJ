@@ -278,9 +278,11 @@ detect is what chance would give. The credit rule is far more precise and finds 
 - Before any integration: the sealed test, a tool that lets the agent cite event-level facts (A6), a change to D1 in
   `CLAUDE.md`, event-level data from the bank, and your approval.
 
-## 11. Sealed test (PROPOSED, needs your approval; no test data exist)
+## 11. Sealed test (approved 27 Nov 2026, before any test data existed)
 
-Written after the validation result and before any test data are generated.
+Written after the validation result and before any test data were generated. The user replied **"Run sealed test"**;
+recorded and committed, with the scoring entry point, before generation. Severity is not stored per customer, so the
+report re-derives it from the generator's variant stream (evaluation only).
 
 | Item | Rule |
 |---|---|

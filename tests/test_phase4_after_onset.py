@@ -68,3 +68,19 @@ def test_validation_rules(det, rate, p, passed):
     side = lambda d, r: dict(det60=d, decliners=240, healthy_rate=r, precision=0.2, precision_without_S09=0.18, early60_n=3)
     reg = dict(original=side(75, 0.126), candidate=side(det, rate), mcnemar_p=p, by_pathway={}, by_twin={})
     assert A.validation_rules({r: reg for r in A.REGIMES})["passed"] is passed
+
+
+def test_sealed_test_refuses_without_approval():
+    with pytest.raises(SystemExit, match="refused"):
+        A.main_sealed_test(False)
+
+
+def test_variant_labels_match_the_generator():
+    """A small test-split population in memory (not one of the sealed seeds): re-derived variants equal the stored ones."""
+    cfg = G.V3Config(n_customers=300, split="test")
+    truth = G.simulate(90001, cfg, truth_only=True)["truth"]
+    v = A.decliner_variants(truth, 90001, cfg)
+    groups = A.variant_groups(v)
+    assert set(v.severity) == {0.9, 1.1}
+    assert all(groups[k] for k in ("standard shape", "two_phase", "logistic_late", "P01+P07"))
+    assert len(groups["severity x0.9"]) + len(groups["severity x1.1"]) == len(v)

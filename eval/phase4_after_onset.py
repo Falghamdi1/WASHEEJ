@@ -7,7 +7,7 @@
   python -m eval.phase4_after_onset validate --approved-by-user    # only after the user's yes; scores validation once
 
 Pre-registration: deliverables/data_intelligence/10_AfterOnset_Amendment.md. Fitted per held-out seed on the other seeds,
-central only. Experiment only: nothing here is in the product path. Only `validate`, behind its flag, reads validation.
+central only. Experiment only: nothing here is in the product path. Only `validate` and `sealed-test`, each behind a flag and run once, read those sets.
 """
 from __future__ import annotations
 
@@ -611,10 +611,89 @@ def main_validation_report() -> None:
     print(json.dumps(res, indent=1, ensure_ascii=False))
 
 
+# ===================================================================================== sealed test (amendment section 11)
+TEST_NUMBERS = (1, 2, 3, 4)                                          # seeds 73011-73014
+SEALED = "after_onset_sealed_test"
+
+
+def test_names(regime: str) -> list[str]:
+    return [f"team_v41_{regime}_test{i}" for i in TEST_NUMBERS]
+
+
+def decliner_variants(truth: pd.DataFrame, seed: int, cfg) -> pd.DataFrame:
+    """Which unseen variant each decliner got (hidden; evaluation only). Severity is not stored in the truth table, so it is
+    re-derived from the generator's own variant stream; the stored shape and combination labels are checked against it."""
+    from washeej.sim import team_generator_v3 as G
+    base_id = (seed % 90) * 1000 + 1000
+    rows = []
+    for r in truth[truth.role == "decline"].itertuples():
+        v = G._variant(seed, int(r.customer_id[3:]) - base_id - 1, "decline", r.scenario_id, cfg)
+        names = ",".join(x for x in (v["shape"], "P01+P07" if v["combo"] else None) if x)
+        assert names == r.variant, f"variant mismatch for {r.customer_id}: {names!r} != {r.variant!r}"
+        rows.append(dict(customer_id=r.customer_id, variant=names, severity=float(v["severity"])))
+    return pd.DataFrame(rows)
+
+
+def variant_groups(v: pd.DataFrame) -> dict:
+    has = lambda name: set(v.customer_id[[name in x.split(",") for x in v.variant]])
+    return {"standard shape": set(v.customer_id[v.variant == ""]), "two_phase": has("two_phase"),
+            "logistic_late": has("logistic_late"), "P01+P07": has("P01+P07"),
+            "severity x0.9": set(v.customer_id[v.severity == 0.9]), "severity x1.1": set(v.customer_id[v.severity == 1.1])}
+
+
+def variant_breakdown(spec: dict, names: list[str]) -> dict:
+    """Detected within 60 and 90 days, original and with the candidate, by unseen variant. Changes no pass rule."""
+    from washeej.sim import team_generator_v3 as G
+    truth, orig, mine, variants = [], [], [], []
+    for n in names:
+        t = E._public(n)[0]
+        cfg = json.loads((config.SYNTH / n / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+        v3cfg = G.V3Config(**{k: v for k, v in cfg.items() if k in G.V3Config.__dataclass_fields__})
+        variants.append(E.prefix(decliner_variants(t, cfg["seed"], v3cfg), n))
+        truth.append(E.with_onset(E.prefix(t, n), "primary"))
+        f = F.features(n)
+        mine.append(spec_fires(spec, E.prefix(f[f.mi >= spec["first_month_index"]], n).reset_index(drop=True)))
+        orig.append(E.prefix(E.load_scored(n)["flags"]["WASHEEJ warning"], n)[["customer_id", "month"]])
+    truth, orig, mine, variants = (pd.concat(x, ignore_index=True) for x in (truth, orig, mine, variants))
+    a, b = P.outcomes(orig, truth), P.outcomes(P.union(orig, mine), truth)
+    out = {}
+    for label, ids in variant_groups(variants).items():
+        x, y = a[a.customer_id.isin(ids)], b[b.customer_id.isin(ids)]
+        out[label] = dict(n=int(len(x)), det60=[int((x.lead_days >= -60).sum()), int((y.lead_days >= -60).sum())],
+                          det90=[int((x.lead_days >= -90).sum()), int((y.lead_days >= -90).sum())])
+    return out
+
+
+def main_sealed_test(approved: bool) -> None:
+    """Once. Refuses without the flag, and refuses if a result already exists."""
+    if not approved:
+        raise SystemExit("refused: the sealed test needs the user's approval of 10_AfterOnset_Amendment.md section 11")
+    if (config.RESULTS / "data_intelligence" / f"phase4_{SEALED}.json").exists():
+        raise SystemExit("refused: the sealed test has already been scored; read the saved result")
+    spec = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
+    per = {r: score_set(spec, test_names(r)) for r in REGIMES}
+    res = dict(label=config.SYNTHETIC_LABEL, rules=validation_rules(per), regimes=per)
+    P.save(SEALED, res)
+    print(json.dumps(dict(rules=res["rules"], central={k: per["central"][k] for k in ("original", "candidate", "mcnemar_p")}), indent=1))
+
+
+def main_sealed_report() -> None:
+    """Context for the scored test: baselines, same-or-sooner split, unseen variants."""
+    if not (config.RESULTS / "data_intelligence" / f"phase4_{SEALED}.json").exists():
+        raise SystemExit("refused: the sealed test has not been scored")
+    spec = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
+    res = dict(label=config.SYNTHETIC_LABEL) | report_sets(spec, test_names("central"))
+    res["variants"] = {r: variant_breakdown(spec, test_names(r)) for r in REGIMES}
+    P.save(SEALED + "_context", res)
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+
+
 def main_validate(approved: bool) -> None:
     """One validation version out of three. Refuses without the flag, which is used only after the user's yes."""
     if not approved:
         raise SystemExit("refused: validation needs the user's approval of 10_AfterOnset_Amendment.md sections 6 and 9")
+    if (config.RESULTS / "data_intelligence" / "phase4_after_onset_validation.json").exists():
+        raise SystemExit("refused: validation has already been scored; read the saved result")
     spec = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
     per = {r: score_set(spec, [f"team_v41_{r}_val{i}" for i in SEEDS]) for r in REGIMES}
     res = dict(label=config.SYNTHETIC_LABEL, rules=validation_rules(per), regimes=per)
@@ -625,9 +704,11 @@ def main_validate(approved: bool) -> None:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = {"controls": main_controls, "candidates": main_candidates, "transfer": main_transfer, "drivers": main_drivers,
-            "paired": main_paired, "freeze": main_freeze, "validation-report": main_validation_report}
+            "paired": main_paired, "freeze": main_freeze, "validation-report": main_validation_report,
+            "sealed-test-report": main_sealed_report}
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=[*cmds, "validate"])
+    ap.add_argument("cmd", choices=[*cmds, "validate", "sealed-test"])
     ap.add_argument("--approved-by-user", action="store_true")
     a = ap.parse_args()
-    main_validate(a.approved_by_user) if a.cmd == "validate" else cmds[a.cmd]()
+    gated = {"validate": main_validate, "sealed-test": main_sealed_test}
+    gated[a.cmd](a.approved_by_user) if a.cmd in gated else cmds[a.cmd]()
