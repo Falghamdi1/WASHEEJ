@@ -322,3 +322,84 @@ git-ignored, so the SHA-256 of each `meta/source_manifest.json` is recorded here
 | `team_v41_favourable_test2` | `852d6a24c0efd8cc3c1817c3a821757d63021a2b1ef7ab8cabb6f1c0710faac3` |
 | `team_v41_favourable_test3` | `562eb3ec28e461c8f561119c9adc5af751c56fa918567f61cf0d7d8087b58639` |
 | `team_v41_favourable_test4` | `0844fb0ac4b37b875c9ec93a741fbe6949772197a05d02f90e17894f29c94e0d` |
+
+## 12. Sealed-test result (27 Nov 2026, scored once)
+
+**The frozen candidate passes** the section 6 rules: V1 met, A2 met, A3 met, A4 met, early60_not_lower met. A5 skipped, A6 deferred. Synthetic data; **not early warning**.
+`team_v41_{regime}_test1-4`: 320 decliners and 3,480 healthy per regime.
+
+### 12.1 Original -> original plus candidate
+
+| | pessimistic | **central** | optimistic | favourable |
+|---|---|---|---|---|
+| Detected within 30 days | 20 -> 45 | 25 -> 52 | 30 -> 57 | 30 -> 52 |
+| **Detected within 60 days** | 79 -> 116 | 85 -> 121 | 84 -> 121 | 77 -> 114 |
+| Same by chance (candidate) | 4.2% | 4.2% | 4.2% | 4.2% |
+| Detected within 90 days | 120 -> 176 | 122 -> 175 | 114 -> 171 | 108 -> 164 |
+| Healthy warned | 395 -> 405 | 395 -> 405 | 394 -> 404 | 394 -> 404 |
+| Healthy warned, share | 11.4% -> 11.6% | 11.4% -> 11.6% | 11.3% -> 11.6% | 11.3% -> 11.6% |
+| Precision, distress counted | 22.8% -> 28.8% | 23.2% -> 28.7% | 22.1% -> 28.3% | 21.3% -> 27.6% |
+| Precision, without distress | 19.4% -> 26.1% | 19.8% -> 26.0% | 18.7% -> 25.6% | 17.8% -> 24.8% |
+| 60-day early warnings | 2 -> 2 | 2 -> 2 | 2 -> 2 | 5 -> 7 |
+| Exact McNemar p (60 days) | 1.5e-11 | 2.9e-11 | 1.5e-11 | 1.5e-11 |
+
+Central gain: 36 decliners, 11.2 points (V1 needs 5). Healthy false alarms: +0.29 points (A2 allows 0.5).
+
+### 12.2 The same customers, sooner or later? (central, detected within about 90 days)
+
+| Group | Customers | What changes |
+|---|---:|---|
+| Detected by both | 122 | 21 sooner, by a median of 30 days |
+| Only the candidate | 53 | Caught when a median 56% of the business had already left |
+
+Median share lost at the first warning, all detected: 50.8% original, 52.0% with the candidate.
+
+### 12.3 Unseen variants (detected within 60 days, original -> candidate)
+
+Every test decliner's severity is multiplied by 0.9 or 1.1, so there are **no unmodified decliners**. The groups are small
+and overlap (`P01+P07` can also have a new shape): they support no conclusion on their own. They change no pass rule.
+
+| Group | pessimistic | central | optimistic | favourable |
+|---|---|---|---|---|
+| Standard shape (severity still x0.9 or x1.1) | 57 -> 83 (of 208) | 63 -> 88 (of 208) | 63 -> 88 (of 208) | 59 -> 84 (of 208) |
+| two_phase | 9 -> 12 (of 40) | 8 -> 10 (of 40) | 9 -> 10 (of 40) | 4 -> 6 (of 40) |
+| logistic_late | 3 -> 11 (of 48) | 3 -> 11 (of 48) | 3 -> 11 (of 48) | 5 -> 12 (of 48) |
+| P01+P07 | 14 -> 16 (of 37) | 15 -> 17 (of 37) | 12 -> 17 (of 37) | 11 -> 16 (of 37) |
+| severity x0.9 | 39 -> 60 (of 161) | 44 -> 63 (of 161) | 45 -> 62 (of 161) | 42 -> 58 (of 161) |
+| severity x1.1 | 40 -> 56 (of 159) | 41 -> 58 (of 159) | 39 -> 59 (of 159) | 35 -> 56 (of 159) |
+
+### 12.4 Pathways and benign patterns (central, within about 90 days)
+
+Pathways: P01 19 -> 33 of 56, P02 1 -> 3 of 14, P03 10 -> 20 of 36, P04 15 -> 20 of 48, P05 13 -> 13 of 30, P06 5 -> 5 of 26, P07 14 -> 19 of 29, P08 8 -> 12 of 22, P09 8 -> 17 of 23, P10 11 -> 13 of 14, P11 12 -> 12 of 12, P12 6 -> 9 of 10.
+Benign patterns warned: H00 76 -> 77 of 1609, T_channel 19 -> 19 of 109, T_churn 37 -> 39 of 235, T_contraction 20 -> 20 of 162, T_mgmt 15 -> 15 of 130, T_price 32 -> 32 of 182, T_renewal 65 -> 65 of 153, T_restructure 86 -> 86 of 349, T_season 29 -> 30 of 386, T_service 51 -> 51 of 336, T_shock 17 -> 17 of 152, T_treasury 98 -> 106 of 336.
+
+### 12.5 Baselines on the same customers (central)
+
+| System | Detected within 60 days (chance) | Healthy warned | Precision |
+|---|---|---|---|
+| WASHEEJ warning | 85 (4.2%) | 395 | 23.2% |
+| WASHEEJ any RM case | 166 (15.6%) | 1,548 | 12.7% |
+| RM rule: money in -20% | 207 (61.7%) | 3,128 | 8.2% |
+| RM rule: balance -30% | 93 (29.8%) | 1,999 | 6.3% |
+| RM rule: credit (DPD>=30 or limit>=95%) | 5 (0.1%) | 11 | 77.4% |
+| RM rule: product closed | 14 (2.4%) | 219 | 8.2% |
+| RM rules combined (any of the four) | 242 (71.1%) | 3,306 | 8.9% |
+| RM rule: money in -10% (sensitivity) | 291 (89.3%) | 3,469 | 9.7% |
+| RM rule: money in -30% (sensitivity) | 128 (32.5%) | 2,163 | 7.6% |
+| Detector only: lag12 | 191 (45.6%) | 2,925 | 8.7% |
+| Detector only: level6 | 203 (47.9%) | 3,140 | 8.7% |
+| Detector only: level6_sector | 209 (46.9%) | 3,128 | 8.8% |
+| WASHEEJ high priority | 14 (0.3%) | 25 | 30.7% |
+| WASHEEJ warning + candidate | 121 (4.2%) | 405 | 28.7% |
+
+Simple rules and detector-only baselines detect more declines by warning most healthy customers.
+
+### 12.6 What this does and does not establish
+
+- The result holds on a later period and on loss shapes not used in development, **within this one generator**.
+- It does **not** test the generator assumption of section 8.4 (whole payers and whole payroll branches move), on which
+  about half the development gain rested. Only real data can.
+- Four seeds; the four regimes are the same customers after onset and are not four replications.
+- These seeds are now used. A different candidate would need new test seeds and a new decision. The score is not rerun.
+- **Nothing is in the product.** Before that: a tool that lets the agent cite event-level facts (A6), a change to D1 in
+  `CLAUDE.md`, event-level data from the bank, and your approval.
