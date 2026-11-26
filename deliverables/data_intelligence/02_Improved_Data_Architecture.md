@@ -1,6 +1,6 @@
 # WASHEEJ data intelligence, Phase 2: improved synthetic data architecture
 
-**Date:** 26 Nov 2026. **Status:** PROPOSAL for review. Nothing here is built.
+**Date:** 26 Nov 2026. **Status:** APPROVED (D1 to D6, section 10). Nothing here is built; Phase 3 starts after the 28-30 Nov onsite (D6).
 **Builds on:**
 - `01_Current_Data_Gap_Analysis.md`;
 - `docs/data_foundation_v2/` (earlier event-level design, not built);
@@ -266,3 +266,5 @@ It is subject to the same noise as healthy behaviour. A footprint does not guara
 | D4 | External credit events: generate, but run Phase 4 with and without them (access is uncertain) | Approve |
 | D5 | Download MBD-mini (~3.4 GB, CC BY 4.0) for calibration | Later, after the onsite |
 | D6 | Timing: Phase 3 starts after the onsite | Approve |
+
+**Approved by the user (26 Nov 2026): D1 to D6 as recommended above.** The regime numbers in section 4.3 are therefore frozen. Changing them later needs a new decision, recorded here before any detector work.
