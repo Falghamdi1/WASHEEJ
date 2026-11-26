@@ -84,6 +84,13 @@ def report(res: dict) -> str:
           f"**{config.SYNTHETIC_LABEL}.** Protocol: `06_Phase4_Protocol.md`. Produced by `python -m eval.phase4_baseline`.",
           "Development data only: 3 datasets per regime, 240 decliners and about 2,600 healthy customers per regime. "
           "Validation and test data were not read. The engine is unchanged.", "",
+          "## Reading", "",
+          "- **Early warning is not better than luck** in the pessimistic, central and optimistic regimes, and barely above it in the favourable one.",
+          "- **Healthy customers warned is a share over 48 months.** Per 100 customer-months it is 0.37, close to the same engine on the older "
+          "stress data (0.35 on `team_v2s_c1`-`c3`, 24 months). Do not compare the two percentages directly.",
+          "- **The v3.0 flaw explained part of the healthy warnings, not all.** Liquidity evidence fell from 59% to 23% of sampled healthy warnings.",
+          "- **Benign patterns the engine still confuses most:** facility renewal (50% warned), treasury policy (31%), restructuring (22%). "
+          "The generator is not changed in response to these (`08_v31_Realism_Targets.md`).", "",
           "**Reading the tables.** `chance60` is the early60 that healthy customers would score at pseudo-onsets: what luck alone gives.", ""]
     for onset in E.ONSETS:
         md += [f"## Warning tier, {onset} onset", "", table(head, rows(onset)), ""]
