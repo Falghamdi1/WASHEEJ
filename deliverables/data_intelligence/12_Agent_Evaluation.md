@@ -81,3 +81,114 @@ local `qwen3:8b`. If the model server fails, this is "not measured". Relevant to
 ## 5. Not claimed
 
 No claim about how an RM would judge a report, about Arabic output quality, or about real customers.
+
+## 6. Results (27 Nov 2026, synthetic central validation data, agent unchanged)
+
+The case table equals the engine's own output for all 16,786 alerts. Reproduce: `python -m eval.agent_eval_v3 cases | score | local`.
+2,962 of 3,000 customers had a case; 386 of those cases reach an RM.
+
+### 6.1 What stands out
+
+- **Most cases that reach an RM are healthy customers:** 297 of 386 (77%). Of those healthy cases, 139 are given a deterioration verdict.
+- **Distress is rarely recognised:** 1 of 54 distress customers get a contraction verdict; financial distress is the leading explanation in 1/54 (2%).
+- **Benign explanations are rarely named:** where a healthy pattern has a matching explanation, it leads in 83/884 (9%) of cases.
+- **Abstention is the common answer:** 175 of 233 decliner cases are inconclusive, but most of those cases are raised before the onset (table below).
+
+### 6.2 Verdicts (one case per customer)
+
+| Customers | Cases | Right | Abstained | Wrong | Other | Reach an RM |
+|---|---:|---:|---:|---:|---:|---:|
+| decline | 233 | 52 | 175 | 6 | 0 | 70/233 (30%) |
+| distress | 54 | 1 | 48 | 5 | 0 | 9/54 (17%) |
+| healthy | 2585 | 124 | 2310 | 139 | 12 | 297/2585 (11%) |
+| recovery | 30 | 0 | 30 | 0 | 0 | 3/30 (10%) |
+| apart | 60 | - | - | - | - | 7/60 (12%) |
+
+For healthy and recovery customers, "wrong" includes every deterioration verdict. "Right" for healthy is mostly the
+feed-gap pattern, where inconclusive is the right answer.
+
+| Decliner cases | Cases | Deterioration | Inconclusive | Reach an RM |
+|---|---:|---:|---:|---:|
+| Case before the onset month | 163 | 14 | 143 | 25 |
+| Case in the onset month or later | 70 | 37 | 32 | 45 |
+
+The unit is the **first** alert in the window, which can be months before onset. A later alert of the same customer may
+say more; this evaluation does not measure that.
+
+### 6.3 By pathway and benign pattern
+
+Share given a deterioration verdict (95% interval). For decliners higher is better; for everyone else lower is better.
+Strata under 20 cases are too small to judge.
+
+| Scenario | Cases | Deterioration verdict | Expected explanation leads | Reach an RM |
+|---|---:|---:|---:|---:|
+| A_split | 60 | 7% [3-16] | n/a | 7/60 (12%) |
+| H00 | 1158 | 5% [4-6] | 6/159 (4%) | 123/1158 (11%) |
+| P01 | 40 | 8% [3-20] | 5/40 (12%) | 4/40 (10%) |
+| P02 (too small) | 10 | 10% [2-40] | 1/10 (10%) | 2/10 (20%) |
+| P03 | 25 | 32% [17-52] | 10/25 (40%) | 10/25 (40%) |
+| P04 | 36 | 17% [8-32] | 9/36 (25%) | 11/36 (31%) |
+| P05 | 20 | 20% [8-42] | 4/20 (20%) | 5/20 (25%) |
+| P06 (too small) | 19 | 21% [9-43] | 6/19 (32%) | 5/19 (26%) |
+| P07 | 23 | 22% [10-42] | 9/23 (39%) | 9/23 (39%) |
+| P08 (too small) | 16 | 19% [7-43] | 5/16 (31%) | 4/16 (25%) |
+| P09 (too small) | 17 | 35% [17-59] | 7/17 (41%) | 7/17 (41%) |
+| P10 (too small) | 10 | 50% [24-76] | 5/10 (50%) | 5/10 (50%) |
+| P11 (too small) | 10 | 40% [17-69] | 6/10 (60%) | 4/10 (40%) |
+| P12 (too small) | 7 | 29% [8-64] | 3/7 (43%) | 4/7 (57%) |
+| P13 | 54 | 7% [3-18] | 1/54 (2%) | 9/54 (17%) |
+| R14 | 30 | 0% [0-11] | n/a | 3/30 (10%) |
+| T_channel | 87 | 2% [1-8] | 3/87 (3%) | 8/87 (9%) |
+| T_churn | 184 | 7% [4-11] | 3/28 (11%) | 23/184 (12%) |
+| T_contraction | 130 | 3% [1-8] | 42/130 (32%) | 10/130 (8%) |
+| T_mgmt | 103 | 1% [0-5] | 0/13 (0%) | 6/103 (6%) |
+| T_price | 129 | 6% [3-12] | 0/21 (0%) | 18/129 (14%) |
+| T_renewal | 142 | 11% [7-18] | 1/17 (6%) | 20/142 (14%) |
+| T_restructure | 118 | 4% [2-10] | 0/14 (0%) | 13/118 (11%) |
+| T_season | 160 | 4% [2-9] | 5/160 (3%) | 20/160 (12%) |
+| T_service | 133 | 9% [5-15] | 14/133 (11%) | 23/133 (17%) |
+| T_shock | 111 | 3% [1-8] | 9/111 (8%) | 10/111 (9%) |
+| T_treasury | 130 | 8% [5-15] | 0/11 (0%) | 23/130 (18%) |
+| feed gap (either pattern, healthy) | 107 | 3% [1-8] | 7/107 (7%) | 9/107 (8%) |
+
+### 6.4 Quality of the investigation
+
+| Measure | All cases | Cases reaching an RM |
+|---|---:|---:|
+| Shows supporting evidence | 1432/2962 (48%) | 334/386 (87%) |
+| Shows contradicting evidence | 2617/2962 (88%) | 317/386 (82%) |
+| Shows both | 1146/2962 (39%) | 265/386 (69%) |
+| Shows both, when a verdict is given | 170/240 (71%) | 147/212 (69%) |
+| Names missing evidence specific to the case | 1588/2962 (54%) | 203/386 (53%) |
+| Expected explanation leads, decliners | 70/233 (30%) | 60/70 (86%) |
+| Ten-question check passed | 2962/2962 (100%) | 386/386 (100%) |
+| Forbidden claims | 0 | 0 |
+
+**Scope** (right deterioration verdicts only): 43/51 (84%). Single-product declines are called single-product in 7/14 (50%); wider declines are called wider in 36/37 (97%).
+
+**True by construction in template mode, not achievements:** evidence gate pass 2962/2962 (100%), action from the playbook 2962/2962 (100%).
+
+### 6.5 Local model (secondary, `qwen3:8b`)
+
+50 sampled cases; 49 used the model (the rest closed as seasonal without a call).
+
+| Measure | Result |
+|---|---:|
+| All relevant tools selected | 38/49 (78%) |
+| Median tools selected (of 11) | 9 |
+| Valid report JSON | 49/49 (100%) |
+| Draft passed the evidence gate | 42/49 (86%) |
+| Kept the deterministic verdict | 48/49 (98%) |
+| Median seconds per case | 17 |
+
+- **Tool selection tells little:** the model usually reads 9 of the 11 tools, so it rarely has to choose.
+- **Blocked drafts:** the gate blocked 7, and the second attempt rescued none. A re-run of those 7 (to record reasons,
+  not part of the pre-registered run) blocked all 7 again, each for a number not in the cited evidence. In the two
+  inspected, the model turned a ratio such as 0.74 into "74%". The statement is arithmetically right, but the number is
+  not in the evidence, so the gate withholds the report as designed.
+
+### 6.6 Limits
+
+- One synthetic generator; notes and the Arabic reader are by the same team.
+- "Expected" outcomes are design definitions written for this evaluation, not an RM's judgement.
+- Nothing was changed in the agent in response to these results.
