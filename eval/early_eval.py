@@ -56,6 +56,8 @@ GROUPS = {
     "v4": dict(decline=[], healthy=[], distress=[], recovery=[], apart=[]),
 }
 ONSETS = ("primary", "legacy")                      # v4 only: latent share -15% (onset_at) or the G2-style end of the move
+WINDOW_BY_GROUP = {"v4": 9}                         # months before onset in which a warning counts; other groups: WINDOW_BEFORE
+CHANCE_SEED = 20261126
 BUCKETS = ["early_ge90", "early_60_89", "early_30_59", "early_0_29", "after_onset_within_w90", "late_after_w90", "never"]
 
 
@@ -65,6 +67,11 @@ def _intervention_texts() -> list[str]:
 
 
 INTERVENTION_TEXTS = _intervention_texts()
+
+
+def is_intervention(text: str) -> bool:
+    """The generator wraps each sentence in a random opener and closer, so match the sentence inside the note."""
+    return any(t in str(text) for t in INTERVENTION_TEXTS)
 
 
 # ===================================================================================== calendar arithmetic
@@ -80,14 +87,14 @@ def lead_days(month: pd.Timestamp, onset: pd.Timestamp, snapshot_day: int = SNAP
     return int((pd.Timestamp(onset) - available_date(month, snapshot_day)).days)
 
 
-def customer_timing(fire_months, onset, snapshot_day: int = SNAPSHOT_DAY) -> dict:
+def customer_timing(fire_months, onset, snapshot_day: int = SNAPSHOT_DAY, window_before: int = WINDOW_BEFORE) -> dict:
     """Timing of one customer's warnings against its ground-truth onset (first day of the onset month)."""
     fm = sorted(pd.Timestamp(m) for m in fire_months)
     rel = [_mi(m, onset) for m in fm]
-    valid = [(m, x) for m, x in zip(fm, rel) if x >= -WINDOW_BEFORE]
+    valid = [(m, x) for m, x in zip(fm, rel) if x >= -window_before]
     in_win = [(m, x) for m, x in valid if x <= W_END]
-    out = dict(too_early=any(x < -WINDOW_BEFORE for x in rel),
-               pre90=any(-3 <= x <= -1 for _, x in valid), pre6=any(-WINDOW_BEFORE <= x <= -1 for _, x in valid),
+    out = dict(too_early=any(x < -window_before for x in rel),
+               pre90=any(-3 <= x <= -1 for _, x in valid), pre6=any(-6 <= x <= -1 for _, x in valid),
                w30=any(x <= 0 for _, x in valid), w60=any(x <= 1 for _, x in valid), w90=any(x <= 2 for _, x in valid))
     for n in EARLY:
         out[f"early{n}"] = any(lead_days(m, onset, snapshot_day) >= n for m, _ in in_win)
@@ -122,17 +129,17 @@ def _role(s: str, roles: dict) -> str:
 
 
 def customer_outcomes(fires: pd.DataFrame, truth: pd.DataFrame, roles: dict, events: pd.DataFrame | None = None,
-                      snapshot_day: int = SNAPSHOT_DAY) -> pd.DataFrame:
+                      snapshot_day: int = SNAPSHOT_DAY, window_before: int = WINDOW_BEFORE) -> pd.DataFrame:
     by = fires.groupby("customer_id").month.apply(list).to_dict() if len(fires) else {}
     iv = {}
     if events is not None and len(events):
-        e = events[events.text_ar.isin(INTERVENTION_TEXTS)]
+        e = events[events.text_ar.map(is_intervention)]
         iv = e.groupby("customer_id").event_date.apply(list).to_dict()
     rows = []
     for r in truth.itertuples():
         role, fm = getattr(r, "role", None) or _role(r.scenario_id, roles), by.get(r.customer_id, [])
         any_flag = len(fm) > 0
-        t = customer_timing(fm, r.change_onset_month, snapshot_day) if pd.notna(r.change_onset_month) else {}
+        t = customer_timing(fm, r.change_onset_month, snapshot_day, window_before) if pd.notna(r.change_onset_month) else {}
         in_win = bool(t.get("w90", False))
         if role == "decline":
             cell = "TP" if in_win else ("mistimed" if any_flag else "FN")
@@ -247,6 +254,53 @@ def breakdown(o: pd.DataFrame, key: str) -> dict:
     return out
 
 
+# ===================================================================================== chance level and miss causes
+def chance_early(fires: pd.DataFrame, o: pd.DataFrame, truth: pd.DataFrame, window_before: int,
+                 snapshot_day: int = SNAPSHOT_DAY, seed: int = CHANCE_SEED) -> dict:
+    """What early recall would look like by luck: each healthy customer gets one pseudo-onset drawn from the decliner onsets
+    of its own dataset, and is scored with the same window and lead rules. Customer ids are `dataset:id`."""
+    by = fires.groupby("customer_id").month.apply(list).to_dict() if len(fires) else {}
+    t = truth.assign(dataset=truth.customer_id.str.split(":").str[0])
+    roles = o.set_index("customer_id").role
+    rng = np.random.default_rng(seed)
+    hits = {n: 0 for n in EARLY}
+    total = 0
+    for ds, g in t.groupby("dataset", sort=True):
+        role = roles.reindex(g.customer_id).to_numpy()
+        pool = g.change_onset_month[(role == "decline")].dropna().to_numpy()
+        healthy = sorted(g.customer_id[role == "healthy"])
+        if not len(pool) or not healthy:
+            continue
+        for cid, onset in zip(healthy, rng.choice(pool, size=len(healthy))):
+            r = customer_timing(by.get(cid, []), pd.Timestamp(onset), snapshot_day, window_before)
+            total += 1
+            for n in EARLY:
+                hits[n] += bool(r[f"early{n}"])
+    return {f"early{n}": _ci(hits[n], total) for n in EARLY}
+
+
+def miss_causes(o: pd.DataFrame, truth: pd.DataFrame) -> dict:
+    """Why a decliner was not warned 60 days early (generator-v3 hidden truth): nothing to see, too little time, or there
+    was time and a precursor but no warning. A precursor of 60 days or more is not necessarily visible."""
+    d = o[(o.role == "decline") & ~o.early60.astype(bool)].merge(truth[["customer_id", "has_footprint", "lead_days_planned"]],
+                                                                  on="customer_id", how="left")
+    none = ~d.has_footprint.astype(bool)
+    short = d.has_footprint.astype(bool) & (d.lead_days_planned < PRIMARY_DAYS)
+    return dict(missed=int(len(d)), no_precursor=int(none.sum()), precursor_shorter_than_60_days=int(short.sum()),
+                precursor_of_60_days_or_more_but_not_caught=int((~none & ~short).sum()))
+
+
+def twin_breakdown(o: pd.DataFrame, truth: pd.DataFrame) -> dict:
+    """Healthy customers by benign pattern: primary or second pattern (protocol 06, A4)."""
+    h = o[o.role == "healthy"].merge(truth[["customer_id", "scenario_secondary"]], on="customer_id", how="left")
+    names = sorted(set(h.scenario) | set(h.scenario_secondary.dropna()) - {""})
+    out = {}
+    for name in names:
+        g = h[(h.scenario == name) | (h.scenario_secondary == name)]
+        out[name] = _ci(g.any_flag.sum(), len(g))
+    return out
+
+
 # ===================================================================================== scoring cache
 def _sha(paths) -> str:
     h = hashlib.sha256()
@@ -294,7 +348,8 @@ def _public(name: str):
     p, h = config.SYNTH / name / "public", config.SYNTH / name / "hidden"
     truth = pd.read_parquet(h / "truth_hidden.parquet")[["customer_id", "scenario_id", "change_onset_month"]]
     if (h / "v3_truth_hidden.parquet").exists():
-        v3 = pd.read_parquet(h / "v3_truth_hidden.parquet")[["customer_id", "role", "onset_at", "legacy_onset_month"]]
+        v3 = pd.read_parquet(h / "v3_truth_hidden.parquet")[["customer_id", "role", "onset_at", "legacy_onset_month", "has_footprint",
+                                                             "lead_days_planned", "scenario_secondary", "variant", "regime"]]
         truth = truth.merge(v3, on="customer_id", how="left")
     cust = pd.read_parquet(p / "customers.parquet")[["customer_id", "sector", "size_band"]]
     monthly = pd.read_parquet(p / "monthly.parquet", columns=["customer_id", "month"])
@@ -336,9 +391,15 @@ def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSH
         raise ValueError("groups='v4' is for generator-v3 datasets (hidden role column), the others for team datasets")
     truth = with_onset(truth, onset)
     eligible = ELIGIBLE_FROM
+    v4 = "role" in truth
+    window = WINDOW_BY_GROUP.get(groups, WINDOW_BEFORE)
+    if v4 and truth.regime.nunique() > 1:
+        raise ValueError("score one lead-time regime at a time: the regimes of a seed share their customers")
     meta = truth.merge(cust, on="customer_id", how="left")
     unassigned = [] if "role" in truth else sorted(set(truth.scenario_id) - set(sum(roles.values(), [])))
-    res = dict(label=config.SYNTHETIC_LABEL, protocol="deliverables/early_detection_v3/00_Protocol.md", datasets=datasets,
+    res = dict(label=config.SYNTHETIC_LABEL, datasets=datasets, window_before_months=window,
+               protocol="deliverables/data_intelligence/06_Phase4_Protocol.md" if v4 else "deliverables/early_detection_v3/00_Protocol.md",
+               regime=str(truth.regime.iloc[0]) if v4 else None,
                groups=groups, snapshot_day=snapshot_day, code_hash=code_hash(), onset=onset if "role" in truth else "scenario",
                counts={r: int((truth.role == r).sum() if "role" in truth else truth.scenario_id.isin(v).sum()) for r, v in roles.items()}
                | dict(customers=int(len(truth))),
@@ -346,12 +407,22 @@ def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSH
     systems = list(parts[datasets[0]]["flags"])
     for s in systems:
         fires = pd.concat([prefix(parts[n]["flags"][s], n) for n in datasets], ignore_index=True)[["customer_id", "month"]]
-        o = customer_outcomes(fires, truth, roles, ev, snapshot_day).merge(meta[["customer_id", "sector", "size_band"]], on="customer_id", how="left")
+        o = customer_outcomes(fires, truth, roles, ev, snapshot_day, window).merge(meta[["customer_id", "sector", "size_band"]], on="customer_id", how="left")
         hl = o[o.role == "healthy"]
         d = o[o.role == "decline"]
         lag = [_mi(r.first_month, fvc[r.customer_id]) for r in d.itertuples()
                if pd.notna(r.first_month) and fvc.get(r.customer_id) is not None and pd.notna(fvc.get(r.customer_id))]
+        extra = {}
+        if v4:
+            o6 = customer_outcomes(fires, truth, roles, None, snapshot_day, WINDOW_BEFORE)
+            p6 = primary_metrics(o6)
+            extra = dict(chance=chance_early(fires, o, truth, window, snapshot_day),
+                         chance_window6=chance_early(fires, o6, truth, WINDOW_BEFORE, snapshot_day),
+                         window6={k: p6[k] for k in ("recall_early30", "recall_early60", "recall_early90", "recall_w90", "precision",
+                                                     "precision_without_S09", "precision_S09_counted_false")},
+                         miss_causes=miss_causes(o, truth), by_pattern=twin_breakdown(o, truth))
         res["systems"][s] = dict(
+            **extra,
             primary=primary_metrics(o),
             legacy={k: _ci(d[k].sum(), len(d)) for k in ("pre90", "pre6", "w30", "w60", "w90")},
             false_alarm=_ci(hl.any_flag.sum(), len(hl)),
@@ -376,7 +447,7 @@ def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSH
     for thr in sorted(set(B.LEVEL_RANK.values()) - {0}, reverse=True):
         lv = {k for k, v in B.LEVEL_RANK.items() if v >= thr}
         f = cases[cases.concern.isin(lv)][["customer_id", "month"]]
-        o = customer_outcomes(f, truth, roles, None, snapshot_day)
+        o = customer_outcomes(f, truth, roles, None, snapshot_day, window)
         pm = primary_metrics(o)
         lvl = [k for k, v in B.LEVEL_RANK.items() if v == thr][0]
         pts90.append(dict(threshold=thr, level=lvl, precision=pm["precision"]["rate"] or 0.0, recall=pm["recall_w90"]["rate"] or 0.0))
@@ -387,7 +458,24 @@ def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSH
     return res
 
 
+def brief_v4(res: dict) -> str:
+    pct = lambda x: "n/a" if x["rate"] is None else f"{100 * x['rate']:.1f}%"
+    rows = [f"| System | early30 | **early60** | chance60 | early90 | w90 | Precision (distress counted) | Precision (without distress) | "
+            f"Precision (distress false) | Healthy FP | Alerts/100 cm | early60, 6-month window |",
+            "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
+    for s, v in res["systems"].items():
+        p = v["primary"]
+        rows.append(f"| {s} | {pct(p['recall_early30'])} | **{pct(p['recall_early60'])}** | {pct(v['chance']['early60'])} | "
+                    f"{pct(p['recall_early90'])} | {pct(p['recall_w90'])} | {pct(p['precision'])} | {pct(p['precision_without_S09'])} | "
+                    f"{pct(p['precision_S09_counted_false'])} | {pct(v['false_alarm'])} | "
+                    f"{v['false_alerts_per_100_customer_months']['detectable_months']['per_100']} | {pct(v['window6']['recall_early60'])} |")
+    return (f"{res['label']}\n\nRegime **{res['regime']}**, {res['onset']} onset, window {res['window_before_months']} months. "
+            f"Datasets: {', '.join(res['datasets'])} ({res['counts']})\n\n" + "\n".join(rows))
+
+
 def brief(res: dict) -> str:
+    if res.get("regime"):
+        return brief_v4(res)
     rows = ["| System | early30 | **early60** | early90 | w90 | Precision (S09 true) | Precision (no S09) | F1 (w90, S09 true) | S09 early60 | Healthy FP | Alerts/100 cm | Median lead (d) |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     pct = lambda x: "n/a" if x["rate"] is None else f"{100 * x['rate']:.1f}%"
@@ -417,5 +505,9 @@ if __name__ == "__main__":
     ap.add_argument("--snapshot-day", type=int, default=SNAPSHOT_DAY)
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--onset", choices=ONSETS, default="primary")
+    ap.add_argument("--allow-v4-validation", action="store_true",
+                    help="protocol 06: v3 validation data are scored only together with a frozen candidate")
     a = ap.parse_args()
+    if not a.allow_v4_validation and any(n.startswith("team_v4_") and ("_val" in n or "_test" in n) for n in a.datasets):
+        raise SystemExit("refused: v3 validation or test data; see deliverables/data_intelligence/06_Phase4_Protocol.md section 3")
     print(brief(run(a.datasets, a.tag, a.groups, a.snapshot_day, a.workers, a.onset)))

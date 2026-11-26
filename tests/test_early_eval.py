@@ -144,6 +144,39 @@ def test_v3_roles_and_chosen_onset_drive_the_metrics():
     assert l.lead_days.iloc[0] == 151                                      # available 1 Jan, legacy onset 1 Jun
 
 
+def test_window_is_a_parameter_and_v4_uses_nine_months():
+    onset = M("2026-03-01")
+    fire = [M("2025-07-01")]                                    # data month onset-8
+    assert not E.customer_timing(fire, onset)["early60"] and E.customer_timing(fire, onset)["too_early"]
+    t = E.customer_timing(fire, onset, window_before=9)
+    assert t["early60"] and not t["too_early"] and E.WINDOW_BY_GROUP["v4"] == 9 and E.WINDOW_BEFORE == 6
+
+
+def test_intervention_note_is_found_inside_openers_and_closers():
+    base = E.INTERVENTION_TEXTS[0]
+    assert E.is_intervention("خلال الزيارة: " + base + " وسُجلت الملاحظة في النظام.") and not E.is_intervention("نص آخر")
+
+
+def test_chance_level_uses_each_datasets_own_onsets():
+    truth = pd.DataFrame(dict(customer_id=["a:d", "a:h", "b:d", "b:h"],
+                              change_onset_month=[M("2026-03-01"), pd.NaT, M("2028-03-01"), pd.NaT]))
+    o = pd.DataFrame(dict(customer_id=truth.customer_id, role=["decline", "healthy", "decline", "healthy"]))
+    fires = pd.DataFrame(dict(customer_id=["a:h", "b:h"], month=[M("2025-11-01"), M("2025-11-01")]))
+    c = E.chance_early(fires, o, truth, window_before=9)
+    assert c["early60"]["n"] == 2 and c["early60"]["k"] == 1      # only dataset a's pseudo-onset is close enough to its flag
+
+
+def test_miss_causes_and_twin_membership():
+    truth = pd.DataFrame(dict(customer_id=["x", "y", "z", "h"], has_footprint=[False, True, True, False],
+                              lead_days_planned=[0, 30, 120, 0], scenario_secondary=["", "", "", "T_season"]))
+    o = pd.DataFrame(dict(customer_id=["x", "y", "z", "h"], role=["decline"] * 3 + ["healthy"], early60=[False] * 4,
+                          scenario=["P01", "P01", "P01", "T_churn"], any_flag=[False, False, False, True]))
+    c = E.miss_causes(o, truth)
+    assert (c["no_precursor"], c["precursor_shorter_than_60_days"], c["precursor_of_60_days_or_more_but_not_caught"]) == (1, 1, 1)
+    b = E.twin_breakdown(o, truth)
+    assert b["T_churn"]["k"] == 1 and b["T_season"]["k"] == 1
+
+
 # ------------------------------------------------------------------------------------------ acceptance on the seen holdout
 HOLDOUT = ["team_v2x_h5001", "team_v2x_h5002", "team_v2x_h5003", "team_v2x_h5004"]
 
