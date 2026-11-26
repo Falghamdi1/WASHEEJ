@@ -556,6 +556,61 @@ def main_paired() -> None:
     P.save("after_onset_paired", res)
 
 
+# ===================================================================================== beside the validation score (no new choices)
+def report_sets(spec: dict, names: list[str]) -> dict:
+    """Context for a scored set, central regime: every harness system (baselines included) on the same customers, and the
+    both-detect / candidate-only split. Reads cached engine flags; changes nothing about the candidate."""
+    from washeej.sim import team_generator_v3 as G
+    truth, flags, mine, paths = [], {}, [], {}
+    for n in names:
+        truth.append(E.with_onset(E.prefix(E._public(n)[0], n), "primary"))
+        for k, v in E.load_scored(n)["flags"].items():
+            flags.setdefault(k, []).append(E.prefix(v, n)[["customer_id", "month"]])
+        f = F.features(n)
+        mine.append(spec_fires(spec, E.prefix(f[f.mi >= spec["first_month_index"]], n).reset_index(drop=True)))
+        cfg = json.loads((config.SYNTH / n / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+        known = G.V3Config.__dataclass_fields__
+        sim = G.simulate(cfg["seed"], G.V3Config(**{k: v for k, v in cfg.items() if k in known}), truth_only=True)
+        paths |= {f"{n}:{k}": (sim["start"], v) for k, v in sim["loss"].items()}
+    truth, mine = pd.concat(truth, ignore_index=True), pd.concat(mine, ignore_index=True)
+    flags = {k: pd.concat(v, ignore_index=True) for k, v in flags.items()}
+    flags["WASHEEJ warning + candidate"] = P.union(flags["WASHEEJ warning"], mine)
+    systems = {}
+    for k, fl in flags.items():
+        o = P.outcomes(fl, truth)
+        m, pm = after_metrics(fl, truth), E.primary_metrics(o)
+        systems[k] = dict(det30=m["det30"], det60=m["det60"], det90=m["det90"], chance60=m["chance60"], decliners=m["decliners"],
+                          healthy=int(o[o.role == "healthy"].any_flag.sum()), healthy_n=int((o.role == "healthy").sum()),
+                          precision=pm["precision"]["rate"], early60=pm["recall_early60"]["rate"], w90=pm["recall_w90"]["rate"])
+
+    def first(fl):
+        o = P.outcomes(fl, truth)
+        rows = {}
+        for r in o[(o.role == "decline") & (o.lead_days >= -90)].itertuples():
+            start, path = paths[r.customer_id]
+            day = min((r.first_month + pd.offsets.MonthEnd(0) - start).days, len(path) - 1)
+            rows[r.customer_id] = (r.lead_days, float(path[max(day, 0)]))
+        return pd.DataFrame.from_dict(rows, orient="index", columns=["lead", "lost"])
+
+    a, b = first(flags["WASHEEJ warning"]), first(flags["WASHEEJ warning + candidate"])
+    j = a.join(b.add_suffix("_c"), how="inner")
+    sooner, new = j[j.lead_c > j.lead], b.loc[b.index.difference(a.index)]
+    med = lambda x: None if not len(x) else round(float(np.median(x)), 3)
+    return dict(systems=systems, paired=dict(
+        both=int(len(j)), warned_sooner=int(len(sooner)), median_days_gained_when_sooner=med(sooner.lead_c - sooner.lead),
+        candidate_only=int(len(new)), candidate_only_median_share_lost=med(new.lost),
+        median_share_lost_original=med(a.lost), median_share_lost_with_candidate=med(b.lost)))
+
+
+def main_validation_report() -> None:
+    if not (config.RESULTS / "data_intelligence" / "phase4_after_onset_validation.json").exists():
+        raise SystemExit("refused: nothing has been scored on validation")
+    spec = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
+    res = dict(label=config.SYNTHETIC_LABEL) | report_sets(spec, [f"team_v41_central_val{i}" for i in SEEDS])
+    P.save("after_onset_validation_context", res)
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+
+
 def main_validate(approved: bool) -> None:
     """One validation version out of three. Refuses without the flag, which is used only after the user's yes."""
     if not approved:
@@ -570,7 +625,7 @@ def main_validate(approved: bool) -> None:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = {"controls": main_controls, "candidates": main_candidates, "transfer": main_transfer, "drivers": main_drivers,
-            "paired": main_paired, "freeze": main_freeze}
+            "paired": main_paired, "freeze": main_freeze, "validation-report": main_validation_report}
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=[*cmds, "validate"])
     ap.add_argument("--approved-by-user", action="store_true")

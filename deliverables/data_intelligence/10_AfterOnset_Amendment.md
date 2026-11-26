@@ -5,8 +5,8 @@
 **Amends** `06_Phase4_Protocol.md` for this objective only. Early detection (60 days before onset) stays closed as found
 in `09_Experiment_Register.md`. Everything not restated here carries over.
 
-**Status:** the development study is approved. The validation rules in section 6 are **proposed** and need your approval
-before any validation set is read.
+**Status:** the development study is approved. On 27 Nov 2026, after section 8, the user replied **"Approve and score"**:
+sections 6 and 9 are approved as written, for one validation score. Recorded and committed before that score.
 
 **This is not early warning.** A warning after onset means the bank's share of the customer's business has already fallen by
 15% or more. Results are never presented as early detection or as prediction.
@@ -75,7 +75,7 @@ healthy customers warned at any time.
 **Watch:** `T_churn`. The gain is likely to come from declines that show only in money in (P01, P02), which the engine
 deliberately caps at "Monitor" because a lost contract looks the same.
 
-## 6. Validation rules (PROPOSED, need your approval)
+## 6. Validation rules (approved 27 Nov 2026, before scoring)
 
 - One frozen candidate, scored together with the original on `team_v41_*_val1-3`. This shares the **3 validation versions**
   of protocol 06 (none used so far).
@@ -189,7 +189,7 @@ late payroll files because of their artifact.
    completion outcomes.
 3. Event-level data from the bank. The team schema is monthly.
 
-## 9. Frozen specification (awaiting your approval; not yet scored on validation)
+## 9. Frozen specification (approved 27 Nov 2026)
 
 All numbers are in `11_frozen_candidate.json`, written by `python -m eval.phase4_after_onset freeze`.
 
