@@ -368,6 +368,8 @@ and overlap (`P01+P07` can also have a new shape): they support no conclusion on
 | severity x0.9 | 39 -> 60 (of 161) | 44 -> 63 (of 161) | 45 -> 62 (of 161) | 42 -> 58 (of 161) |
 | severity x1.1 | 40 -> 56 (of 159) | 41 -> 58 (of 159) | 39 -> 59 (of 159) | 35 -> 56 (of 159) |
 
+Groups by unseen shape: 208 with no variant label, 40 `two_phase`, 48 `logistic_late` and 24 who are `P01+P07` only.
+
 ### 12.4 Pathways and benign patterns (central, within about 90 days)
 
 Pathways: P01 19 -> 33 of 56, P02 1 -> 3 of 14, P03 10 -> 20 of 36, P04 15 -> 20 of 48, P05 13 -> 13 of 30, P06 5 -> 5 of 26, P07 14 -> 19 of 29, P08 8 -> 12 of 22, P09 8 -> 17 of 23, P10 11 -> 13 of 14, P11 12 -> 12 of 12, P12 6 -> 9 of 10.
