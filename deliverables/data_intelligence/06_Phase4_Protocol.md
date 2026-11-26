@@ -1,6 +1,6 @@
 # Phase 4 protocol: detection on generator-v3 data
 
-**Date:** 26 Nov 2026. **Status:** DRAFT, awaiting approval. It becomes binding when approved and committed.
+**Date:** 26 Nov 2026. **Status:** APPROVED and binding (section 10).
 **All data are SYNTHETIC.** Nothing here measures any bank.
 **State at writing:** no detection engine has been scored on any v3 data. The generator is frozen (`05_Generator_Freeze.md`).
 **Base:** `deliverables/early_detection_v3/00_Protocol.md`. What is not restated here carries over from it.
@@ -21,7 +21,8 @@
 | **Primary metric** | Early recall at **60 calendar days** before `onset_at` (the day the share has fallen 15%). A warning for data month *m* is available on the 1st of month *m+1* |
 | Reported with it | 30 and 90 days; the same under the **legacy onset**, in separate columns; recall within about 90 days after onset (never presented as early) |
 | **Valid window** | A warning counts for a decliner from data month onset−**9** to onset+2. Wider than the old 6 months, because favourable leads reach 8 months. The 6-month reading is also reported |
-| **Chance level** | The same early60 computed on healthy customers at pseudo-onsets drawn from the decliners' onsets. **Every early60 figure is shown next to it** |
+| **Chance level** | The same early60 (and 30, 90) computed on healthy customers: each gets one pseudo-onset day drawn, with a fixed seed, from the decliner onsets of its **own dataset** (calendars differ by seed), with the same window and lead rules, for each system and separately for the primary and the legacy onset. **Every early60 figure is shown next to it** |
+| **Twin membership** | A healthy customer counts under a benign pattern if it is either its primary or its second pattern (A4) |
 | Precision (headline) | Distress (P13) warnings count as correct; also reported without distress and with distress counted false. Recovery (R14) warnings are false positives. Payroll split ("apart") is reported apart |
 | False alarms | Healthy customers warned at any time; and false alerts per 100 customer-months |
 | Also reported | F1 (same window as precision), median and mean lead, PR points, results by pathway, healthy twin, sector, size and dataset, Wilson 95% intervals |
@@ -122,3 +123,5 @@ Scored against hidden truth by script where possible. No claim of agent improvem
 | Q3 | One candidate fitted on central development, scored on all regimes | Approve |
 | Q4 | A4 with minimum counts | Approve |
 | Q5 | Timing: start step 4.0 now, or after the 28-30 Nov onsite | After the onsite |
+
+**Decided by the user, 26 Nov 2026:** the user first chose "Change first", then "q5 start now not after". Q5 is therefore changed to **start now**; Q1 to Q4 stand as drafted. `main` and the demo stay untouched. The chance-level and twin-membership wording in section 2 was made precise at the same time, before any detector had been scored on v3 data.
