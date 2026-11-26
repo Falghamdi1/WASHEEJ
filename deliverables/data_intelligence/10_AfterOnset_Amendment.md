@@ -89,3 +89,93 @@ deliberately caps at "Monitor" because a lost contract looks the same.
 Engine, `main`, the demo and the app are untouched. All work is in `eval/`. A warning's wording may cite facts such as
 "regular payers stopped"; it never says a customer has moved to another bank. Lifting the engine's single-family "Monitor"
 cap is a product decision for you, outside this study.
+
+## 8. Results (27 Nov 2026, development data only, exploratory)
+
+Reproduce: `python -m eval.phase4_after_onset controls | candidates | drivers | transfer`. Validation data were not read.
+
+### 8.1 Controls
+
+| Features (logistic; months 0-90 days after onset, matched windows) | Customer AUC |
+|---|---:|
+| All indicators | 0.951 |
+| Without the two artifact indicators | 0.936 |
+| Also without late payroll files | 0.933 |
+| Monthly table only | 0.831 |
+
+### 8.2 Registered candidates (central, held out by seed; original -> candidate)
+
+The original engine detects 75 of 240 decliners within 60 days (chance 4.6%), warns 330 healthy customers, precision 20.9%.
+
+| Candidate | Detected within 60 d | Healthy warned | Precision | Gate |
+|---|---|---|---|---|
+| Add-on rules, all | 75 -> 85 | 330 -> 330 | 23.0% | fails H1 |
+| Add-on rules, monthly | 75 -> 75 | 330 -> 330 | 20.9% | fails H1 |
+| **Add-on logistic, all** | 75 -> 110 | 330 -> 338 | 28.0% | **passes** (also without late payroll files: 108) |
+| Add-on logistic, monthly | 75 -> 88 | 330 -> 336 | 23.0% | fails H1 |
+| **Add-on logistic, all, recorded-outcome labels** | 75 -> 105 | 330 -> 336 | 27.4% | **passes** (also without late payroll files: 105) |
+| Add-on logistic, monthly, recorded-outcome labels | 75 -> 89 | 330 -> 339 | 23.0% | fails H1, H2 |
+| Add-on boosting, all | 75 -> 136 | 330 -> 352 | 31.2% | fails H2 (too many false alarms) |
+| Add-on boosting, monthly | 75 -> 84 | 330 -> 342 | 23.9% | fails H1, H2 |
+| Replace rules, all | 75 -> 123 | 330 -> 270 | 34.0% | fails H4, H5 |
+| Replace logistic, all | 75 -> 141 | 330 -> 294 | 33.4% | fails H4 |
+| Replace logistic, all, recorded-outcome labels | 75 -> 140 | 330 -> 270 | 34.4% | fails H4 |
+| Replace boosting, all | 75 -> 159 | 330 -> 371 | 30.2% | fails H2, H4, H5 |
+| Replace, monthly (rules, logistic, boosting, recorded) | 70 to 91 | 312 to 356 | 21.6% to 23.1% | fail |
+
+- **Replacement finds far more but drops financing exits (P05):** within about 90 days, 11 of 23 for the original against 0 to
+  2. The original reads the closed facility; candidates may not use early repayment (section 3). A mix that keeps the
+  original's financing warnings was **not** tried.
+- Boosting was not retuned after exceeding the false-alarm limit.
+
+### 8.3 Recommended candidate for validation
+
+Add-on logistic, **recorded-outcome labels, no notes, no late payroll files** (21 indicators). Its form was chosen **after**
+seeing development results: notes were dropped because amendment D1 forbids text annotations in a trained signal, and
+late payroll files because of their artifact.
+
+| Central, original -> candidate | |
+|---|---|
+| Detected within 30 / 60 / 90 days (of 240) | 30 -> 49 / 75 -> 102 / 89 -> 134 |
+| Healthy warned | 330 -> 337 |
+| Precision, distress counted / without | 20.9% -> 27.1% / 18.5% -> 25.2% |
+| Within about 90 days (protocol 06 reading) | 37.5% -> 56.3% |
+| 60-day early warning | 3 -> 3 |
+| Added by seed (within 60 days) | 9, 6, 12 |
+| Other regimes, detected within 60 days | pessimistic 77 -> 101, optimistic 75 -> 103, favourable 70 -> 96 |
+
+### 8.4 What limits the value of this
+
+- **The warnings are not earlier in business terms.** At the first warning the median share already lost is 54.8% (original
+  55.8%), and only about half arrive before the move is complete (50.7% against 48.3%). The candidate catches **more**
+  declines, not meaningfully sooner.
+- **About half the gain rests on a generator assumption.** Business leaves as **whole payers** stopping and **whole payroll
+  branches** moving; ordinary falls in the generator lower amounts and keep every payer and branch. Real customers can move
+  part of a payer's volume.
+
+| Recorded-outcome add-on logistic, indicators removed | Detected within 60 d | Gate |
+|---|---:|---|
+| none (all clean) | 105 | passes |
+| all payer indicators | 98 | fails |
+| payer-stopping indicators | 98 | passes |
+| payroll-file indicators | 100 | passes |
+| **both** payer-stopping and payroll-file | 89 | fails |
+| balances | 105 | passes |
+| own-account | 103 | passes |
+| card sales | 105 | passes |
+| engagement | 105 | passes |
+| notes | 103 | passes |
+
+- Declines seen only in money in barely improve: P01 2 -> 5 of 42, P02 0 -> 1 of 11. Twins are essentially unchanged.
+- **No cross-generator evidence.** The passing candidates need event data, which the older datasets do not have, so A5
+  would be skipped. The monthly-only add-on, which fails the development gate, did hold up on the older seen holdout
+  (within 90 days 59.7% -> 62.8%, no extra healthy customers).
+- Development results are exploratory: several candidates were compared on the same data.
+
+### 8.5 Needed before any product use (not part of this study)
+
+1. A new investigation tool for payer, payroll-file and transaction facts: today's tools read monthly data only, so the
+   agent cannot yet cite what triggered an added warning (06 A6).
+2. Your amendment to D1 in `CLAUDE.md`: it allows a signal trained on `decline_next_90d`; this one is trained on recorded
+   completion outcomes.
+3. Event-level data from the bank. The team schema is monthly.

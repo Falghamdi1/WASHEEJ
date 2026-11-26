@@ -201,3 +201,25 @@ def build(data: dict) -> pd.DataFrame:
 
 def features(name: str) -> pd.DataFrame:
     return build(load_public(name))
+
+
+def monthly_only(monthly: pd.DataFrame, coverage: pd.DataFrame, customers: pd.DataFrame) -> pd.DataFrame:
+    """MONTHLY_ONLY from the team monthly schema alone, so that it also runs on datasets without event tables."""
+    empty = lambda cols: pd.DataFrame({c: pd.Series(dtype=t) for c, t in cols.items()})
+    d, s = "datetime64[ns]", "object"
+    f = build(dict(
+        transactions=empty(dict(customer_id=s, date=d, flow=s, counterparty_id=s, amount=float, available_at=d)),
+        balances=empty(dict(customer_id=s, date=d, eod_balance=float)),
+        payroll_files=empty(dict(customer_id=s, cycle=d, submitted_at=d, due_date=d, available_at=d, beneficiaries=float)),
+        facility_events=empty(dict(customer_id=s, event=s, available_at=d)),
+        interactions=empty(dict(customer_id=s, available_at=d, text=s, event_type=s)),
+        coverage=coverage, monthly=monthly, customers=customers))
+    # card sales come from transactions in `build`; here they come from the monthly table
+    c, t = np.sort(customers.customer_id.unique()), pd.DatetimeIndex(np.sort(coverage.month.unique()), name="month")
+    W = _Wide(c, t)
+    ok = W.pivot(coverage.assign(v=(coverage.status == "received").astype(float)).set_index(["customer_id", "month"]).v).astype(bool)
+    card = W.pivot((monthly.set_index(["customer_id", "month"])[["pos_volume", "ecom_volume"]].sum(axis=1))).where(ok)
+    r = _ratio(card, 3, floor=1.0)
+    sector = customers.set_index("customer_id").sector.reindex(W.c)
+    f["card_ratio"] = (r - r.groupby(sector).transform("median")).to_numpy().ravel()
+    return f[["customer_id", "month", "received", "mi"] + MONTHLY_ONLY]
