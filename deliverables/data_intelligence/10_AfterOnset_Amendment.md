@@ -277,3 +277,20 @@ detect is what chance would give. The credit rule is far more precise and finds 
   gain rested on how the generator moves payers and payroll branches. Validation uses the same generator and cannot test that.
 - Before any integration: the sealed test, a tool that lets the agent cite event-level facts (A6), a change to D1 in
   `CLAUDE.md`, event-level data from the bank, and your approval.
+
+## 11. Sealed test (PROPOSED, needs your approval; no test data exist)
+
+Written after the validation result and before any test data are generated.
+
+| Item | Rule |
+|---|---|
+| Data | `team_v41_{regime}_test1-4`, seeds 73011-73014, all four regimes (about 1 GB), from the unchanged frozen generator |
+| Candidate | `11_frozen_candidate.json`, unchanged |
+| Pass | The same rules as section 6: V1, A2 to A4 and 60-day early recall not lower. A5 skipped and A6 deferred, as before |
+| Runs | Scored **once**. No retuning, whatever the result |
+| Reported apart | Standard decliners and each unseen variant (`two_phase`, `logistic_late`, `P01+P07`, severity), as protocol 06 section 3 requires. Variants do not change the pass rules |
+| Before generating data | The scoring entry point with the variant breakdown is added and committed (today's has none) |
+
+**What it can show:** whether the result holds in a later period and on loss shapes not seen before.
+**What it cannot show:** anything about the generator assumption of section 8.4 (whole payers and whole payroll branches
+move). It uses the same generator. A pass would not answer that.
