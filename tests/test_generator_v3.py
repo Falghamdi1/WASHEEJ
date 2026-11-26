@@ -106,6 +106,14 @@ def test_regime_controls_the_share_with_no_precursor():
     assert share["pessimistic"] == pytest.approx(0.45, abs=0.07)
     assert share["central"] == pytest.approx(0.30, abs=0.07)
     assert share["optimistic"] == pytest.approx(0.15, abs=0.06)
+    assert share["favourable"] == pytest.approx(0.10, abs=0.05)
+
+
+def test_favourable_regime_leaves_room_for_75_percent_early_recall():
+    t = V3.simulate(3, V3.V3Config(n_customers=600, months=42, decline_share=0.5, regime="favourable"), truth_only=True)["truth"]
+    d = t[t.role == "decline"]
+    assert (d[d.has_footprint].lead_days_planned >= 60).all()
+    assert (d.lead_days_planned >= 60).mean() > 0.75                 # abrupt pathways included
 
 
 def test_abrupt_exit_never_has_a_precursor():

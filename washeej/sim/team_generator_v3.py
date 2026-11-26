@@ -32,7 +32,10 @@ from washeej.sim import team_generator_v2 as G2       # shared Arabic note texts
 
 REGIMES = {"pessimistic": dict(p_none=0.45, lead=(10, 60)),      # lead in days when a precursor exists
            "central": dict(p_none=0.30, lead=(10, 120)),
-           "optimistic": dict(p_none=0.15, lead=(30, 180))}
+           "optimistic": dict(p_none=0.15, lead=(30, 180)),
+           # added 26 Nov 2026 (user decision, before any detector run on v3): the only regime where enough decliners have a
+           # precursor 60 days ahead for 75% early recall to be possible in timing; it does not make the precursor visible
+           "favourable": dict(p_none=0.10, lead=(60, 240))}
 STARTS = ("2022-11-01", "2023-02-01", "2023-05-01")             # variable calendar, so out-of-time checks are possible
 BUSINESS_IN = ("collection", "pos", "ecom")                      # external business inflows (own-account and loan flows excluded)
 BUSINESS_OUT = ("supplier", "payroll", "tax", "own_out", "fee")

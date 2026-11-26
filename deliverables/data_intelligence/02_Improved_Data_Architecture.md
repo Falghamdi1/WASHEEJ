@@ -143,6 +143,7 @@ These are assumptions to be frozen. No source calibrates them; section 8 of `01`
 | R-pessimistic | 45% | 0–2 months | 1 |
 | R-central | 30% | 0–4 months | 1–2 |
 | R-optimistic | 15% | 1–6 months | 1–3 |
+| R-favourable (added 26 Nov, see section 10) | 10% | 2–8 months (60–240 days) | 1–3 |
 
 **What a footprint is.** A precursor is an *observable* change that the mechanism emits **before** onset with that regime's probability. Examples:
 - the first payers move;
@@ -270,3 +271,5 @@ It is subject to the same noise as healthy behaviour. A footprint does not guara
 **Approved by the user (26 Nov 2026): D1 to D6 as recommended above.** The regime numbers in section 4.3 are therefore frozen. Changing them later needs a new decision, recorded here before any detector work.
 
 **26 Nov 2026, later:** the user said "start phase 3", which overrides the timing in D6. Phase 3 started before the onsite, on `data-intelligence` only; `main` and the demo are unchanged. Built items and deviations are in `04_Data_Quality_Report.md`.
+
+**26 Nov 2026, amendment to D2 (user decision, before any detector run on v3 data):** a fourth regime, R-favourable (10% with no precursor, 60–240 days of lead), so that Phase 4 can tell whether lead time or something else limits early recall. Always-abrupt pathways remain, so about 15–18% of decliners still have no precursor. It is an assumption chosen to make 75% possible in timing; results on it are never quoted without the other three regimes.

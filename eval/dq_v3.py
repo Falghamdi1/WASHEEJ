@@ -235,6 +235,7 @@ def regime_report(x: dict, seed: int = 0) -> dict:
                 target_excluding_abrupt=spec["p_none"],
                 precursor_lead_days_median=float(d[d.has_footprint].lead_days_planned.median()) if d.has_footprint.any() else None,
                 decliners_with_precursor_at_least_60_days=round(float((d.lead_days_planned >= 60).mean()), 3),
+                decliners_with_precursor_at_least_90_days=round(float((d.lead_days_planned >= 90).mean()), 3),
                 observed_move_before_onset_decline=round(float(obs_d.mean()), 3),
                 observed_move_before_onset_healthy=round(float(obs_h.mean()), 3),
                 observed_move_after_onset_decline=round(float(post_d.mean()), 3),
