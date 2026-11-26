@@ -3,9 +3,11 @@
   python -m eval.phase4_after_onset controls
   python -m eval.phase4_after_onset candidates
   python -m eval.phase4_after_onset transfer      # monthly-only candidates on the older, already-seen G2 holdout
+  python -m eval.phase4_after_onset drivers | paired | freeze
+  python -m eval.phase4_after_onset validate --approved-by-user    # only after the user's yes; scores validation once
 
 Pre-registration: deliverables/data_intelligence/10_AfterOnset_Amendment.md. Fitted per held-out seed on the other seeds,
-central only. Experiment only: nothing here is in the product path. Validation and test sets cannot be named.
+central only. Experiment only: nothing here is in the product path. Only `validate`, behind its flag, reads validation.
 """
 from __future__ import annotations
 
@@ -425,8 +427,152 @@ def main_drivers() -> None:
     print("twins:", {k: v["warned"] + [v["n"]] for k, v in x["by_twin"].items()})
 
 
+# ===================================================================================== the same customers, sooner or later?
+def first_warning(fires: pd.DataFrame, regime: str = "central") -> pd.DataFrame:
+    """Decliners detected within 90 days of onset: first valid warned month, its lead and the share already lost then."""
+    truth = P.pool(regime, SEEDS, "truth")
+    o = P.outcomes(fires, truth)
+    d = o[(o.role == "decline") & (o.lead_days >= -90)]
+    rows = []
+    for r in d.itertuples():
+        start, paths = loss_paths(regime, int(r.customer_id.split(":")[0][-1]))
+        path = paths[r.customer_id]
+        day = min((r.first_month + pd.offsets.MonthEnd(0) - start).days, len(path) - 1)
+        rows.append(dict(customer_id=r.customer_id, lead=r.lead_days, lost=float(path[max(day, 0)])))
+    return pd.DataFrame(rows).set_index("customer_id")
+
+
+def paired(own: dict) -> dict:
+    """An add-on can only add warnings, so for customers both systems detect its first warning is the same or earlier."""
+    a = first_warning(P.pool("central", SEEDS, "orig"))
+    b = first_warning(final_fires(own, "central", False))
+    j = a.join(b.add_suffix("_c"), how="inner")
+    sooner = j[j.lead_c > j.lead]
+    new = b.loc[b.index.difference(a.index)]
+    med = lambda x: None if not len(x) else round(float(np.median(x)), 3)
+    return dict(both=int(len(j)), warned_sooner=int(len(sooner)), median_days_gained_when_sooner=med(sooner.lead_c - sooner.lead),
+                median_share_lost_original_when_sooner=med(sooner.lost), median_share_lost_candidate_when_sooner=med(sooner.lost_c),
+                candidate_only=int(len(new)), candidate_only_median_share_lost=med(new.lost),
+                lost_by_candidate=int(len(a.index.difference(b.index))))
+
+
+# ===================================================================================== the frozen specification
+SPEC_COLS = [c for c in CLEAN if c not in F.CATEGORIES["notes"] and c != "pay_late_excess"]
+SPEC_BUDGET = 8                      # extra healthy customers on the three seeds' out-of-fold scores (5 was used on two seeds)
+SPEC_FILE = config.ROOT / "deliverables" / "data_intelligence" / "11_frozen_candidate.json"
+
+
+def build_spec() -> dict:
+    """Everything that defines the candidate, from CENTRAL development data of all three seeds."""
+    cit = citable_thresholds(P.pool("central", SEEDS, "f"), SPEC_COLS)
+    oof = pd.concat([P.prob(fit([k for k in SEEDS if k != s], SPEC_COLS, "lr", "recorded"), "central", s, SPEC_COLS) for s in SEEDS],
+                    ignore_index=True)
+    orig, truth = P.pool("central", SEEDS, "orig"), P.pool("central", SEEDS, "truth")
+    base = P.outcomes(orig, truth)
+    h = oof[(oof.role == "healthy") & ~oof.customer_id.isin(set(base[(base.role == "healthy") & base.any_flag].customer_id))]
+    top = h[P.citable_mask(h, cit)].groupby("customer_id").p.max().sort_values(ascending=False)
+    thr = float(top.iloc[SPEC_BUDGET])
+    mine = P.suppress3(oof.loc[(oof.p > thr) & P.citable_mask(oof, cit), ["customer_id", "month"]])
+    m = fit(list(SEEDS), SPEC_COLS, "lr", "recorded")
+    sc, lr = m.steps[0][1], m.steps[1][1]
+    both = P.union(orig, mine)
+    o = P.outcomes(both, truth)
+    expect = dict(note="out-of-fold development scores at this threshold; not a validation result",
+                  det60=[after_metrics(orig, truth)["det60"], after_metrics(both, truth)["det60"]],
+                  healthy=[int(base[base.role == "healthy"].any_flag.sum()), int(o[o.role == "healthy"].any_flag.sum())])
+    return dict(label=config.SYNTHETIC_LABEL, trained_on=[P.name("central", s) for s in SEEDS], labels="recorded", columns=SPEC_COLS,
+                healthy_budget=SPEC_BUDGET, threshold=thr, citable=cit, suppression_months=P.SUPPRESS, first_month_index=P.FIRST_MI,
+                mean=sc.mean_.tolist(), scale=sc.scale_.tolist(), coef=lr.coef_[0].tolist(), intercept=float(lr.intercept_[0]),
+                development_expectation=expect)
+
+
+def spec_fires(spec: dict, f: pd.DataFrame) -> pd.DataFrame:
+    """Apply the frozen numbers to indicator rows. No fitting here."""
+    X = P.matrix(f, spec["columns"]).to_numpy(dtype=float)
+    z = (X - np.array(spec["mean"])) / np.array(spec["scale"])
+    p = 1 / (1 + np.exp(-(z @ np.array(spec["coef"]) + spec["intercept"])))
+    ok = f.received.to_numpy(dtype=bool) & (p > spec["threshold"]) & P.citable_mask(f, spec["citable"])
+    return P.suppress3(f.loc[ok, ["customer_id", "month"]])
+
+
+def score_set(spec: dict, names: list[str]) -> dict:
+    """Original against original plus the frozen candidate on the named datasets of ONE regime."""
+    orig, mine, truth, cust = [], [], [], []
+    for n in names:
+        t, c, _, _ = E._public(n)
+        truth.append(E.with_onset(E.prefix(t, n), "primary"))
+        cust.append(E.prefix(c, n))
+        f = F.features(n)
+        mine.append(spec_fires(spec, E.prefix(f[f.mi >= spec["first_month_index"]], n).reset_index(drop=True)))
+        orig.append(E.prefix(E.load_scored(n)["flags"]["WASHEEJ warning"], n)[["customer_id", "month"]])
+    orig, mine, truth, cust = (pd.concat(x, ignore_index=True) for x in (orig, mine, truth, cust))
+    out = {}
+    for k, fl in (("original", orig), ("candidate", P.union(orig, mine))):
+        o = P.outcomes(fl, truth)
+        pm = E.primary_metrics(o)
+        h, d = o[o.role == "healthy"], o[o.role == "decline"]
+        out[k] = after_metrics(fl, truth) | dict(healthy_n=int(h.any_flag.sum()), healthy_rate=float(h.any_flag.mean()),
+                                                 precision=pm["precision"]["rate"], precision_without_S09=pm["precision_without_S09"]["rate"],
+                                                 early60_n=int(d.early60.sum()))
+        out[f"{k}_outcomes"] = o.assign(det60=(o.role == "decline") & (o.lead_days >= -60))
+    j = out.pop("original_outcomes").merge(out.pop("candidate_outcomes")[["customer_id", "det60", "any_flag", "w90"]], on="customer_id",
+                                           suffixes=("", "_c")).merge(truth[["customer_id", "scenario_secondary"]], on="customer_id")
+    d, h = j[j.role == "decline"], j[j.role == "healthy"]
+    from eval.early_model import mcnemar_exact
+    out["mcnemar_p"] = mcnemar_exact(int((d.det60_c & ~d.det60).sum()), int((~d.det60_c & d.det60).sum()))
+    out["by_pathway"] = {s: dict(n=int(len(g)), w90=[int(g.w90.sum()), int(g.w90_c.sum())]) for s, g in d.groupby("scenario")}
+    out["by_twin"] = {}
+    for t in sorted(set(h.scenario)):
+        g = h[(h.scenario == t) | (h.scenario_secondary == t)]
+        out["by_twin"][t] = dict(n=int(len(g)), warned=[int(g.any_flag.sum()), int(g.any_flag_c.sum())])
+    return out
+
+
+def validation_rules(per: dict) -> dict:
+    """Amendment section 6: V1 and protocol 06 A2-A4, plus no loss of early60. A5 is skipped (event data); A6 is not decided here."""
+    c = per["central"]
+    o, k = c["original"], c["candidate"]
+    v1 = (k["det60"] - o["det60"]) / o["decliners"] >= 0.05 and c["mcnemar_p"] < 0.05 and all(
+        v["candidate"]["det60"] >= v["original"]["det60"] for v in per.values())
+    a2 = all(v["candidate"]["healthy_rate"] - v["original"]["healthy_rate"] <= 0.005 + 1e-9 for v in per.values())
+    a3 = all(v["original"][m] - v["candidate"][m] <= 0.03 + 1e-9 for v in per.values() for m in ("precision", "precision_without_S09"))
+    a4 = not [s for s, v in c["by_pathway"].items() if v["n"] >= 20 and (v["w90"][0] - v["w90"][1]) / v["n"] > 0.10] and not [
+        t for t, v in c["by_twin"].items() if v["warned"][1] - v["warned"][0] >= 5 and (v["warned"][1] - v["warned"][0]) / v["n"] > 0.05]
+    early = all(v["candidate"]["early60_n"] >= v["original"]["early60_n"] for v in per.values())
+    out = dict(V1=bool(v1), A2=bool(a2), A3=bool(a3), A4=bool(a4), early60_not_lower=bool(early))
+    return out | dict(passed=all(out.values()))
+
+
+def main_freeze() -> None:
+    spec = build_spec()
+    SPEC_FILE.write_text(json.dumps(spec, indent=1), encoding="utf-8")
+    print(json.dumps({k: spec[k] for k in ("columns", "healthy_budget", "threshold", "development_expectation")}, indent=1))
+
+
+def main_paired() -> None:
+    flags, _ = candidate_flags("lr", SPEC_COLS, False, "recorded")
+    res = paired(flags["central"])
+    print(json.dumps(res, indent=1))
+    P.save("after_onset_paired", res)
+
+
+def main_validate(approved: bool) -> None:
+    """One validation version out of three. Refuses without the flag, which is used only after the user's yes."""
+    if not approved:
+        raise SystemExit("refused: validation needs the user's approval of 10_AfterOnset_Amendment.md sections 6 and 9")
+    spec = json.loads(SPEC_FILE.read_text(encoding="utf-8"))
+    per = {r: score_set(spec, [f"team_v41_{r}_val{i}" for i in SEEDS]) for r in REGIMES}
+    res = dict(label=config.SYNTHETIC_LABEL, rules=validation_rules(per), regimes=per)
+    P.save("after_onset_validation", res)
+    print(json.dumps(dict(rules=res["rules"], central={k: per["central"][k] for k in ("original", "candidate", "mcnemar_p")}), indent=1))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    cmds = {"controls": main_controls, "candidates": main_candidates, "transfer": main_transfer, "drivers": main_drivers,
+            "paired": main_paired, "freeze": main_freeze}
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["controls", "candidates", "transfer", "drivers"])
-    {"controls": main_controls, "candidates": main_candidates, "transfer": main_transfer, "drivers": main_drivers}[ap.parse_args().cmd]()
+    ap.add_argument("cmd", choices=[*cmds, "validate"])
+    ap.add_argument("--approved-by-user", action="store_true")
+    a = ap.parse_args()
+    main_validate(a.approved_by_user) if a.cmd == "validate" else cmds[a.cmd]()

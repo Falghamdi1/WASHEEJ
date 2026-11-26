@@ -83,6 +83,8 @@ deliberately caps at "Monitor" because a lost contract looks the same.
 - A2 to A6 of protocol 06 unchanged (healthy false alarms at most 0.5 points above the original; precision; pathways and
   twins; older-data regression guard, skipped and stated if the candidate needs event data; tests and evidence).
 - 60-day early recall not lower than the original.
+- A6 (every warning has evidence the agent can cite) **cannot be met yet** (section 8.5). Proposed: validation decides the
+  detection rules; A6 is decided at integration, and nothing is integrated until it is met.
 
 ## 7. What will not change here
 
@@ -146,12 +148,19 @@ late payroll files because of their artifact.
 
 ### 8.4 What limits the value of this
 
-- **The warnings are not earlier in business terms.** At the first warning the median share already lost is 54.8% (original
-  55.8%), and only about half arrive before the move is complete (50.7% against 48.3%). The candidate catches **more**
-  declines, not meaningfully sooner.
-- **About half the gain rests on a generator assumption.** Business leaves as **whole payers** stopping and **whole payroll
-  branches** moving; ordinary falls in the generator lower amounts and keep every payer and branch. Real customers can move
-  part of a payer's volume.
+- **Mostly more declines caught, not the same ones sooner.** An add-on can only add warnings, so the two groups are
+  reported apart (central, detected within about 90 days):
+
+| Group | Customers | What changes |
+|---|---:|---|
+| Detected by both | 89 | 79 at the same time; 10 sooner, by a median of 30 days (share already lost 69% -> 56% for those 10) |
+| Only the candidate | 45 | Caught when a median 56% of the business had already left |
+| Lost by the candidate | 0 | |
+
+- **About half the gain rests on a generator assumption.** A moving customer's business leaves as **whole payers** and
+  **whole payroll branches**. The generator does let healthy customers lose whole payers (ordinary churn, and the `T_churn`
+  twin loses its largest), but it never has a payer move **part** of its volume, and a payroll branch stops only in a
+  decline or the payroll-split case. Real moves can be partial.
 
 | Recorded-outcome add-on logistic, indicators removed | Detected within 60 d | Gate |
 |---|---:|---|
@@ -179,3 +188,23 @@ late payroll files because of their artifact.
 2. Your amendment to D1 in `CLAUDE.md`: it allows a signal trained on `decline_next_90d`; this one is trained on recorded
    completion outcomes.
 3. Event-level data from the bank. The team schema is monthly.
+
+## 9. Frozen specification (awaiting your approval; not yet scored on validation)
+
+All numbers are in `11_frozen_candidate.json`, written by `python -m eval.phase4_after_onset freeze`.
+
+| Item | Value |
+|---|---|
+| Columns | The 21 listed in the file (no notes, no late payroll files, no facility events) |
+| Model | Standardised logistic regression (C = 0.1, balanced classes), fitted on **all 3** central development seeds |
+| Labels | Recorded outcomes: decliner months in the 4 months up to the completed move |
+| Threshold | The score above which **8** extra healthy customers would be warned, on the three seeds' out-of-fold scores |
+| Citable fact | At least one of the columns beyond its healthy 98th percentile, computed over all 3 central development seeds |
+| Use | Added to the original warnings; 3-month suppression; from month index 8 |
+
+- The budget of 8 is new: the section 8 runs used 5 on **two** fitting seeds, and 8 scales that to three. Rule A2 allows
+  about 13. (The older-data run in `transfer` used 5 on three seeds, so it was stricter than intended.)
+- Expected from out-of-fold development scores: detected within 60 days 75 -> 104 of 240, healthy warned 330 -> 338.
+- **Scoring:** `python -m eval.phase4_after_onset validate --approved-by-user`, once, on `team_v41_*_val1-3`. It refuses
+  without the flag, and uses **1 of the 3** shared validation versions. No retuning afterwards.
+

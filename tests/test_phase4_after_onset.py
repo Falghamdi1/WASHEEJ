@@ -47,3 +47,24 @@ def test_monthly_only_features_match_the_event_build():
     assert list(part.customer_id) == list(full.customer_id)
     for c in F.MONTHLY_ONLY:
         np.testing.assert_allclose(part[c], full[c], rtol=1e-3, atol=1e-3, equal_nan=True, err_msg=c)
+
+
+def test_validation_refuses_without_approval():
+    with pytest.raises(SystemExit, match="refused"):
+        A.main_validate(False)
+
+
+def test_frozen_specification_matches_the_code():
+    import json
+    spec = json.loads(A.SPEC_FILE.read_text(encoding="utf-8"))
+    assert spec["columns"] == A.SPEC_COLS and spec["healthy_budget"] == A.SPEC_BUDGET and spec["labels"] == "recorded"
+    assert len(spec["coef"]) == len(spec["mean"]) == len(spec["scale"]) == len(spec["columns"]) == 21
+    assert all("_dev" in n for n in spec["trained_on"])
+
+
+@pytest.mark.parametrize("det,rate,p,passed", [(87, 0.131, 0.001, True), (86, 0.131, 0.001, False), (87, 0.132, 0.001, False),
+                                              (87, 0.131, 0.06, False)])
+def test_validation_rules(det, rate, p, passed):
+    side = lambda d, r: dict(det60=d, decliners=240, healthy_rate=r, precision=0.2, precision_without_S09=0.18, early60_n=3)
+    reg = dict(original=side(75, 0.126), candidate=side(det, rate), mcnemar_p=p, by_pathway={}, by_twin={})
+    assert A.validation_rules({r: reg for r in A.REGIMES})["passed"] is passed
