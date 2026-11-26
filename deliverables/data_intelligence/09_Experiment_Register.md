@@ -92,7 +92,7 @@ tool before the agent can cite its evidence.
 
 **Outcome: no candidate passes the gate. Step 4.2 stops here. No validation version was used; validation data stay unscored.**
 
-Reproduce: `python -m eval.phase4_candidates visibility | candidates | diagnostics | controls`.
+Reproduce: `python -m eval.phase4_candidates visibility | candidates | diagnostics | controls | ceiling`.
 
 ### 7.1 Visibility check (decliners with a precursor of 60 days or more; healthy threshold at the 99th percentile)
 
@@ -100,6 +100,10 @@ Reproduce: `python -m eval.phase4_candidates visibility | candidates | diagnosti
 |---|---:|---|
 | central | 91 | payer count 5.5% / 2.5%; collections 7.7% / 3.8%; statement-request notes 15.4% / 8.6% |
 | favourable | 201 | late payroll files 10.4% / 0.7%; payer count 11.4% / 2.5%; payers lost 6.5% / 1.7%; own-account transfers 11.4% / 3.7% |
+
+The favourable late-payroll figure is inflated by an artifact found after section 5 was written: the generator raises the
+chance of a late file from 3% to 33% **as soon as any payroll share is lost**. Real filing delays need not start at the
+first percent.
 
 ### 7.2 Candidates, held out by seed (central; original -> candidate)
 
@@ -142,7 +146,27 @@ Logistic score; best score in the 60-day-early window, decliners against healthy
 | without notes | 0.538 | 0.536 |
 | without other-lender inquiries | 0.531 | 0.538 |
 
-No data category adds usable early information. All values lie between 0.47 and 0.55.
+With a **central-fitted** model, no data category adds usable early information: all values lie between 0.47 and 0.55.
+These models cannot tell whether the favourable data contain information, because they learn from central, where most
+positive months carry none. Section 7.3a answers that.
+
+### 7.3a Ceiling: fitted on the same regime (not a candidate)
+
+Fitted on the other two seeds of the **same** regime. Protocol 06 Q3 forbids this for a candidate, so none of it can go to
+validation. Cost columns are optimistic bounds (threshold read off the held-out data): extra decliners warned 60 days early
+for 8 / 26 / 130 / 260 extra healthy customers.
+
+| Regime | Indicators | AUC | Extra decliners |
+|---|---|---:|---|
+| central | all | 0.530 | 0 / 0 / 4 / 6 |
+| central | without late payroll files | 0.533 | 0 / 0 / 4 / 7 |
+| optimistic | all | 0.572 | 1 / 1 / 5 / 10 |
+| optimistic | without late payroll files | 0.559 | 1 / 1 / 5 / 9 |
+| favourable | all | 0.641 | 2 / 9 / 20 / 26 |
+| favourable | without late payroll files | 0.618 | 0 / 3 / 12 / 27 |
+
+The favourable data **do** carry some early information (0.64; 0.62 without the artifact), which a candidate fitted on
+central cannot use. Even so, no setting reaches the gate of 15 extra decliners for 8 extra healthy customers.
 
 ### 7.4 What more false alarms would buy
 
@@ -186,7 +210,10 @@ bound and untested. It also cannot be accepted under protocol 06, which requires
 
 ### 7.8 What follows
 
-- Early recall of 75% is not reachable on this data by any method tried; at 60 days it stays at the original engine's level.
+- Early recall of 75% is not reachable on this data by any method tried. The registered candidates stay at the original
+  engine's level at 60 days.
+- Protocol question 4: central is limited by how little has happened 60 days ahead. Favourable holds weak information that
+  one regime-agnostic candidate cannot use, and too little to pass the gate even if it could.
 - The after-onset AUC of 0.96 suggests that **detection at or just after onset** could be far better than the original
   engine (37.5% within about 90 days). This is a lead, **not a result**: it is not a scored candidate, the window is not
   the protocol's, and the artifacts in section 5 may inflate it. It is a different objective and needs your decision.

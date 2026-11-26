@@ -4,6 +4,7 @@
   python -m eval.phase4_candidates candidates
   python -m eval.phase4_candidates diagnostics     # ablation and false-alarm cost; not candidates
   python -m eval.phase4_candidates controls        # positive controls and a generator property
+  python -m eval.phase4_candidates ceiling         # same-regime fit; not a candidate
 
 Pre-registration: deliverables/data_intelligence/09_Experiment_Register.md (indicators, order, gate). Everything fitted or
 chosen for seed s uses CENTRAL development data of the other seeds only. Experiment only: nothing here is in the product
@@ -263,8 +264,8 @@ def make(kind: str):
     return make_pipeline(StandardScaler(), LogisticRegression(C=0.1, class_weight="balanced", max_iter=2000))
 
 
-def fit_model(seeds, cols, kind: str):
-    f = pool("central", seeds, "f")
+def fit_model(seeds, cols, kind: str, regime: str = "central"):
+    f = pool(regime, seeds, "f")                                          # candidates: central only (protocol 06, Q3)
     ok = f.received & (f.role.isin(["healthy", "recovery"]) | f.early_ok)
     return make(kind).fit(matrix(f[ok], cols), f[ok].early_ok.astype(int))
 
@@ -429,6 +430,30 @@ def main_controls() -> None:
     save("controls_dev", res)
 
 
+def main_ceiling() -> None:
+    """NOT a candidate: fitted on the SAME regime it is scored on (other seeds), which protocol 06 Q3 forbids for a
+    candidate. It answers only whether a regime's data carry early information at all."""
+    res = {}
+    for regime in ("central", "optimistic", "favourable"):
+        for label, cols in (("all indicators", F.ALL), ("without late payroll files", [c for c in F.ALL if c != "pay_late_excess"])):
+            aucs, parts = [], []
+            for s in SEEDS:
+                m = fit_model([k for k in SEEDS if k != s], cols, "lr", regime)
+                aucs.append(matched_auc(m, regime, s, cols))
+                parts.append(prob(m, regime, s, cols))
+            sc = pd.concat(parts, ignore_index=True)
+            base = outcomes(pool(regime, SEEDS, "orig"), pool(regime, SEEDS, "truth"))
+            warned = set(base[(base.role == "healthy") & base.any_flag].customer_id)
+            top = sc[(sc.role == "healthy") & ~sc.customer_id.isin(warned)].groupby("customer_id").p.max().sort_values(ascending=False)
+            rows = []
+            for n in (8, 26, 130, 260):                                   # optimistic bound, as in trade_off
+                c = compare({0: suppress3(sc.loc[sc.p > float(top.iloc[n]), ["customer_id", "month"]])}, regime)
+                rows.append((c["added_healthy"], c["added_early"]))
+            res[f"{regime}, {label}"] = dict(auc=round(float(np.mean(aucs)), 3), added_healthy_to_added_early=rows)
+            print(regime, "|", label, "|", res[f"{regime}, {label}"], flush=True)
+    save("ceiling_dev", res)
+
+
 # ===================================================================================== candidates
 def run_candidate(label: str, kind: str, cols, suppress_renewal: bool = False, hybrid: bool = False) -> dict:
     """kind: 'none' (suppression only), 'rules', 'lr', 'hgb'. Fitted per held-out seed on the other seeds, central only."""
@@ -517,5 +542,5 @@ def main_candidates() -> None:
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["visibility", "candidates", "diagnostics", "controls"])
-    {"visibility": main_visibility, "candidates": main_candidates, "diagnostics": main_diagnostics, "controls": main_controls}[ap.parse_args().cmd]()
+    ap.add_argument("cmd", choices=["visibility", "candidates", "diagnostics", "controls", "ceiling"])
+    {"visibility": main_visibility, "candidates": main_candidates, "diagnostics": main_diagnostics, "controls": main_controls, "ceiling": main_ceiling}[ap.parse_args().cmd]()
