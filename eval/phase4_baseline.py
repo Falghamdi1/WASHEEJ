@@ -77,6 +77,18 @@ def report(res: dict) -> str:
           f"**{config.SYNTHETIC_LABEL}.** Protocol: `06_Phase4_Protocol.md`. Produced by `python -m eval.phase4_baseline`.",
           "Development data only: 3 datasets per regime, 240 decliners and about 2,600 healthy customers per regime. "
           "Validation and test data were not read. The engine is unchanged.", "",
+          "## Read this first: these figures are not a fair measure of the engine", "",
+          "A flaw in generator v3 inflates healthy warnings. Its balance model moves surplus cash to the customer's own account in "
+          "irregular month-end lumps, so many healthy customers look as if liquidity is leaving (`python -m eval.phase4_diagnostics`, "
+          "central dev1 against the older generator's stable customers):", "",
+          "| Healthy or stable customers who ever show | v3 (48 months) | older data (24 months) |", "|---|---:|---:|",
+          "| a surge in transfers to own accounts | 63% | 10% |", "| the same two months running | 17% | 1% |",
+          "| balance 25% or more below own level, two months | 65% | 39% |",
+          "| money in 15% or more below own level (share of months) | 27% | 23% |", "",
+          "The longer history explains part of the gap, not most of it. Liquidity evidence appears in 59% of the sampled healthy warnings.", "",
+          "**One finding does not depend on the flaw:** declines that show only in money in (pathways P01 and P02) rarely reach the "
+          "warning tier, because the engine caps single-family evidence at Monitor. Within about 90 days of onset: P01 7%, P02 0% at "
+          "warning tier, against 26-27% for any RM case.", "",
           "**Reading the tables.** `chance60` is the early60 that healthy customers would score at pseudo-onsets: what luck alone gives.", ""]
     for onset in E.ONSETS:
         md += [f"## Warning tier, {onset} onset", "", table(head, rows(onset)), ""]

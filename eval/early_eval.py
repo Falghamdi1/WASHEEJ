@@ -348,8 +348,11 @@ def _public(name: str):
     p, h = config.SYNTH / name / "public", config.SYNTH / name / "hidden"
     truth = pd.read_parquet(h / "truth_hidden.parquet")[["customer_id", "scenario_id", "change_onset_month"]]
     if (h / "v3_truth_hidden.parquet").exists():
-        v3 = pd.read_parquet(h / "v3_truth_hidden.parquet")[["customer_id", "role", "onset_at", "legacy_onset_month", "has_footprint",
-                                                             "lead_days_planned", "scenario_secondary", "variant", "regime"]]
+        v3 = pd.read_parquet(h / "v3_truth_hidden.parquet")
+        if "variant" not in v3:                      # development sets built before the freeze: no variants exist in development
+            v3 = v3.assign(variant="")
+        v3 = v3[["customer_id", "role", "onset_at", "legacy_onset_month", "has_footprint", "lead_days_planned", "scenario_secondary",
+                 "variant", "regime"]]
         truth = truth.merge(v3, on="customer_id", how="left")
     cust = pd.read_parquet(p / "customers.parquet")[["customer_id", "sector", "size_band"]]
     monthly = pd.read_parquet(p / "monthly.parquet", columns=["customer_id", "month"])

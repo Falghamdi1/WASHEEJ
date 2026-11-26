@@ -152,6 +152,8 @@ Gradual cash-flow decline, payroll contraction, settlement decline, product aban
 - 0% at least 60 days ahead.
 - Recovery after distress is **untestable**: no generator scenario has it.
 
+**Erratum, 26 Nov 2026:** the figure of 7 recoveries after a documented intervention below is wrong. The harness matched note texts exactly and missed notes with an opening or closing phrase. The correct count is **37 of the 38** warned S14 customers. No detection or precision figure changes, and the count still shows co-occurrence only.
+
 **S14 (warning signs, then recovery without deterioration)**
 - 95% warned (38 of 40). All of these are false positives on the primary benchmark.
 - 7 of them have a recovery-meeting note dated after the warning, recorded as "recovery after a documented intervention".
