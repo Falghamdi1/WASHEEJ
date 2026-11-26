@@ -9,7 +9,7 @@
 - Twelve **development** datasets, `team_v4_{pessimistic,central,optimistic,favourable}_dev{1,2,3}` (seeds 71001-71003), 1,000 customers, 48 months, start date by seed. `favourable` was added on 26 Nov (user decision, before any detector run on v3).
 - Same seed, same population across regimes: only decliners differ.
 - 80 decliners per dataset (8% assumption), 20 distress, 10 recovery, 20 payroll-split ("apart"), the rest healthy with benign twins.
-- **Validation (72001-72003) and sealed test (73001-73004) are NOT generated.** They wait for the generator hash to be frozen.
+- The generator is frozen (`05_Generator_Freeze.md`). The sealed test (73001-73004) is NOT generated; validation is covered in section 7.
 
 ## 2. Findings that matter (read before any detector work)
 
@@ -46,11 +46,7 @@
 
 ## 4. Not built (deviations from the approved design)
 
-**These must be settled before the generator is frozen, because adding them later voids the test:**
-- **No out-of-time split.** Every seed takes one of three start dates three months apart (`STARTS`), so development, validation and test would overlap by about 90%. Validation and test need their own later calendars (at least 12 months after development's).
-- **Test-only variants are not built** (design section 5: two extra ramp shapes, the P1+P7 combination, severity shifted by 10%).
-- The number of footprint channels per decliner does not depend on the regime (design section 4.3: 1, 1-2, 1-3).
-- No masking confounders (decline deliberately timed against Ramadan or another event).
+**Settled before the freeze** (`05_Generator_Freeze.md`): validation and test have their own later calendars, and the test-only variants are built.
 
 **Other deviations:**
 

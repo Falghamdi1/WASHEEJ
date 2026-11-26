@@ -36,7 +36,11 @@ REGIMES = {"pessimistic": dict(p_none=0.45, lead=(10, 60)),      # lead in days 
            # added 26 Nov 2026 (user decision, before any detector run on v3): the only regime where enough decliners have a
            # precursor 60 days ahead for 75% early recall to be possible in timing; it does not make the precursor visible
            "favourable": dict(p_none=0.10, lead=(60, 240))}
-STARTS = ("2022-11-01", "2023-02-01", "2023-05-01")             # variable calendar, so out-of-time checks are possible
+STARTS = ("2022-11-01", "2023-02-01", "2023-05-01")             # development calendars
+# each split has its own calendar, chosen so that the periods in which declines START do not overlap (out-of-time evaluation)
+SPLIT_STARTS = {"dev": STARTS, "val": ("2025-04-01", "2025-05-01", "2025-06-01"), "test": ("2027-05-01", "2027-06-01", "2027-07-01")}
+SPLIT_OF_SEEDS = {72: "val", 73: "test"}                         # seed // 1000; every other seed block is development
+P_UNSEEN_SHAPE, P_COMBO = 0.30, 0.50                             # test split only: share of decliners / of P01 decliners
 BUSINESS_IN = ("collection", "pos", "ecom")                      # external business inflows (own-account and loan flows excluded)
 BUSINESS_OUT = ("supplier", "payroll", "tax", "own_out", "fee")
 # decline pathways: weight, products forced, components that lose share, always-abrupt
@@ -78,6 +82,7 @@ class V3Config:
     p_concurrent: float = 0.25
     external_credit: bool = True          # D4: other-lender inquiries are generated; evaluation also runs without them
     start: str | None = None
+    split: str = "dev"                    # dev | val | test; only `test` switches on the unseen variants
 
 
 # ============================================================================================ small helpers
@@ -142,7 +147,22 @@ def _allocation(seed: int, cfg: V3Config) -> list[tuple[str, str]]:
     return [tuple(x) for x in out]
 
 
-def _profile(seed: int, k: int, role: str, scen: str) -> dict:
+def _variant(seed: int, k: int, role: str, scen: str, cfg: V3Config) -> dict:
+    """Test-only variants, on their own random stream (so the regimes still share one population). Empty elsewhere."""
+    out = dict(shape=None, severity=1.0, combo=False)
+    if cfg.split != "test" or role != "decline":
+        return out
+    v = _rng(seed, k, 13)
+    u_shape, shape = float(v.random()), str(v.choice(["two_phase", "logistic_late"]))
+    sev, u_combo = float(v.choice([0.9, 1.1])), float(v.random())
+    out["severity"] = sev
+    if u_shape < P_UNSEEN_SHAPE and not DECLINE[scen][3]:                         # abrupt pathways stay abrupt
+        out["shape"] = shape
+    out["combo"] = scen == "P01" and u_combo < P_COMBO                            # payer migration together with a service exit
+    return out
+
+
+def _profile(seed: int, k: int, role: str, scen: str, shift: pd.Timedelta = pd.Timedelta(0)) -> dict:
     r = _rng(seed, k, 1)
     sector = str(TG.SECTORS_AR[r.integers(len(TG.SECTORS_AR))])
     if scen in ("P06", "T_channel"):
@@ -166,7 +186,7 @@ def _profile(seed: int, k: int, role: str, scen: str) -> dict:
         has_wcf=bool("WCF" in forced or r.random() < 0.45), has_card=bool(r.random() < 0.4), multibank=multibank,
         wallet=float(r.uniform(0.5, 0.95)) if multibank else 1.0,
         n_payers=int(r.integers(*[(3, 16), (8, 41), (15, 81), (25, 121)][seg])), alpha=float(r.uniform(0.8, 2.0)),
-        n_payees=int(r.integers(5, 30)), branches=int(min(1 + seg, 1 + r.integers(0, 4))), salary=float(r.uniform(5_000, 11_000)),
+        shift=shift, n_payees=int(r.integers(5, 30)), branches=int(min(1 + seg, 1 + r.integers(0, 4))), salary=float(r.uniform(5_000, 11_000)),
         payday=int(r.choice([25, 26, 27, 28, 1])), buffer=float(r.uniform(0.2, 2.0)), cost=float(r.uniform(0.80, 0.94)),
         amp=float(r.lognormal(0, 0.35)), sigma=float(min(0.17 * r.lognormal(0, 0.45) * G2.SECTOR_VOL.get(sector, 1.0), 0.6)),
         onboard=pd.Timestamp("2015-01-01") + pd.Timedelta(days=int(r.integers(0, 2700))), rm=int(r.integers(1, 9)),
@@ -183,6 +203,9 @@ def _timeline(seed: int, k: int, role: str, scen: str, cfg: V3Config, cal: _Cal)
     shape = str(r.choice(["linear", "logistic", "step"], p=[0.45, 0.35, 0.20]))
     driver_extra = int(r.integers(0, 61))
     confirm = int(r.integers(14, 121))
+    var = _variant(seed, k, role, scen, cfg)
+    final = min(1.0, final * var["severity"])
+    shape = var["shape"] or shape
     reg = _rng(seed, k, 4)
     u_none, u_lead = float(reg.random()), float(reg.random())
     t = np.arange(cal.D, dtype=float)
@@ -202,6 +225,13 @@ def _timeline(seed: int, k: int, role: str, scen: str, cfg: V3Config, cal: _Cal)
             x = 1 / (1 + np.exp(-10 * (x - 0.5)))
             x = np.where(t >= o + prog, 1.0, x)
             x = np.where(t <= o, 0.0, (x - x[min(o, cal.D - 1)]).clip(0) / (1 - 1 / (1 + np.exp(5))))
+        if shape == "two_phase":                                                 # half way, a pause, then the rest
+            y = np.clip((t - o) / prog, 0, 1)
+            x = np.where(y < 0.35, y / 0.35 * 0.5, np.where(y < 0.65, 0.5, 0.5 + (y - 0.65) / 0.35 * 0.5))
+        elif shape == "logistic_late":
+            y = np.clip((t - o) / prog, 0, 1)
+            lo_, hi_ = 1 / (1 + np.exp(9.0)), 1 / (1 + np.exp(-3.0))
+            x = (1 / (1 + np.exp(-12 * (y - 0.75))) - lo_) / (hi_ - lo_)
         main = final if (shape == "step" or abrupt) else 0.16 + (final - 0.16) * np.clip(x, 0, 1)
         loss = np.where(t >= o, main, loss)
         done = int(np.argmax(loss >= 0.95 * final - 1e-9))
@@ -237,6 +267,8 @@ def _distress(seed: int, k: int, o: int, cal: _Cal) -> tuple[np.ndarray, int, in
 # ============================================================================================ one customer
 def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, cal: _Cal, truth_only: bool) -> dict:
     tl = _timeline(seed, k, role, scen, cfg, cal)
+    var = _variant(seed, k, role, scen, cfg)
+    names_v = [x for x in (var["shape"], "P01+P07" if var["combo"] else None) if x]
     biz_distress = None
     if role == "distress":
         biz_distress, onset, rec = _distress(seed, k, tl["o"], cal)
@@ -249,18 +281,25 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
                  legacy_onset_month=month_of(tl["outcome"]) if role == "decline" else (month_of(tl["onset"]) if role == "distress" else pd.NaT),
                  outcome_at=day(tl["outcome"]),
                  outcome_confirmed_at=day(tl["outcome"]) + pd.Timedelta(days=tl["confirm"]) if tl["outcome"] is not None else pd.NaT,
-                 recovery_at=day(tl["recovery"]))
-    p = _profile(seed, k, role, scen)
+                 recovery_at=day(tl["recovery"]), variant=",".join(names_v))
+    shift = cal.months[0] - pd.Timestamp(STARTS[seed % len(STARTS)])               # zero for development: ages stay comparable
+    if cfg.split == "dev":
+        shift = pd.Timedelta(0)
+    p = _profile(seed, k, role, scen, shift)
+    if p["shift"]:                                                   # untouched for development, so its output is unchanged
+        p["onboard"] = p["onboard"] + p["shift"]
     cx = _rng(seed, k, 7)
     concurrent = str(cx.choice(["T_season", "T_feed", "T_restructure", "T_treasury", "T_service"])) if cx.random() < cfg.p_concurrent else None
     truth |= dict(scenario_secondary=concurrent or "")
     if truth_only:
-        return dict(truth=truth)
+        return dict(truth=truth, loss=tl["loss"])
 
     b = _rng(seed, k, 2)
     D, T, mi, t = cal.D, cal.T, cal.mi, np.arange(cal.D)
     loss = tl["loss"]
     comps = set(DECLINE[scen][2]) if scen in DECLINE else ({"payroll"} if scen == "A_split" else set())
+    if var["combo"]:
+        comps |= set(DECLINE["P07"][2])
     if scen == "R14":
         comps = {str(_rng(seed, k, 9).choice(["collections", "payroll", "sweep"]))}
     L = {c: (loss if c in comps else np.zeros(D)) for c in ("collections", "sweep", "payroll", "facility", "pos", "engagement")}
@@ -501,7 +540,7 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
             failed[i_] += b.poisson(4)
     if "T_service" in marks:
         failed[mi[t0]:mi[t0] + 3] += float(tw.uniform(2, 4))
-    if scen == "P07":
+    if scen == "P07" or var["combo"]:
         a_ = mi[max(tl["o"] - max(tl["lead"], 1), 0)]
         failed[a_:mi[tl["o"]] + 2] += 3.0 if tl["has_footprint"] else 0.0
 
@@ -541,7 +580,7 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
             plan.append((kind, int(d_ + jit_)))
 
     if role == "decline" and tl["has_footprint"]:
-        for kind in FOOTPRINT_NOTES[scen]:
+        for kind in FOOTPRINT_NOTES[scen] + (FOOTPRINT_NOTES["P07"] if var["combo"] else []):
             maybe(kind, tl["fp_start"] + int(ev_r.random() * tl["lead"]), 0.5)
     if role == "decline":
         maybe({"P05": "clearance"}.get(scen, "statement"), tl["onset"] + int(ev_r.integers(0, 45)), 0.3)
@@ -634,14 +673,14 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
 
 # ============================================================================================ population
 def simulate(seed: int, cfg: V3Config = V3Config(), truth_only: bool = False) -> dict:
-    start = cfg.start or STARTS[seed % len(STARTS)]
+    start = cfg.start or SPLIT_STARTS[cfg.split][seed % len(SPLIT_STARTS[cfg.split])]
     cal = _Cal(start, cfg.months)
     alloc = _allocation(seed, cfg)
     base_id = (seed % 90) * 1000 + 1000
     parts = [_customer(seed, k, f"CL-{base_id + k + 1:05d}", role, scen, cfg, cal, truth_only) for k, (role, scen) in enumerate(alloc)]
     truth = pd.DataFrame([x["truth"] for x in parts])
     if truth_only:
-        return dict(truth=truth, start=cal.days[0], end=cal.days[-1])
+        return dict(truth=truth, start=cal.days[0], end=cal.days[-1], loss={x["truth"]["customer_id"]: x["loss"] for x in parts})
     cu = pd.DataFrame([x["customer"] for x in parts])
     pr = pd.DataFrame([q for x in parts for q in x["products"]])
     pr.insert(0, "product_id", [f"PR-{i + 1:06d}" for i in range(len(pr))])
@@ -663,6 +702,9 @@ def simulate(seed: int, cfg: V3Config = V3Config(), truth_only: bool = False) ->
 def generate_v3(name: str, seed: int, cfg: V3Config = V3Config(), out_dir: Path | None = None) -> dict:
     """Write the team workbook, build it with the standard loader (so the 34 checks run), then add the event tables."""
     from washeej.team.load import build
+    expected = SPLIT_OF_SEEDS.get(seed // 1000, "dev")
+    if cfg.split != expected:                                   # a validation or test seed can never produce another split
+        raise ValueError(f"seed {seed} belongs to the {expected!r} split, not {cfg.split!r}")
     sim = simulate(seed, cfg)
     out = Path(out_dir or config.SYNTH / name)
     work = out / "_work"
@@ -697,5 +739,6 @@ if __name__ == "__main__":
     ap.add_argument("--no-external-credit", action="store_true")
     a = ap.parse_args()
     man = generate_v3(a.name, a.seed, V3Config(n_customers=a.n, months=a.months, regime=a.regime, decline_share=a.decline_share,
-                                               external_credit=not a.no_external_credit))
+                                               external_credit=not a.no_external_credit,
+                                               split=SPLIT_OF_SEEDS.get(a.seed // 1000, "dev")))
     print(json.dumps(man["rows"], ensure_ascii=False), man["status"])
