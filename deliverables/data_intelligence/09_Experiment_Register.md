@@ -88,6 +88,106 @@ thing that removes one.
 **Known dependency for 4.3:** the engine's 11 tools read only monthly data. A passing candidate needs a new event-level
 tool before the agent can cite its evidence.
 
-## 7. Results
+## 7. Results (26 Nov 2026, development data only)
 
-(Filled in as runs are made; every development run is logged, including failures.)
+**Outcome: no candidate passes the gate. Step 4.2 stops here. No validation version was used; validation data stay unscored.**
+
+Reproduce: `python -m eval.phase4_candidates visibility | candidates | diagnostics | controls`.
+
+### 7.1 Visibility check (decliners with a precursor of 60 days or more; healthy threshold at the 99th percentile)
+
+| Regime | Decliners | Best indicators: decliners crossing / healthy crossing |
+|---|---:|---|
+| central | 91 | payer count 5.5% / 2.5%; collections 7.7% / 3.8%; statement-request notes 15.4% / 8.6% |
+| favourable | 201 | late payroll files 10.4% / 0.7%; payer count 11.4% / 2.5%; payers lost 6.5% / 1.7%; own-account transfers 11.4% / 3.7% |
+
+### 7.2 Candidates, held out by seed (central; original -> candidate)
+
+| Candidate | Decliners warned 60 days early (of 240) | Healthy warned (of about 2,600) | Precision | Within ~90 days | Gate |
+|---|---|---|---|---|---|
+| S0 renewal suppression only | 3 -> 3 | 330 -> 269 | 20.9% -> 23.7% | 37.5% -> 37.5% | fails G1 |
+| C1 rules (all / no early repayment / no notes) | 3 -> 3 | 330 -> 330 | unchanged | unchanged | fails G1 |
+| C1 rules + suppression | 3 -> 3 | 330 -> 269 | 23.7% | unchanged | fails G1 |
+| C2 logistic (plain / citable) | 3 -> 3 | 330 -> 332 | 20.8% | unchanged | fails G1 |
+| C2 citable + suppression | 3 -> 3 | 330 -> 271 | 23.6% | unchanged | fails G1 |
+| C3 boosting (plain / citable) | 3 -> 3 | 330 -> 333 | 20.8% | unchanged | fails G1 |
+
+- No regime gained a single early warning with any candidate.
+- C1 chose **no rule**: no single indicator fits the budget of 5 new healthy customers on the fitting seeds.
+- C3 was run although C2 showed no signal, which departs from section 6 point 4. It did not change the result.
+
+### 7.3 Ablation: customer-level AUC before onset, matched windows (0.5 = no information)
+
+Logistic score; best score in the 60-day-early window, decliners against healthy customers at pseudo-onsets.
+
+| Indicators | central | favourable |
+|---|---|---|
+| all indicators | 0.530 | 0.539 |
+| monthly table only | 0.518 | 0.499 |
+| only payers | 0.526 | 0.517 |
+| only balances | 0.495 | 0.497 |
+| only payroll | 0.514 | 0.523 |
+| only own_account | 0.494 | 0.468 |
+| only card_sales | 0.509 | 0.508 |
+| only facility | 0.500 | 0.500 |
+| only engagement | 0.521 | 0.526 |
+| only notes | 0.512 | 0.541 |
+| without payers | 0.533 | 0.541 |
+| without balances | 0.536 | 0.543 |
+| without payroll | 0.532 | 0.532 |
+| without own_account | 0.526 | 0.537 |
+| without card_sales | 0.528 | 0.540 |
+| without facility | 0.527 | 0.536 |
+| without engagement | 0.524 | 0.530 |
+| without notes | 0.538 | 0.536 |
+| without other-lender inquiries | 0.531 | 0.538 |
+
+No data category adds usable early information. All values lie between 0.47 and 0.55.
+
+### 7.4 What more false alarms would buy
+
+An optimistic bound (threshold read off the held-out data; logistic score).
+
+| Extra healthy customers warned | central: extra decliners 60 days early | favourable |
+|---:|---:|---:|
+| 8 | 0 | 0 |
+| 13 | 0 | 0 |
+| 26 | 0 | 1 |
+| 65 | 2 | 3 |
+| 130 | 4 | 6 |
+| 260 | 6 | 9 |
+
+Even about 10 points more false alarms buys 6 (central) or 9 (favourable) of 240 decliners. Boosting does no better.
+
+### 7.5 Controls and the reason
+
+| Check | Result |
+|---|---|
+| 20 flags planted on missed decliners | 20 counted as early warnings |
+| Same indicators and model, asked about 0 to 120 days **after** onset | AUC 0.96 (central and favourable) |
+| Share of business already lost when a 60-day warning is due, central (n = 91) | median 2.5%, 90th percentile 5.3%; nothing lost yet for 22% |
+| Same, optimistic (n = 159) and favourable (n = 201) | median 5.4% and 7.6% |
+
+The onset is a 15% share loss. Sixty days before it, the generator has moved only a few percent, which is far inside the
+ordinary month-to-month variation. This is a property of the generator's precursor assumption (a straight slide to 14.9%).
+**It says nothing about how early real customers show signs.** The generator is not changed in response.
+
+### 7.6 Renewal suppression: a gain that is flattered
+
+Dropping an original warning that follows a facility renewal removes 61 healthy warnings in each regime and loses no
+decliner. **In this generator only healthy customers ever have a renewal**, so it cannot lose one. This is a fifth artifact,
+not listed in section 5 when the candidate was written. Real declining customers also renew. Treat the gain as an upper
+bound and untested. It also cannot be accepted under protocol 06, which requires an early-recall gain (A1).
+
+### 7.7 Corrections made during the runs
+
+- The first customer-level AUC read 0.19: healthy customers had 40 months to score high and decliners about 7. Fixed with
+  matched windows. No candidate flag or gate result depended on it.
+
+### 7.8 What follows
+
+- Early recall of 75% is not reachable on this data by any method tried; at 60 days it stays at the original engine's level.
+- The after-onset AUC of 0.96 suggests that **detection at or just after onset** could be far better than the original
+  engine (37.5% within about 90 days). This is a lead, **not a result**: it is not a scored candidate, the window is not
+  the protocol's, and the artifacts in section 5 may inflate it. It is a different objective and needs your decision.
+- Not done: protocol 06 steps 4.3 and 4.4 (nothing to validate); step 4.5 (agent evaluation) does not depend on a candidate.
