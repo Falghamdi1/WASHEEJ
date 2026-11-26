@@ -150,3 +150,26 @@ Twelve datasets, `team_v4_{regime}_val{1,2,3}`, seeds 72001-72003. No source has
 
 The pessimistic and central no-precursor shares run a few points above target on these seeds (80 decliners per dataset, about ±0.1).
 
+## 8. Generator v3.1 (current)
+
+**Change:** surplus cash is no longer moved to the customer's own account in month-end lumps (`05_Generator_Freeze.md`, `08_v31_Realism_Targets.md`). Inflows, payroll, notes, truth and the population are identical to v3.0 (tested).
+
+| Realism, healthy customers, 24-month window | v3.0 | v3.1 dev (central) | v3.1 validation (central) | Target |
+|---|---:|---:|---:|---|
+| Own-account transfer surge, ever | 51.2% | 10.4% | 9.5% | at most 15% |
+| The same, two months running | 9.1% | 2.6% | 2.8% | at most 4% |
+| Own transfers share of money in, median | 8.1% | 3.0% | 3.1% | at most 4% |
+| Balance 25% below own level, two months | 41.3% | 40.9% | not re-printed | 31-58% |
+
+| Check on the 12 development / 12 validation sets | Result |
+|---|---|
+| Balance identity, payroll reconciliation, chronology, loader failures | 0 errors |
+| Static-attribute AUC (limit 0.60) | 0.51 / 0.52 |
+| Pre-onset note-text AUC, pessimistic / central / optimistic / favourable | 0.54 / 0.57 / 0.60 / 0.59 (dev); 0.53 / 0.55 / 0.58 / 0.58 (validation) |
+| Note kinds found in one role only | none |
+| Decliners with a precursor of at least 60 days (validation) | 0-1% / 36-49% / 61-68% / 81-86% |
+| Realised loss after the move vs labelled severity (central dev, medians) | collections 0.70 vs 0.69; payroll 0.84 vs 0.84; POS 0.68 vs 0.68 |
+| Source-hash duplicates among 100 manifests | none |
+
+Validation seeds are 72011-72013. No detection engine has been run on v3.1 validation data.
+
