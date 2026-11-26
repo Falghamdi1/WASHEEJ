@@ -22,8 +22,12 @@ DOC = config.ROOT / "deliverables" / "data_intelligence" / "07_Baseline_Developm
 TIERS = ("WASHEEJ warning", "WASHEEJ any RM case", "WASHEEJ high priority")
 
 
-def datasets(regime: str) -> list[str]:
-    return [f"team_v4_{regime}_dev{i}" for i in (1, 2, 3)]
+VERSIONS = {"v3.0": "team_v4", "v3.1": "team_v41"}      # v3.0 has the cash-model flaw; v3.1 is the current generator
+CURRENT = "v3.1"
+
+
+def datasets(regime: str, version: str = CURRENT) -> list[str]:
+    return [f"{VERSIONS[version]}_{regime}_dev{i}" for i in (1, 2, 3)]
 
 
 def _warm(name: str) -> str:
@@ -32,12 +36,15 @@ def _warm(name: str) -> str:
 
 
 def run(workers: int = 4) -> dict:
-    todo = [n for r in REGIMES for n in datasets(r) if not E.cache_ready(n)]
+    todo = [n for v in VERSIONS for r in REGIMES for n in datasets(r, v) if not E.cache_ready(n)]
     if todo:
         with ProcessPoolExecutor(max_workers=workers) as ex:
             for n in ex.map(_warm, todo):
                 print("scored", n, flush=True)
     res = {r: {o: E.evaluate(datasets(r), "v4", workers=1, onset=o) for o in E.ONSETS} for r in REGIMES}
+    old = {r: E.evaluate(datasets(r, "v3.0"), "v4", workers=1, onset="primary") for r in REGIMES}
+    for r in REGIMES:
+        res[r]["v30"] = old[r]
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "phase4_baseline_dev.json").write_text(json.dumps(B._jsonable(res), indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     return res
@@ -73,25 +80,24 @@ def report(res: dict) -> str:
             ["false alerts per 100 customer-months"] + g(lambda v: v["false_alerts_per_100_customer_months"]["detectable_months"]["per_100"]),
         ]
 
-    md = ["# Phase 4, step 4.1: original engine on generator-v3 development data", "",
+    md = ["# Phase 4, step 4.1: original engine on generator-v3.1 development data", "",
           f"**{config.SYNTHETIC_LABEL}.** Protocol: `06_Phase4_Protocol.md`. Produced by `python -m eval.phase4_baseline`.",
           "Development data only: 3 datasets per regime, 240 decliners and about 2,600 healthy customers per regime. "
           "Validation and test data were not read. The engine is unchanged.", "",
-          "## Read this first: these figures are not a fair measure of the engine", "",
-          "A flaw in generator v3 inflates healthy warnings. Its balance model moves surplus cash to the customer's own account in "
-          "irregular month-end lumps, so many healthy customers look as if liquidity is leaving (`python -m eval.phase4_diagnostics`, "
-          "central dev1 against the older generator's stable customers):", "",
-          "| Healthy or stable customers who ever show | v3 (48 months) | older data (24 months) |", "|---|---:|---:|",
-          "| a surge in transfers to own accounts | 63% | 10% |", "| the same two months running | 17% | 1% |",
-          "| balance 25% or more below own level, two months | 65% | 39% |",
-          "| money in 15% or more below own level (share of months) | 27% | 23% |", "",
-          "The longer history explains part of the gap, not most of it. Liquidity evidence appears in 59% of the sampled healthy warnings.", "",
-          "**One finding does not depend on the flaw:** declines that show only in money in (pathways P01 and P02) rarely reach the "
-          "warning tier, because the engine caps single-family evidence at Monitor. Within about 90 days of onset: P01 7%, P02 0% at "
-          "warning tier, against 26-27% for any RM case.", "",
           "**Reading the tables.** `chance60` is the early60 that healthy customers would score at pseudo-onsets: what luck alone gives.", ""]
     for onset in E.ONSETS:
         md += [f"## Warning tier, {onset} onset", "", table(head, rows(onset)), ""]
+    old = {r: res[r]["v30"]["systems"]["WASHEEJ warning"] for r in REGIMES}
+    side = [["early60 / chance60", lambda v: f"{pct(v['primary']['recall_early60'])} / {pct(v['chance']['early60'])}"],
+            ["recall within ~90 days after onset", lambda v: pct(v["primary"]["recall_w90"])],
+            ["precision, distress counted", lambda v: pct(v["primary"]["precision"])],
+            ["healthy customers warned", lambda v: pct(v["false_alarm"])]]
+    md += ["## v3.0 (flawed cash model) beside v3.1, warning tier, primary onset", "",
+           "Same population of customers (same seeds). Only the cash movements differ; see `08_v31_Realism_Targets.md`.", "",
+           table(["Measure"] + [f"{r}: v3.0 → v3.1" for r in REGIMES],
+                 [[name] + [f"{f(old[r])} → {f(w[r]['primary'])}" for r in REGIMES] for name, f in side]), "",
+           "**Findings that hold in both:** declines that show only in money in (pathways P01 and P02) rarely reach the warning tier, "
+           "because the engine caps single-family evidence at Monitor.", ""]
     md += ["## All systems, primary onset", "",
            "Cells: early60 (chance60) / recall within ~90 days / precision with distress counted / healthy warned.", ""]
     systems = list(res[REGIMES[0]]["primary"]["systems"])

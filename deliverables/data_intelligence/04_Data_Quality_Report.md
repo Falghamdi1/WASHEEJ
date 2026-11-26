@@ -1,5 +1,7 @@
 # Generator v3: data-quality report and data dictionary
 
+**Update, 26 Nov 2026:** sections 1-7 describe generator **v3.0**, which had a cash-model flaw. The current generator is **v3.1**; see section 8.
+
 **Date:** 26 Nov 2026. **Branch:** `data-intelligence`. **All data are SYNTHETIC.** No figure measures any bank.
 **Generator:** `washeej/sim/team_generator_v3.py`. **Report:** `python -m eval.dq_v3` (the tables below are its output). **Tests:** `tests/test_generator_v3.py`.
 **No detection-engine output was looked at on these data** (only that the original engine runs on a small build, in the tests).

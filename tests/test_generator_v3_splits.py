@@ -26,10 +26,31 @@ def _fp(df: pd.DataFrame) -> str:
 
 @pytest.mark.parametrize("regime,seed", sorted(DEV_BEFORE))
 def test_development_output_is_unchanged(regime, seed):
-    s = V3.simulate(seed, V3.V3Config(n_customers=60, months=42, decline_share=0.3, regime=regime))
+    s = V3.simulate(seed, V3.V3Config(n_customers=60, months=42, decline_share=0.3, regime=regime, cash_model="v30"))
     assert (s["truth"].variant == "").all()
     got = (_fp(s["monthly"]), _fp(s["transactions"]), _fp(s["truth"].drop(columns="variant")), _fp(s["customers"]))
     assert got == DEV_BEFORE[(regime, seed)]
+
+
+def test_v31_changes_only_the_cash_movements():
+    a, b = (V3.simulate(515, V3.V3Config(n_customers=80, months=42, decline_share=0.3, cash_model=c)) for c in ("v30", "v31"))
+    pd.testing.assert_frame_equal(a["truth"], b["truth"])
+    pd.testing.assert_frame_equal(a["customers"], b["customers"])
+    pd.testing.assert_frame_equal(a["interactions"], b["interactions"])
+    pd.testing.assert_frame_equal(a["payroll_files"], b["payroll_files"])
+    same = ["inflow_amount", "inflow_count", "payroll_amount", "payroll_employees", "pos_volume", "ecom_volume", "loan_outstanding",
+            "digital_logins", "failed_txn_count"]
+    pd.testing.assert_frame_equal(a["monthly"][same], b["monthly"][same])
+
+
+def test_v31_never_sends_ordinary_surplus_to_the_own_account():
+    s = V3.simulate(515, V3.V3Config(n_customers=150, months=42, decline_share=0.3))
+    t = s["truth"]
+    healthy = set(t[t.role == "healthy"].customer_id)
+    own = s["transactions"][(s["transactions"].flow == "own_out") & s["transactions"].customer_id.isin(healthy)]
+    per_month = own.groupby([own.customer_id, own.date.dt.to_period("M")]).size()
+    assert per_month.max() <= 2                                      # the two usual transfers, no month-end sweep on top
+    assert (s["transactions"].flow == "other_payment").any()
 
 
 def _onset_window(split: str) -> tuple[pd.Timestamp, pd.Timestamp]:

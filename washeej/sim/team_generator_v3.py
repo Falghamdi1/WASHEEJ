@@ -42,7 +42,7 @@ SPLIT_STARTS = {"dev": STARTS, "val": ("2025-04-01", "2025-05-01", "2025-06-01")
 SPLIT_OF_SEEDS = {72: "val", 73: "test"}                         # seed // 1000; every other seed block is development
 P_UNSEEN_SHAPE, P_COMBO = 0.30, 0.50                             # test split only: share of decliners / of P01 decliners
 BUSINESS_IN = ("collection", "pos", "ecom")                      # external business inflows (own-account and loan flows excluded)
-BUSINESS_OUT = ("supplier", "payroll", "tax", "own_out", "fee")
+BUSINESS_OUT = ("supplier", "payroll", "tax", "own_out", "fee", "other_payment")
 # decline pathways: weight, products forced, components that lose share, always-abrupt
 DECLINE = {
     "P01": (0.17, (), ("collections",), False), "P02": (0.05, (), ("collections",), True),
@@ -83,6 +83,7 @@ class V3Config:
     external_credit: bool = True          # D4: other-lender inquiries are generated; evaluation also runs without them
     start: str | None = None
     split: str = "dev"                    # dev | val | test; only `test` switches on the unseen variants
+    cash_model: str = "v31"               # surplus cash: "v31" steady payments to others; "v30" the flawed month-end sweep
 
 
 # ============================================================================================ small helpers
@@ -506,12 +507,26 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
             top = 0.1 * typical_out - low
             add([a], "own_in", "in", f"{cid}-OWN-OTHERBANK", [top], own=True)
             seg_ = seg_ + round(top, 2)
-        cap = typical_out * max(p["buffer"] * 2.5, 1.0) * (1 - 0.7 * L["sweep"][z_])
-        if seg_[-1] > cap:
-            move = round(float(seg_[-1] - cap * 0.8), 2)
-            move = min(move, float(seg_[-1]))
-            add([z_], "own_out", "out", f"{cid}-OWN-OTHERBANK", [move], own=True)
-            seg_[-1] -= round(move, 2)
+        if cfg.cash_model == "v30":                                  # kept so the frozen v3.0 data can be reproduced
+            cap = typical_out * max(p["buffer"] * 2.5, 1.0) * (1 - 0.7 * L["sweep"][z_])
+            if seg_[-1] > cap:
+                move = round(float(seg_[-1] - cap * 0.8), 2)
+                move = min(move, float(seg_[-1]))
+                add([z_], "own_out", "out", f"{cid}-OWN-OTHERBANK", [move], own=True)
+                seg_[-1] -= round(move, 2)
+        else:
+            # v3.1: ordinary surplus is paid out steadily (owners, investments, other payees), a share of the excess each
+            # month, never to the customer's own account. Only a LEAKING customer moves its buffer to the own account.
+            usual = typical_out * max(p["buffer"] * 2.5, 1.0) * 0.8
+            kept = usual * (1 - 0.7 * L["sweep"][z_])
+            surplus = round(float(max(seg_[-1] - usual, 0.0)) * 0.35, 2)
+            leaked = round(float(max(min(seg_[-1], usual) - kept, 0.0)) * 0.35, 2)
+            if surplus >= 0.01:
+                add([z_], "other_payment", "out", "OTHER-PAYEES", [surplus])
+                seg_[-1] -= surplus
+            if leaked >= 0.01:
+                add([z_], "own_out", "out", f"{cid}-OWN-OTHERBANK", [leaked], own=True)
+                seg_[-1] -= leaked
         eod[a:z_ + 1] = seg_
         bal = float(seg_[-1])
 

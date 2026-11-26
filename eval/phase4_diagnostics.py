@@ -18,7 +18,7 @@ from eval import benchmark as B
 from eval import early_eval as E
 from washeej import config
 
-SETS = (("team_v4_central_dev1", True), ("team_v2x_dev1", False), ("team_v2s_dev1", False))
+SETS = (("team_v4_central_dev1", True), ("team_v41_central_dev1", True), ("team_v2x_dev1", False), ("team_v2s_dev1", False))
 
 
 def liquidity_patterns(name: str, v3: bool) -> dict:
@@ -79,7 +79,8 @@ def healthy_warning_families(name: str = "team_v4_central_dev1", limit: int = 25
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     res = dict(label=config.SYNTHETIC_LABEL, liquidity_patterns=[liquidity_patterns(n, v) for n, v in SETS],
-               healthy_warnings=healthy_warning_families())
+               healthy_warnings_v30=healthy_warning_families("team_v4_central_dev1"),
+               healthy_warnings_v31=healthy_warning_families("team_v41_central_dev1"))
     out = config.RESULTS / "data_intelligence"
     out.mkdir(parents=True, exist_ok=True)
     (out / "phase4_diagnostics.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")

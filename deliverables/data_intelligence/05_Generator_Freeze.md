@@ -1,5 +1,25 @@
 # Generator v3 freeze
 
+## Current freeze: v3.1 (26 Nov 2026)
+
+**Decision:** the user, "Fix and refreeze". **Supersedes the v3.0 freeze below** for the generator file and the data.
+
+| Item | v3.1 |
+|---|---|
+| Change | Surplus cash is paid out steadily to other payees; only a leaking customer moves its buffer to its own account (`cash_model="v31"`). Nothing else changes |
+| `washeej/sim/team_generator_v3.py` SHA-256 | `0d8aed4994551a925b13bb8c90163d4299f5fe4ef380cfc82920f9ab706142d6` |
+| Other frozen files | unchanged from the table below |
+| Realism targets | `08_v31_Realism_Targets.md`, committed before the fix; all met at the first attempt |
+| Datasets | `team_v41_{regime}_{split}{n}` |
+| Seeds | development 71001-71003 (same population as v3.0), **validation 72011-72013** (new, v3.0's 72001-72003 are retired), sealed test 73011-73014 (not generated) |
+| Calendars, regimes, shares, variants | as below |
+
+The v3.0 data can be reproduced at commit `8f24ec3`, or with `cash_model="v30"` (tested).
+
+---
+
+## Superseded freeze: v3.0
+
 **Date:** 26 Nov 2026. **Branch:** `data-intelligence`. **Decision:** the user, "Build, then freeze".
 **All data are SYNTHETIC.** No detection engine has been scored on any generator-v3 data at the time of this freeze.
 

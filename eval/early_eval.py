@@ -511,6 +511,6 @@ if __name__ == "__main__":
     ap.add_argument("--allow-v4-validation", action="store_true",
                     help="protocol 06: v3 validation data are scored only together with a frozen candidate")
     a = ap.parse_args()
-    if not a.allow_v4_validation and any(n.startswith("team_v4_") and ("_val" in n or "_test" in n) for n in a.datasets):
+    if not a.allow_v4_validation and any(n.startswith("team_v4") and ("_val" in n or "_test" in n) for n in a.datasets):
         raise SystemExit("refused: v3 validation or test data; see deliverables/data_intelligence/06_Phase4_Protocol.md section 3")
     print(brief(run(a.datasets, a.tag, a.groups, a.snapshot_day, a.workers, a.onset)))
