@@ -208,3 +208,72 @@ All numbers are in `11_frozen_candidate.json`, written by `python -m eval.phase4
 - **Scoring:** `python -m eval.phase4_after_onset validate --approved-by-user`, once, on `team_v41_*_val1-3`. It refuses
   without the flag, and uses **1 of the 3** shared validation versions. No retuning afterwards.
 
+
+## 10. Validation result (27 Nov 2026, one score; version 1 of 3 used)
+
+**The frozen candidate passes** V1, A2, A3, A4 and "60-day early recall not lower". A5 was skipped (the candidate needs event
+data, which the older datasets lack). A6 is deferred to integration (section 6). Synthetic data; **not early warning**.
+Data: `team_v41_{regime}_val1-3` (240 decliners and 2,610 healthy per regime), declines starting in a later period than
+development. Reproduce the context table with `python -m eval.phase4_after_onset validation-report`; the score itself is
+not rerun.
+
+### 10.1 Original -> original plus candidate
+
+| | pessimistic | **central** | optimistic | favourable |
+|---|---|---|---|---|
+| Detected within 30 days | 25 -> 41 | 28 -> 39 | 35 -> 47 | 31 -> 46 |
+| **Detected within 60 days** (of 240) | 63 -> 90 | **59 -> 85** | 63 -> 89 | 59 -> 87 |
+| Same by chance (candidate) | 3.5% | 3.5% | 3.5% | 3.5% |
+| Detected within 90 days | 87 -> 132 | 84 -> 129 | 84 -> 129 | 86 -> 130 |
+| Healthy warned (of 2,610) | 317 -> 327 | 317 -> 327 | 317 -> 327 | 318 -> 328 |
+| Precision, distress counted | 20.8% -> 26.8% | 20.2% -> 26.4% | 20.1% -> 26.3% | 20.6% -> 26.8% |
+| Precision, without distress | 19.0% -> 25.5% | 18.3% -> 25.1% | 18.3% -> 25.0% | 18.8% -> 25.5% |
+| 60-day early warnings | 3 -> 3 | 3 -> 3 | 4 -> 4 | 7 -> 8 |
+| Exact McNemar p (60 days) | 1.5e-8 | 3.0e-8 | 3.0e-8 | 7.5e-9 |
+
+- Central gain: 26 decliners, 10.8 points (V1 needs 5). Healthy false alarms: +0.38 points (A2 allows 0.5, so 10 of at most
+  13 extra customers).
+- As stated in section 4, the four regimes are not independent replications.
+
+### 10.2 The same customers, sooner or later? (central, detected within about 90 days)
+
+| Group | Customers | What changes |
+|---|---:|---|
+| Detected by both | 84 | 11 sooner, by a median of 30 days; the rest at the same time |
+| Only the candidate | 45 | Caught when a median 61% of the business had already left |
+
+Median share lost at the first warning, all detected: 61.0% original, 60.4% with the candidate.
+
+### 10.3 Pathways and benign patterns (central)
+
+Within about 90 days, original -> candidate: P01 1 -> 16 of 42, P02 1 -> 3 of 10, P03 13 -> 18 of 26, P04 14 -> 19 of 36,
+P07 13 -> 17 of 23, P08 2 -> 7 of 17, P09 4 -> 12 of 17, P12 4 -> 6 of 7; P05, P06, P10 and P11 unchanged. No pathway loses.
+Largest benign increase: treasury policy 82 -> 88 of 265 (2.3 points; the limit is 5 points and 5 customers together).
+
+### 10.4 Baselines on the same customers (central)
+
+| System | Detected within 60 days (chance) | Healthy warned (of 2,610) | Precision |
+|---|---|---|---|
+| Original engine, warning | 59 (3.4%) | 317 | 20.2% |
+| **Original plus candidate** | **85 (3.5%)** | **327** | **26.4%** |
+| Original, any RM case | 108 (14.5%) | 1,164 | 12.2% |
+| Original, high priority | 11 (0.2%) | 16 | 30.4% |
+| RM rule: money in -20% | 166 (60.2%) | 2,328 | 9.0% |
+| RM rule: balance -30% | 76 (27.9%) | 1,511 | 6.2% |
+| RM rule: credit | 6 (0.0%) | 6 | 82.4% |
+| RM rule: product closed | 5 (2.5%) | 185 | 7.9% |
+| Detector only: lag12 | 148 (45.1%) | 2,198 | 8.8% |
+| Detector only: level6 | 157 (46.6%) | 2,314 | 9.1% |
+| Detector only: level6_sector | 156 (49.4%) | 2,367 | 9.1% |
+
+Simple rules and detector-only baselines **detect more declines**, by warning most healthy customers, and much of what they
+detect is what chance would give. The credit rule is far more precise and finds almost nothing.
+
+### 10.5 Where this stands
+
+- Accepted as a candidate on synthetic validation data. **Nothing is in the product.**
+- Not done: step 4.4 (sealed test, seeds 73011-73014, with unseen variants). It needs your decision.
+- The limits of section 8.4 stand: mostly extra catches after much of the business has left, and about half the development
+  gain rested on how the generator moves payers and payroll branches. Validation uses the same generator and cannot test that.
+- Before any integration: the sealed test, a tool that lets the agent cite event-level facts (A6), a change to D1 in
+  `CLAUDE.md`, event-level data from the bank, and your approval.
