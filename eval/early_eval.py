@@ -52,7 +52,10 @@ GROUPS = {
                distress=["S09"], recovery=["S14"], apart=[]),
     "v2s": dict(decline=_DECLINE, healthy=["S10", "S11", "S12", "S13"] + [f"L{i:02d}" for i in range(1, 17)],
                 distress=["S09"], recovery=["S14"], apart=["L17"]),
+    # generator v3 data: the role comes from what actually happened to the customer (hidden/v3_truth_hidden), not the scenario id
+    "v4": dict(decline=[], healthy=[], distress=[], recovery=[], apart=[]),
 }
+ONSETS = ("primary", "legacy")                      # v4 only: latent share -15% (onset_at) or the G2-style end of the move
 BUCKETS = ["early_ge90", "early_60_89", "early_30_59", "early_0_29", "after_onset_within_w90", "late_after_w90", "never"]
 
 
@@ -127,7 +130,7 @@ def customer_outcomes(fires: pd.DataFrame, truth: pd.DataFrame, roles: dict, eve
         iv = e.groupby("customer_id").event_date.apply(list).to_dict()
     rows = []
     for r in truth.itertuples():
-        role, fm = _role(r.scenario_id, roles), by.get(r.customer_id, [])
+        role, fm = getattr(r, "role", None) or _role(r.scenario_id, roles), by.get(r.customer_id, [])
         any_flag = len(fm) > 0
         t = customer_timing(fm, r.change_onset_month, snapshot_day) if pd.notna(r.change_onset_month) else {}
         in_win = bool(t.get("w90", False))
@@ -290,6 +293,9 @@ def load_scored(name: str) -> dict:
 def _public(name: str):
     p, h = config.SYNTH / name / "public", config.SYNTH / name / "hidden"
     truth = pd.read_parquet(h / "truth_hidden.parquet")[["customer_id", "scenario_id", "change_onset_month"]]
+    if (h / "v3_truth_hidden.parquet").exists():
+        v3 = pd.read_parquet(h / "v3_truth_hidden.parquet")[["customer_id", "role", "onset_at", "legacy_onset_month"]]
+        truth = truth.merge(v3, on="customer_id", how="left")
     cust = pd.read_parquet(p / "customers.parquet")[["customer_id", "sector", "size_band"]]
     monthly = pd.read_parquet(p / "monthly.parquet", columns=["customer_id", "month"])
     events = pd.read_parquet(p / "events.parquet", columns=["customer_id", "event_date", "text_ar"])
@@ -302,7 +308,16 @@ def prefix(df: pd.DataFrame, name: str) -> pd.DataFrame:
 
 
 # ===================================================================================== evaluation
-def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSHOT_DAY, workers: int = 4) -> dict:
+def with_onset(truth: pd.DataFrame, onset: str) -> pd.DataFrame:
+    """For v3 data, put the chosen ground-truth onset into `change_onset_month` (a day for 'primary'). Only decliners and
+    distress customers have one; other roles get none."""
+    if "role" not in truth:
+        return truth
+    col = "onset_at" if onset == "primary" else "legacy_onset_month"
+    return truth.assign(change_onset_month=truth[col].where(truth.role.isin(["decline", "distress"])))
+
+
+def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSHOT_DAY, workers: int = 4, onset: str = "primary") -> dict:
     roles = GROUPS[groups]
     todo = [n for n in datasets if not cache_ready(n)]
     if len(todo) > 1 and workers > 1:
@@ -317,12 +332,16 @@ def evaluate(datasets: list[str], groups: str = "v2", snapshot_day: int = SNAPSH
         cases.append(prefix(parts[n]["cases"], n))
         fvc |= {f"{n}:{r.customer_id}": r.fvc for r in parts[n]["fvc"].itertuples()}
     truth, cust, cm, ev, cases = (pd.concat(x, ignore_index=True) for x in (truth, cust, cm, ev, cases))
+    if (groups == "v4") != ("role" in truth):
+        raise ValueError("groups='v4' is for generator-v3 datasets (hidden role column), the others for team datasets")
+    truth = with_onset(truth, onset)
     eligible = ELIGIBLE_FROM
     meta = truth.merge(cust, on="customer_id", how="left")
-    unassigned = sorted(set(truth.scenario_id) - set(sum(roles.values(), [])))
+    unassigned = [] if "role" in truth else sorted(set(truth.scenario_id) - set(sum(roles.values(), [])))
     res = dict(label=config.SYNTHETIC_LABEL, protocol="deliverables/early_detection_v3/00_Protocol.md", datasets=datasets,
-               groups=groups, snapshot_day=snapshot_day, code_hash=code_hash(),
-               counts={r: int(truth.scenario_id.isin(v).sum()) for r, v in roles.items()} | dict(customers=int(len(truth))),
+               groups=groups, snapshot_day=snapshot_day, code_hash=code_hash(), onset=onset if "role" in truth else "scenario",
+               counts={r: int((truth.role == r).sum() if "role" in truth else truth.scenario_id.isin(v).sum()) for r, v in roles.items()}
+               | dict(customers=int(len(truth))),
                unassigned_scenarios=unassigned, systems={})
     systems = list(parts[datasets[0]]["flags"])
     for s in systems:
@@ -380,8 +399,8 @@ def brief(res: dict) -> str:
     return f"{res['label']}\n\nDatasets: {', '.join(res['datasets'])} ({res['counts']})\n\n" + "\n".join(rows)
 
 
-def run(datasets: list[str], tag: str, groups: str, snapshot_day: int = SNAPSHOT_DAY, workers: int = 4) -> dict:
-    res = evaluate(datasets, groups, snapshot_day, workers)
+def run(datasets: list[str], tag: str, groups: str, snapshot_day: int = SNAPSHOT_DAY, workers: int = 4, onset: str = "primary") -> dict:
+    res = evaluate(datasets, groups, snapshot_day, workers, onset)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / f"early_{tag}.json").write_text(json.dumps(B._jsonable(res), indent=1, ensure_ascii=False, default=str), encoding="utf-8")
     (OUT / f"early_{tag}.md").write_text(brief(res) + "\n", encoding="utf-8")
@@ -397,5 +416,6 @@ if __name__ == "__main__":
     ap.add_argument("--groups", choices=sorted(GROUPS), default="v2")
     ap.add_argument("--snapshot-day", type=int, default=SNAPSHOT_DAY)
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--onset", choices=ONSETS, default="primary")
     a = ap.parse_args()
-    print(brief(run(a.datasets, a.tag, a.groups, a.snapshot_day, a.workers)))
+    print(brief(run(a.datasets, a.tag, a.groups, a.snapshot_day, a.workers, a.onset)))

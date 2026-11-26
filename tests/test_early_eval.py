@@ -131,6 +131,19 @@ def test_ids_are_prefixed_per_dataset_before_pooling():
     assert E.prefix(a, "team_x").customer_id.iloc[0] == "team_x:CL-21001"
 
 
+# ------------------------------------------------------------------------------------------ generator-v3 truth
+def test_v3_roles_and_chosen_onset_drive_the_metrics():
+    truth = pd.DataFrame(dict(customer_id=["a", "b"], scenario_id=["P01", "T_churn"], role=["decline", "healthy"],
+                              change_onset_month=[pd.NaT, pd.NaT], onset_at=[M("2026-03-17"), pd.NaT],
+                              legacy_onset_month=[M("2026-06-01"), pd.NaT]))
+    fires = pd.DataFrame(dict(customer_id=["a", "b"], month=[M("2025-12-01"), M("2026-01-01")]))
+    p = E.customer_outcomes(fires, E.with_onset(truth, "primary"), E.GROUPS["v4"])
+    l = E.customer_outcomes(fires, E.with_onset(truth, "legacy"), E.GROUPS["v4"])
+    assert list(p.role) == ["decline", "healthy"] and list(p.cell) == ["TP", "FP"]
+    assert p.lead_days.iloc[0] == 75 and bool(p.early60.iloc[0])          # available 1 Jan, onset 17 Mar
+    assert l.lead_days.iloc[0] == 151                                      # available 1 Jan, legacy onset 1 Jun
+
+
 # ------------------------------------------------------------------------------------------ acceptance on the seen holdout
 HOLDOUT = ["team_v2x_h5001", "team_v2x_h5002", "team_v2x_h5003", "team_v2x_h5004"]
 

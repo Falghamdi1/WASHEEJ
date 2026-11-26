@@ -268,3 +268,5 @@ It is subject to the same noise as healthy behaviour. A footprint does not guara
 | D6 | Timing: Phase 3 starts after the onsite | Approve |
 
 **Approved by the user (26 Nov 2026): D1 to D6 as recommended above.** The regime numbers in section 4.3 are therefore frozen. Changing them later needs a new decision, recorded here before any detector work.
+
+**26 Nov 2026, later:** the user said "start phase 3", which overrides the timing in D6. Phase 3 started before the onsite, on `data-intelligence` only; `main` and the demo are unchanged. Built items and deviations are in `04_Data_Quality_Report.md`.
