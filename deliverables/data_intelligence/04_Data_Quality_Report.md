@@ -131,3 +131,20 @@ Scenario counts (first dataset): `{"A_split": 20, "H00": 376, "P01": 14, "P02": 
 | share_of_notes_after_day_25 | {"False": 0.164, "True": 0.156} | {"False": 0.164, "True": 0.159} | {"False": 0.164, "True": 0.158} | {"False": 0.164, "True": 0.155} |
 | median_note_day_of_month | {"False": 16.0, "True": 16.0} | {"False": 16.0, "True": 16.0} | {"False": 16.0, "True": 16.0} | {"False": 16.0, "True": 16.0} |
 
+## 7. Validation data (generated after the freeze, commit `8f24ec3`)
+
+Twelve datasets, `team_v4_{regime}_val{1,2,3}`, seeds 72001-72003. No source hash duplicates any of the other manifests (76 in total). No detection engine has been run on them.
+
+| Check | Result |
+|---|---|
+| Balance identity, payroll reconciliation, chronology, loader failures | 0 errors in all 12 |
+| Static-attribute AUC (limit 0.60) | 0.49 |
+| Pre-onset note-text AUC, pessimistic / central / optimistic / favourable | 0.54 / 0.57 / 0.58 / 0.59 |
+| Note kinds found in one role only | none |
+| No precursor, excluding abrupt (targets 0.45 / 0.30 / 0.15 / 0.10) | 0.48-0.58 / 0.29-0.38 / 0.16-0.18 / 0.08-0.10 |
+| Decliners with a precursor of at least 60 days | 0% / 26-40% / 59-65% / 83-84% |
+| Monthly move before onset, decliners vs healthy | 73-84% vs 73-76% |
+| Payer loss before onset, decliners vs healthy | 8-28% vs 12-13% (up to 44% for collection pathways) |
+
+The pessimistic and central no-precursor shares run a few points above target on these seeds (80 decliners per dataset, about ±0.1).
+
