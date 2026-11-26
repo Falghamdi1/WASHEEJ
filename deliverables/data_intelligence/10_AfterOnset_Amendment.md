@@ -296,3 +296,29 @@ report re-derives it from the generator's variant stream (evaluation only).
 **What it can show:** whether the result holds in a later period and on loss shapes not seen before.
 **What it cannot show:** anything about the generator assumption of section 8.4 (whole payers and whole payroll branches
 move). It uses the same generator. A pass would not answer that.
+
+### 11.1 Test data as generated (pinned before scoring)
+
+16 datasets, 1,000 customers and 48 months each, 80 decliners and 870 healthy; `split = test`, `cash_model = v31`.
+Loader status `warn` on all 16, with the same two warnings as every development and validation set
+(`payroll_employees <= employees_count`, `workbook sentiment varies with context`) and no failures. The data are
+git-ignored, so the SHA-256 of each `meta/source_manifest.json` is recorded here. Nothing had been scored on them.
+
+| Dataset | SHA-256 |
+|---|---|
+| `team_v41_pessimistic_test1` | `de190d2c42da90959abe7b6548df1b1afff1623e22cea8852b455af873cf9ce8` |
+| `team_v41_pessimistic_test2` | `d92d8a82e1c34cc5d307cbe64ab760593a5abfa3ec0642346e6ca6a7e58f4ec8` |
+| `team_v41_pessimistic_test3` | `f287550eb6239bac6682fc2f7a8514a1e4f1a0fc40235b687971ccc600ee67f0` |
+| `team_v41_pessimistic_test4` | `79eaa818d3ca7ab6da67660d9dacc96b9fe17bab1cce511f0b04ba9f596f45fb` |
+| `team_v41_central_test1` | `ce662facc28da1caca4eb42c072207992fe9a36e0fed3d3e65da6362e0e188af` |
+| `team_v41_central_test2` | `0a45a004cf9ca7b0fa3c154b7d8609cad125c4248157d5cce5022a755da22f49` |
+| `team_v41_central_test3` | `ab8cf20d2370bb8cff7ea1ed11c2e4b03089a6f87cdcd80c8ca9dde99d0575e4` |
+| `team_v41_central_test4` | `a2b9d139de8ffbfe04d2982654fe187425ef543d34c2cb8087ec7e7a29e3d72e` |
+| `team_v41_optimistic_test1` | `daa6a2d810abdbbe610fcbe22798fd55a3b96f79afb7d56c137a08d24b915ab0` |
+| `team_v41_optimistic_test2` | `b034f777ba13cfa01fb10336ae59419ac4c4312cc9a4c269e79d7bcee605aaab` |
+| `team_v41_optimistic_test3` | `8e3bf19d4263f746c42befc24ce82d0e72d80449a24ec8550072ea994bfda0f6` |
+| `team_v41_optimistic_test4` | `bfe24ebfe5322e20be25699afdb57e76321bf412507184acf3666db0904a6df9` |
+| `team_v41_favourable_test1` | `36f7bb2279ec9f956f568f9ffaaeeb0eee95ccd3ea2f3b16f9df46533353cee1` |
+| `team_v41_favourable_test2` | `852d6a24c0efd8cc3c1817c3a821757d63021a2b1ef7ab8cabb6f1c0710faac3` |
+| `team_v41_favourable_test3` | `562eb3ec28e461c8f561119c9adc5af751c56fa918567f61cf0d7d8087b58639` |
+| `team_v41_favourable_test4` | `0844fb0ac4b37b875c9ec93a741fbe6949772197a05d02f90e17894f29c94e0d` |
