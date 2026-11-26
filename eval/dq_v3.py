@@ -35,6 +35,7 @@ def load(name: str) -> dict:
         coverage=pd.read_parquet(d / "public" / "data_coverage.parquet"),
         tx=pd.read_parquet(d / "events" / "transactions.parquet"), balances=pd.read_parquet(d / "events" / "balances.parquet"),
         payroll=pd.read_parquet(d / "events" / "payroll_files.parquet"), truth=pd.read_parquet(d / "hidden" / "v3_truth_hidden.parquet"),
+        note_kinds=pd.read_parquet(d / "hidden" / "v3_note_kinds_hidden.parquet"),
         meta=json.loads((d / "meta" / "v3_config.json").read_text(encoding="utf-8")),
         validation=json.loads((d / "meta" / "validation_report.json").read_text(encoding="utf-8")))
 
@@ -106,7 +107,8 @@ def _auc(X, y, seed=0) -> float:
 
 def shortcuts(parts: list[dict]) -> dict:
     """Pooled over datasets (decline against healthy only). AUC near 0.5 means the information does not give the answer away."""
-    frames, texts, ys, dom = [], [], [], []
+    frames, texts, ys, dom, kinds = [], [], [], [], []
+    rng = np.random.default_rng(0)
     for k, x in enumerate(parts):
         t = x["truth"].set_index("customer_id")
         ids = t.index[t.role.isin(["decline", "healthy"])]
@@ -120,8 +122,16 @@ def shortcuts(parts: list[dict]) -> dict:
         f["group"] = cu.stc_group_customer.astype(int)
         f["tenure"] = (start - cu.onboard_date).dt.days / 365.0
         frames.append(f.join(prods.add_prefix("prod_")))
-        ev = x["events"]
-        texts += list(ev.groupby("customer_id").text_ar.apply(" ".join).reindex(ids, fill_value="").to_numpy())
+        # cut every customer's notes at its onset; healthy customers get a pseudo-onset drawn from the decliners' onsets
+        onsets = t.loc[ids, "onset_at"].where(t.loc[ids, "role"] == "decline")
+        pool = onsets.dropna().to_numpy()
+        onsets.loc[onsets.isna()] = rng.choice(pool, size=int(onsets.isna().sum()))
+        ev = x["events"][x["events"].customer_id.isin(ids)]
+        ev_pre = ev[ev.event_date < ev.customer_id.map(onsets)]
+        texts += list(ev_pre.groupby("customer_id").text_ar.apply(" ".join).reindex(ids, fill_value="").to_numpy())
+        nk = x["note_kinds"][x["note_kinds"].customer_id.isin(ids)]
+        nk = nk[nk.available_at < nk.customer_id.map(onsets)]
+        kinds.append(nk.assign(customer_id=f"{k}:" + nk.customer_id, role=nk.customer_id.map(t.role)))
         ys += list((t.loc[ids, "role"] == "decline").astype(int))
         e = ev[ev.customer_id.isin(ids)]
         dom.append(e.assign(decline=e.customer_id.map(t.role) == "decline"))
@@ -130,17 +140,24 @@ def shortcuts(parts: list[dict]) -> dict:
     y = np.array(ys)
     text_model = make_pipeline(TfidfVectorizer(analyzer="char_wb", ngram_range=(3, 4), min_df=5), LogisticRegression(max_iter=1000))
     e = pd.concat(dom)
+    nk = pd.concat(kinds)
+    n_role = dict(decline=int(np.sum(ys)), healthy=int(len(ys) - np.sum(ys)))
+    per_kind = {kind: {r: round(g[g.role == r].customer_id.nunique() / n_role[r], 3) for r in n_role}
+                for kind, g in nk.groupby("kind")}
+    exclusive = sorted(k_ for k_, v in per_kind.items() if min(v.values()) == 0)
     day = e.event_date.dt.day
     month_end_share = e.groupby("decline").apply(lambda g: float((g.event_date.dt.day > 25).mean()), include_groups=False)
     return dict(n_decline=int(y.sum()), n_healthy=int((1 - y).sum()),
                 static_attributes_auc=_auc(X.to_numpy(), y), static_limit=0.60,
-                note_text_only_auc=_auc((text_model, np.array(texts, dtype=object)), y),
+                note_text_only_auc_before_onset=_auc((text_model, np.array(texts, dtype=object)), y),
+                note_kinds_found_in_one_role_only=exclusive,
+                share_with_a_note_before_onset_by_kind_decline_vs_healthy={k_: [v["decline"], v["healthy"]] for k_, v in per_kind.items()},
                 share_of_notes_after_day_25={str(k): round(v, 3) for k, v in month_end_share.items()},
                 median_note_day_of_month={str(k): float(v) for k, v in day.groupby(e.decline).median().items()})
 
 
 # ===================================================================================== regimes and early observability
-def observed_move(x: dict, cid_onsets: pd.Series, months_before: int = 6) -> pd.Series:
+def observed_move(x: dict, cid_onsets: pd.Series, months_before: int = 6, after: bool = False) -> pd.Series:
     """Oracle over the PUBLIC monthly data: did any relevant field move (15% fall or doubling, two months running, against the
     customer's own months onset-12..onset-7) in months that were available BEFORE the onset day? A chance move counts too,
     which is why the same rate on healthy customers (at pseudo-onsets) is reported beside it."""
@@ -153,7 +170,10 @@ def observed_move(x: dict, cid_onsets: pd.Series, months_before: int = 6) -> pd.
         g = groups[cid].set_index("month").sort_index()
         om = onset.to_period("M").to_timestamp()
         base = g[(g.index >= om - pd.DateOffset(months=12)) & (g.index <= om - pd.DateOffset(months=7))]
-        win = g[(g.index >= om - pd.DateOffset(months=months_before)) & (g.index < om)]       # months complete before onset
+        if after:                                                                              # sanity check: onset .. onset+3
+            win = g[(g.index >= om) & (g.index <= om + pd.DateOffset(months=3))]
+        else:
+            win = g[(g.index >= om - pd.DateOffset(months=months_before)) & (g.index < om)]   # months complete before onset
         hit = False
         for c, s in cols:
             b = base[c].median()
@@ -204,6 +224,8 @@ def regime_report(x: dict, seed: int = 0) -> dict:
     pseudo = pd.Series(rng.choice(d.onset_at.to_numpy(), size=len(h)), index=h.customer_id.to_numpy())
     obs_d = observed_move(x, d.set_index("customer_id").onset_at)
     obs_h = observed_move(x, pseudo)
+    post_d = observed_move(x, d.set_index("customer_id").onset_at, after=True)
+    post_h = observed_move(x, pseudo, after=True)
     pl_d, pl_h = payer_loss(x, d.set_index("customer_id").onset_at), payer_loss(x, pseudo)
     coll = d.scenario_id.isin([k for k, v in V3.DECLINE.items() if "collections" in v[2]])
     gradual = d[~d.scenario_id.isin([k for k, v in V3.DECLINE.items() if v[3]])]
@@ -215,6 +237,8 @@ def regime_report(x: dict, seed: int = 0) -> dict:
                 decliners_with_precursor_at_least_60_days=round(float((d.lead_days_planned >= 60).mean()), 3),
                 observed_move_before_onset_decline=round(float(obs_d.mean()), 3),
                 observed_move_before_onset_healthy=round(float(obs_h.mean()), 3),
+                observed_move_after_onset_decline=round(float(post_d.mean()), 3),
+                observed_move_after_onset_healthy=round(float(post_h.mean()), 3),
                 event_payer_loss_decline=round(float(pl_d.mean()), 3),
                 event_payer_loss_decline_collection_pathways=round(float(pl_d.reindex(d[coll].customer_id).mean()), 3),
                 event_payer_loss_healthy=round(float(pl_h.mean()), 3))

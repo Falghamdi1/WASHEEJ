@@ -101,7 +101,7 @@ def test_regime_controls_the_share_with_no_precursor():
     for r in V3.REGIMES:
         t = pd.concat([V3.simulate(s, V3.V3Config(n_customers=300, months=42, decline_share=0.5, regime=r), truth_only=True)["truth"]
                        for s in (1, 2)])
-        d = t[(t.role == "decline") & (t.scenario_id != "P11")]
+        d = t[(t.role == "decline") & ~t.scenario_id.isin(["P02", "P11"])]      # the always-abrupt pathways
         share[r] = 1 - d.has_footprint.mean()
     assert share["pessimistic"] == pytest.approx(0.45, abs=0.07)
     assert share["central"] == pytest.approx(0.30, abs=0.07)
@@ -113,11 +113,17 @@ def test_abrupt_exit_never_has_a_precursor():
     assert len(t[t.scenario_id == "P11"]) > 3 and not t[t.scenario_id == "P11"].has_footprint.any()
 
 
-def test_healthy_customers_show_the_same_kinds_of_pattern(sim):
-    it, truth = sim["interactions"], sim["truth"]
-    healthy = truth[truth.role == "healthy"].customer_id
-    for kind in ("price", "service_fail", "credit_inquiry"):
-        assert it[it.customer_id.isin(healthy) & (it.kind == kind)].shape[0] > 0, kind
+def test_every_note_kind_occurs_in_decliners_and_in_healthy_customers():
+    """No kind of interaction may belong to one role only, or the text gives the answer away (and a rule that reads that
+    kind would look perfectly specific)."""
+    s = V3.simulate(31, V3.V3Config(n_customers=500, months=42, decline_share=0.5))
+    it, role = s["interactions"], s["truth"].set_index("customer_id").role
+    emitted = set(it.kind)
+    assert emitted <= set(V3.BASE_NOTES), emitted - set(V3.BASE_NOTES)
+    assert {k for v in V3.FOOTPRINT_NOTES.values() for k in v} <= set(V3.BASE_NOTES)
+    for kind in V3.BASE_NOTES:
+        roles = set(role.reindex(it[it.kind == kind].customer_id))
+        assert {"decline", "healthy"} <= roles, (kind, roles)
 
 
 def test_new_modules_do_not_import_detection_code():

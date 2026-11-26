@@ -54,7 +54,10 @@ TWINS = {"H00": 0.46, "T_churn": 0.07, "T_treasury": 0.05, "T_restructure": 0.05
 # base monthly probability of an interaction of each kind, in EVERY customer (shared note pool)
 BASE_NOTES = {"routine": 0.18, "positive": 0.02, "minor_complaint": 0.015, "benign_other_bank": 0.01, "negation": 0.006,
               "audit_statement": 0.008, "expansion": 0.008, "price": 0.010, "deposit_rate": 0.004, "payroll_offer": 0.002,
-              "service_fail": 0.012, "mgmt": 0.004, "credit_inquiry": 0.009, "clearance": 0.002, "users_removed": 0.003, "statement": 0.006}
+              "service_fail": 0.012, "mgmt": 0.004, "credit_inquiry": 0.009, "clearance": 0.002, "users_removed": 0.003, "statement": 0.006,
+              # every kind a pathway or twin can emit also happens at a base rate, so no note kind belongs to one role only
+              "mdr": 0.004, "distress": 0.004, "facility_renewal": 0.004, "disruption": 0.004, "project_gap": 0.004, "ecom": 0.003,
+              "costcut": 0.004, "treasury": 0.004, "seasonal": 0.005, "recovery_meeting": 0.002}
 PRODUCT_AR = G2.PRODUCT_AR
 TYPE_NEG = G2.NEGATIVE
 TYPE_POS = G2.POSITIVE
@@ -361,6 +364,7 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
     jit, late_u = b.integers(0, 3, (T, p["branches"])), b.random((T, p["branches"]))
     br_w = b.dirichlet(np.full(p["branches"], 4.0))
     br_order = b.permutation(p["branches"])
+    rej_u = b.random((T, p["branches"]))                                     # drawn up front: later draws do not depend on the regime
     pay_noise = b.lognormal(0, 0.01, T)
     if p["has_pay"]:
         cdf = np.cumsum(br_w[br_order]) - br_w[br_order]
@@ -379,7 +383,7 @@ def _customer(seed: int, k: int, cid: str, role: str, scen: str, cfg: V3Config, 
                 value = round(float(ben * p["salary"] * pay_noise[i] * bonus), 2)
                 files.append(dict(customer_id=cid, branch=f"B{br + 1}", cycle=cal.months[i], due_date=cal.days[due],
                                   submitted_at=cal.days[sub], available_at=cal.days[sub], beneficiaries=ben, amount=value,
-                                  rejected_items=int(b.random() < 0.05)))
+                                  rejected_items=int(rej_u[i, br] < 0.05)))
                 add([sub], "payroll", "out", f"{cid}-BR{br + 1}", [value], [ben])
 
     # ---------------------------------------------------------------- suppliers, tax, fees

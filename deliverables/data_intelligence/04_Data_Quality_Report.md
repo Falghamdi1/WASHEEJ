@@ -14,12 +14,14 @@
 ## 2. Findings that matter (read before any detector work)
 
 1. **The data are consistent.** The balance identity and payroll-file reconciliation hold exactly; no chronology violations; 34 loader checks pass with 2 warnings (headcount above a static count for growing firms, and the workbook's constant-per-text sentiment field, which WASHEEJ does not use).
-2. **Static information does not reveal the label.** A classifier on customer attributes and products held gets AUC 0.51 (limit 0.60). Note text alone gets 0.64-0.66: notes carry some information by design.
-3. **The monthly view carries essentially no pre-onset information.** An oracle over eight monthly fields finds a move before onset in 71-79% of decliners and in 73-75% of healthy customers at pseudo-onsets: it is chance.
-4. **The event level carries some.** Regular payers that stopped before onset explain at least 5% of earlier collections in 10-29% of decliners against 10-14% of healthy customers; for collection pathways in the optimistic regime, up to 44% against 11%.
-5. **A consequence of the approved onset definition (D1).** Onset is the day the share has fallen 15%, so anything observable before it is by definition a fall of less than 15%, smaller than monthly noise (about 29% for money in). Early detection therefore has to come from discrete events (a payer stopping, a payroll file splitting, an inquiry, a note), not from monthly totals.
-6. **The regimes cap early recall.** Decliners with a precursor of at least 60 days: **0% pessimistic, 34-46% central, 63-71% optimistic.** So a 75% early60 recall is out of reach in all three regimes except by chance hits. This follows from the frozen lead ranges (0-2, 0-4 and 1-6 months); it is an assumption, not a measurement of real customers.
-7. **Share with no precursor** (excluding the always-abrupt pathways) is on target for pessimistic and optimistic and a little below for central (0.23-0.30 against 0.30; about 73 customers per dataset, so about ±0.1).
+2. **No shortcut found by these tests.** A classifier on customer attributes and products held gets AUC 0.51 (limit 0.60). No kind of note occurs in one role only. Note text **before onset** gives AUC 0.54 (pessimistic), 0.57 (central) and 0.60 (optimistic): weak information that grows with the regime, as intended.
+   - A first build had note kinds that only decliners, or only healthy customers, could produce. It was fixed before this report, and a test now covers every kind.
+3. **The monthly view carries essentially no pre-onset information.** An oracle over eight monthly fields finds a move before onset in 69-83% of decliners and 74-75% of healthy customers at pseudo-onsets: that is chance.
+4. **The declines are visible after onset.** In onset to onset+3 months the same oracle finds a move in 95-99% of decliners against 67-69% of healthy customers. The mechanisms reach the monthly view; they reach it late.
+5. **The event level carries some pre-onset information.** Regular payers that stopped before onset explain at least 5% of earlier collections in 10-29% of decliners against 10-14% of healthy customers; for collection pathways in the optimistic regime, up to 44% against 11%.
+6. **A consequence of the approved onset definition (D1).** Onset is the day the share has fallen 15%, so anything observable before it is a fall of less than 15%, smaller than monthly noise (about 29% for money in). Early detection has to come from discrete events (a payer stopping, a payroll file splitting, an inquiry, a note).
+7. **The frozen regimes decide the 75% question by construction.** Decliners with a precursor of at least 60 days are 0% (pessimistic), 34-46% (central) and 63-71% (optimistic), because of the lead ranges chosen in D2 (10-60, 10-120 and 30-180 days). So 75% early recall cannot be reached except by chance in any of the three. This is an input, not a finding about real customers.
+8. **Share with no precursor** (excluding the two always-abrupt pathways) is on target for pessimistic and optimistic and a little below for central (0.23-0.30 against 0.30; about 73 customers per dataset, so about ±0.1).
 
 ## 3. Data dictionary and generation logic
 
@@ -42,6 +44,14 @@
 
 ## 4. Not built (deviations from the approved design)
 
+**These must be settled before the generator is frozen, because adding them later voids the test:**
+- **No out-of-time split.** Every seed takes one of three start dates three months apart (`STARTS`), so development, validation and test would overlap by about 90%. Validation and test need their own later calendars (at least 12 months after development's).
+- **Test-only variants are not built** (design section 5: two extra ramp shapes, the P1+P7 combination, severity shifted by 10%).
+- The number of footprint channels per decliner does not depend on the regime (design section 4.3: 1, 1-2, 1-3).
+- No masking confounders (decline deliberately timed against Ramadan or another event).
+
+**Other deviations:**
+
 - No separate `accounts`, `service_tickets`, `company_events` or `external_credit_events` tables: tickets, company events and credit inquiries appear only as interactions (credit inquiry can be switched off with `--no-external-credit`).
 - POS is a daily total, not terminal x day.
 - Availability lag applies to interactions only; transactions are visible on the day. Late (not missing) feeds are not simulated.
@@ -49,7 +59,13 @@
 - Calibration against Berka, UCI and SAMA series has not been run; distributions are reported, not matched.
 - Money-in monthly volatility (about 0.29) is below the Berka and UCI panels (0.56-0.78 in `deliverables/phase_c`); they are not corporate bank inflows.
 
-## 5. Report tables (generator output)
+## 5. Rules for Phase 4 on these data
+
+- For one seed, the three regime datasets share every healthy customer and every ID. Never train on one regime and validate on another, never pool regimes as extra data, and treat leave-one-dataset-out across regimes as leakage.
+- Compare the original engine and any candidate on the same datasets; never compare v3 numbers with G2 numbers.
+- Report every result per regime, under the primary and the legacy onset.
+
+## 6. Report tables (generator output)
 
 ## Consistency and chronology
 | Measure | team_v4_central_dev1 | team_v4_central_dev2 | team_v4_central_dev3 | team_v4_pessimistic_dev1 | team_v4_pessimistic_dev2 | team_v4_pessimistic_dev3 | team_v4_optimistic_dev1 | team_v4_optimistic_dev2 | team_v4_optimistic_dev3 |
@@ -95,8 +111,10 @@ Scenario counts (first dataset): `{"A_split": 20, "H00": 376, "P01": 14, "P02": 
 | target_excluding_abrupt | 0.3 | 0.3 | 0.3 | 0.45 | 0.45 | 0.45 | 0.15 | 0.15 | 0.15 |
 | precursor_lead_days_median | 71.0 | 66.0 | 62.0 | 37.0 | 37.0 | 33.5 | 111.0 | 102.5 | 98.0 |
 | decliners_with_precursor_at_least_60_days | 0.463 | 0.338 | 0.338 | 0.0 | 0.0 | 0.0 | 0.65 | 0.625 | 0.713 |
-| observed_move_before_onset_decline | 0.738 | 0.775 | 0.725 | 0.713 | 0.738 | 0.713 | 0.762 | 0.787 | 0.787 |
-| observed_move_before_onset_healthy | 0.738 | 0.751 | 0.731 | 0.738 | 0.751 | 0.731 | 0.738 | 0.751 | 0.731 |
+| observed_move_before_onset_decline | 0.738 | 0.787 | 0.713 | 0.713 | 0.762 | 0.688 | 0.762 | 0.825 | 0.775 |
+| observed_move_before_onset_healthy | 0.752 | 0.746 | 0.743 | 0.752 | 0.746 | 0.743 | 0.752 | 0.746 | 0.743 |
+| observed_move_after_onset_decline | 0.988 | 0.988 | 0.963 | 0.988 | 0.988 | 0.963 | 0.988 | 0.988 | 0.95 |
+| observed_move_after_onset_healthy | 0.671 | 0.692 | 0.676 | 0.671 | 0.692 | 0.676 | 0.671 | 0.692 | 0.676 |
 | event_payer_loss_decline | 0.2 | 0.15 | 0.2 | 0.1 | 0.113 | 0.15 | 0.287 | 0.2 | 0.237 |
 | event_payer_loss_decline_collection_pathways | 0.268 | 0.167 | 0.244 | 0.073 | 0.095 | 0.146 | 0.439 | 0.262 | 0.317 |
 | event_payer_loss_healthy | 0.11 | 0.102 | 0.137 | 0.11 | 0.102 | 0.137 | 0.11 | 0.102 | 0.137 |
@@ -108,7 +126,9 @@ Scenario counts (first dataset): `{"A_split": 20, "H00": 376, "P01": 14, "P02": 
 | n_healthy | 2610 | 2610 | 2610 |
 | static_attributes_auc | 0.506 | 0.506 | 0.506 |
 | static_limit | 0.6 | 0.6 | 0.6 |
-| note_text_only_auc | 0.653 | 0.659 | 0.642 |
-| share_of_notes_after_day_25 | {"False": 0.163, "True": 0.161} | {"False": 0.163, "True": 0.16} | {"False": 0.163, "True": 0.161} |
+| note_text_only_auc_before_onset | 0.569 | 0.596 | 0.543 |
+| note_kinds_found_in_one_role_only | [] | [] | [] |
+| share_with_a_note_before_onset_by_kind_decline_vs_healthy | {"audit_statement": [0.204, 0.18], "benign_other_bank": [0.192, 0.232], "clearance": [0.05, 0.048], "costcut": [0.117, 0.136], "credit_inquiry": [0.221, 0.198], "deposit_rate": [0.163, 0.09], "disruption": [0.083, 0.11], "distress": [0.129, 0.094], "ecom": [0.083, 0.085], "expansion": [0.196, 0.169], "facility_renewal": [0.113, 0.098], "mdr": [0.117, 0.094], "mgmt": [0.113, 0.11], "minor_complaint": [0.304, 0.299], "negation": [0.146, 0.139], "payroll_offer": [0.1, 0.047], "positive": [0.396, 0.375], "price": [0.258, 0.228], "project_gap": [0.075, 0.12], "recovery_meeting": [0.042, 0.049], "routine": [0.992, 0.989], "seasonal": [0.108, 0.138], "service_fail": [0.346, 0.31], "statement": [0.233, 0.121], "treasury": [0.117, 0.115], "users_removed": [0.125, 0.073]} | {"audit_statement": [0.204, 0.18], "benign_other_bank": [0.192, 0.232], "clearance": [0.05, 0.048], "costcut": [0.117, 0.136], "credit_inquiry": [0.225, 0.198], "deposit_rate": [0.192, 0.09], "disruption": [0.083, 0.11], "distress": [0.129, 0.094], "ecom": [0.083, 0.085], "expansion": [0.192, 0.169], "facility_renewal": [0.113, 0.098], "mdr": [0.125, 0.094], "mgmt": [0.117, 0.11], "minor_complaint": [0.304, 0.299], "negation": [0.15, 0.139], "payroll_offer": [0.104, 0.047], "positive": [0.396, 0.375], "price": [0.258, 0.228], "project_gap": [0.075, 0.12], "recovery_meeting": [0.042, 0.049], "routine": [0.992, 0.989], "seasonal": [0.104, 0.138], "service_fail": [0.362, 0.31], "statement": [0.233, 0.121], "treasury": [0.113, 0.115], "users_removed": [0.138, 0.073]} | {"audit_statement": [0.204, 0.18], "benign_other_bank": [0.192, 0.232], "clearance": [0.05, 0.048], "costcut": [0.113, 0.136], "credit_inquiry": [0.217, 0.198], "deposit_rate": [0.15, 0.09], "disruption": [0.083, 0.11], "distress": [0.129, 0.094], "ecom": [0.079, 0.085], "expansion": [0.196, 0.169], "facility_renewal": [0.117, 0.098], "mdr": [0.108, 0.094], "mgmt": [0.108, 0.11], "minor_complaint": [0.304, 0.299], "negation": [0.142, 0.139], "payroll_offer": [0.079, 0.047], "positive": [0.396, 0.375], "price": [0.25, 0.228], "project_gap": [0.075, 0.12], "recovery_meeting": [0.042, 0.049], "routine": [0.992, 0.989], "seasonal": [0.108, 0.138], "service_fail": [0.338, 0.31], "statement": [0.212, 0.121], "treasury": [0.121, 0.115], "users_removed": [0.121, 0.073]} |
+| share_of_notes_after_day_25 | {"False": 0.164, "True": 0.156} | {"False": 0.164, "True": 0.158} | {"False": 0.164, "True": 0.155} |
 | median_note_day_of_month | {"False": 16.0, "True": 16.0} | {"False": 16.0, "True": 16.0} | {"False": 16.0, "True": 16.0} |
 
