@@ -9,7 +9,7 @@ Written by `python -m eval.phase5_report` from saved result files (section 18). 
 
 | Question | Answer (central regime unless said) |
 |---|---|
-| Did richer data give a warning 60 days before onset? | **No.** In central no candidate added a single one. The after-onset candidate added a few in favourable only (section 12) |
+| Did richer data give a warning 60 days before onset? | **No.** In central no candidate added a single one. The after-onset candidate added 1 (validation) and 2 (test), favourable only, not tested for significance |
 | Is 75% early recall reached? | **No.** Original engine: 1.2% on improved development data, where chance is 2.9% |
 | Did anything improve detection? | Yes, **after** onset only. Sealed test: detected within 60 days of onset 85 -> 121 of 320, healthy warned 395 -> 405, precision (distress counted) 23.2% -> 28.7% |
 | Is that improvement in the product? | No. It needs event data, a new evidence tool, a change to amendment D1 and your approval |
@@ -145,7 +145,7 @@ The improved data are richer and harder, not shown to be more realistic: no real
 A frozen logistic score on 21 event and monthly indicators, **added** to the original warnings (`10_AfterOnset_Amendment.md`).
 A warning here means the relationship share has already fallen 15% or more. Each set was scored once.
 
-**Validation** (original -> with candidate); all rules passed: True.
+**Validation** (original -> with candidate); all rules passed.
 
 *Synthetic data.*
 
@@ -162,7 +162,7 @@ A warning here means the relationship share has already fallen 15% or more. Each
 
 240 decliners per regime; healthy warned in central: 317 of 2610.
 
-**Sealed test** (original -> with candidate); all rules passed: True. Exact McNemar p in central: 2.9e-11.
+**Sealed test** (original -> with candidate); all rules passed. Exact McNemar p in central: 2.9e-11.
 
 *Synthetic data.*
 
@@ -337,7 +337,7 @@ The original detects 75. **Removing both payer-stopping and payroll-file indicat
 
 ## 12. Strict 30, 60 and 90-day early detection
 
-Original engine, improved development data. **No early-warning candidate (section 10.1) raised the 60-day figure in any regime.** The after-onset candidate left central unchanged (3 -> 3 validation, 2 -> 2 test) and added a few in favourable (section 9.2).
+Original engine, improved development data. **No early-warning candidate (section 10.1) raised the 60-day figure in any regime.** The after-onset candidate left central unchanged (3 -> 3 validation, 2 -> 2 test) and in favourable went from 7 to 8 (validation) and 5 to 7 (test); no significance test was run (section 9.2).
 
 *Synthetic data.*
 
@@ -417,6 +417,8 @@ Original engine, improved development data. **No early-warning candidate (sectio
 | P10 | 10 | 0.0% | 100.0% | 11 -> 13 of 14 |
 | P11 | 10 | 0.0% | 100.0% | 12 -> 12 of 12 |
 | P12 | 7 | 0.0% | 14.3% | 6 -> 9 of 10 |
+
+**Development and test pathway figures are not comparable, P01 above all:** only the test has the combined `P01+P07` variant (37 of the 56 P01 customers there also carry service-exit components), and every test decliner has its severity changed.
 
 *Synthetic data.*
 
@@ -509,8 +511,8 @@ The groups overlap and are small; they support no conclusion alone.
 - **No real-data calibration** of lead times, base rates or outcomes. The regimes are assumptions.
 - **Partial moves do not exist** in the generator (whole payers, whole branches). Validation and test cannot test this.
 - Five known artifacts (section 6); there may be others.
-- The after-onset candidate needs event data, so it has **no cross-generator or older-data check**. A monthly-only version,
-  which failed the development gate, moved recall within ~90 days on the older seen holdout from
+- The after-onset candidate needs event data, so it has **no cross-generator or older-data check**. A monthly-only add-on logistic with
+  recorded-outcome labels, which failed the development gate, moved recall within ~90 days on the older seen holdout from
   59.7% to 62.5%.
 - About 240 to 320 decliners per regime; per-pathway and per-sector figures are wide.
 - The agent evaluation uses the first alert only, and design-defined "right" answers, not an RM's judgement.
@@ -538,6 +540,13 @@ In order. None is started, and each product change needs your approval.
 
 1. **Ask the pilot bank the questions that decide this** (`01` section 8): how early payers, sweeps, payroll files and balances
    move before a recorded outcome; base rates in healthy customers; the outcome definition; what data the bank can access.
+   **Data a pilot would need** (`01` sections 6.2 and 8, `10` 8.5):
+   - collections by counterparty, with own-account destinations;
+   - Wage Protection System payroll-file events per branch (dates, beneficiaries, rejections);
+   - daily balances;
+   - dated, recorded outcomes (what moved, and when the bank confirmed it);
+   - relationship-manager interactions and complaints with their creation times;
+   - credit-bureau (SIMAH) inquiries on corporate customers, if the team may access them (not established).
 2. **Do not tune further on this generator for early warning.** The limit is its own assumption about what happens 60 days ahead.
 3. **Fix the local model's blocked drafts** (the two inspected rewrote a ratio as a percent) by having the tool also supply the
    percentage, keeping the gate as it is.

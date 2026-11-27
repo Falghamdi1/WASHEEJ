@@ -77,7 +77,7 @@ Written by `python -m eval.phase5_report` from saved result files (section 18). 
 
 | Question | Answer (central regime unless said) |
 |---|---|
-| Did richer data give a warning 60 days before onset? | **No.** In central no candidate added a single one. The after-onset candidate added a few in favourable only (section 12) |
+| Did richer data give a warning 60 days before onset? | **No.** In central no candidate added a single one. The after-onset candidate added {val['regimes']['favourable']['candidate']['early60_n'] - val['regimes']['favourable']['original']['early60_n']} (validation) and {test['regimes']['favourable']['candidate']['early60_n'] - test['regimes']['favourable']['original']['early60_n']} (test), favourable only, not tested for significance |
 | Is 75% early recall reached? | **No.** Original engine: {pct(c['primary']['recall_early60'])} on improved development data, where chance is {pct(c['chance']['early60'])} |
 | Did anything improve detection? | Yes, **after** onset only. Sealed test: detected within 60 days of onset {o_t['det60']} -> {k_t['det60']} of {o_t['decliners']}, healthy warned {o_t['healthy_n']} -> {k_t['healthy_n']}, precision (distress counted) {pct(o_t['precision'])} -> {pct(k_t['precision'])} |
 | Is that improvement in the product? | No. It needs event data, a new evidence tool, a change to amendment D1 and your approval |
@@ -211,11 +211,11 @@ shortcut tests did not mean the data had no shortcuts.**""")
 A frozen logistic score on 21 event and monthly indicators, **added** to the original warnings (`10_AfterOnset_Amendment.md`).
 A warning here means the relationship share has already fallen 15% or more. Each set was scored once.
 
-**Validation** (original -> with candidate); all rules passed: {val['rules']['passed']}.
+**Validation** (original -> with candidate); {'all rules passed' if val['rules']['passed'] else 'NOT all rules passed'}.
 
 {block(val)}
 
-**Sealed test** (original -> with candidate); all rules passed: {test['rules']['passed']}. Exact McNemar p in central: {tc['mcnemar_p']:.1e}.
+**Sealed test** (original -> with candidate); {'all rules passed' if test['rules']['passed'] else 'NOT all rules passed'}. Exact McNemar p in central: {tc['mcnemar_p']:.1e}.
 
 {block(test)}
 
@@ -290,7 +290,7 @@ detect is what chance gives.
              ("... precursor shorter than 60 days", "precursor_shorter_than_60_days"),
              ("... precursor of 60 days or more, not caught", "precursor_of_60_days_or_more_but_not_caught"))]
     share = ctrl["share_lost_when_a_60_day_warning_is_due"]
-    add(f"## 12. Strict 30, 60 and 90-day early detection\n\nOriginal engine, improved development data. **No early-warning candidate (section 10.1) raised the 60-day figure in any regime.** The after-onset candidate left central unchanged ({o_v['early60_n']} -> {k_v['early60_n']} validation, {o_t['early60_n']} -> {k_t['early60_n']} test) and added a few in favourable (section 9.2).\n\n" +
+    add(f"## 12. Strict 30, 60 and 90-day early detection\n\nOriginal engine, improved development data. **No early-warning candidate (section 10.1) raised the 60-day figure in any regime.** The after-onset candidate left central unchanged ({o_v['early60_n']} -> {k_v['early60_n']} validation, {o_t['early60_n']} -> {k_t['early60_n']} test) and in favourable went from {val['regimes']['favourable']['original']['early60_n']} to {val['regimes']['favourable']['candidate']['early60_n']} (validation) and {test['regimes']['favourable']['original']['early60_n']} to {test['regimes']['favourable']['candidate']['early60_n']} (test); no significance test was run (section 9.2).\n\n" +
         table(RHEAD, rows) + "\n\n### Why 75% is missed\n\n" + table(RHEAD, miss) + f"""
 
 - "Not caught" includes precursors that are **not visible** above ordinary variation; the two were not separated per customer.
@@ -346,9 +346,13 @@ detect is what chance gives.
     var = testc["variants"]
     rows = [(g, var["central"][g]["n"], *[f"{var[r][g]['det60'][0]} -> {var[r][g]['det60'][1]}" for r in REGIMES]) for g in var["central"]]
     var_tbl = table("| Test group (detected within 60 days of onset; NOT early warning) | n | " + " | ".join(REGIMES) + " |", rows)
-    ev, rm = ag["all_cases"], ag["reaching_rm"]
+    ev = ag["all_cases"]
+    var_n = var["central"]["P01+P07"]["n"]
     roles = ev["by_role"]
-    add("## 14. Scenario-level weaknesses\n\n### 14.1 Decline pathways\n\n" + path_tbl + "\n\n" + abrupt_tbl +
+    add("## 14. Scenario-level weaknesses\n\n### 14.1 Decline pathways\n\n" + path_tbl +
+        "\n\n**Development and test pathway figures are not comparable, P01 above all:** only the test has the combined `P01+P07` variant "
+        f"({var_n} of the {tc['by_pathway']['P01']['n']} P01 customers there also carry service-exit components), and every test decliner has its severity changed."
+        "\n\n" + abrupt_tbl +
         "\n\n### 14.2 Sector and size\n\n" + sector_tbl + "\n\n" + size_tbl + "\n\nGroups are small; differences between them are not established." +
         "\n\n### 14.3 Healthy look-alikes (seasonal is `T_season`)\n\n" + twin_tbl +
         f"""
@@ -382,8 +386,8 @@ The groups overlap and are small; they support no conclusion alone.
 - **No real-data calibration** of lead times, base rates or outcomes. The regimes are assumptions.
 - **Partial moves do not exist** in the generator (whole payers, whole branches). Validation and test cannot test this.
 - Five known artifacts (section 6); there may be others.
-- The after-onset candidate needs event data, so it has **no cross-generator or older-data check**. A monthly-only version,
-  which failed the development gate, moved recall within ~90 days on the older seen holdout from
+- The after-onset candidate needs event data, so it has **no cross-generator or older-data check**. A monthly-only add-on logistic with
+  recorded-outcome labels, which failed the development gate, moved recall within ~90 days on the older seen holdout from
   {pct(transfer['add-on lr, monthly, recorded-outcome labels']['original']['w90'])} to {pct(transfer['add-on lr, monthly, recorded-outcome labels']['candidate']['w90'])}.
 - About 240 to 320 decliners per regime; per-pathway and per-sector figures are wide.
 - The agent evaluation uses the first alert only, and design-defined "right" answers, not an RM's judgement.
@@ -411,6 +415,13 @@ In order. None is started, and each product change needs your approval.
 
 1. **Ask the pilot bank the questions that decide this** (`01` section 8): how early payers, sweeps, payroll files and balances
    move before a recorded outcome; base rates in healthy customers; the outcome definition; what data the bank can access.
+   **Data a pilot would need** (`01` sections 6.2 and 8, `10` 8.5):
+   - collections by counterparty, with own-account destinations;
+   - Wage Protection System payroll-file events per branch (dates, beneficiaries, rejections);
+   - daily balances;
+   - dated, recorded outcomes (what moved, and when the bank confirmed it);
+   - relationship-manager interactions and complaints with their creation times;
+   - credit-bureau (SIMAH) inquiries on corporate customers, if the team may access them (not established).
 2. **Do not tune further on this generator for early warning.** The limit is its own assumption about what happens 60 days ahead.
 3. **Fix the local model's blocked drafts** (the two inspected rewrote a ratio as a percent) by having the tool also supply the
    percentage, keeping the gate as it is.
