@@ -103,7 +103,7 @@ class Mapping:
     fields: dict[str, tuple[str, object]]             # source -> (canonical key, transform)
     pending: list[str]
     excluded_truth: list[str]
-    auto: list[str] = field(default_factory=list)     # accepted without a person: shown to them for sign-off, never hidden
+    auto: list[str] = field(default_factory=list)     # accepted without a person: always listed for their sign-off
 
 
 def confirm(props: list[Proposal], answers: dict[str, tuple[str, object]], bank: str, version: str) -> Mapping:
