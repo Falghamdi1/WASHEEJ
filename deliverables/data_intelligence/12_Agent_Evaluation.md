@@ -234,6 +234,9 @@ and is not listed.
 
 ### 6.8 Addendum, 27 Nov 2026: the percentage fix for blocked drafts (post-hoc)
 
+**REVERTED on the user's decision (commit 801dcb5): the change let a false rise pass the gate. The product does not
+carry the value. The text below is the record of what was tried.**
+
 **Added after section 6. It does not change the results above.** The user approved the change. Synthetic data only.
 
 **Diagnosis.** On another re-run of the 7 blocked drafts of §6.5, with reasons recorded, 6 were blocked again and 1 passed
@@ -285,3 +288,32 @@ nothing else differed (verdicts, concern, template reports, evidence text).
 - The weekly path (`washeej/tools.py`) and `failed_txn_ratio` carry the same ratio-as-percent risk; no draft has failed on
   them, and they are unchanged.
 
+
+### 6.9 Post-hoc: a prompt rule instead of the percentage (prompt v3)
+
+**Result: not adopted. The default stays prompt v2.** Synthetic data only. Reproduce: `python -m eval.agent_prompt_check run`,
+then `report`.
+
+**Change tried.** Version 3 is version 2 plus one rule: a value whose name contains `ratio` is not a percentage; give the
+two amounts instead. No new evidence value, and the gate is unchanged. It is opt-in (`WASHEEJ_PROMPT_VERSION=3`).
+
+**Reading fixed before the run:** v3 becomes a candidate default only if, on the fresh English cases and on the §6.5
+cases, more cases pass only with v3 than only with v2, and v3 shows no new kind of gate failure.
+
+Each case was run with both versions in one session, alternating which went first.
+
+| Cases | v2 passed | v3 passed | Only v3 | Only v2 |
+|---|---:|---:|---:|---:|
+| Fresh English (no-rise item present) | 36/60 | 44/60 | 13 | 5 |
+| The §6.5 cases (failure found on these) | 42/49 | 39/49 | 2 | 5 |
+| Arabic | 7/10 | 6/10 | 1 | 2 |
+
+- **v3 fails the reading:** it does worse on the §6.5 cases and brings failure kinds v2 did not show there: naming another
+  bank without transfer-destination evidence (3, for example "The customer has not moved to another bank") and citing
+  `missing_evidence` as if it were evidence (1). The gate blocked all of them.
+- The model follows the rule only partly: on the fresh cases, drafts that write a ratio as a percentage fell from 45 of 85
+  to 31 of 76 (counted as a percentage equal to 100 times a ratio value, so approximate).
+- Passed reports kept the deterministic verdict in every case, both versions.
+- Single run of a model that does not repeat exactly. The fresh cases were chosen for carrying the no-rise item, so none of
+  these figures is an overall pass rate.
+- **Where this leaves the problem:** unsolved. The local model's blocked drafts are withheld as designed.
