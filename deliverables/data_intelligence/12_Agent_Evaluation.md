@@ -264,12 +264,23 @@ nothing else differed (verdicts, concern, template reports, evidence text).
   failure involves the new percentage.
 - English passed reports used the new percentage 42 times, each worded as a level ("74% of the baseline").
 - Arabic, re-run, texts read: none of the 6 passed reports wrote the new percentage (they gave the two amounts), and none
-  described the unchanged transfers as a rise. One blocked draft was stopped for stating 74%, the new value, "in the
-  opposite direction"; the draft text was not saved, so whether its wording was wrong is not known.
+  described the unchanged transfers as a rise. Two blocked Arabic drafts, one in each run, were stopped for stating the
+  new value "in the opposite direction" (66% and 74%), so Arabic drafts do word the level as a change. Their text was not
+  saved.
+- All these figures come from single runs of a model that did not repeat on Arabic. The 19-against-3 English pairs are
+  large next to that variation; "6 of the 7 blocked now pass" is weaker, since one of the 7 had already passed on a
+  re-run without the change.
 
-**Remaining risks, not fixed.**
-- The gate's direction check reads words just before a percentage. With a ratio below 1, a false "transfers rose 74%" would
-  now pass it. None of the 42 English uses did this.
+**Open problem: the change lets a false rise pass the gate. Awaiting the user's decision.**
+- The gate's direction check reads the positive level as a rise. Measured on the check function: "Transfers to other
+  banks rose 74% against the baseline", "increased by 74%", "are up 74%" and the Arabic «ارتفعت ... بنسبة 74%» and
+  «زادت ... %74» all **pass** with the new value and are **blocked** without it, although transfers did not rise.
+- This weakens what the gate protects against, although its code is unchanged. A false rise in transfers to other banks
+  is close to an unsupported claim that business moved to a competitor.
+- None of the 42 English uses, and none of the passed Arabic reports read, said this. That is not a guarantee.
+- Pinned in `tests/test_transfer_percent.py` (`test_known_hole_...`).
+
+**Other remaining risks, not fixed.**
 - "Fell to 74% of the baseline" is still blocked although correct.
 - The weekly path (`washeej/tools.py`) and `failed_txn_ratio` carry the same ratio-as-percent risk; no draft has failed on
   them, and they are unchanged.

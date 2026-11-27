@@ -4,6 +4,7 @@ passes the UNCHANGED gate. SYNTHETIC DATA ONLY.
 from datetime import date
 
 import pandas as pd
+import pytest
 
 from washeej.gate import _check_text
 from washeej.team import tools as T
@@ -67,3 +68,15 @@ def test_a_rise_gets_no_percentage(monkeypatch):
 def test_no_baseline_amount_gets_no_percentage(monkeypatch):
     items = item(monkeypatch, 0, 0)
     assert items and "pct_of_baseline" not in items[0].values
+
+
+@pytest.mark.parametrize("false_claim", ["Transfers to other banks rose 74% against the baseline.",
+                                         "ارتفعت التحويلات إلى البنوك الأخرى بنسبة 74%.",
+                                         "زادت التحويلات إلى البنوك الأخرى %74."])
+def test_known_hole_a_false_rise_passes_because_of_the_percentage(monkeypatch, false_claim):
+    """KNOWN HOLE, recorded and NOT wanted: the gate reads the positive level as a rise, so these FALSE claims pass.
+    Without the key they are blocked. Open decision for the user; if it is closed, turn the first assert around."""
+    e = item(monkeypatch, 3043, 2248)[0]
+    assert failures(e, false_claim) == []
+    old = e.model_copy(update={"values": {k: v for k, v in e.values.items() if k != "pct_of_baseline"}})
+    assert failures(old, false_claim)
