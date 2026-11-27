@@ -4,7 +4,8 @@
 code, dataset, protocol or result was changed or generated for it. Branch `data-intelligence`, 27 Nov 2026.
 
 **Naming.** "Phase 6/7/8" in `docs/WORKSTATION.md` and `docs/VALIDATION.md` are the old product roadmap. The phases planned
-here are called **Program Phase 6, 7 and 8** (P6, P7, P8).
+here are called **Program Phase 6, 7 and 8** (P6, P7, P8). Decisions asked for here are **D-1 to D-8**. They are distinct
+from CLAUDE.md **amendment D1** and from the program's earlier decisions D1 to D6 (`02` §10).
 
 **Labels used throughout.**
 - **[M]** measured, with its source.
@@ -303,8 +304,10 @@ transactions are visible on the day they occur (`04` §4). [M]
   - pathway(s);
   - `driver_at`;
   - `footprint_at` per source, or none;
-  - **`first_observable_at` per source**: the first date a footprint exceeds ordinary variation; it defines the stratum where
-    early warning is possible;
+  - **`first_observable_at` per source**: the first date a footprint's simulated size exceeds a fixed multiple of that
+    customer's simulated noise in the source. It comes from generator quantities only, never from a detector, like
+    `onset_at` (`02` §4.1). It defines the stratum where early warning is possible, and it is never used to select or tune
+    a candidate;
   - `onset_at`, `outcome_at`, `outcome_confirmed_at`, `recovery_at`.
 - **Existing tests kept:**
   - replay test;
@@ -329,6 +332,11 @@ transactions are visible on the day they occur (`04` §4). [M]
 ### 5.5 Metrics (reported by bank, regime, segment and stratum)
 
 - **Detection per horizon** (7, 30, 60, 90 days before onset), with the chance level beside each.
+- **Baselines beside every metric, on the same customers:** lag-52 and Gregorian-only, including where they win (CLAUDE.md
+  non-negotiable 7; as in `03` §10.3 and `10` §10.4).
+- **Labels for recoveries:** customers who recover after a temporary decline, and healthy customers with a one-off dip that
+  recovers (such as `T_shock`), are pre-registered as **negatives** for relationship deterioration at every horizon.
+  Warnings on them count as false positives, as today (4 of 30 recovery customers warned, `03` §14.3).
 - **Timing:**
   - first-warning time relative to onset **and** to `first_observable_at`;
   - share of business already lost at the first warning (as `03` §16).
@@ -401,6 +409,13 @@ Depends on 6.5; works best with 6.6.
 - Customer-level, out-of-time splits; every horizon anchored on onset with its chance level; degradation curves; one sealed
   test.
 - A probability layer only under D-2 and D-3, and calibrated (section 3).
+- Lag-52 and Gregorian-only baselines are reported on the same customers.
+- **Acceptance test (written first):**
+  - the harness reproduces the current engine's saved development numbers exactly;
+  - the replay test passes for every candidate's features;
+  - every pre-registered metric, chance level and baseline is produced.
+
+  The result is read only by the pre-registered rules.
 
 ### P8 Agent Intelligence
 
@@ -416,6 +431,13 @@ Depends on 6.5; works best with 6.6.
   - Two fixes were tried and not adopted (`12` §6.8, §6.9).
   - The gate stays unchanged.
 - **Evaluation:** design-defined expected answers as today, plus RM-judged cases if a reviewer is available.
+- **Acceptance tests (written first):**
+  - **8a:** pre-registered expected answers on held-out v3.1 cases, with the template path byte-identical when the change is
+    switched off.
+  - **8b:** with a source removed, the tool returns an "unavailable" item, and no statement treats it as zero activity.
+  - **8c:** the event tool's values pass the unchanged gate. No number the tool supplies can make a false direction pass, as
+    in `tests/test_transfer_percent.py`.
+  - **All three:** gate code unchanged.
 
 ### Sequence
 
