@@ -139,7 +139,11 @@ def onset_steps(T: dict, truth: pd.DataFrame) -> pd.DataFrame:
 
 
 def scan(names: list[str] = DEV) -> pd.DataFrame:
-    T = load(names)
+    return scan_tables(load(names))
+
+
+def scan_tables(T: dict) -> pd.DataFrame:
+    """T: truth, transactions, payroll_files, facility_events, interactions, coverage (one or more datasets joined)."""
     truth = T["truth"]
     tx = T["transactions"]
     parts = []

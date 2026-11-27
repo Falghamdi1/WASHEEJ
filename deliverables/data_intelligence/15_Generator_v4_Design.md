@@ -115,7 +115,7 @@ register is written by the generator into each dataset's `meta/assumptions.json`
 | Feed: outage | One per bank a year, 1 to 3 days, all sources | Assumption |
 | Accounts per customer | 1 to 6, by size | Assumption |
 | Decliner share by bank | A 6%, B 8%, C 10%, D 12% (v3.1: 8%) | Assumption; varied so precision is seen at several base rates (I-06) |
-| Money-in volatility | Spread across customers so that the median monthly coefficient of variation is 0.35 to 0.50 (v3.1: about 0.29) | Assumption; public panels give 0.56 to 0.78 but are not corporate (`04` §4). Decision V-2 |
+| Money-in volatility | Median, over healthy customers, of the standard deviation of the monthly log change in money in: 0.35 to 0.50 (v3.1: 0.29). **Wording corrected 27 Nov 2026:** an earlier version said "coefficient of variation", but 0.29 and the panels' 0.56 to 0.78 are this measure (`04` §6). Set by `VOL_SCALE` = 0.32: 0.43 on calibration seed 90001 | Assumption; public panels give 0.56 to 0.78 but are not corporate (`04` §4). Decision V-2 |
 | `first_observable_at` threshold | Footprint above 2 × the customer's simulated noise | Design; hidden only |
 | `T_liquidity` | 4% of healthy customers; dip of 20-50% in balances; recovery in 1 to 3 months | Assumption |
 
@@ -167,6 +167,6 @@ register is written by the generator into each dataset's `meta/assumptions.json`
 | # | Decision | Recommendation |
 |---|---|---|
 | V-1 | Approve changes C1 to C13 and the non-goals (§1, §2) | Yes |
-| V-2 | Money-in volatility target: median coefficient of variation 0.35 to 0.50 | Yes; it is an assumption either way |
+| V-2 | Money-in volatility target: median sd of monthly log change 0.35 to 0.50 (label corrected, see §5) | Yes; it is an assumption either way |
 | V-3 | Regimes: pessimistic, central, favourable (drop optimistic) | Yes, for disk space |
 | V-4 | Build the v4 module outside `washeej/` (as `canon/` is), so the production code and its score cache are untouched | Yes |
