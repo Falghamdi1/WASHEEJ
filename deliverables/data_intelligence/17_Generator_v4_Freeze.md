@@ -30,7 +30,7 @@ that v4 imports stay frozen by `tests/test_generator_v3_freeze.py`.
 | Split | Seeds | Names | Status |
 |---|---|---|---|
 | Development | 81001-81003 | `p6v4_{a,b,c,d}_{pessimistic,central,favourable}_dev{1,2,3}` (36) | Generated, accepted |
-| Validation | 82001-82003 | `..._val{1,2,3}` (36) | Generated after this freeze |
+| Validation | 82001-82003 | `..._val{1,2,3}` (36) | Generated after this freeze (27 Nov 2026). Loader: **no failures** in 36 datasets, only the known warnings. Decliners, central, three seeds: A 270, B 360, C 450, D 540. **Not read otherwise:** reserved for scoring frozen Phase 7 candidates |
 | Sealed test | 83001-83004, banks A-E | — | **Not generated** until a Phase 7 candidate is frozen (D-5) |
 
 - 1,500 customers per bank and dataset; development data take about 3.2 GB.
