@@ -1,4 +1,4 @@
-"""Report-writing prompt v3 (opt-in, under measurement): v2 plus one rule about ratios. SYNTHETIC. No model is called.
+"""Report-writing prompt v3 (opt-in; measured, not adopted, 12_Agent_Evaluation.md §6.9): v2 plus one rule about ratios. SYNTHETIC. No model is called.
 
 Why: the local model writes a ratio such as `ratio_to_baseline` as a percentage, which the evidence gate rightly blocks.
 Supplying the percentage was tried and reverted (it let a false rise pass). The gate and the evidence are untouched.

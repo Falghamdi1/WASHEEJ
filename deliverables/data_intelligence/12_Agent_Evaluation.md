@@ -274,7 +274,7 @@ nothing else differed (verdicts, concern, template reports, evidence text).
   large next to that variation; "6 of the 7 blocked now pass" is weaker, since one of the 7 had already passed on a
   re-run without the change.
 
-**Open problem: the change lets a false rise pass the gate. Awaiting the user's decision.**
+**Open problem: the change lets a false rise pass the gate. Decided: reverted (801dcb5).**
 - The gate's direction check reads the positive level as a rise. Measured on the check function: "Transfers to other
   banks rose 74% against the baseline", "increased by 74%", "are up 74%" and the Arabic «ارتفعت ... بنسبة 74%» and
   «زادت ... %74» all **pass** with the new value and are **blocked** without it, although transfers did not rise.
@@ -308,9 +308,13 @@ Each case was run with both versions in one session, alternating which went firs
 | The §6.5 cases (failure found on these) | 42/49 | 39/49 | 2 | 5 |
 | Arabic | 7/10 | 6/10 | 1 | 2 |
 
-- **v3 fails the reading:** it does worse on the §6.5 cases and brings failure kinds v2 did not show there: naming another
-  bank without transfer-destination evidence (3, for example "The customer has not moved to another bank") and citing
-  `missing_evidence` as if it were evidence (1). The gate blocked all of them.
+- **The pre-set condition was not met** on the §6.5 cases, so v3 is not adopted. **The run does not show whether v3 helps
+  or harms:** the differing pairs are few (2 against 5, two-sided sign test about 0.45; 13 against 5, about 0.10), and this
+  model has changed 3 of 10 results on identical inputs.
+- Failures under v3 on the §6.5 cases that v2 did not have there: naming another bank without transfer-destination
+  evidence (3, for example "The customer has not moved to another bank"; v2 had this kind on the fresh cases, so it is
+  not new to v3) and citing `missing_evidence` as if it were evidence (1, a kind v2 showed nowhere in this run). The gate
+  blocked all of them.
 - The model follows the rule only partly: on the fresh cases, drafts that write a ratio as a percentage fell from 45 of 85
   to 31 of 76 (counted as a percentage equal to 100 times a ratio value, so approximate).
 - Passed reports kept the deterministic verdict in every case, both versions.
