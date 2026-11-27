@@ -1,7 +1,7 @@
-# Program Phase 7: detection protocol (pre-registration, DRAFT for approval)
+# Program Phase 7: detection protocol (pre-registration, APPROVED)
 
-**SYNTHETIC DATA ONLY.** This was written **before any detection score on v4 data**. Nothing is scored until you approve
-it. Branch `washeej-next-phases`, 27 Nov 2026. The inputs are `19_Phase7_Handover.md`, `18_P6_Signal_Report.md` and
+**SYNTHETIC DATA ONLY.** This was written **before any detection score on v4 data**. **Approved by the user on 27 Nov 2026
+("Approve protocol"), unchanged from the draft at commit `a2171fa`.** Branch `washeej-next-phases`, 27 Nov 2026. The inputs are `19_Phase7_Handover.md`, `18_P6_Signal_Report.md` and
 `17_Generator_v4_Freeze.md`.
 
 **Your decisions (27 Nov 2026):**
