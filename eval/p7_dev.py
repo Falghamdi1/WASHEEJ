@@ -38,8 +38,11 @@ BASELINES = ("Detector only: lag12", "Detector only: level6", "Detector only: le
              "RM rules combined (any of the four)")
 
 
+SPLIT = "dev"                                        # set to "val" only by eval/p7_validate.validate (frozen candidates)
+
+
 def src(b, r, i):
-    return f"p6v4_{b}_{r}_dev{i}"
+    return f"p6v4_{b}_{r}_{SPLIT}{i}"
 
 
 def fr(b, r, i):
@@ -82,7 +85,7 @@ _LOADED: dict = {}
 
 
 def load(b, r, i) -> dict:
-    key = (b, r, i)
+    key = (SPLIT, b, r, i)
     if key not in _LOADED:
         n = fr(b, r, i)
         truth, cust, _, _ = E._public(n)
