@@ -1,7 +1,7 @@
 """Generate the v4 datasets (Program Phase 6). SYNTHETIC DATA ONLY.
 
   python -m simgen.run_v4 dev  [--workers 2]     development: seeds 81001-81003
-  python -m simgen.run_v4 val  [--workers 2]     validation:  seeds 82001-82003 (only after the freeze, 16_Generator_v4_Freeze.md)
+  python -m simgen.run_v4 val  [--workers 2]     validation:  seeds 82001-82003 (only after the freeze, 17_Generator_v4_Freeze.md)
 The sealed test (seeds 83001-83004, banks A-E) is NOT generated here; it waits for a frozen Phase 7 candidate (D-5).
 Names: p6v4_{bank}_{regime}_{split}{i}. Bank-format delivery files are written for the central regime only (disk).
 Existing datasets are never overwritten.

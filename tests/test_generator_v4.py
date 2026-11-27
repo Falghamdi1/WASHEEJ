@@ -139,7 +139,8 @@ def test_healthy_liquidity_pressure_recovers():
 V4DEV = [f"p6v4_a_central_dev{i}" for i in (1, 2, 3)]
 
 
-@pytest.mark.skipif(not all((G.config.SYNTH / n).exists() for n in V4DEV), reason="v4 development data not generated here")
+@pytest.mark.skipif(not all((G.config.SYNTH / n / "meta" / "v3_config.json").exists() for n in V4DEV),
+                    reason="v4 development data not (fully) generated here")
 def test_artifact_scan_finds_no_one_role_step_or_whole_flag_on_v4():
     f = S.scan(V4DEV)
     bad = f[f.flag.isin(["one_role", "step", "whole"])]
