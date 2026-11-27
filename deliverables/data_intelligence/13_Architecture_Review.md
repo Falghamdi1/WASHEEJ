@@ -393,9 +393,9 @@ Nothing here starts without approval. The hackathon demo and `main` stay as they
 | 6.1 | Canonical catalogue, field criticality, roles, bank capability manifest, coverage states | Specification and tests | The existing team workbook maps through it to **identical** product outputs |
 | 6.2 | Mapping layer, deterministic, with a confirmation queue; banks A to D as schema fixtures | Code on a new branch, tests | Bank fixtures map with 0 silent wrong critical fields; the default product path is unchanged |
 | 6.3 | Benchmark generator (v4) design: sections 5.2 and 5.3, assumption register, artifact test | Design document | Approved |
-| 6.4 | Independent domain review | Review record | Findings addressed or recorded |
+| 6.4 | ~~Independent domain review~~ **Not available (D-6).** Instead: the assumption register is published with v4, and every result carries the label "synthetic; realism not reviewed by a banking expert" | Assumption register | Every generation parameter listed with its source or marked as an assumption |
 | 6.5 | Freeze v4; generate development and validation only | Datasets, data-quality report | All tests pass, including the artifact test |
-| 6.6 | Pilot data request (`01` §8) | Questions to the bank | Sent by the user |
+| 6.6 | ~~Pilot data request~~ **Not available (D-7).** The `01` §8 questions stay listed as open | — | — |
 
 ### P7 Detection Intelligence
 
@@ -477,3 +477,34 @@ Depends on 6.5; works best with 6.6.
 | D-6 | Nominate an independent banking-domain reviewer | Needed before freezing v4 |
 | D-7 | Request pilot data and dated outcomes (`01` §8) | Yes; critical path |
 | D-8 | Name these "Program Phases 6 to 8" | Yes, to avoid the old roadmap's Phase 6 and 7 |
+
+---
+
+## 9. Decision record (27 Nov 2026, the user)
+
+| # | Decision | Outcome |
+|---|---|---|
+| D-1 | Direction (sections 1 to 3) | **Approved** |
+| D-2 | No probability on the RM screen until calibrated on real outcomes | **Approved** |
+| D-3 | Amendment D1 extended to outcome labels per horizon, for a pre-registered P7 candidate only | **Approved**, recorded in CLAUDE.md non-negotiable 6 |
+| D-4 | Deterministic schema mapping, confirmed by a person | **Approved** |
+| D-5 | New sealed seed blocks and a fresh pre-registration | **Approved** |
+| D-6 | Independent banking-domain reviewer | **Not available**: hackathon setting |
+| D-7 | Pilot data and dated real outcomes | **Not available**: hackathon setting |
+| D-8 | Name "Program Phases 6 to 8" | **Approved** |
+
+**What D-6 and D-7 mean for the program:**
+- **Every result stays a property of the generator.** No lead time, base rate or data-source value can be claimed for real
+  customers, and the realism of the scenarios is unreviewed.
+- **No probability will be shown in this program.** D-2 needs real outcomes, so a P7 model may be evaluated on synthetic
+  outcomes (including calibration, as a pipeline test) but is not shown on the RM screen.
+- **Step 6.4** becomes a published assumption register. **Step 6.6** is dropped; the `01` §8 questions stay open, for a
+  pilot after the hackathon.
+- **Section 5.7** (domain review) is not done. Section 5.1's "cannot establish" column applies in full.
+- What the benchmark can still show is unchanged:
+  - controls;
+  - look-alikes and recoveries;
+  - degradation when sources are missing;
+  - unseen schemas;
+  - leakage;
+  - abstention.
