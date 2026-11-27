@@ -23,6 +23,8 @@ that v4 imports stay frozen by `tests/test_generator_v3_freeze.py`.
 - The development deliveries were re-rendered from their saved event tables with the frozen file (`render_from_disk`).
 - No behaviour was re-simulated.
 
+**Reproduction check:** `p6v4_a_central_dev1` regenerated with the frozen files is identical to the stored dataset (transactions, payroll files, hidden truth, monthly table and delivery file compared). So the freeze covers the development data, which were generated before the fingerprints were taken.
+
 ## 2. Datasets
 
 | Split | Seeds | Names | Status |

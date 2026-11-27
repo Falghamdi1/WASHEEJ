@@ -53,6 +53,10 @@ data, checks and limits have been reviewed (gate of the Phase 6 brief). Branch `
 - **Residual** (`17` §4): whole-payer loss is still more common in decliners. Report results with and without
   whole-payer indicators (`payer_lost_n`, `payer_lost_share`).
 - **A weak residual by assumption:** fewer facility renewals after the driver (0.55 single-indicator AUC, bank A).
+- **`first_observable_at` is not a "detectable" flag.** Many decliners that never cross it are detected after onset (`18`
+  §1). Stratify by `has_footprint` and `lead_days_planned` instead, and use it only as described.
+- **Bank B scores below chance before onset**, cause not established (`18` §2). Check for a shift between seeds before
+  trusting results that hold out one seed.
 - **Distrust any early-warning gain in central or pessimistic.** First check it against these two residuals and against
   `feed_batches` timing.
 

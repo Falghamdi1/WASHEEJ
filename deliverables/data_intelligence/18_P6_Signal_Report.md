@@ -17,24 +17,27 @@ This report keeps two questions apart:
 simulated noise (`15` C11). The table gives the share of decliners for which that day falls at least N days before
 onset. 1,620 decliners per regime (4 banks × 3 seeds).
 
-| Regime | ≥ 7 days | ≥ 30 days | ≥ 60 days | ≥ 90 days | Never observable |
+| Regime | ≥ 7 days | ≥ 30 days | ≥ 60 days | ≥ 90 days | Never above 2× noise |
 |---|---:|---:|---:|---:|---:|
 | Pessimistic | 23.1% | 3.9% | 0.0% | 0.0% | 29.2% |
 | Central | 30.2% | 19.6% | 4.3% | 0.0% | 29.2% |
 | Favourable | 39.6% | 39.4% | 29.3% | 17.3% | 29.2% |
 
 - **It differs by pathway, not by bank:** the four banks lie within 2 points of each other in every regime.
-- **Money-in pathways are never observable early.** P01, P02, P03, P06, P08 and P12 have 0% at 30 days even in the
+- **"Never above 2× noise" does not mean undetectable.**
+  - It means the customer's **aggregate** money-in loss never exceeded twice its money-in noise.
+  - Payer-level indicators still detect these customers after onset. For example, P01 is "never" for 54% of its decliners
+    yet reaches 0.94 after onset (§3).
+  - Phase 7 must not use this field as a "detectable" stratum (`19` §3).
+- **Money-in pathways reach the threshold late or never.** P01, P02, P03, P06, P08 and P12 have 0% at 30 days even in the
   favourable regime.
-  - 48% to 69% of their decliners are never observable at all.
-  - Their latent loss rarely exceeds twice the customer's money-in noise. That noise was widened on purpose to realistic
-    volatility (V-2: median 0.45).
 - **Payroll, facility, service and engagement pathways** (P04, P05, P07, P09, P10) carry the early signs. In the
-  favourable regime 59% to 73% of them are observable at least 60 days ahead.
-- **P11** (abrupt exit) is observable only at or after onset, by design.
+  favourable regime 59% to 73% of them reach the threshold at least 60 days ahead.
+- **P11** (abrupt exit) reaches it only at or after onset, by design.
+- **Hypothesis, not tested:** the wider volatility of v4 (V-2) makes money-in signs harder to see. No comparison at the
+  v3.1 volatility was run.
 
-**Reading:** under v4's assumptions, early warning for money-in pathways is close to impossible by construction. Wider
-volatility made money-in signs harder to see. That follows from an approved assumption, not from tuning.
+**The conclusion about early warning rests on discrimination (§2), not on this table.**
 
 ## 2. Discrimination (observed data)
 
@@ -57,14 +60,19 @@ The pessimistic regime is within 0.02 of central in every bank (`p6_signals.json
 
 **Before onset there is no usable information in central.**
 - All values lie between 0.45 and 0.52.
-- Bank B's 0.45 to 0.47 are below chance. That reflects fitting noise across seeds, not information.
+- **Bank B is below chance (0.45 to 0.47; about 3 standard errors at 360 decliners). The cause is not established.**
+  - A possible cause is a shift between seeds: the three development seeds start on different calendars.
+  - The regimes share one healthy population, so the repeat across regimes is not independent confirmation.
 - The favourable regime adds a little, mostly at 30 days (0.55 to 0.61). This matches the availability above.
 - v3.1 central gave 0.53 (`03` §11.1). v4 does not change the conclusion.
 
 **After onset, detection stays strong.**
 - AUC is 0.91 to 0.93 with event data, and 0.85 with the monthly table only (bank B).
-- **Event data are worth about 0.07 to 0.08 AUC after onset in this generator.** That is the measured value of the
-  event-level sources here (Workstream 3).
+- **On the same customers** (bank A), the monthly-table indicators alone give 0.850 after onset in central (0.847
+  favourable), against 0.932 with event data.
+  - So event-level sources add about 0.08 AUC after onset in this generator. That is the measured value for Workstream 3.
+  - Before onset they add nothing: monthly-only 0.504, all 0.501.
+- Bank B's 0.85 is consistent with this, but it is a different population.
 - Part of it rests on whole-payer losses, the recorded residual (`17` §4).
 
 **Strongest single indicators** (central; the direction was chosen after looking, so slightly optimistic):
