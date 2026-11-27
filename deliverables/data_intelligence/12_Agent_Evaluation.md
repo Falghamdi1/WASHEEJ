@@ -89,10 +89,16 @@ The case table equals the engine's own output for all 16,786 alerts. Reproduce: 
 
 ### 6.1 What stands out
 
-- **Most cases that reach an RM are healthy customers:** 297 of 386 (77%). Of those healthy cases, 139 are given a deterioration verdict.
-- **Distress is rarely recognised:** 1 of 54 distress customers get a contraction verdict; financial distress is the leading explanation in 1/54 (2%).
-- **Benign explanations are rarely named:** where a healthy pattern has a matching explanation, it leads in 83/884 (9%) of cases.
-- **Abstention is the common answer:** 175 of 233 decliner cases are inconclusive, but most of those cases are raised before the onset (table below).
+- **Cases that reach an RM are mostly healthy customers (297 of 386, 77%).** This mostly reflects the base rate (87% of
+  customers are healthy) and the engine's detection precision; it is not a property of the investigation. Of those healthy
+  cases, 139 are given a deterioration verdict.
+- **Correction to how healthy customers read below:** 1303 of 1519 patterned healthy cases (86%) were raised
+  **before the benign pattern had even started**, so sections 6.2 and 6.3 say little about how the patterns are handled. See 6.7.
+- **When the pattern is there** (post-hoc, 6.7): renewal, restructuring and treasury policy are often called deterioration;
+  channel shift, contraction and service trouble are named correctly about half the time.
+- **Distress is rarely recognised:** a contraction verdict for 1 of 54; 12 of those cases are at or after onset, of which
+  1 is called contraction and 9 are inconclusive.
+- **Abstention is the common answer** for decliners (175 of 233), but most of those cases are raised before the onset.
 
 ### 6.2 Verdicts (one case per customer)
 
@@ -104,8 +110,9 @@ The case table equals the engine's own output for all 16,786 alerts. Reproduce: 
 | recovery | 30 | 0 | 30 | 0 | 0 | 3/30 (10%) |
 | apart | 60 | - | - | - | - | 7/60 (12%) |
 
-For healthy and recovery customers, "wrong" includes every deterioration verdict. "Right" for healthy is mostly the
-feed-gap pattern, where inconclusive is the right answer.
+For healthy and recovery customers, "wrong" includes every deterioration verdict. "Right" for healthy is mostly
+inconclusive on feed-gap customers, but only 2 of 107 of those cases even overlap the gap:
+**that is abstention, not recognition.**
 
 | Decliner cases | Cases | Deterioration | Inconclusive | Reach an RM |
 |---|---:|---:|---:|---:|
@@ -119,6 +126,7 @@ say more; this evaluation does not measure that.
 
 Share given a deterioration verdict (95% interval). For decliners higher is better; for everyone else lower is better.
 Strata under 20 cases are too small to judge.
+**For healthy patterns this table mostly shows cases raised before the pattern started; use 6.7.**
 
 | Scenario | Cases | Deterioration verdict | Expected explanation leads | Reach an RM |
 |---|---:|---:|---:|---:|
@@ -181,14 +189,46 @@ Strata under 20 cases are too small to judge.
 | Kept the deterministic verdict | 48/49 (98%) |
 | Median seconds per case | 17 |
 
-- **Tool selection tells little:** the model usually reads 9 of the 11 tools, so it rarely has to choose.
+- **Tool selection:** the model usually reads 9 of the 11 tools, yet it misses a needed one in 11 of 49 cases. 6 of those 11
+  are `P07`, `T_service` and `T_shock` (none of their 2 cases each had all needed tools), which need the service or
+  persistence tool. The selected tool names were not saved, so this is by scenario only.
+- **Below the selection bar:** `docs/LOCAL_MODELS.md` required a final gate pass of at least 90% and rejected `qwen3.5:4b`
+  at 83%. Here `qwen3:8b`, the product default, passes 86% (42 of 49, interval 73-93%). The sample and data differ from
+  that test, and the interval includes 90%.
 - **Blocked drafts:** the gate blocked 7, and the second attempt rescued none. A re-run of those 7 (to record reasons,
   not part of the pre-registered run) blocked all 7 again, each for a number not in the cited evidence. In the two
   inspected, the model turned a ratio such as 0.74 into "74%". The statement is arithmetically right, but the number is
-  not in the evidence, so the gate withholds the report as designed.
+  not in the evidence, so the gate withholds the report as designed. **The gate should not be loosened.** A fix (the tool also
+  giving the percentage, or a prompt rule) is a product change for you to approve; none was made.
 
 ### 6.6 Limits
 
 - One synthetic generator; notes and the Arabic reader are by the same team.
 - "Expected" outcomes are design definitions written for this evaluation, not an RM's judgement.
 - Nothing was changed in the agent in response to these results.
+
+### 6.7 Post-hoc: healthy cases once the pattern exists
+
+**Added after seeing section 6, so it is exploratory. It sits beside the pre-registered reading and does not replace it.**
+Reproduce: `python -m eval.agent_eval_posthoc`. Hidden pattern start dates are re-derived for evaluation only
+(t0 month equals the first missing month for all 112 feed-gap customers). Unit here: the first alert from the pattern's start month to 5 months later. `T_season` runs throughout
+and is not listed.
+
+| Pattern | First cases raised before it started | Cases after start | Deterioration verdict | Expected explanation leads | Reach an RM |
+|---|---:|---:|---:|---:|---:|
+| T_channel | 82/87 | 87 | 11 (13%) | 48/87 | 21 |
+| T_churn | 161/184 | 158 | 16 (10%) | 5/22 | 25 |
+| T_contraction | 110/130 | 126 | 9 (7%) | 64/126 | 18 |
+| T_mgmt | 92/103 | 57 | 3 (5%) | 2/5 | 6 |
+| T_price | 106/129 | 87 | 13 (15%) | 4/11 | 33 |
+| T_renewal | 122/142 | 136 | 54 (40%) | 3/15 | 61 |
+| T_restructure | 111/118 | 117 | 57 (49%) | 4/14 | 60 |
+| T_service | 112/133 | 100 | 14 (14%) | 56/100 | 59 |
+| T_shock | 94/111 | 83 | 3 (4%) | 12/83 | 7 |
+| T_treasury | 112/130 | 88 | 28 (32%) | 3/8 | 47 |
+
+- "Expected explanation leads" has a smaller denominator where only a second pattern supplies an expected explanation.
+- **Feed gap:** only 5 of 112 feed-gap customers have an alert whose 3-month window covers the missing months. All
+  5 are inconclusive and name incomplete data. Too few to judge more than that the rule fires.
+- **Distress by timing:** before onset, 42 cases, financial distress leads in 0; at or after onset, 12 cases, in 1.
+
