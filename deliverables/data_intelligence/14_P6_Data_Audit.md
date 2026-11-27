@@ -79,7 +79,7 @@ This is measured on v3.1, central regime, and it reflects the generator's assump
 | Before onset, does any source separate decliners from healthy customers? | **No.** Each source alone gives customer AUC 0.49 to 0.53, and leaving any one out gives 0.52 to 0.54 (0.5 = none). A ceiling fitted on the same regime is also 0.53 | `03` §11.1, §11.2 |
 | Which indicators cross a healthy 99th percentile for decliners with a 60-day precursor? | Payer count 5.5% against 2.5%; collections 7.7% against 3.8%; statement-request notes 15.4% against 8.6% | `09` §7.1 |
 | In the favourable regime? | Weak early information that a central-fitted score cannot use (best 0.54) | `03` §11.1, §11.2 |
-| After onset? | Strong: AUC about 0.96. Payers and payroll files carry part of the gain, and about half of it rests on whole moves (I-18, I-19) | `03` §3, §11.3; `10` §8.4 |
+| After onset? | Strong: AUC about 0.96. Payers and payroll files carry part of the gain, and about half of it rests on whole moves (I-18, I-19) | `09` §7.5 (AUC); `03` §3, §11.3; `10` §8.4 |
 | Why is early warning missed at 60 days? | When a 60-day warning is due, the median decliner has lost 2.5% of the business, inside ordinary monthly variation | `03` §12 |
 
 **Signals that are useful only after onset in this generator:**
