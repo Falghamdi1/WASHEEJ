@@ -103,12 +103,13 @@ class Mapping:
     fields: dict[str, tuple[str, object]]             # source -> (canonical key, transform)
     pending: list[str]
     excluded_truth: list[str]
+    auto: list[str] = field(default_factory=list)     # accepted without a person: shown to them for sign-off, never hidden
 
 
 def confirm(props: list[Proposal], answers: dict[str, tuple[str, object]], bank: str, version: str) -> Mapping:
     """answers: a person's decisions, source -> (canonical key, transform). Transform: None, a code map (dict),
     'sign_to_direction' or 'dayfirst'. A person's answer overrides any proposal; truth fields can never be answered in."""
-    fields, pending, truth = {}, [], []
+    fields, pending, truth, auto = {}, [], [], []
     for p in props:
         if p.status == "truth":
             truth.append(p.source_field)
@@ -116,12 +117,13 @@ def confirm(props: list[Proposal], answers: dict[str, tuple[str, object]], bank:
             fields[p.source_field] = answers[p.source_field]
         elif p.status == "auto":
             fields[p.source_field] = (p.canonical, None)
+            auto.append(p.source_field)
         elif p.status == "confirm":
             pending.append(p.source_field)
     for src, (key, _) in fields.items():
         if key not in FIELDS:
             raise ValueError(f"{src}: unknown canonical field {key}")
-    return Mapping(bank, version, fields, pending, truth)
+    return Mapping(bank, version, fields, pending, truth, auto)
 
 
 def apply(mp: Mapping, df: pd.DataFrame) -> pd.DataFrame:

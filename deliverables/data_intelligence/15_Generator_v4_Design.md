@@ -34,8 +34,8 @@ that differ (I-28).
 
 | # | Change | Issues | What changes in the mechanism (v3.1 → v4) | Target, fixed now; checked by the artifact scan or DQ |
 |---|---|---|---|---|
-| C1 | Partial payer migration | I-18 | A payer redirects either all of its volume or a drawn share of it, in stages. Healthy payers also change their volume partly (contract size), not only by whole churn | Among payers losing 20% or more, the share that leave entirely is within ±0.15 of healthy for every pathway (no `whole` flag) |
-| C2 | Partial payroll changes | I-19, I-12 | Decliners move a drawn share of a branch's beneficiaries over 1 to 4 cycles. Healthy customers close or downsize branches at a base rate | No `whole` flag on branches; healthy branch closures exist |
+| C1 | Partial payer migration | I-18 | A payer redirects either all of its volume or a drawn share of it, in stages. Healthy payers also change their volume partly (contract size), not only by whole churn | Mechanism checks, not a target share: partial moves occur across the whole range in decliners and healthy customers; leaving entirely is neither certain nor one-role for any pathway; no `whole` flag in the scan |
+| C2 | Partial payroll changes | I-19, I-12 | Decliners move a drawn share of a branch's beneficiaries over 1 to 4 cycles. Healthy customers close or downsize branches at a base rate | Partial beneficiary moves across the range; healthy branch closures exist; no `whole` flag |
 | C3 | Late payroll files without a step | I-17 | v3.1: late chance 3%, plus 30% as soon as any payroll share is lost (`team_generator_v3.py`, line 422). v4: per-customer lateness propensity plus operational bad months, in every role; a payroll move raises it by a drawn factor of 1 to 2 (an assumption), never as a step | No `step` flag (under 5× healthy after onset) |
 | C4 | Facility events in every role | I-14, I-15 | Renewals for any customer with a facility, including decliners before their outcome. Early repayment also from healthy cash surplus and refinancing within the bank | No `one_role` flag on facility events |
 | C5 | Month-end sweeps as a treasury habit | I-16 | A share of healthy customers sweep to own accounts elsewhere on the last day of the month | No `one_role` flag on calendar positions |
@@ -45,8 +45,8 @@ that differ (I-28).
 | C9 | Customer-specific volatility | I-24 | Wider spread of money-in volatility across customers. Target range fixed before generation (§5, decision V-2) | Realism report against the range |
 | C10 | Temporary liquidity pressure that recovers | look-alikes | New healthy pattern `T_liquidity`: balances and payments dip, then recover within 1 to 3 months, with no relationship loss. Distress (P13) and recovery (R14) are kept | Scan; recovery labelled negative (`13` §5.5) |
 | C11 | `first_observable_at` per source | `13` §5.3 | Hidden truth only: the first date a footprint's simulated size exceeds 2 × that customer's simulated noise in the source. Generator quantities only; never used to select or tune | Present for every decliner with a footprint |
-| C12 | Fictional banks | I-28, I-06 | One canonical dataset, rendered as banks A to D (`tests/p6_banks.py` shapes, extended) with different sources, frequencies and base rates. Bank E has an unseen schema and is sealed | Mapping tests; bank E only at the sealed test |
-| C13 | More decliners per split | I-29 | 1,500 customers per dataset instead of 1,000; base rates as in v3.1, varied by bank (§5) | Counts reported |
+| C12 | Fictional banks | I-28, I-06 | **Each bank is its own population:** its own customers, decliner share, available sources and frequency. Each is delivered in its own schema, as in `tests/p6_banks.py`, extended. A: full event level. B: monthly only. C: account-keyed, signed amounts, late feeds. D: no payroll files or interactions. Bank E (unseen schema) is generated only with the sealed test | Mapping tests; per-bank coverage; bank E only at the sealed test |
+| C13 | Enough decliners per bank | I-29 | 1,500 customers per bank and dataset. At 6% to 12% that is about 90 to 180 decliners per dataset, or 270 to 540 per bank and split over three seeds (v3.1: 240 per regime and split) | Counts reported per bank |
 
 **Unchanged from v3.1:**
 - the onset definition (15% loss of latent share);
@@ -88,8 +88,9 @@ Measured statements are synthetic (v3.1). "Explains" means it helps the agent te
 
 - **Optimistic is dropped** to save disk (about 31 GB free); it lay between central and favourable in every v3.1 result
   (`03` §12). Decision V-3.
-- **Rough size:** 1,500 customers is about 100 MB per dataset (64 MB per 1,000 in v3.1), so about 2 GB for development and
-  validation. The v3.1 datasets stay as they are.
+- **Rough size:** each seed produces four banks of 1,500 customers each, about 100 MB per bank (64 MB per 1,000 in v3.1).
+  - 4 banks × 3 regimes × 6 development and validation seeds is about 7 GB, against about 31 GB free.
+  - The v3.1 datasets stay as they are.
 
 ## 5. Assumption register (replaces the domain review step under D-6)
 
@@ -100,7 +101,7 @@ register is written by the generator into each dataset's `meta/assumptions.json`
 |---|---|---|
 | Lead-time regimes (share without footprint, lead) | As v3.1: 45/30/10% without footprint; 0-2, 0-4, 2-8 months (pessimistic, central, favourable) | Assumption (`02` §4.3) |
 | Onset | 15% loss of latent relationship share | Design (`02` §4.1) |
-| Payer redirect | Whole with probability 0.35, otherwise a share drawn U(0.2, 0.9), in 1 to 3 steps | Assumption; 0.35 is near the healthy whole-loss share measured in v3.1 (0.32, `14` I-18) |
+| Payer redirect | Whole with probability 0.35, otherwise a share drawn U(0.2, 0.9), in 1 to 3 steps | Assumption. Real behaviour is unknown (I-26). Its effect on after-onset detection is unknown, and wholeness is not made uninformative by design |
 | Healthy payer volume change | Yearly factor log-normal (sd 0.25), plus churn 10-20% a year | Churn as v3.1 (`02` §5); volume change an assumption |
 | Payroll move | Share of a branch's beneficiaries U(0.2, 1.0), over 1 to 4 cycles | Assumption |
 | Healthy branch closure or downsizing | 3% of branches a year | Assumption |
@@ -122,6 +123,8 @@ register is written by the generator into each dataset's `meta/assumptions.json`
 
 1. The artifact scan on v4 development data returns **no** `one_role`, `step` or `whole` flags. The v3.1 scan still finds
    its five artifacts, as a control.
+   - **Passing this is partly by construction.** The v4 mechanisms are designed against thresholds chosen to catch the
+     v3.1 artifacts, so the scan shows those artifacts are gone. It does not show that no other shortcut exists.
 2. Replay test: features at T are unchanged when rows available after T are deleted, including late and revised rows.
 3. Static attributes alone: AUC ≤ 0.60. Text alone: reported. Separation tests extended to the v4 module and `canon/`.
 4. Every coverage state occurs. A missing month is never zero activity in the canonical view.
@@ -135,11 +138,11 @@ register is written by the generator into each dataset's `meta/assumptions.json`
 | # | Deliverable | Status |
 |---|---|---|
 | 1 | Data audit and remaining limitations | **Done:** `14` |
-| 2 | Canonical schema implementation | **Prototype done:** `canon/` (catalogue, mapping, coverage), 17 tests |
+| 2 | Canonical schema implementation | **Prototype done:** `canon/` (catalogue, mapping, coverage). **Limits:** <br>- "No silent wrong critical mapping" holds **by rule**, because every critical field goes to a person; it is not an achievement. <br>- Every fixture header is in the catalogue's name lists, which the same team wrote, so the fixtures test transforms and plumbing, not discovery of an unseen schema (that is bank E). <br>- Value profiling and reconciliation checks (`13` §2.2) are not built yet. |
 | 3 | Versioned improved generator and dataset | **Designed here; awaiting approval** |
 | 4 | Data-quality and leakage test suite | **Partly:** artifact scan (`eval/p6_artifact_scan.py`), canon tests. v4 tests in §6 after approval |
 | 5 | Signal availability and discrimination report | **v3.1 part in `14` §2.** v4 part after generation: availability (`first_observable_at`) and discrimination reported **separately**, by scenario, sector, size, decline type and data condition |
-| 6 | Cross-bank mapping prototype | **Done:** `canon/` with four bank renderings |
+| 6 | Cross-bank mapping prototype | **Done as a prototype:** `canon/` with four bank renderings. Auto-accepted fields are listed in the mapping for a person to sign off. Same limits as row 2 |
 | 7 | Independent banking-domain review pack | After v4: blinded timelines, scenario catalogue, assumption register. **No reviewer is available (D-6)** |
 | 8 | Phase 7 handover | After v4 |
 

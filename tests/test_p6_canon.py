@@ -160,3 +160,12 @@ def test_canon_imports_no_generator_detection_or_hidden_truth():
         for node in ast.walk(ast.parse(src)):
             names = [a.name for a in node.names] if isinstance(node, ast.Import) else ([node.module] if isinstance(node, ast.ImportFrom) else [])
             assert not any(str(n).startswith(b) for n in names for b in bad), (p, names)
+
+
+def test_auto_accepted_fields_are_listed_for_sign_off_and_a_person_can_override_them():
+    df = pd.DataFrame({"customer_id": ["C1"], "cpty_ref": ["P1"], "txn_count": [3]})
+    props = M.propose(df, bank="X", table="transactions")
+    mp = M.confirm(props, {}, bank="X", version="v1")
+    assert mp.auto == ["cpty_ref", "txn_count"] and mp.pending == ["customer_id"]
+    mp2 = M.confirm(props, {"txn_count": ("transactions.count", None), "customer_id": ("transactions.customer_id", None)}, bank="X", version="v2")
+    assert mp2.auto == ["cpty_ref"] and not mp2.pending
