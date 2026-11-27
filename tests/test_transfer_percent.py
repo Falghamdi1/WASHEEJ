@@ -1,5 +1,7 @@
-"""Where transfers to other banks have NOT risen, the tool also gives the ratio as a percentage, so a draft that writes it
-passes the UNCHANGED gate. SYNTHETIC DATA ONLY.
+"""Regression guard: the no-rise transfer item must NOT give its ratio as a percentage. SYNTHETIC DATA ONLY.
+
+A `pct_of_baseline` value was tried (commit a876e5f) so that "74% of the baseline" would pass the evidence gate. The gate
+reads a positive percentage as a rise, so FALSE claims such as "transfers rose 74%" passed too. It was reverted.
 """
 from datetime import date
 
@@ -22,7 +24,9 @@ class Ctx:
         return self.rows
 
 
-def item(monkeypatch, usual: float, now: float):
+@pytest.fixture
+def no_rise(monkeypatch):
+    """Transfers to other banks fell from SAR 3,043 to SAR 2,248 a month (ratio 0.74)."""
     months = list(pd.date_range("2024-10-01", periods=3, freq="MS"))
     monkeypatch.setattr(T, "_months", lambda alert: (pd.Timestamp("2024-12-01"), months, None, None))
     monkeypatch.setattr(T, "_avg", lambda m, col, ms: float(m[col].iloc[-3:].mean()) if len(ms) == 3 else float(m[col].iloc[:21].mean()))
@@ -31,7 +35,7 @@ def item(monkeypatch, usual: float, now: float):
     class Alert:
         customer_id, as_of = "C-0001", date(2024, 12, 31)
 
-    return T.transfer_destination_check(Ctx(usual, now), Alert())
+    return T.transfer_destination_check(Ctx(3043, 2248), Alert())[0]
 
 
 def failures(e, text: str) -> list[str]:
@@ -40,43 +44,18 @@ def failures(e, text: str) -> list[str]:
     return out
 
 
-SAID = "Transfers to other banks average SAR 2,248 a month, which is 74% of the baseline SAR 3,043."
+def test_no_rise_item_carries_the_ratio_but_no_percentage(no_rise):
+    assert no_rise.direction == "against" and no_rise.values["ratio_to_baseline"] == 0.74
+    assert "pct_of_baseline" not in no_rise.values
 
 
-def test_no_rise_item_gives_the_ratio_as_a_percentage(monkeypatch):
-    e = item(monkeypatch, 3043, 2248)[0]
-    assert e.direction == "against" and e.values["ratio_to_baseline"] == 0.74
-    assert e.values["pct_of_baseline"] == 74                        # from the ROUNDED ratio, the number a draft computes
-    assert "%" not in e.text.split("SAR")[0]                        # the template wording is not changed
+@pytest.mark.parametrize("claim", ["Transfers to other banks rose 74% against the baseline.",
+                                   "ارتفعت التحويلات إلى البنوك الأخرى بنسبة 74%.",
+                                   "زادت التحويلات إلى البنوك الأخرى %74.",
+                                   "Transfers to other banks are 74% of the baseline."])   # true, but not a figure in the evidence
+def test_the_ratio_written_as_a_percentage_is_blocked(no_rise, claim):
+    assert failures(no_rise, claim)
 
 
-def test_the_unchanged_gate_accepts_the_percentage_only_because_the_tool_supplied_it(monkeypatch):
-    e = item(monkeypatch, 3043, 2248)[0]
-    assert failures(e, SAID) == []
-    old = e.model_copy(update={"values": {k: v for k, v in e.values.items() if k != "pct_of_baseline"}})
-    assert failures(old, SAID) == ["statement: number 74 not found in cited evidence"]
-    assert failures(e, SAID.replace("74%", "47%"))                  # any other percentage is still blocked
-    assert failures(e, "Transfers fell 74% against the baseline.")  # and so is reading the level as a fall
-
-
-def test_a_rise_gets_no_percentage(monkeypatch):
-    """"2.5 times" must not become a citable "250", which a draft could state as "rose 250%"."""
-    e = item(monkeypatch, 4000, 10_000)[0]
-    assert e.direction == "for" and "pct_of_baseline" not in e.values
-
-
-def test_no_baseline_amount_gets_no_percentage(monkeypatch):
-    items = item(monkeypatch, 0, 0)
-    assert items and "pct_of_baseline" not in items[0].values
-
-
-@pytest.mark.parametrize("false_claim", ["Transfers to other banks rose 74% against the baseline.",
-                                         "ارتفعت التحويلات إلى البنوك الأخرى بنسبة 74%.",
-                                         "زادت التحويلات إلى البنوك الأخرى %74."])
-def test_known_hole_a_false_rise_passes_because_of_the_percentage(monkeypatch, false_claim):
-    """KNOWN HOLE, recorded and NOT wanted: the gate reads the positive level as a rise, so these FALSE claims pass.
-    Without the key they are blocked. Open decision for the user; if it is closed, turn the first assert around."""
-    e = item(monkeypatch, 3043, 2248)[0]
-    assert failures(e, false_claim) == []
-    old = e.model_copy(update={"values": {k: v for k, v in e.values.items() if k != "pct_of_baseline"}})
-    assert failures(old, false_claim)
+def test_the_two_amounts_pass(no_rise):
+    assert failures(no_rise, "Transfers to other banks average SAR 2,248 a month against a usual SAR 3,043.") == []

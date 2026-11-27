@@ -191,8 +191,6 @@ def transfer_destination_check(ctx, alert: Alert) -> list[EvidenceItem]:
         ev.add("deterioration", "neutral", 0, {}, "Verification that the receiving accounts belong to the customer "
                "(the source data asserts ownership but records no verification)", available=False)
     elif ratio <= 1.1 and _relationship_wide_trigger(alert):
-        if a_b > 0:   # a draft writes the ratio as "74% of the baseline": give that figure, from the rounded ratio. Never on a rise
-            v = {**v, "pct_of_baseline": _r(v["ratio_to_baseline"] * 100, 0)}
         ev.add("deterioration", "against", 0.15, v, f"No rise in transfers to own accounts at other banks "
                f"(SAR {_r(a_w, 0):,.0f} a month against a usual SAR {_r(a_b, 0):,.0f}).")
     return ev.items
