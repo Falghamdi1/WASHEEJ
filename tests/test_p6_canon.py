@@ -169,3 +169,11 @@ def test_auto_accepted_fields_are_listed_for_sign_off_and_a_person_can_override_
     assert mp.auto == ["cpty_ref", "txn_count"] and mp.pending == ["customer_id"]
     mp2 = M.confirm(props, {"txn_count": ("transactions.count", None), "customer_id": ("transactions.customer_id", None)}, bank="X", version="v2")
     assert mp2.auto == ["cpty_ref"] and not mp2.pending
+
+
+def test_duplicates_are_removed_by_reference_never_by_look_alike_rows():
+    df = pd.DataFrame({"transaction_ref": ["R1", "R2", "R2"], "amount": [100.0, 100.0, 100.0]})
+    out, n = M.dedupe(df)
+    assert n == 1 and list(out.transaction_ref) == ["R1", "R2"]         # R1 and R2 look alike but are both genuine
+    same, n2 = M.dedupe(df.drop(columns=["transaction_ref"]))
+    assert n2 is None and len(same) == 3                                  # no reference: nothing is removed

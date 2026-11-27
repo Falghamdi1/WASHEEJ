@@ -145,6 +145,15 @@ def apply(mp: Mapping, df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
+def dedupe(df: pd.DataFrame) -> tuple[pd.DataFrame, int | None]:
+    """A row delivered twice carries the same bank reference: keep it once and report how many were removed.
+    Without a reference nothing is removed (None): identical-looking rows can be genuine (same amount, same day)."""
+    if "transaction_ref" not in df.columns:
+        return df, None
+    keep = ~df.transaction_ref.duplicated(keep="first")
+    return df[keep], int((~keep).sum())
+
+
 def attach_customer(tx: pd.DataFrame, accounts: pd.DataFrame) -> pd.DataFrame:
     """Banks that key transactions by account: the customer comes from the accounts table, never from a guess."""
     m = tx.merge(accounts[["account_id", "customer_id"]], on="account_id", how="left", validate="many_to_one")

@@ -47,6 +47,7 @@ _F = [
     Field("transactions", "counterparty_id", "id", "useful", ("counterparty_id", "cpty_ref", "cpty", "counterparty", "الطرف المقابل")),
     Field("transactions", "counterparty_bank", "code", "optional", ("counterparty_bank", "cpty_bank", "بنك الطرف المقابل")),
     Field("transactions", "is_own_account", "bool", "critical", ("is_own_account", "own_acct_flag", "own_account", "حساب خاص")),
+    Field("transactions", "transaction_ref", "id", "useful", ("transaction_ref", "txn_id", "txn_ref", "reference", "ref", "رقم المرجع")),
     Field("transactions", "count", "number", "optional", ("count", "txn_count", "num_items", "items", "عدد العمليات")),
     Field("transactions", "available_at", "datetime", "useful", ("available_at", "load_date", "extract_date", "تاريخ التحميل")),
     Field("monthly_flows", "customer_id", "id", "critical", CUST),

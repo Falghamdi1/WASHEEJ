@@ -30,6 +30,17 @@ def _dir(name):
     return config.ROOT / "data" / "processed" / "synthetic" / name
 
 
+PAYROLL_COLS = dict(customer_id="object", branch="object", cycle="datetime64[ns]", due_date="datetime64[ns]", submitted_at="datetime64[ns]",
+                    available_at="datetime64[ns]", beneficiaries="int64", amount="float64", rejected_items="int64")
+INTERACTION_COLS = dict(customer_id="object", occurred_at="datetime64[ns]", available_at="datetime64[ns]", event_type="object",
+                        channel="object", ai_sentiment="object", status="object")
+
+
+def _opt(path, cols: dict) -> pd.DataFrame:
+    """A table the bank does not deliver (v4 bank D: payroll files, notes) is empty, not an error."""
+    return pd.read_parquet(path) if path.exists() else pd.DataFrame({c: pd.Series(dtype=t) for c, t in cols.items()})
+
+
 def load(names: list[str]) -> dict[str, pd.DataFrame]:
     out: dict[str, list] = {}
     for n in names:
@@ -38,9 +49,9 @@ def load(names: list[str]) -> dict[str, pd.DataFrame]:
                                          columns=["customer_id", "role", "scenario_id", "onset_at"]),
                 "transactions": pd.read_parquet(d / "events" / "transactions.parquet",
                                                 columns=["customer_id", "date", "flow", "direction", "counterparty_id", "amount", "is_own_account"]),
-                "payroll_files": pd.read_parquet(d / "events" / "payroll_files.parquet"),
+                "payroll_files": _opt(d / "events" / "payroll_files.parquet", PAYROLL_COLS),
                 "facility_events": pd.read_parquet(d / "events" / "facility_events.parquet"),
-                "interactions": pd.read_parquet(d / "events" / "interactions.parquet"),
+                "interactions": _opt(d / "events" / "interactions.parquet", INTERACTION_COLS),
                 "coverage": pd.read_parquet(d / "events" / "coverage.parquet")}
         for k, v in tabs.items():
             v = v.copy()
