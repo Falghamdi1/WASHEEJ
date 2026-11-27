@@ -36,18 +36,19 @@ This branch gives the team a reviewable version of the next development directio
 | Architecture review and decisions D-1 to D-8 | `13` §9; CLAUDE.md non-negotiable 6 (extension D-3) | Review |
 | P6 data audit and artifact scan | `14`; `eval/p6_artifact_scan.py` | The scan re-finds all five known artifacts (`tests/test_p6_artifact_scan.py`) |
 | P6 canonical model and cross-bank mapping prototype | `canon/` | `tests/test_p6_canon.py`; limits in `15` §7 |
-| P6 generator v4 design (approved V-1 to V-4) and code | `15`; `simgen/` | `tests/test_generator_v4.py` (16 pass; the scan on v4 data waits for the data) |
+| P6 generator v4 design (approved V-1 to V-4), code and freeze | `15`, `17`; `simgen/` | `tests/test_generator_v4.py`, `tests/test_generator_v4_freeze.py` |
 
-## 3. In progress (Program Phase 6)
+## 3. Program Phase 6: status (updated later on 27 Nov 2026)
 
 | Item | State |
 |---|---|
-| v4 development data: 4 banks × 3 regimes × 3 seeds (`python -m simgen.run_v4 dev`) | Being generated locally; not in Git |
-| Acceptance on v4 data: artifact scan with no `one_role`, `step` or `whole` flags; loader checks; coverage states; mapping round-trip at scale | After generation. **Known risk:** on a 600-customer trial, one pathway (P08) showed whole-payer moves above the threshold, probably because full exits move every payer. The full data will show whether this holds. If it does, it is reported, not hidden by changing the threshold |
-| Freeze record (`17_Generator_v4_Freeze.md`), then validation data (seeds 82001-82003) | After acceptance |
-| Signal availability and discrimination report, by scenario, sector, size, decline type and data condition (bank) | After the freeze; development data only |
-| Banking-domain review pack (blinded timelines, scenario catalogue, assumption register) | After the freeze. **No reviewer is available (D-6)** |
-| Phase 7 handover (datasets, labels, limits, protocol) | Last step of Phase 6 |
+| v4 development data: 36 datasets | **Done**, accepted (`17` §3) |
+| Acceptance checks (`python -m eval.p6_dq_v4 run`) | **Done**. All passed except one flag, P02 whole-payer moves in bank D, recorded as a residual by your decision (`17` §4) |
+| Freeze (`17_Generator_v4_Freeze.md`, `tests/test_generator_v4_freeze.py`) | **Done** |
+| Validation data (seeds 82001-82003) | **Generating** locally; not in Git |
+| Signal availability and discrimination report | **Done:** `18_P6_Signal_Report.md` |
+| Banking-domain review pack | **Prepared:** `p6_review_pack/`. **Not used:** no reviewer (D-6) |
+| Phase 7 handover | **Done:** `19_Phase7_Handover.md` |
 
 ## 4. Proposed: Program Phase 7, detection
 
@@ -144,6 +145,6 @@ This branch gives the team a reviewable version of the next development directio
 - **The local model's blocked drafts are open.** The gate was never weakened.
 - **The mapping prototype** confirms every critical field by rule. Its fixtures use header names already in the
   catalogue, and value-based checks are not built.
-- **Generator v4 is not frozen yet,** and the P08 whole-move risk above is unresolved.
+- **Generator v4 is frozen with one recorded residual:** decliners still lose whole payers more often than healthy customers (`17` §4).
 - **Results are not in Git.** Regenerating them needs the commands given in each document, and disk space (about 7 GB for
   v4 development and validation).
