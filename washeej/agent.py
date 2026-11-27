@@ -69,23 +69,15 @@ RULES_V2 = ("\n9. Cite only evidence_ids that appear in the evidence list you we
             "Western digits 0-9 exactly as they appear in the cited evidence, also in Arabic text.")
 
 
-# Prompt v3 (opt-in, under measurement): v2 plus one rule about ratios, after blocked drafts wrote a ratio as a percentage.
-# No digits in the rule, so the model has no figure to copy.
-RULE_RATIO = ("\n11. A value whose name contains `ratio` is a multiplier, not a percentage: never multiply it by one hundred and "
-              "never write it with a percent sign. Give the two amounts it compares instead. A value that is already a "
-              "percentage stays as it is.")
-
-
 def prompt_version() -> str:
     return os.environ.get("WASHEEJ_PROMPT_VERSION", "2")      # v2 default since Phase E4 (no customer ID, two citation rules); "1" reproduces earlier runs
 
 
 def system_report(version: str | None = None) -> str:
     v = version or prompt_version()
-    if v not in ("2", "3"):
+    if v != "2":
         return SYSTEM_REPORT
-    rules = RULES_V2 + (RULE_RATIO if v == "3" else "")
-    return SYSTEM_REPORT.replace("\nReturn only the JSON object.", rules + "\nReturn only the JSON object.")
+    return SYSTEM_REPORT.replace("\nReturn only the JSON object.", RULES_V2 + "\nReturn only the JSON object.")
 
 
 SELECT_MAX_TOKENS, REPORT_MAX_TOKENS = 512, 1500   # runaway guards for small models (non-thinking)

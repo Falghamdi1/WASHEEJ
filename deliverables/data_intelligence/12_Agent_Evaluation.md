@@ -248,7 +248,8 @@ risen (ratio at most 1.1, so a draft can say "no rise" beside 108%; that is the 
 `washeej/gate.py` is unchanged. On all 5,652 alerts of `team_v41_central_val1`, 3,641 evidence items gained the value and
 nothing else differed (verdicts, concern, template reports, evidence text).
 
-**Check** (`python -m eval.agent_pct_check run`, then `report`). "Passed" is the final gate result.
+**Check** (`python -m eval.agent_pct_check run`, then `report`; only at commit a876e5f, since on later code `run` would
+overwrite the saved results without testing the value). "Passed" is the final gate result.
 
 | Cases | Without the percentage | With it |
 |---|---:|---:|
@@ -291,11 +292,12 @@ nothing else differed (verdicts, concern, template reports, evidence text).
 
 ### 6.9 Post-hoc: a prompt rule instead of the percentage (prompt v3)
 
-**Result: not adopted. The default stays prompt v2.** Synthetic data only. Reproduce: `python -m eval.agent_prompt_check run`,
+**Result: not adopted. The default stays prompt v2.** Synthetic data only. The rule, its tests and the comparison script were then
+**removed on the user's decision**; to reproduce, check out commit 6e98a76 and run `python -m eval.agent_prompt_check run`,
 then `report`.
 
 **Change tried.** Version 3 is version 2 plus one rule: a value whose name contains `ratio` is not a percentage; give the
-two amounts instead. No new evidence value, and the gate is unchanged. It is opt-in (`WASHEEJ_PROMPT_VERSION=3`).
+two amounts instead. No new evidence value, and the gate is unchanged. It was opt-in (`WASHEEJ_PROMPT_VERSION=3`).
 
 **Reading fixed before the run:** v3 becomes a candidate default only if, on the fresh English cases and on the §6.5
 cases, more cases pass only with v3 than only with v2, and v3 shows no new kind of gate failure.
