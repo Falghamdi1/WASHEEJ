@@ -232,3 +232,45 @@ and is not listed.
   5 are inconclusive and name incomplete data. Too few to judge more than that the rule fires.
 - **Distress by timing:** before onset, 42 cases, financial distress leads in 0; at or after onset, 12 cases, in 1.
 
+### 6.8 Addendum, 27 Nov 2026: the percentage fix for blocked drafts (post-hoc)
+
+**Added after section 6. It does not change the results above.** The user approved the change. Synthetic data only.
+
+**Diagnosis.** On another re-run of the 7 blocked drafts of §6.5, with reasons recorded, 6 were blocked again and 1 passed
+with no change (run-to-run variation). All 6 wrote the ratio in the "No rise in transfers to own accounts at other banks"
+item as a percentage of the baseline.
+
+**Change.** In `washeej/team/tools.py`, that item now also carries `pct_of_baseline`, only where transfers have **not**
+risen (ratio at most 1.1, so a draft can say "no rise" beside 108%; that is the existing rule, not new). Never on a rise.
+`washeej/gate.py` is unchanged. On all 5,652 alerts of `team_v41_central_val1`, 3,641 evidence items gained the value and
+nothing else differed (verdicts, concern, template reports, evidence text).
+
+**Check** (`python -m eval.agent_pct_check run`, then `report`). "Passed" is the final gate result.
+
+| Cases | Without the percentage | With it |
+|---|---:|---:|
+| Fresh, English (paired) | 38/60 | 54/60 |
+| Fresh, Arabic (paired) | 6/10 | 9/10 |
+| The §6.5 cases again (fix designed on these) | 42/49 in §6.5 | 47/49 |
+
+- Paired, English: 19 cases pass only with the percentage, 3 only without. In each pair the run without it came first.
+- **Arabic shows no established effect.** The same 10 cases, with the percentage, passed 9/10 in this run and 6/10 when
+  run again to read the text (temperature 0, same seed; 3 cases flipped). The table's 9 against 6 is within that variation.
+- **These are not an overall pass rate.** The fresh cases were chosen because their evidence carries the new value, so they
+  say nothing about the product's rate on a representative sample, which was not re-measured. Do not compare them with the
+  90% bar in `docs/LOCAL_MODELS.md`.
+- Of the §6.5 cases, 6 of the 7 blocked now pass. `T_contraction` is still blocked (now for naming another bank without
+  transfer-destination evidence) and `P11`, which passed before, is blocked for a number not in the evidence. Neither
+  failure involves the new percentage.
+- English passed reports used the new percentage 42 times, each worded as a level ("74% of the baseline").
+- Arabic, re-run, texts read: none of the 6 passed reports wrote the new percentage (they gave the two amounts), and none
+  described the unchanged transfers as a rise. One blocked draft was stopped for stating 74%, the new value, "in the
+  opposite direction"; the draft text was not saved, so whether its wording was wrong is not known.
+
+**Remaining risks, not fixed.**
+- The gate's direction check reads words just before a percentage. With a ratio below 1, a false "transfers rose 74%" would
+  now pass it. None of the 42 English uses did this.
+- "Fell to 74% of the baseline" is still blocked although correct.
+- The weekly path (`washeej/tools.py`) and `failed_txn_ratio` carry the same ratio-as-percent risk; no draft has failed on
+  them, and they are unchanged.
+

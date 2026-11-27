@@ -411,7 +411,7 @@ The groups overlap and are small; they support no conclusion alone.
 
 ## 17. Recommended next steps
 
-In order. None is started, and each product change needs your approval.
+In order. Only step 3 has been done since (`12` section 6.8); each product change needs your approval.
 
 1. **Ask the pilot bank the questions that decide this** (`01` section 8): how early payers, sweeps, payroll files and balances
    move before a recorded outcome; base rates in healthy customers; the outcome definition; what data the bank can access.

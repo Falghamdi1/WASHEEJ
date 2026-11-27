@@ -131,6 +131,8 @@ Raw per-case results: `data/processed/analysis_results/local_llm_eval/*.json`; r
 
 **Selected: `qwen3:8b` (Qwen3-8B, Apache-2.0, Q4_K_M) in non-thinking mode, on Ollama, num_ctx 8192.** It is the default in `backend_from_env()`.
 
+**Later (27 Nov 2026):** on 49 synthetic v3 cases `qwen3:8b` passed 86%, below this bar. A change to one tool's evidence values (gate unchanged) followed; the overall rate was not re-measured. See `deliverables/data_intelligence/12_Agent_Evaluation.md` §6.5 and §6.8.
+
 ### Failure cases worth knowing
 - **qwen3:8b:** one Arabic report used «منافس» (competitor) in its next-step text. The gate blocked it and the model fixed it on the re-ask.
 - **qwen3.5:4b:**
