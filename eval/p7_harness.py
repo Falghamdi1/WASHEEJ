@@ -21,7 +21,7 @@ from simgen.generator_v4 import BUSINESS_IN, BUSINESS_OUT
 from washeej import config
 
 FP_BUDGET = 0.005
-ASSESS_DAY = {"a": 1, "c": 1, "d": 1, "b": 6}       # day of the next month on which month m is assessed (bank B: batch due on the 5th)
+ASSESS_DAY = {"a": 1, "c": 1, "d": 1, "e": 1, "b": 6}  # day of the next month on which month m is assessed (bank B: batch due on the 5th)
 HIDDEN_FIELDS = {"role", "scenario_id", "onset_at", "has_footprint", "lead_days_planned", "driver_at", "footprint_start_at",
                  "outcome_at", "outcome_confirmed_at", "recovery_at", "severity", "regime", "variant", "scenario_secondary", "first_observable_at"}
 TRUTH_FILES = ("truth_hidden.parquet", "v3_truth_hidden.parquet")
