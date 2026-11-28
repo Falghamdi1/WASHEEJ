@@ -10,6 +10,7 @@ Checks
  6. no forbidden claims (competitor named as fact, confirmed attrition, probabilities); a `fact` that
     mentions another bank must cite transfer-destination evidence
  7. report belongs to the alert's customer
+ 8. no statement is repeated
 On failure the report is replaced by an INCONCLUSIVE report that lists the gate failure.
 """
 from __future__ import annotations
@@ -121,7 +122,12 @@ def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = Dia
     for label, text in (("headline", report.headline), ("next investigation", report.next_investigation)):
         if _OTHER_BANK.search(text) and not transfer_support:
             failures.append(f"{label}: mentions another bank without transfer-destination evidence")
+    seen: dict[str, int] = {}
     for i, s in enumerate(report.statements):
+        key = " ".join(normalise_digits(s.text).casefold().split()).rstrip(" .")
+        if key in seen:
+            failures.append(f"statement {i}: repeats statement {seen[key]}")
+        seen.setdefault(key, i)
         unknown = [x for x in s.evidence_ids if x not in ev]
         if unknown:
             failures.append(f"statement {i}: cites unknown evidence {unknown}")
