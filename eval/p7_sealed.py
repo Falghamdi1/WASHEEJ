@@ -40,6 +40,7 @@ RESULT = config.RESULTS / "data_intelligence" / "p7_sealed.json"
 PARTIAL = config.RESULTS / "data_intelligence" / "p7_sealed_partial.json"
 TEST_SEEDS = (1, 2, 3, 4)
 ALL_BANKS = ("a", "b", "c", "d", "e")
+FP_SLACK_N = 0.005   # protocol 20: S0 + 0.5 points
 
 
 def names() -> list[str]:
@@ -206,8 +207,31 @@ Question E2: **detection within 60 days after onset. This is not early warning.*
     out.append(R.table(["Dataset", "Source fields", "Auto-mapped", "Auto and correct", "Sent to a person", "Unmapped",
                         "Silent wrong (auto, wrong)", "Critical auto-mapped", "Money-in months off > 1 SAR after a person's answers"], rows))
     out.append("\n## 6. What this does and does not mean\n")
-    out.append("- A pass recommends only an integration **proposal**: it needs your approval, keeps the evidence gate and human "
-               "review, shows no probability (D-2), and needs event-level data from the bank and an event-level evidence tool.\n"
+    over = []
+    for b in ALL_BANKS:
+        s0, c = v["banks"][b]["S0"]["central"]["stress_fp"], v["banks"][b][V.FORMS[0]]["central"]["added"]["stress_fp"]
+        lim = int(s0["k"] + FP_SLACK_N * s0["n"])
+        if c["k"] > lim:
+            over.append(f"bank {b.upper()} {c['k'] - s0['k']} more stress-set customers warned, limit {lim - s0['k']} "
+                        f"({c['k'] - lim} over)")
+    if d["passes"]:
+        out.append("- A pass recommends only an integration **proposal**: it needs your approval, keeps the evidence gate and human "
+                   "review, shows no probability (D-2), and needs event-level data from the bank and an event-level evidence tool.\n")
+    else:
+        out.append("- **The frozen C4 fails the sealed test under the pre-registered rules.** It is not recommended for integration. "
+                   "The rules are not changed after the fact, and the threshold is not retuned on test data.\n")
+    if over:
+        out.append("- False-positive limit exceeded (exact counts, central): " + "; ".join(over) + ". Bank E is reported apart "
+                   "and is not part of the decision.\n")
+    out.append("- The detection gain itself held: rules 1 and 3 are met. The failure is the false-positive cost. Every threshold "
+               "was set at S0 + 0.5 points on development data, so each bank's false-positive rule was close to a coin flip on new "
+               "seeds (flagged as a risk in documents 21 and 23).\n"
+               "- Data quality: the loader reported 'warn' for all 60 test datasets. The warnings match validation (payroll employees "
+               "at most the employee count; workbook sentiment), plus one new to the test split: event dates inside the data "
+               "window. No dataset failed.\n"
+               "- Bank E mapping: on the unseen schema nothing was auto-mapped, so there were no silent wrong mappings; 2 of 8 fields "
+               "were sent to a person and 6 were left unmapped. With a person's answers, money in matched the monthly table in "
+               "every customer-month (within 1 SAR).\n"
                "- Generator-only: the same generator made development, validation and test data, so its assumptions (how decliners "
                "lose payers, how events appear) are not tested by this pass.\n"
                "- Early warning (E1): no candidate passed development; today's engine is kept.\n"
