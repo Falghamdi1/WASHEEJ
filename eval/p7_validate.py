@@ -104,6 +104,42 @@ def validate() -> None:
     print("decision", json.dumps(res["decision"], default=str))
 
 
+BASE = config.RESULTS / "data_intelligence" / "p7_validation_baselines.json"
+
+
+def baselines() -> None:
+    """Fixed-rule baselines on the validation copies (protocol 20: reported beside every figure). No fitting, no thresholds,
+    no candidate scored. Computed AFTER the validation decision and not part of it; never touches p7_validation.json."""
+    if not RESULT.exists():
+        raise SystemExit("validate first")
+    D.SPLIT = "val"
+    out = dict(label=config.SYNTHETIC_LABEL, note="computed after the validation decision; not part of it", banks={})
+    for b in D.BANKS:
+        rb = {s: D.evaluate(D.load_flags(b, "central", s), b, "central") for s in D.BASELINES}
+        g = pd.concat([D.gregorian_fires(b, "central", i) for i in D.SEEDS], ignore_index=True)
+        rb["B2 Gregorian-only"] = D.evaluate(g, b, "central")
+        out["banks"][b] = rb
+        print(b, {k: (x["det60"]["k"], x["stress_fp"]["k"]) for k, x in rb.items()}, flush=True)
+    BASE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
+def baseline_section(v: dict, base_path, banks) -> list[str]:
+    if not base_path.exists():
+        return []
+    bs = json.loads(base_path.read_text(encoding="utf-8"))
+    rows, fp = [], []
+    for b in banks:
+        rows.append([b.upper(), "S0 + C4", R.kn(v["banks"][b][FORMS[0]]["central"]["added"]["det60"]),
+                     R.pct(v["banks"][b][FORMS[0]]["central"]["added"]["stress_fp"]), "", ""])
+        for s, x in bs["banks"][b].items():
+            rows.append([b.upper(), s, R.kn(x["det60"]), R.pct(x["stress_fp"]), R.pct(x["early60"]), R.pct(x["chance"]["early60"])])
+            fp.append(x["stress_fp"]["rate"])
+    return ["\n### Baselines on the same copies (central; computed after the decision, not part of it)\n",
+            R.table(["Bank", "System", "detected within 60 d", "stress-set FP", "early 60 d", "chance early 60"], rows),
+            f"\nThe baselines warn {100 * min(fp):.0f}% to {100 * max(fp):.1f}% of stress-set customers (healthy and recovering). "
+            "Lag-12 is the monthly analogue of lag-52.\n"]
+
+
 def report() -> None:
     v = json.loads(RESULT.read_text(encoding="utf-8"))
     spec = json.loads(SPEC_PATH.read_text(encoding="utf-8"))
@@ -136,6 +172,7 @@ pass on development, so today's engine is kept for it (`21` section 10).
                      f"{100 * (c['stress_fp']['rate'] - s0['stress_fp']['rate']):+.2f} pts"])
     out.append(R.table(["Bank", "S0 detected within 60 d", "S0 + C4", "S0 + C4 without whole-payer", "Development (S0 -> S0 + C4)",
                         "stress-set FP S0", "stress-set FP S0 + C4", "FP change"], rows))
+    out += baseline_section(v, BASE, D.BANKS)
     out.append("\n## 3. Regimes (pooled A-D, detected within 60 days)\n")
     out.append(R.table(["Form", "pessimistic", "central", "favourable"], [
         [n] + [f"{R.kn(R.pooled(v, 'S0', 'det60', None, r))} -> {R.kn(R.pooled(v, n, 'det60', 'added', r))}" for r in D.REGIMES] for n in FORMS]))
@@ -166,4 +203,4 @@ pass on development, so today's engine is kept for it (`21` section 10).
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"freeze": freeze, "validate": validate, "report": report}[sys.argv[1]]()
+    {"freeze": freeze, "validate": validate, "baselines": baselines, "report": report}[sys.argv[1]]()

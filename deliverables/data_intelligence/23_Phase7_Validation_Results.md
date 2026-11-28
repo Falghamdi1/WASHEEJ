@@ -26,6 +26,42 @@ pass on development, so today's engine is kept for it (`21` section 10).
 | C | 188/450 | 209/450 | 205/450 | 181/450 -> 198/450 | 56.5% | 56.8% | +0.28 pts |
 | D | 181/540 | 196/540 | 196/540 | 172/540 -> 183/540 | 38.3% | 38.7% | +0.42 pts |
 
+### Baselines on the same copies (central; computed after the decision, not part of it)
+
+| Bank | System | detected within 60 d | stress-set FP | early 60 d | chance early 60 |
+|---|---|---|---|---|---|
+| A | S0 + C4 | 103/270 | 40.0% |  |  |
+| A | Detector only: lag12 | 169/270 | 88.4% | 33.0% | 35.8% |
+| A | Detector only: level6 | 180/270 | 95.8% | 37.8% | 42.2% |
+| A | Detector only: level6_sector | 181/270 | 96.0% | 39.3% | 43.2% |
+| A | RM rule: money in -20% | 233/270 | 98.6% | 68.5% | 68.6% |
+| A | RM rules combined (any of the four) | 243/270 | 99.2% | 75.6% | 74.3% |
+| A | B2 Gregorian-only | 98/270 | 78.6% | 13.7% | 15.4% |
+| B | S0 + C4 | 95/360 | 20.0% |  |  |
+| B | Detector only: lag12 | 184/360 | 82.8% | 24.7% | 31.1% |
+| B | Detector only: level6 | 214/360 | 94.4% | 36.4% | 38.1% |
+| B | Detector only: level6_sector | 219/360 | 94.2% | 36.7% | 38.2% |
+| B | RM rule: money in -20% | 256/360 | 96.2% | 55.6% | 54.0% |
+| B | RM rules combined (any of the four) | 278/360 | 97.8% | 60.6% | 60.2% |
+| B | B2 Gregorian-only | 94/360 | 75.8% | 11.4% | 13.4% |
+| C | S0 + C4 | 209/450 | 56.8% |  |  |
+| C | Detector only: lag12 | 287/450 | 89.5% | 38.0% | 38.3% |
+| C | Detector only: level6 | 321/450 | 96.1% | 42.7% | 43.5% |
+| C | Detector only: level6_sector | 322/450 | 96.5% | 43.1% | 43.7% |
+| C | RM rule: money in -20% | 394/450 | 98.8% | 67.3% | 69.1% |
+| C | RM rules combined (any of the four) | 407/450 | 99.2% | 72.7% | 74.9% |
+| C | B2 Gregorian-only | 149/450 | 75.1% | 13.6% | 13.3% |
+| D | S0 + C4 | 196/540 | 38.7% |  |  |
+| D | Detector only: lag12 | 346/540 | 88.0% | 34.8% | 36.4% |
+| D | Detector only: level6 | 358/540 | 95.3% | 35.6% | 42.2% |
+| D | Detector only: level6_sector | 363/540 | 95.1% | 38.3% | 42.1% |
+| D | RM rule: money in -20% | 450/540 | 98.4% | 63.0% | 69.4% |
+| D | RM rules combined (any of the four) | 479/540 | 99.1% | 67.8% | 75.2% |
+| D | B2 Gregorian-only | 138/540 | 77.4% | 10.7% | 13.4% |
+
+The baselines warn 75% to 99.2% of stress-set customers (healthy and recovering). Lag-12 is the monthly analogue of lag-52.
+
+
 ## 3. Regimes (pooled A-D, detected within 60 days)
 
 | Form | pessimistic | central | favourable |
