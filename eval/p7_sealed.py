@@ -38,6 +38,7 @@ DOC = config.ROOT / "deliverables" / "data_intelligence"
 FP_PATH = DOC / "24_Phase7_sealed_fingerprint.json"
 RESULT = config.RESULTS / "data_intelligence" / "p7_sealed.json"
 PARTIAL = config.RESULTS / "data_intelligence" / "p7_sealed_partial.json"
+BASE = config.RESULTS / "data_intelligence" / "p7_sealed_baselines.json"
 TEST_SEEDS = (1, 2, 3, 4)
 ALL_BANKS = ("a", "b", "c", "d", "e")
 FP_SLACK_N = 0.005   # protocol 20: S0 + 0.5 points
@@ -159,6 +160,22 @@ def score() -> None:
     print("decision", json.dumps(res["decision_A_to_D"], default=str))
 
 
+def baselines() -> None:
+    """Fixed-rule baselines on the test copies (protocol 20: reported beside every figure). No fitting, no thresholds.
+    Computed AFTER the sealed decision and not part of it; never touches p7_sealed.json."""
+    if not RESULT.exists():
+        raise SystemExit("score first")
+    D.SPLIT, D.SEEDS = "test", TEST_SEEDS
+    out = dict(label=config.SYNTHETIC_LABEL, note="computed after the sealed decision; not part of it", banks={})
+    for b in ALL_BANKS:
+        rb = {s: D.evaluate(D.load_flags(b, "central", s), b, "central") for s in D.BASELINES}
+        g = pd.concat([D.gregorian_fires(b, "central", i) for i in D.SEEDS], ignore_index=True)
+        rb["B2 Gregorian-only"] = D.evaluate(g, b, "central")
+        out["banks"][b] = rb
+        print(b, {k: (x["det60"]["k"], x["stress_fp"]["k"]) for k, x in rb.items()}, flush=True)
+    BASE.write_text(json.dumps(out, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+
+
 def report() -> None:
     v = json.loads(RESULT.read_text(encoding="utf-8"))
     d = R.decide(v, V.FORMS[0])
@@ -190,6 +207,16 @@ Question E2: **detection within 60 days after onset. This is not early warning.*
                      f"{R.pct(s0['early60'])} -> {R.pct(c['early60'])}"])
     out.append(R.table(["Bank", "S0 detected within 60 d", "S0 + C4", "S0 + C4 without whole-payer", "stress-set FP S0", "S0 + C4",
                         "FP change (exact)", "early 60 d"], rows))
+    if BASE.exists():
+        bs = json.loads(BASE.read_text(encoding="utf-8"))
+        out.append("\n### Baselines on the same test copies (central; computed after the sealed decision, not part of it)\n")
+        rows = []
+        for b in ALL_BANKS:
+            for s, x in bs["banks"][b].items():
+                rows.append([b.upper(), s, R.kn(x["det60"]), R.pct(x["stress_fp"]), R.pct(x["early60"]), R.pct(x["chance"]["early60"])])
+        out.append(R.table(["Bank", "Baseline", "detected within 60 d", "stress-set FP", "early 60 d", "chance early 60"], rows))
+        out.append("\nThe baselines detect more decliners than S0 + C4, but only by warning 76% to 99.6% of stress-set customers "
+                   "(healthy and recovering), against 19% to 59% for S0 + C4. Lag-12 is the monthly analogue of lag-52.\n")
     out.append("\n## 3. Regimes (pooled A-D, detected within 60 days)\n")
     out.append(R.table(["Form", "pessimistic", "central", "favourable"], [
         [n] + [f"{R.kn(R.pooled(v, 'S0', 'det60', None, r))} -> {R.kn(R.pooled(v, n, 'det60', 'added', r))}" for r in D.REGIMES] for n in V.FORMS]))
@@ -229,9 +256,9 @@ Question E2: **detection within 60 days after onset. This is not early warning.*
                "- Data quality: the loader reported 'warn' for all 60 test datasets. The warnings match validation (payroll employees "
                "at most the employee count; workbook sentiment), plus one new to the test split: event dates inside the data "
                "window. No dataset failed.\n"
-               "- Bank E mapping: on the unseen schema nothing was auto-mapped, so there were no silent wrong mappings; 2 of 8 fields "
-               "were sent to a person and 6 were left unmapped. With a person's answers, money in matched the monthly table in "
-               "every customer-month (within 1 SAR).\n"
+               "- Bank E mapping: **the automatic mapper recognised 0 of 8 fields on the unseen schema.** It proposed 2 for a "
+               "person to confirm and left 6 unmapped, so a person had to supply every field. The reconciliation (money in matched "
+               "the monthly table in every customer-month, within 1 SAR) only shows the data were right after those answers.\n"
                "- Generator-only: the same generator made development, validation and test data, so its assumptions (how decliners "
                "lose payers, how events appear) are not tested by this pass.\n"
                "- Early warning (E1): no candidate passed development; today's engine is kept.\n"
@@ -242,4 +269,4 @@ Question E2: **detection within 60 days after onset. This is not early warning.*
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    {"fingerprint": fingerprint, "engine": build_and_engine, "score": score, "report": report}[sys.argv[1]]()
+    {"fingerprint": fingerprint, "engine": build_and_engine, "score": score, "baselines": baselines, "report": report}[sys.argv[1]]()
