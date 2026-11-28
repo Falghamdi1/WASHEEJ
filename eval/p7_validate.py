@@ -148,6 +148,12 @@ pass on development, so today's engine is kept for it (`21` section 10).
                      f"{R.pct(s0['precision'])} -> {R.pct(c['precision'])}", f"{fa_s['per_100']} -> {fa_c['per_100']}"])
     out.append(R.table(["Bank", "early 60 d S0 -> S0 + C4", "chance early 60 (S0)", "precision", "false alerts per 100 stress-set customer-months"], rows))
     out.append("\n## 5. What this does and does not mean\n")
+    for b in D.BANKS:
+        s, c = v["banks"][b]["S0"]["central"]["stress_fp"], v["banks"][b][FORMS[0]]["central"]["added"]["stress_fp"]
+        room = int(np.floor(0.005 * c["n"] + 1e-9)) - (c["k"] - s["k"])
+        if room <= 1:
+            out.append(f"- **Narrow margin, bank {b.upper()}:** {c['k'] - s['k']} more stress-set customers warned of {c['n']} "
+                       f"({100 * (c['k'] / c['n'] - s['k'] / s['n']):.3f} points, exact counts); {room + 1} more would have broken rule 2.\n")
     out.append("- A pass recommends only an integration **proposal**, which needs your approval, keeps the evidence gate and human "
                "review, and shows no probability (D-2). It needs event-level data from the bank and an event-level evidence tool.\n"
                "- The result is generator-only. The generator decides how decliners lose payers and how events appear; a real bank's "
