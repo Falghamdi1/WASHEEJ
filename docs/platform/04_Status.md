@@ -60,10 +60,8 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
 
 ## 5. Security and architecture concerns
 
-1. **Two file-reading holes in the server that predates this work.** Fixed here, and committed locally on
-   `washeej-next-phases` (c850193) and `p8-agent` (c4c8d03). `washeej-next-phases` was pushed with the
-   fix. Local `main` has it too (86b89fd). **Still open on `origin/main`**, the repository's main
-   branch, until that is pushed.
+1. **Two file-reading holes in the server that predates this work: fixed** on this branch, `p8-agent` (local),
+   `washeej-next-phases` and `main` (both pushed). Other branches and any older copy still have them:
    - The page route serves any readable file. It is outside the sign-in guard, so `WASHEEJ_AUTH=on` does not protect
      it; `data/auth/users.json` (password hashes) is readable through it.
    - `/api/lab?dataset=` returns any `.json` file (with sign-in on, to any signed-in user).
