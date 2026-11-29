@@ -1,6 +1,7 @@
 """Platform mode: switching it on, and the /api/ops routes. Who may see what is in access.py and policy.py."""
 from __future__ import annotations
 
+import os
 import threading
 from datetime import date
 
@@ -12,6 +13,10 @@ from washeej.ops import audit, db, policy, service
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
 from washeej.ops.models import (ACTION_TYPES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer, Detection,
                                 Grant, Notification, User, now)
+from washeej.ops.seed import DOMAIN
+
+# demo perspective (the role it shows) -> the seeded demonstration account behind it
+DEMO_ACCOUNTS = {"rm": "rm008", "junior": "junior.food", "supervisor": "supervisor", "analyst": "analyst", "admin": "admin"}
 
 
 class Platform:
@@ -359,7 +364,7 @@ def enable(app: FastAPI, sim, url: str) -> Platform:
     plat = Platform(url, sim)
     auth = app.state.auth
     app.state.platform = plat
-    app.state.auth_before_platform = (auth.enabled, auth.demo, auth.lookup, auth.on_login)
+    app.state.auth_before_platform = (auth.enabled, auth.demo, auth.lookup, auth.on_login, auth.perspective)
 
     def lookup(email: str) -> dict | None:
         with plat.Session() as s:
@@ -372,12 +377,24 @@ def enable(app: FastAPI, sim, url: str) -> Platform:
             audit.record(s, u.id if u else None, "login" if ok else "login_failed", "user", u.id if u else "",
                          outcome="ok" if ok else "denied")
 
+    def perspective(key: str) -> dict | None:
+        """The fixed demonstration account behind a perspective, if it is still active and still has that role."""
+        email = f"{DEMO_ACCOUNTS[key]}@{DOMAIN}"
+        with plat.Session.begin() as s:
+            u = s.scalars(select(User).where(User.email == email, User.role == key, User.active.is_(True))).first()
+            if u is None:
+                return None
+            audit.record(s, u.id, "login", "user", u.id, detail="demo perspective")
+            return dict(email=u.email, name=u.name, role=u.role)
+
+    on = os.environ.get("WASHEEJ_DEMO_PERSPECTIVES", "").lower() in ("1", "on", "true", "yes")
     auth.enabled, auth.demo, auth.lookup, auth.on_login = True, False, lookup, on_login
+    auth.perspective = perspective if on else None
     return plat
 
 
 def disable(app: FastAPI) -> None:
     auth = app.state.auth
-    auth.enabled, auth.demo, auth.lookup, auth.on_login = app.state.auth_before_platform
+    auth.enabled, auth.demo, auth.lookup, auth.on_login, auth.perspective = app.state.auth_before_platform
     app.state.platform.engine.dispose()
     app.state.platform = None

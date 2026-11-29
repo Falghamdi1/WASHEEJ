@@ -7,6 +7,9 @@ Scope (deliberately small, standard library only):
     There are NO built-in credentials. Create an account:  python -m washeej.api.auth add rm@example.test "Name"
   * Demo access (WASHEEJ_DEMO=1): POST /api/auth/demo opens a clearly labelled, time-limited DEMO session without a password,
     for judges. It is a different session type ("demo": true) and is refused unless WASHEEJ_DEMO is set.
+  * Demo perspectives (platform mode, WASHEEJ_DEMO_PERSPECTIVES=1, off by default): POST /api/auth/demo/as signs this
+    machine's browser in as one of five fixed SYNTHETIC demonstration accounts, without a password. NEVER enable it on
+    a host other people can reach: it hands out the administrator account.
   * Sessions: HttpOnly, SameSite=Lax cookie holding a signed payload (HMAC-SHA256). The signing key is WASHEEJ_AUTH_SECRET or,
     if unset, random per process (all sessions end when the server restarts).
   * Login attempts are rate-limited per client and account; wrong user and wrong password give the same answer and take similar time.
@@ -33,6 +36,8 @@ from fastapi.responses import JSONResponse
 COOKIE = "wj_session"
 SESSION_SECONDS = 8 * 3600
 DEMO_SECONDS = 4 * 3600
+LOOPBACK = ("127.0.0.1", "::1")
+PERSPECTIVES = ("rm", "junior", "supervisor", "analyst", "admin")
 MAX_FAILURES, WINDOW = 5, 300
 _SCRYPT = dict(n=2 ** 14, r=8, p=1, dklen=32)
 _DUMMY = None
@@ -91,6 +96,11 @@ def add_user(path: Path, email: str, name: str, password: str, role: str = "rm")
 
 
 # ------------------------------------------------------------------------------------------------ sessions
+def _this_machine(request: Request) -> bool:
+    """The browser is on this machine and asks for it by a local name (a foreign name pointing here is refused)."""
+    return bool(request.client) and request.client.host in LOOPBACK and request.url.hostname in (*LOOPBACK, "localhost")
+
+
 class Auth:
     def __init__(self, enabled: bool, demo: bool, users: Path, secret: bytes | None = None):
         self.enabled, self.demo, self.users = enabled, demo, users
@@ -98,6 +108,7 @@ class Auth:
         self.failures: dict[str, list[float]] = {}
         self.lookup = None          # platform mode (washeej/ops/web.py): where accounts come from instead of the users file
         self.on_login = None        # platform mode: records each sign-in attempt
+        self.perspective = None     # platform mode with demo perspectives on: key -> that demonstration account, or None
 
     def sign(self, payload: dict) -> str:
         body = _b64(json.dumps(payload, separators=(",", ":")).encode())
@@ -117,7 +128,9 @@ class Auth:
 
     def session(self, request: Request) -> dict | None:
         s = self.read(request.cookies.get(COOKIE))
-        return None if s and "p" in s else s          # a print link is not a sign-in
+        if s and ("p" in s or (s.get("dp") and not (self.perspective and _this_machine(request)))):
+            return None          # a print link is not a sign-in; a demo perspective only works where it was entered
+        return s
 
     def print_link(self, request: Request) -> dict | None:
         """A signed, short-lived token naming one user and one case, so the PDF renderer on this machine can load that
@@ -138,7 +151,8 @@ class Auth:
 
 
 def _public_user(p: dict | None) -> dict | None:
-    return None if not p else dict(email=p.get("u"), name=p.get("n"), role=p.get("r"), demo=bool(p.get("d")))
+    return None if not p else dict(email=p.get("u"), name=p.get("n"), role=p.get("r"), demo=bool(p.get("d") or p.get("dp")),
+                               perspective=bool(p.get("dp")))
 
 
 def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None, users: Path | None = None, secret: bytes | None = None) -> Auth:
@@ -154,7 +168,8 @@ def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None,
     @app.get("/api/auth/me")
     def me(request: Request):
         s = a.session(request)
-        return dict(auth_required=a.enabled, authenticated=(not a.enabled) or bool(s), user=_public_user(s), demo_available=a.enabled and a.demo)
+        return dict(auth_required=a.enabled, authenticated=(not a.enabled) or bool(s), user=_public_user(s), demo_available=a.enabled and a.demo,
+                    demo_perspectives=list(PERSPECTIVES) if a.perspective and _this_machine(request) else [])
 
     @app.post("/api/auth/login")
     def login(request: Request, body: dict = Body(...)):
@@ -184,6 +199,18 @@ def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None,
             return JSONResponse({"error": "demo_disabled"}, status_code=403)
         resp = JSONResponse(dict(ok=True, user=dict(email=None, name="Demo", role="demo", demo=True)))
         set_cookie(resp, request, dict(u=None, n="Demo", r="demo", d=True), DEMO_SECONDS)
+        return resp
+
+    @app.post("/api/auth/demo/as")
+    def demo_perspective(request: Request, body: dict = Body(...)):
+        if not (a.perspective and _this_machine(request)):
+            return JSONResponse({"error": "demo_disabled"}, status_code=403)
+        key = body.get("perspective")
+        u = a.perspective(key) if key in PERSPECTIVES else None
+        if u is None:
+            return JSONResponse({"error": "no_such_perspective"}, status_code=404)
+        resp = JSONResponse(dict(ok=True, user=dict(email=u["email"], name=u["name"], role=u["role"], demo=True, perspective=True)))
+        set_cookie(resp, request, dict(u=u["email"], n=u["name"], r=u["role"], d=False, dp=True), DEMO_SECONDS)
         return resp
 
     @app.post("/api/auth/logout")

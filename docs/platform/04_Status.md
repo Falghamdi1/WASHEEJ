@@ -29,6 +29,7 @@
 | Case timeline and "your turn" line; one-click reasons and outcomes; action owner and due date | `web/src/CaseJourney.tsx`, `CaseActions.tsx`, `ops/service.py` |
 | PDF report download with sign-in on | `api/auth.py`, `server.py`, `case_report.py` |
 | Phone layout: compact header, work list as stacked rows | `web/src/v3/v3.css`, `pages/Work.tsx` |
+| Enter the demo without a password and choose a perspective; switch from the top bar | `api/auth.py`, `ops/web.py`, `web/src/v3/Login.tsx` |
 
 Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface (`?ui=v1`) keeps its pages and
 look, with two shared changes from the refinement: the browser-tab icon is now the logo mark, and the printable report
@@ -101,6 +102,10 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
 9. Inherited detection and gate faults listed in `01` section 6 remain.
 10. When a step is refused, the server's reason is shown in English even in the Arabic interface. Demo user and
     contact names are English.
-11. The logo files are cut from a JPEG brand sheet: use them on light surfaces only. Official vector files (full colour,
+11. **Demo perspectives are a passwordless way in**, including as administrator. Off unless
+   `WASHEEJ_DEMO_PERSPECTIVES=1`; `deploy/run_local.py` sets it (that launcher listens on 127.0.0.1 only; set 0 to turn
+   off). Docker and `env.example` do not set it. The server also requires the browser to be on this machine under a local
+   name. Never enable it on a host other people can reach, and not behind a reverse proxy.
+12. The logo files are cut from a JPEG brand sheet: use them on light surfaces only. Official vector files (full colour,
     one colour, reversed) are needed.
-12. Only an action's owner can be chosen; the case reviewer cannot be reassigned from the case page.
+13. Only an action's owner can be chosen; the case reviewer cannot be reassigned from the case page.

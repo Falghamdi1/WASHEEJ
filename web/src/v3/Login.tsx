@@ -1,16 +1,32 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
-import { AlertCircle, Eye, EyeOff, Loader2, LogIn, PlayCircle } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
+import { AlertCircle, ArrowLeft, BarChart3, Briefcase, Eye, EyeOff, Loader2, LogIn, PlayCircle, ShieldCheck, UserRound, Users } from 'lucide-react'
 import Logo from '../Brand'
 import { useT } from '../i18n'
 import { useAuth } from './auth'
 
 // Real sign-in against /api/auth/login. Demo access is a separate, clearly labelled button shown only when the server allows it.
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/
+// the demonstration viewpoints: [icon, title en, title ar, what it shows en, ar]. What each may do is decided by the server.
+const VIEWS: Record<string, [typeof Users, string, string, string, string]> = {
+  rm: [Briefcase, 'Relationship manager', 'مدير العلاقة', 'Decides on cases, records actions, prepares customer contact.', 'يقرر في الحالات ويسجل الإجراءات ويجهز التواصل مع العميل.'],
+  junior: [UserRound, 'Junior team member', 'عضو مبتدئ', 'Reviews assigned cases and escalates them to the manager.', 'يراجع الحالات المسندة إليه ويصعّدها إلى المدير.'],
+  supervisor: [Users, 'Team supervisor', 'مشرف الفريق', 'Sees the team’s customers and answers escalations.', 'يرى عملاء الفريق ويرد على ما يُرفع إليه.'],
+  analyst: [BarChart3, 'Banking analyst', 'محلل مصرفي', 'Studies sectors and results, without contact details.', 'يدرس القطاعات والنتائج دون بيانات الاتصال.'],
+  admin: [ShieldCheck, 'System administrator', 'مسؤول النظام', 'Manages users and access; sees no customer data.', 'يدير المستخدمين والصلاحيات ولا يرى بيانات العملاء.'],
+}
+/** Set before signing out so that the next screen is the chooser (the "Switch perspective" button). */
+export const CHOOSE_KEY = 'wj.choose'
+const wantsChooser = () => { try { return sessionStorage.getItem(CHOOSE_KEY) === '1' } catch { return false } }
 
 export default function Login() {
   const { lang, setLang } = useT()
   const ar = lang === 'ar'
-  const { login, demo, demoAvailable, offline } = useAuth()
+  const { login, demo, demoAvailable, perspectives, enterAs, offline } = useAuth()
+  const nav = useNavigate()
+  const [choosing, setChoosing] = useState(wantsChooser)
+  const [entering, setEntering] = useState<string | null>(null)
+  const choose = (on: boolean) => { try { sessionStorage.removeItem(CHOOSE_KEY) } catch { /* */ } setErr(''); setChoosing(on) }
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
   const [show, setShow] = useState(false)
@@ -43,13 +59,19 @@ export default function Login() {
     setBusy(null)
     if (!ok) setErr(msg('error'))
   }
+  const open = async (key: string) => {
+    choose(true)
+    setEntering(key)
+    nav(key === 'admin' ? '/admin' : '/work', { replace: true })        // set before the session exists, so the app opens there
+    if (!(await enterAs(key))) { setEntering(null); setErr(msg('error')) }
+  }
   return (
     <div className="login-page">
       <aside className="login-brand">
         <div className="lb-main">
           <Logo size="lg" />
           <h1 className="ar" lang="ar">نفهم العلاقة قبل أن تتراجع</h1>
-          <p className="lb-en">Understand the relationship before it weakens.</p>
+          <p className="lb-en" dir="ltr">Understand the relationship before it weakens.</p>
           <ul className="lb-points">
             <li><b>{ar ? 'اكتشاف مبكر' : 'Detect early'}</b><span>{ar ? 'تغيّرات النشاط مقارنةً بنمط كل عميل وقطاعه.' : "Changes in activity against each customer's own pattern and sector."}</span></li>
             <li><b>{ar ? 'تحقيق بالأدلة' : 'Investigate'}</b><span>{ar ? 'تفسيرات متنافسة مع أدلة داعمة وأخرى معارضة.' : 'Competing explanations, with evidence for and against.'}</span></li>
@@ -63,6 +85,20 @@ export default function Login() {
           <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
           <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')} aria-pressed={lang === 'ar'}>عربي</button>
         </div>
+        {choosing && perspectives.length ? (
+          <section className="login-card" aria-labelledby="views">
+            <h2 id="views">{ar ? 'اختر منظور الدخول' : 'Choose a perspective'}</h2>
+            <p className="muted">{ar ? 'بيانات اصطناعية. لا حاجة إلى كلمة مرور، ويمكنك التبديل في أي وقت.' : 'Synthetic data. No password needed, and you can switch at any time.'}</p>
+            {err && <div className="login-alert" role="alert"><AlertCircle size={16} />{err}</div>}
+            <ul className="views">{perspectives.filter((k) => VIEWS[k]).map((k) => {
+              const [Icon, en, arTitle, enText, arText] = VIEWS[k]
+              return <li key={k}><button type="button" onClick={() => open(k)} disabled={entering !== null}>
+                {entering === k ? <Loader2 size={20} className="spin" /> : <Icon size={20} />}
+                <span><b>{ar ? arTitle : en}</b><small>{ar ? arText : enText}</small></span></button></li>
+            })}</ul>
+            <button className="btn ghost sm" type="button" onClick={() => choose(false)}><ArrowLeft size={15} className="flip" />{ar ? 'تسجيل الدخول بحساب' : 'Sign in with an account'}</button>
+          </section>
+        ) : (
         <form className="login-card" onSubmit={submit} noValidate aria-describedby={err ? errId : undefined}>
           <h2>{ar ? 'تسجيل الدخول' : 'Sign in'}</h2>
           <p className="muted">{ar ? 'مساحة عمل مدراء العلاقات لرصد التغيّرات في علاقات عملاء الشركات وفهم أسبابها.' : 'The relationship-manager workspace for spotting and understanding changes in corporate customer relationships.'}</p>
@@ -83,6 +119,11 @@ export default function Login() {
           <button className="btn primary lg" type="submit" disabled={busy !== null}>
             {busy === 'login' ? <Loader2 size={16} className="spin" /> : <LogIn size={16} className="flip" />}
             {busy === 'login' ? (ar ? 'جارٍ الدخول…' : 'Signing in…') : (ar ? 'دخول' : 'Sign in')}</button>
+          {perspectives.length > 0 && <>
+            <div className="login-or"><span>{ar ? 'أو' : 'or'}</span></div>
+            <button className="btn lg" type="button" onClick={() => choose(true)}><PlayCircle size={16} />{ar ? 'الدخول إلى العرض التجريبي' : 'Enter the demo'}</button>
+            <p className="small muted login-demo-note">{ar ? 'اختر منظوراً: مدير علاقة أو مشرف أو غيرهما. بيانات اصطناعية.' : 'Choose a perspective: manager, supervisor and others. Synthetic data.'}</p>
+          </>}
           {demoAvailable && <>
             <div className="login-or"><span>{ar ? 'أو' : 'or'}</span></div>
             <button className="btn lg" type="button" onClick={enterDemo} disabled={busy !== null}>
@@ -90,6 +131,7 @@ export default function Login() {
             <p className="small muted login-demo-note">{ar ? 'وصول تجريبي ببيانات اصطناعية، بلا حساب ولا كلمة مرور. لا يتصل بأي نظام بنكي.' : 'Demo access with synthetic data: no account or password, and no connection to any bank system.'}</p>
           </>}
         </form>
+        )}
       </main>
     </div>
   )

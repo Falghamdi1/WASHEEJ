@@ -1,6 +1,6 @@
 import { useLayoutEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { Activity, BellRing, ClipboardList, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Settings as Cog, ShieldCheck, Users } from 'lucide-react'
+import { Activity, BellRing, ClipboardList, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Repeat, Settings as Cog, ShieldCheck, Users } from 'lucide-react'
 import { fmtDate, type CaseRow } from '../api'
 import { useT } from '../i18n'
 import CaseV3 from './CaseV3'
@@ -16,7 +16,7 @@ import { SimProvider, useSim } from '../sim'
 import { useData } from '../ui'
 import { forceNewUi } from '../uiv2'
 import { AuthProvider, introSeen, useAuth } from './auth'
-import Login from './Login'
+import Login, { CHOOSE_KEY } from './Login'
 import Monitoring from './Monitoring'
 import Settings from './Settings'
 import Walkthrough from './Walkthrough'
@@ -106,7 +106,9 @@ function Shell() {
           <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
           <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')} aria-pressed={lang === 'ar'}>عربي</button>
         </div>
-        {required && user && <button className="btn ghost sm signout" onClick={() => logout()} title={ar ? 'تسجيل الخروج' : 'Sign out'} aria-label={ar ? 'تسجيل الخروج' : 'Sign out'}><LogOut size={15} className="flip" /><span>{ar ? 'خروج' : 'Sign out'}</span></button>}
+        {required && user?.perspective && <button className="btn sm signout" onClick={() => { try { sessionStorage.setItem(CHOOSE_KEY, '1') } catch { /* */ } logout() }}
+          title={ar ? 'تبديل المنظور' : 'Switch perspective'} aria-label={ar ? 'تبديل المنظور' : 'Switch perspective'}><Repeat size={15} /><span>{ar ? 'تبديل المنظور' : 'Switch perspective'}</span></button>}
+        {required && user && !user.perspective && <button className="btn ghost sm signout" onClick={() => logout()} title={ar ? 'تسجيل الخروج' : 'Sign out'} aria-label={ar ? 'تسجيل الخروج' : 'Sign out'}><LogOut size={15} className="flip" /><span>{ar ? 'خروج' : 'Sign out'}</span></button>}
       </header>
       <main className="main" id="main" tabIndex={-1} key={loc.pathname.split('/')[1]}><Pages /></main>
     </div>
