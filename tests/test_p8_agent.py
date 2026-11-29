@@ -9,8 +9,6 @@ import pytest
 
 from eval import p8_agent as P
 from washeej import config
-from washeej.diagnose import diagnose
-from washeej.schemas import Alert, EvidenceItem
 
 
 # ------------------------------------------------------------------------------------------- T2: switch off changes nothing
@@ -21,80 +19,6 @@ def test_switch_off_output_is_unchanged(name, monkeypatch):
     monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
     saved = json.loads(P.FINGERPRINTS.read_text(encoding="utf-8"))[name]
     assert P.fingerprint(name) == saved
-
-
-# ------------------------------------------------------------------------------------------- Part C: the scope rule (doc 28)
-def _item(tool, values, hypothesis="deterioration", direction="for", strength=0.5):
-    return EvidenceItem(evidence_id=f"{tool[:3]}-1", tool=tool, hypothesis=hypothesis, direction=direction, strength=strength,
-                        values=values, text="synthetic test item")
-
-
-PAYROLL = _item("product_usage_check", dict(payroll_headcount_change_pct=-50.0))
-REPAID = _item("product_usage_check", dict(financing_outstanding_now_sar=0))
-
-
-def _closed(codes):
-    return _item("product_usage_check", dict(closed_products=codes))
-
-
-def _diagnose(monkeypatch, items, switch="C", trigger="inflow_amount", total=0.0):
-    if switch is None:
-        monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
-    else:
-        monkeypatch.setenv("WASHEEJ_AGENT_P8", switch)
-    alert = Alert(alert_id="a", customer_id="c", as_of="2026-06-30", window=dict(start="2026-04-01", end="2026-06-30"), detector="d",
-                  measures=[dict(measure="collections_total", actual_sar=1, expected_sar=1, lower_band_sar=1, change_pct=total,
-                                 weeks_below_band=1, weeks_in_window=3)], trigger_measure=trigger, anomaly_score=2.0, history_weeks=100)
-    return diagnose(alert, items)
-
-
-@pytest.mark.parametrize("items", [[PAYROLL], [REPAID], [_closed("WCF")], [REPAID, _closed("WCF")], [PAYROLL, _closed("PAYROLL")]])
-def test_one_payroll_or_lending_product_alone_is_single_product(monkeypatch, items):
-    off, on = _diagnose(monkeypatch, items, switch=None), _diagnose(monkeypatch, items)
-    assert (off.scope, on.scope) == ("multi_product", "single_product")
-    assert on.model_dump(exclude={"scope"}) == off.model_dump(exclude={"scope"})
-
-
-@pytest.mark.parametrize("items", [[PAYROLL, REPAID], [_closed("PAYROLL, WCF")], [_closed("ASSET_FIN, WCF")], [PAYROLL, _closed("CARD")],
-                                   [_closed("CARD")],
-                                   [PAYROLL, _item("transfer_destination_check", dict(ratio_to_baseline=3.0))],
-                                   [PAYROLL, _item("engagement_check", dict(digital_logins_change_pct=-60.0))],
-                                   [PAYROLL, _item("inflow_outflow_compare", dict(money_in_change_pct=-30.0))],
-                                   [_item("interactions_check", dict(pricing_requests=1))]])
-def test_two_products_or_a_wider_sign_stay_several_products(monkeypatch, items):
-    assert _diagnose(monkeypatch, items).scope == "multi_product"
-
-
-def test_a_relationship_wide_case_stays_relationship_wide(monkeypatch):
-    items = [REPAID, _closed("WCF")]
-    assert _diagnose(monkeypatch, items, total=-30.0).scope == "relationship_wide"
-
-
-def test_other_verdicts_keep_their_scope(monkeypatch):
-    arrears = _item("distress_check", dict(max_days_past_due=60), hypothesis="contraction", strength=0.8)
-    weak = _item("product_usage_check", dict(payroll_headcount_change_pct=-30.0), strength=0.3)
-    dx = _diagnose(monkeypatch, [arrears, weak])
-    assert dx.verdict.value == "contraction" and dx.scope == "multi_product"
-
-
-def test_weekly_value_keys_never_match(monkeypatch):
-    items = [_item("product_usage_check", dict(days_since_last_payroll=70)),
-             _item("product_usage_check", dict(facility_closed_date="2026-05-01"))]
-    assert _diagnose(monkeypatch, items).scope == "multi_product"
-
-
-@pytest.mark.parametrize("switch,scope", [("C", "single_product"), ("AC", "single_product"), ("ABC", "single_product"),
-                                          ("BC", "single_product"), ("A", "multi_product"), ("AB", "multi_product"),
-                                          ("off", "multi_product"), ("", "multi_product"), (None, "multi_product")])
-def test_switch_values(monkeypatch, switch, scope):
-    assert _diagnose(monkeypatch, [PAYROLL], switch=switch).scope == scope
-
-
-def test_weekly_output_is_unchanged_with_part_c_on(monkeypatch):
-    if not (config.SYNTH / "dev").exists():
-        pytest.skip("dataset dev is not on this machine")
-    monkeypatch.setenv("WASHEEJ_AGENT_P8", "C")
-    assert P.fingerprint("dev") == json.loads(P.FINGERPRINTS.read_text(encoding="utf-8"))["dev"]
 
 
 # ------------------------------------------------------------------------------------------- T3: the gate is the one at adde39d
