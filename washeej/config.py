@@ -32,6 +32,11 @@ LLM_MODE = os.environ.get("LLM_MODE", "template")  # "template" (deterministic) 
 SYNTHETIC_LABEL = "SYNTHETIC DATA — fictional customers, not STC Bank data"
 
 
+def answer_key_present(folder: Path) -> bool:
+    """Whether a dataset folder carries ground truth. Only the existence is checked; nothing is read."""
+    return (folder / "hidden").exists() or any(folder.glob("*_hidden.*"))
+
+
 def dataset_dir(name: str) -> Path:
     if name not in DATASETS:
         raise ValueError(f"unknown dataset {name!r}; expected one of {sorted(DATASETS)}")

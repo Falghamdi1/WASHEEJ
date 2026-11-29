@@ -97,7 +97,7 @@ def discover() -> list[dict]:
         kind = _layout(d)
         if kind == "unknown":
             continue
-        row = dict(name=d.name, layout=kind, has_answer_key=(d / "hidden").exists() or any(d.glob("*_hidden.*")))
+        row = dict(name=d.name, layout=kind, has_answer_key=config.answer_key_present(d))
         if kind == "transaction":
             row.update(compatible=False, reason="Transaction-level layout (raw transactions and daily balances at the top level): "
                        "read by the weekly batch pipeline, not by the monthly live engine.")
@@ -309,7 +309,7 @@ def _read(p: Path) -> pd.DataFrame | None:
 def load(name: str, raw: bool = True) -> tuple[dict | None, dict, Report]:
     """Read and check one dataset: (public frames for the engine, raw event feeds, report). Never opens hidden/."""
     d = folder(name)
-    rep = Report(name=name, layout=_layout(d), has_answer_key=(d / "hidden").exists())
+    rep = Report(name=name, layout=_layout(d), has_answer_key=config.answer_key_present(d))
     if rep.layout == "transaction":
         rep.errors.append("Transaction-level layout: the monthly live engine needs public/customers, monthly, events and products. "
                           "This layout is read by the weekly batch pipeline (washeej/pipeline.py); a monthly summary would have to "
