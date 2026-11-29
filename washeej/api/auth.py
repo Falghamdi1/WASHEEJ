@@ -116,7 +116,19 @@ class Auth:
         return p if isinstance(p, dict) and p.get("exp", 0) > time.time() else None
 
     def session(self, request: Request) -> dict | None:
-        return self.read(request.cookies.get(COOKIE))
+        s = self.read(request.cookies.get(COOKIE))
+        return None if s and "p" in s else s          # a print link is not a sign-in
+
+    def print_link(self, request: Request) -> dict | None:
+        """A signed, short-lived token naming one user and one case, so the PDF renderer on this machine can load that
+        case's report as that user. Only GET, only that report, only from loopback."""
+        token = request.query_params.get("print_token")
+        if not token or request.method != "GET" or not request.client or request.client.host not in ("127.0.0.1", "::1"):
+            return None
+        p = self.read(token)
+        if not p or not p.get("p") or request.url.path not in (f"/cases/{p['p']}/report", f"/api/cases/{p['p']}/report"):
+            return None
+        return p
 
     def throttled(self, key: str) -> int:
         now = time.time()
@@ -185,7 +197,7 @@ def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None,
         if a.enabled:
             path = request.url.path
             protected = (path.startswith("/api/") and not path.startswith("/api/auth/")) or re.match(r"^/cases/[^/]+/report", path)
-            if protected and not a.session(request):
+            if protected and not a.session(request) and not a.print_link(request):
                 return JSONResponse({"error": "unauthenticated"}, status_code=401)
             if request.method in ("POST", "PUT", "PATCH", "DELETE") and path.startswith("/api/"):
                 origin = request.headers.get("origin")

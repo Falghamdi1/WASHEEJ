@@ -2,15 +2,17 @@
 // demand. Same data and decision logic as pages/CaseView.tsx (the classic interface), which is unchanged.
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, Bot, CheckCircle2, CircleHelp, FileText, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, Wrench } from 'lucide-react'
+import { ArrowLeft, Bot, CheckCircle2, CircleHelp, Download, FileText, ShieldAlert, ShieldCheck, ThumbsDown, ThumbsUp, Wrench } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, post, type EngineEvent } from '../api'
 import { errorText } from '../plain'
 import { SECTOR, useT } from '../i18n'
 import { EXPL_HELP, LEVEL_HELP, decided, family, intent, measure, outcome, reason as reasonLabel, status as statusLabel, stripIds, trigger } from '../plain'
 import { useSim } from '../sim'
 import CaseActions from '../CaseActions'
+import CaseJourney from '../CaseJourney'
 import Contacts from '../Contacts'
-import { usePlatform } from '../platform'
+import { usePlatform, type Workflow } from '../platform'
+import { get } from '../api'
 import { axisStyle, Chart, Concern, Empty, EventRow, Expl, SkelRows, useData, VERDICT_COLOR } from '../ui'
 
 type Ev = { evidence_id: string; tool: string; hypothesis: string; direction: string; strength: number; values: Record<string, unknown>; text: string; available: boolean }
@@ -59,11 +61,17 @@ export default function CaseV3() {
   const focus = sp.get('focus')
   const ready = !!d
   useEffect(() => { if (focus && ready) setTimeout(() => document.getElementById(focus)?.scrollIntoView({ block: 'start' }), 350) }, [focus, ready])
+  const [wf, setWf] = useState<Workflow | null>(null)
+  useEffect(() => {
+    setWf(null)
+    if (me) get<Workflow>(`/api/ops/cases/${id}`).then(setWf).catch(() => setWf(null))      // no workflow: nobody needs it
+  }, [id, me])
   const [choice, setChoice] = useState<'approve' | 'edit' | 'dismiss' | null>(null)
   const [reason, setReason] = useState('')
   const [note, setNote] = useState('')
   const [alt, setAlt] = useState('')
   const [busy, setBusy] = useState(false)
+  const [pdf, setPdf] = useState<null | 'working' | 'failed'>(null)
   const [llm, setLlm] = useState<null | 'running' | { mode: string; model: string | null; gate: { passed: boolean; failures: string[] }; seconds: number; report: Detail['report']; error: string | null; first_attempt_failures: string[] }>(null)
   const ar = lang === 'ar'
   if (error) return <div className="page"><Empty title={error === 'Error: not-found' ? (ar ? 'لم تُعالج هذه الحالة بعد في التاريخ المحاكى الحالي.' : 'This case has not been processed yet at the current simulated date.') : errorText(error, lang)}>
@@ -101,7 +109,20 @@ export default function CaseV3() {
         { decision: choice, reason: reason || REASONS[choice][0], note, action_id: alt || d.recommendation.action_id, rm_id: d.customer.rm_id })
       toast(`${t('recorded')}: ${decided(r.decision, lang)}`)
       setChoice(null); setNote('')
+      if (me) get<Workflow>(`/api/ops/cases/${d.case.case_id}`).then(setWf).catch(() => {})
     } catch (e) { toast(errorText(String(e), lang)) } finally { setBusy(false) }
+  }
+  const downloadPdf = async () => {
+    setPdf('working')
+    try {
+      const r = await fetch(`/api/cases/${d.case.case_id}/report.pdf?lang=${lang}`)
+      if (!r.ok) throw new Error(String(r.status))
+      const url = URL.createObjectURL(await r.blob())
+      const link = Object.assign(document.createElement('a'), { href: url, download: `WASHEEJ_case_${d.case.case_id}_${lang}_SYNTHETIC.pdf` })
+      document.body.appendChild(link); link.click(); link.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 2000)
+      setPdf(null)
+    } catch { setPdf('failed') }
   }
   const runLocal = async (lng: 'en' | 'ar') => {
     setLlm('running')
@@ -122,45 +143,61 @@ export default function CaseV3() {
       <nav className="crumbs" aria-label={ar ? 'مسار التنقل' : 'Breadcrumb'}>
         <Link to="/cases"><ArrowLeft size={14} className="flip" />{t('nav_cases')}</Link><span aria-hidden>/</span>
         <span className="ar">{d.customer.company_name}</span>
-        <a className="btn sm crumb-report" href={`/cases/${d.case.case_id}/report?lang=${lang}`} target="_blank" rel="noreferrer"><FileText size={14} />{ar ? 'تقرير مدير العلاقة (PDF)' : 'RM report (PDF)'}</a>
       </nav>
 
       <header className="c3-head">
-        <div className="row"><Concern c={d.case.concern} lg /><h1><Expl e={primary} /></h1></div>
-        <p className="muted">
-          <Link to={`/customers/${d.customer.customer_id}`} className="ar">{d.customer.company_name}</Link> · {sector} · {ar ? 'بيانات' : 'data for'} {fmtMonth(d.case.data_month, lang)}
-          {' · '}{ar ? 'الثقة' : 'confidence'}: <b>{v(d.diagnosis.confidence)}</b>
-        </p>
-        <p className={`c3-gate ${d.gate.passed ? 'pass' : 'block'}`}>{d.gate.passed ? <ShieldCheck size={14} /> : <ShieldAlert size={14} />}
-          {d.gate.passed ? (ar ? 'اجتاز فحص الأدلة. بيانات اصطناعية.' : 'Passed the evidence check. Synthetic data.') : (ar ? 'حجب فحص الأدلة المسودة.' : 'The evidence check blocked the draft.')}</p>
+        <div className="c3-title">
+          <div className="row"><Concern c={d.case.concern} lg /><h1><Expl e={primary} /></h1></div>
+          <p className="muted">
+            <Link to={`/customers/${d.customer.customer_id}`} className="ar c3-customer">{d.customer.company_name}</Link> · {sector} · {ar ? 'بيانات' : 'data for'} {fmtMonth(d.case.data_month, lang)}
+            {' · '}{ar ? 'الثقة' : 'confidence'}: <b>{v(d.diagnosis.confidence)}</b>
+            <span className={`c3-gate ${d.gate.passed ? 'pass' : 'block'}`}>{d.gate.passed ? <ShieldCheck size={14} /> : <ShieldAlert size={14} />}
+              {d.gate.passed ? (ar ? 'اجتاز فحص الأدلة' : 'Passed the evidence check') : (ar ? 'حجب فحص الأدلة المسودة' : 'The evidence check blocked the draft')}</span>
+          </p>
+        </div>
+        <div className="c3-report">
+          <a className="btn sm" href={`/cases/${d.case.case_id}/report?lang=${lang}`} target="_blank" rel="noreferrer"><FileText size={14} />{ar ? 'التقرير الكامل' : 'Full report'}</a>
+          <button className="btn sm" onClick={downloadPdf} disabled={pdf === 'working'}><Download size={14} />{pdf === 'working' ? (ar ? 'جارٍ التجهيز…' : 'Preparing…') : (ar ? 'تنزيل PDF' : 'Download PDF')}</button>
+          {pdf === 'failed' && <span className="wf-error" role="alert">{ar ? 'تعذّر إنشاء الملف. افتح التقرير واطبعه.' : 'Could not create the file. Open the report and print it.'}</span>}
+        </div>
       </header>
 
-      <div className="c3-flow">
-        <section className="sheet" aria-labelledby="q1"><div className="bd">
-          <h2 id="q1">{ar ? 'ما الذي حدث؟' : 'What happened?'}</h2>
-          {d.case.trigger.includes(':') && <p className="c3-lead">{trigger(d.case.trigger, lang)}</p>}
-          <ul className="c3-figures">
-            {drops.slice(0, 3).map((m) => <li key={m.measure}><b className="num neg"><bdi>{m.change_pct}%</bdi></b><span>{measure(m.measure, lang)} <span className="muted small">{ar ? 'عن المتوقع' : 'against expected'}</span></span></li>)}
-          </ul>
-          {!drops.length && <p className="muted">{ar ? 'لا انخفاض كبير في الأرقام الشهرية بعد.' : 'No large drop in the monthly figures yet.'}</p>}
-          <p className="small muted">{ar ? `فترة الحالة من ${fmtMonth(d.alert.window.start, lang)} إلى ${fmtMonth(d.alert.window.end, lang)}` : `Over ${fmtMonth(d.alert.window.start, lang)} to ${fmtMonth(d.alert.window.end, lang)}`}</p>
-        </div></section>
+      {!a?.suppressed && <CaseJourney w={wf} decision={last} openedOn={d.case.opened_on} />}
 
-        <section className="sheet" aria-labelledby="q2"><div className="bd">
-          <h2 id="q2">{ar ? 'لماذا يهم؟' : 'Why does it matter?'}</h2>
-          <p className="c3-lead">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
-          <p className="small muted">{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
-          <h3>{ar ? 'أقوى الأدلة' : 'Strongest evidence'}</h3>
-          {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
-          {!fors.length && <p className="muted">{ar ? 'لا دليل قوي بعد.' : 'No strong evidence yet.'}</p>}
-          <h3>{ar ? 'ما يشير في الاتجاه الآخر' : 'Pointing the other way'}</h3>
-          {against.slice(0, 1).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
-          {!against.length && <p className="muted small">{ar ? 'لا شيء يشير في الاتجاه الآخر.' : 'Nothing points the other way.'}</p>}
-          <h3>{ar ? 'ما لا نعرفه' : 'What we do not know'}</h3>
-          <ul className="c3-unknown">{missing.slice(0, 2).map((m, i) => <li key={i}>{tx(m)}</li>)}</ul>
-          {missing.length > 2 && <button className="btn sm ghost" onClick={() => { setTab('evidence'); const el = document.getElementById('evidence') as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView({ block: 'start' }) } }}>
-            {ar ? `و${missing.length - 2} غيرها` : `and ${missing.length - 2} more`}</button>}
-        </div></section>
+      <div className="c3-flow">
+        <div className="c3-main">
+          <section className="sheet" aria-labelledby="q1"><div className="bd">
+            <h2 id="q1">{ar ? 'ما الذي حدث؟' : 'What happened?'}</h2>
+            {d.case.trigger.includes(':') && <p className="c3-lead">{trigger(d.case.trigger, lang)}</p>}
+            <ul className="c3-figures">
+              {drops.slice(0, 3).map((m) => <li key={m.measure}><b className="num neg"><bdi>{m.change_pct}%</bdi></b><span>{measure(m.measure, lang)}</span></li>)}
+              {!drops.length && <li className="muted">{ar ? 'لا انخفاض كبير في الأرقام الشهرية بعد.' : 'No large drop in the monthly figures yet.'}</li>}
+            </ul>
+            <p className="small muted">{ar ? `مقارنة بالمتوقع، من ${fmtMonth(d.alert.window.start, lang)} إلى ${fmtMonth(d.alert.window.end, lang)}` : `Against expected, ${fmtMonth(d.alert.window.start, lang)} to ${fmtMonth(d.alert.window.end, lang)}`}</p>
+          </div></section>
+
+          <section className="sheet" aria-labelledby="q2"><div className="bd">
+            <h2 id="q2">{ar ? 'لماذا يهم؟' : 'Why does it matter?'}</h2>
+            <p className="c3-lead">{(EXPL_HELP[primary] || ['', ''])[ar ? 1 : 0]}</p>
+            <p className="small muted">{(LEVEL_HELP[d.case.concern] || ['', ''])[ar ? 1 : 0]}</p>
+            <div className="c3-evidence">
+              <div>
+                <h3>{ar ? 'أقوى الأدلة' : 'Strongest evidence'}</h3>
+                {fors.slice(0, 2).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
+                {!fors.length && <p className="muted">{ar ? 'لا دليل قوي بعد.' : 'No strong evidence yet.'}</p>}
+              </div>
+              <div>
+                <h3>{ar ? 'ما يشير في الاتجاه الآخر' : 'Pointing the other way'}</h3>
+                {against.slice(0, 1).map((e) => <p key={e.evidence_id} className="pt">{stripIds(tx(e.text))}</p>)}
+                {!against.length && <p className="muted small">{ar ? 'لا شيء يشير في الاتجاه الآخر.' : 'Nothing points the other way.'}</p>}
+                <h3>{ar ? 'ما لا نعرفه' : 'What we do not know'}</h3>
+                <ul className="c3-unknown">{missing.slice(0, 2).map((m, i) => <li key={i}>{tx(m)}</li>)}</ul>
+                {missing.length > 2 && <button className="btn sm ghost" onClick={() => { setTab('evidence'); const el = document.getElementById('evidence') as HTMLDetailsElement | null; if (el) { el.open = true; el.scrollIntoView({ block: 'start' }) } }}>
+                  {ar ? `و${missing.length - 2} غيرها` : `and ${missing.length - 2} more`}</button>}
+              </div>
+            </div>
+          </div></section>
+        </div>
 
         <section className="sheet c3-next" id="decide" aria-labelledby="q3"><div className="bd">
           <h2 id="q3">{ar ? 'ما الخطوة التالية؟' : 'What should I do next?'}</h2>
@@ -169,25 +206,28 @@ export default function CaseV3() {
           ) : <>
             <p className="c3-lead">{tx(d.recommendation.action_title)}</p>
             <p>{tx(d.recommendation.steps[0])}</p>
-            <p className="never small"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {d.recommendation.never.map(tx).join(ar ? '؛ ' : '. ')}.</p>
-            {last && <p className="small"><CheckCircle2 size={14} color="var(--ok)" /> <b>{decided(last.decision, lang)}</b> · {reasonLabel(last.reason, lang)} · {fmtDate(last.decided_at.slice(0, 10), lang)}
-              {decides && <button className="btn sm ghost" onClick={() => setChoice('approve')}>{ar ? 'تغيير' : 'Change'}</button>}</p>}
-            {decides && (!last || choice) && (
-              <div className="decide-buttons" role="group" aria-label={t('decide')}>
-                <button className={`btn sm${choice === 'approve' ? ' primary' : ''}`} onClick={() => { setChoice('approve'); setReason('evidence_convincing') }}><ThumbsUp size={14} />{ar ? 'اعتماد الخطوة' : 'Approve step'}</button>
-                <button className={`btn sm${choice === 'edit' ? ' primary' : ''}`} onClick={() => { setChoice('edit'); setReason('action_adjusted') }}><Wrench size={14} />{ar ? 'خطوة أخرى' : 'Different step'}</button>
-                <button className={`btn sm${choice === 'dismiss' ? ' primary' : ''}`} onClick={() => { setChoice('dismiss'); setReason('known_seasonal_or_one_off') }}><ThumbsDown size={14} />{ar ? 'ليست مشكلة' : 'Not an issue'}</button>
+            <details className="c3-never"><summary>{ar ? 'ما يجب تجنّبه' : 'What never to do'}</summary><p className="never small">{d.recommendation.never.map(tx).join(ar ? '؛ ' : '. ')}.</p></details>
+            {decides && (
+              <div className="c3-decide">
+                <h3>{ar ? 'قرارك بشأن الخطوة المقترحة' : 'Your decision on this step'}</h3>
+                {last && !choice ? <p className="small"><CheckCircle2 size={14} color="var(--ok)" /> <b>{decided(last.decision, lang)}</b> · {reasonLabel(last.reason, lang)}
+                  <button className="btn sm ghost" onClick={() => setChoice('approve')}>{ar ? 'تغيير' : 'Change'}</button></p> : (
+                  <div className="decide-buttons" role="group" aria-label={t('decide')}>
+                    <button className={`btn sm${!choice || choice === 'approve' ? ' primary' : ''}`} onClick={() => { setChoice('approve'); setReason('evidence_convincing') }}><ThumbsUp size={14} />{ar ? 'اعتماد' : 'Approve'}</button>
+                    <button className={`btn sm${choice === 'edit' ? ' primary' : ''}`} onClick={() => { setChoice('edit'); setReason('action_adjusted') }}><Wrench size={14} />{ar ? 'خطوة أخرى' : 'Different step'}</button>
+                    <button className={`btn sm${choice === 'dismiss' ? ' primary' : ''}`} onClick={() => { setChoice('dismiss'); setReason('known_seasonal_or_one_off') }}><ThumbsDown size={14} />{ar ? 'ليست مشكلة' : 'Not an issue'}</button>
+                  </div>)}
+                {choice && (
+                  <div className="wf-form">
+                    <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
+                    {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{meta?.playbook?.[p] ? tx(meta.playbook[p].title) : p}</option>)}</select></label>}
+                    <label className="f">{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
+                    <div className="row"><button className="btn sm primary" disabled={busy} onClick={decide}><CheckCircle2 size={14} />{t('record')}</button>
+                      <button className="btn sm ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button></div>
+                  </div>)}
               </div>)}
-            {decides && choice && (
-              <div className="wf-form">
-                <label className="f">{t('reason')}<select value={reason} onChange={(e) => setReason(e.target.value)}>{REASONS[choice].map((r) => <option key={r} value={r}>{reasonLabel(r, lang)}</option>)}</select></label>
-                {choice === 'edit' && <label className="f">{ar ? 'الخطوة' : 'Step'}<select value={alt} onChange={(e) => setAlt(e.target.value)}>{d.playbook_alternatives.map((p) => <option key={p} value={p}>{meta?.playbook?.[p] ? tx(meta.playbook[p].title) : p}</option>)}</select></label>}
-                <label className="f">{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={500} value={note} onChange={(e) => setNote(e.target.value)} /></label>
-                <div className="row"><button className="btn sm primary" disabled={busy} onClick={decide}><CheckCircle2 size={14} />{t('record')}</button>
-                  <button className="btn sm ghost" onClick={() => setChoice(null)}>{ar ? 'إلغاء' : 'Cancel'}</button></div>
-              </div>)}
-            {me && <CaseActions caseId={d.case.case_id} />}
-            <p className="small muted"><CircleHelp size={12} /> {ar ? 'لا يُتصل بالعميل تلقائياً؛ أنت من يقرر.' : 'Nothing contacts the customer automatically; you decide.'}</p>
+            {wf && <CaseActions w={wf} onChange={setWf} customerId={d.customer.customer_id} playbook={{ step: tx(d.recommendation.steps[0]), never: d.recommendation.never.map(tx) }} />}
+            <p className="small muted c3-foot"><CircleHelp size={12} /> {ar ? 'لا يُتصل بالعميل تلقائياً؛ أنت من يقرر. بيانات اصطناعية.' : 'Nothing contacts the customer automatically. Synthetic data.'}</p>
           </>}
         </div></section>
       </div>

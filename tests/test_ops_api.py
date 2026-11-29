@@ -106,8 +106,7 @@ def test_a_manager_cannot_touch_another_portfolios_case(platform, path, body):
     assert post(platform, "rm", path.format(case=platform["outside"][0]), body).status_code == 404
 
 
-def test_the_pdf_renderer_is_refused_rather_than_run_without_the_users_identity(platform):
-    assert get(platform, "rm", f"/api/cases/{platform['inside'][0]}/report.pdf").status_code == 503
+def test_the_pdf_of_another_portfolios_case_is_not_found(platform):
     assert get(platform, "rm", f"/api/cases/{platform['outside'][0]}/report.pdf").status_code == 404
 
 

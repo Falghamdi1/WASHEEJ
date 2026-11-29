@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
 import type { CaseRow } from '../api'
+import Logo from '../Brand'
 import { useT } from '../i18n'
 import { useData } from '../ui'
 import { markIntroSeen, useAuth } from './auth'
@@ -79,7 +80,7 @@ export default function Walkthrough() {
   return (
     <div className={`tour-page${cover ? ' cover' : ''}`} role="region" aria-roledescription="presentation" aria-label={ar ? 'جولة تعريفية بوشيج' : 'WASHEEJ guided demo'}>
       <header className="tour-top">
-        <div className="lb-top"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></div>
+        <Logo size="sm" />
         <div className="tour-count num" dir="ltr" aria-live="polite" aria-label={ar ? `الشريحة ${i + 1} من ${n}` : `Slide ${i + 1} of ${n}`}>{i + 1} / {n}</div>
         <button className="btn ghost sm tour-skip" onClick={done}><X size={15} />{ar ? 'تخطي المقدمة' : 'Skip introduction'}</button>
       </header>

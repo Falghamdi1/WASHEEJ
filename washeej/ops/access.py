@@ -52,7 +52,8 @@ def viewer(request: Request) -> Viewer:
     plat = getattr(request.app.state, "platform", None)
     if plat is None:
         return Viewer()
-    cookie = request.app.state.auth.session(request)
+    auth = request.app.state.auth
+    cookie = auth.session(request) or auth.print_link(request)
     if not cookie or cookie.get("d") or not cookie.get("u"):
         raise HTTPException(401, "sign in")
     from sqlalchemy import select

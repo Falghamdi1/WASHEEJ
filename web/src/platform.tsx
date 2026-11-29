@@ -6,8 +6,11 @@ import { post } from './api'
 export type Me = { name: string; email: string; role: Role; customers: string[]; can: string[] }
 export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior'
 export type Action = { id: number; type: string; status: string; owner: string | null; due_on: string | null; notes: string; outcome: string; created_at: string; completed_at: string | null }
+export type Next = { step: string; action: string | null; who: string | null; mine: boolean }
 export type Workflow = {
   case_id: string; status: string; allowed: string[]; action_types: string[]; assignee: string | null; manager: string | null; actions: Action[]
+  next: Next | null; raised_by: string | null; escalated_at: string | null; opened_at: string | null; contact: 'none' | 'pending' | 'done'
+  outcome: string; owners: { id: number; name: string }[]
   history: { event: string; to: string; by: string | null; note: string; at: string }[]
 }
 
@@ -62,6 +65,23 @@ const NOTICE: Record<string, Pair> = {
 const STEP: Record<string, Pair> = {
   start_review: ['Start review', 'ابدأ المراجعة'], escalate: ['Escalate to the manager', 'صعّد إلى المدير'], accept: ['Accept the case', 'استلم الحالة'],
   resume: ['Back to review', 'أعد للمراجعة'], return_from_supervisor: ['Return to the manager', 'أعد إلى المدير'], close: ['Close the case', 'أغلق الحالة'],
+}
+const NEXT: Record<string, Pair> = {
+  review: ['Start the review', 'بدء المراجعة'], escalate_or_finish: ['Review and escalate', 'المراجعة والتصعيد'], accept: ['Accept the escalation', 'استلام التصعيد'],
+  choose_action: ['Decide and choose an action', 'اتخاذ القرار واختيار الإجراء'], carry_out: ['Carry out', 'تنفيذ'],
+  supervisor_decides: ["Supervisor's decision", 'قرار المشرف'], check_again: ['Check again, then continue', 'إعادة الفحص ثم المتابعة'],
+  close_or_follow_up: ['Close the case or add a follow-up', 'إغلاق الحالة أو إضافة متابعة'],
+}
+export const nextName = (n: Next, ar: boolean) => (n.step === 'carry_out' && n.action ? `${pick(NEXT, n.step, ar)}: ${pick(ACTION, n.action, ar)}` : pick(NEXT, n.step, ar))
+/** Demonstration accounts carry "(demo)" in their names; the screens already say the data is synthetic. */
+export const person = (name: string | null | undefined) => (name || '-').replace(' (demo)', '')
+/** When a person did something: real clock time, not the replay's simulated date. */
+export const when = (iso: string | null | undefined, ar: boolean) => {
+  if (!iso) return ''
+  const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(iso) ? iso : `${iso}Z`)          // stored in UTC
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })
+  if (d.toDateString() === new Date().toDateString()) return `${ar ? 'اليوم' : 'today'} ${time}`
+  return `${d.toLocaleDateString(ar ? 'ar-SA-u-ca-gregory-nu-latn' : 'en-GB', { day: 'numeric', month: 'short' })} ${time}`
 }
 export const roleName = (k: string, ar: boolean) => pick(ROLE, k, ar)
 export const statusName = (k: string, ar: boolean) => pick(STATUS, k, ar)

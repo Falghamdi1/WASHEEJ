@@ -1,84 +1,123 @@
-// The case-to-action panel: who has the case, what can be done now, the actions and their outcomes.
-// The server lists what this user may do from the case's current status; the buttons follow that list.
-import { useCallback, useEffect, useState } from 'react'
-import { CheckCircle2 } from 'lucide-react'
-import { fmtDate, get } from './api'
+// What the signed-in person can do about a case now. The server lists the allowed steps and refuses the rest.
+// Routine steps are one choice and one click; a note is always optional.
+import { useState } from 'react'
+import { Phone } from 'lucide-react'
 import { useT } from './i18n'
-import { actionName, actionStatusName, historyName, send, statusName, stepName, type Action, type Workflow } from './platform'
+import { actionName, actionStatusName, historyName, person, send, stepName, when, type Action, type Workflow } from './platform'
+import Contacts from './Contacts'
 
-const NEEDS_NOTE = new Set(['escalate', 'close', 'return_from_supervisor'])
+type Pair = [string, string]
+// ready-made reasons and outcomes: [English, Arabic]. The chosen sentence is what gets recorded.
+const REASONS: Record<string, Pair[]> = {
+  escalate: [['The evidence needs the manager’s judgement', 'الأدلة تحتاج إلى تقدير المدير'], ['The customer may need contact soon', 'قد يحتاج العميل إلى تواصل قريباً'], ['I need more information to finish', 'أحتاج إلى معلومات إضافية لإكمالها']],
+  close: [['Reviewed, no further action', 'تمت المراجعة ولا إجراء إضافياً'], ['Known seasonal or one-off change', 'تغيّر موسمي أو عارض معروف'], ['Customer already contacted', 'سبق التواصل مع العميل']],
+  return_from_supervisor: [['Go ahead as proposed', 'امضِ كما هو مقترح'], ['Collect more information first', 'اجمع معلومات إضافية أولاً']],
+  close_with_explanation: [['Reviewed, no further action', 'تمت المراجعة ولا إجراء إضافياً'], ['Known seasonal or one-off change', 'تغيّر موسمي أو عارض معروف']],
+  done_contact_customer: [['Spoke with the customer', 'تم الحديث مع العميل'], ['Meeting booked', 'تم حجز موعد'], ['No answer; try again', 'لم يرد؛ تُعاد المحاولة']],
+  done: [['Completed as planned', 'أُنجز كما خُطط له'], ['Completed; follow-up needed', 'أُنجز ويحتاج متابعة']],
+  cancelled: [['No longer needed', 'لم يعد مطلوباً'], ['Added by mistake', 'أُضيف بالخطأ']],
+}
+const NEEDS_REASON = new Set(['escalate', 'close', 'return_from_supervisor'])
 
-export default function CaseActions({ caseId }: { caseId: string }) {
+type Playbook = { step: string; never: string[] }
+
+export default function CaseActions({ w, onChange, customerId, playbook }: { w: Workflow; onChange: (w: Workflow) => void; customerId: string; playbook: Playbook }) {
   const { lang } = useT()
   const ar = lang === 'ar'
-  const [w, setW] = useState<Workflow | null>(null)
+  const say = (p: Pair) => p[ar ? 1 : 0]
   const [error, setError] = useState<string | null>(null)
   const [step, setStep] = useState<string | null>(null)
-  const [note, setNote] = useState('')
   const [type, setType] = useState('')
+  const [reason, setReason] = useState('')
+  const [note, setNote] = useState('')
+  const [due, setDue] = useState('')
+  const [owner, setOwner] = useState('')
   const [busy, setBusy] = useState(false)
-  const load = useCallback(() => { get<Workflow>(`/api/ops/cases/${caseId}`).then(setW).catch(() => setW(null)) }, [caseId])
-  useEffect(load, [load])
-  if (!w) return <p className="small muted">{ar ? 'لا يوجد مسار عمل لهذه الحالة.' : 'This case has no workflow: it did not need a person.'}</p>
+  const reset = () => { setStep(null); setType(''); setReason(''); setNote(''); setDue(''); setOwner('') }
 
   const run = async (path: string, body: unknown) => {
     setBusy(true); setError(null)
     const r = await send<Workflow>(path, body)
     setBusy(false)
     if (r.error !== null) { setError(r.error); return }
-    setW(r.data); setStep(null); setNote(''); setType('')
+    onChange(r.data); reset()
   }
-  const press = (s: string) => (NEEDS_NOTE.has(s) ? (setStep(s), setError(null)) : run(`/api/ops/cases/${caseId}/${s}`, {}))
+  const withNote = (chosen: string) => [chosen, note.trim()].filter(Boolean).join(' · ')
+  const presets = step ? REASONS[step] : type === 'close_with_explanation' ? REASONS.close_with_explanation : null
+  const chosen = reason || (presets ? say(presets[0]) : '')
+  const press = (s: string) => { setError(null); if (NEEDS_REASON.has(s)) { reset(); setStep(s) } else run(`/api/ops/cases/${w.case_id}/${s}`, {}) }
+  const confirm = () => step ? run(`/api/ops/cases/${w.case_id}/${step}`, { note: withNote(chosen) })
+    : run(`/api/ops/cases/${w.case_id}/actions`, { type, notes: presets ? withNote(chosen) : note.trim(), due_on: due || undefined, owner_id: owner ? Number(owner) : undefined })
   const open = w.actions.filter((a) => a.status === 'planned' || a.status === 'in_progress')
+  const steps = w.allowed.filter((s) => s !== 'add_action')
 
   return (
     <div className="wf">
-      <div className="wf-state">
-        <span className={`pill wf-${w.status}`}>{statusName(w.status, ar)}</span>
-        <span className="small muted">{ar ? 'المسؤول' : 'Assigned to'}: <b>{w.assignee || '-'}</b>{w.manager && w.manager !== w.assignee && <> · {ar ? 'مدير العلاقة' : 'Manager'}: <b>{w.manager}</b></>}</span>
-      </div>
-      <div className="wf-buttons">
-        {w.allowed.filter((s) => s !== 'add_action').map((s) => (
-          <button key={s} className={`btn sm${s === 'close' ? '' : ' primary'}`} disabled={busy} onClick={() => press(s)}>{stepName(s, ar)}</button>))}
-        {w.allowed.includes('add_action') && (
-          <select aria-label={ar ? 'اختر إجراءً' : 'Choose an action'} value={type} onChange={(e) => { setType(e.target.value); setStep(null); setError(null) }}>
-            <option value="">{ar ? 'اختر إجراءً…' : 'Choose an action…'}</option>
-            {w.action_types.map((a) => <option key={a} value={a}>{actionName(a, ar)}</option>)}
-          </select>)}
-      </div>
+      {open.length > 0 && <ul className="wf-actions">{open.map((a) => <OpenAction key={a.id} a={a} ar={ar} busy={busy} canChange={w.allowed.includes('add_action') || w.status === 'with_supervisor'}
+        change={(body) => run(`/api/ops/actions/${a.id}`, body)} />)}</ul>}
+
+      {(steps.length > 0 || w.allowed.includes('add_action')) && (
+        <div className="wf-buttons">
+          {w.allowed.includes('add_action') && (
+            <select aria-label={ar ? 'إضافة إجراء' : 'Add an action'} value={type} onChange={(e) => { const v = e.target.value; reset(); setType(v); setError(null) }}>
+              <option value="">{ar ? 'إضافة إجراء…' : 'Add an action…'}</option>
+              {w.action_types.map((a) => <option key={a} value={a}>{actionName(a, ar)}</option>)}
+            </select>)}
+          {steps.map((s) => <button key={s} className={`btn sm${s === 'close' || (s === 'escalate' && w.allowed.includes('add_action')) ? '' : ' primary'}`} disabled={busy} onClick={() => press(s)}>{stepName(s, ar)}</button>)}
+        </div>)}
+
       {(step || type) && (
-        <div className="wf-form">
-          <label className="f">{step ? stepName(step, ar) : actionName(type, ar)}: {ar ? 'ملاحظة' : 'note'}
-            <input type="text" maxLength={1000} value={note} onChange={(e) => setNote(e.target.value)} autoFocus /></label>
-          {type === 'contact_customer' && <p className="small muted">{ar ? 'يسجّل وشيج المهمة فقط. لا يُرسل أي شيء إلى العميل.' : 'WASHEEJ only records the task. Nothing is sent to the customer.'}</p>}
+        <div className="wf-form" role="group" aria-label={step ? stepName(step, ar) : actionName(type, ar)}>
+          <b>{step ? stepName(step, ar) : actionName(type, ar)}</b>
+          {type === 'contact_customer' && (
+            <div className="wf-prepare">
+              <p className="small"><Phone size={13} /> {ar ? 'قبل الاتصال. يسجّل وشيج المهمة فقط ولا يرسل شيئاً إلى العميل.' : 'Before you call. WASHEEJ only records the task; nothing is sent to the customer.'}</p>
+              <p className="small">{playbook.step}</p>
+              <p className="small never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {playbook.never.join(ar ? '؛ ' : '. ')}</p>
+              <Contacts customerId={customerId} inline />
+            </div>)}
+          {presets && <div className="wf-chips" role="radiogroup" aria-label={ar ? 'السبب' : 'Reason'}>
+            {presets.map((p) => <button key={p[0]} type="button" role="radio" aria-checked={chosen === say(p)} className={`chip${chosen === say(p) ? ' on' : ''}`} onClick={() => setReason(say(p))}>{say(p)}</button>)}</div>}
+          {type && !presets && type !== 'continue_monitoring' && (
+            <div className="row">
+              <label className="f">{ar ? 'المتابعة بحلول (اختياري)' : 'Follow up by (optional)'}<input type="date" value={due} onChange={(e) => setDue(e.target.value)} /></label>
+              {type !== 'escalate_supervisor' && w.owners.length > 1 && <label className="f">{ar ? 'المسؤول عن الإجراء' : 'Action owner'}
+                <select value={owner} onChange={(e) => setOwner(e.target.value)}><option value="">{ar ? 'أنا' : 'Me'}</option>{w.owners.map((o) => <option key={o.id} value={o.id}>{person(o.name)}</option>)}</select></label>}
+            </div>)}
+          <label className="f">{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <div className="row">
-            <button className="btn sm primary" disabled={busy} onClick={() => step ? run(`/api/ops/cases/${caseId}/${step}`, { note }) : run(`/api/ops/cases/${caseId}/actions`, { type, notes: note })}>{ar ? 'تأكيد' : 'Confirm'}</button>
-            <button className="btn sm ghost" onClick={() => { setStep(null); setType(''); setNote('') }}>{ar ? 'إلغاء' : 'Cancel'}</button>
+            <button className="btn sm primary" disabled={busy} onClick={confirm}>{ar ? 'تأكيد' : 'Confirm'}</button>
+            <button className="btn sm ghost" onClick={reset}>{ar ? 'إلغاء' : 'Cancel'}</button>
           </div>
         </div>)}
       {error && <p className="wf-error" role="alert">{error}</p>}
-      {open.length > 0 && <ul className="wf-actions">{open.map((a) => <OpenAction key={a.id} a={a} ar={ar} busy={busy} can={w.allowed.includes('add_action') || w.status === 'with_supervisor'}
-        change={(body) => run(`/api/ops/actions/${a.id}`, body)} />)}</ul>}
+
       <details className="wf-history">
         <summary>{ar ? 'سجل الحالة' : 'Case history'} ({w.history.length})</summary>
-        <ol>{w.history.map((h, i) => <li key={i}><b>{historyName(h.event, ar)}</b> <span className="small muted">{h.by || (ar ? 'وشيج' : 'WASHEEJ')} · {fmtDate(h.at.slice(0, 10), lang)}</span>{h.note && <div className="small" dir="auto">{h.note}</div>}</li>)}</ol>
-        {w.actions.filter((a) => a.status === 'done' || a.status === 'cancelled').map((a) => <p key={a.id} className="small"><CheckCircle2 size={12} /> {actionName(a.type, ar)} · {actionStatusName(a.status, ar)}: <span dir="auto">{a.outcome}</span></p>)}
+        <ol>{w.history.map((h, i) => <li key={i}><span className="small muted num">{when(h.at, ar)}</span> <b>{historyName(h.event, ar)}</b> <span className="small muted">{h.by ? person(h.by) : 'WASHEEJ'}</span>{h.note && <div className="small" dir="auto">{h.note}</div>}</li>)}</ol>
       </details>
     </div>
   )
 }
 
-function OpenAction({ a, ar, busy, can, change }: { a: Action; ar: boolean; busy: boolean; can: boolean; change: (body: unknown) => void }) {
-  const [text, setText] = useState('')
+function OpenAction({ a, ar, busy, canChange, change }: { a: Action; ar: boolean; busy: boolean; canChange: boolean; change: (body: unknown) => void }) {
+  const [ending, setEnding] = useState<'done' | 'cancelled' | null>(null)
+  const list = ending === 'done' ? REASONS[a.type === 'contact_customer' ? 'done_contact_customer' : 'done'] : REASONS.cancelled
   return (
     <li>
-      <div><b>{actionName(a.type, ar)}</b> <span className="small muted">{actionStatusName(a.status, ar)} · {a.owner}</span>{a.notes && <div className="small" dir="auto">{a.notes}</div>}</div>
-      {can && a.type !== 'escalate_supervisor' && (
+      <div className="wf-action-head"><b>{actionName(a.type, ar)}</b><span className="pill wf-in_review">{actionStatusName(a.status, ar)}</span></div>
+      <span className="small muted">{person(a.owner)}{a.notes && <> · <bdi>{a.notes}</bdi></>}</span>
+      {canChange && a.type !== 'escalate_supervisor' && !ending && (
         <div className="row">
-          {a.status === 'planned' && <button className="btn sm" disabled={busy} onClick={() => change({ status: 'in_progress' })}>{ar ? 'بدأت' : 'Start'}</button>}
-          <input type="text" aria-label={ar ? 'النتيجة أو سبب الإلغاء' : 'Outcome or reason to cancel'} placeholder={ar ? 'النتيجة أو سبب الإلغاء' : 'Outcome or reason to cancel'} value={text} onChange={(e) => setText(e.target.value)} />
-          {a.status === 'in_progress' && <button className="btn sm primary" disabled={busy} onClick={() => change({ status: 'done', outcome: text })}>{ar ? 'أنجز' : 'Done'}</button>}
-          <button className="btn sm ghost" disabled={busy} onClick={() => change({ status: 'cancelled', notes: text })}>{ar ? 'ألغِ' : 'Cancel'}</button>
+          {a.status === 'planned' && <button className="btn sm primary" disabled={busy} onClick={() => change({ status: 'in_progress' })}>{ar ? 'بدأت' : 'Start'}</button>}
+          {a.status === 'in_progress' && <button className="btn sm primary" disabled={busy} onClick={() => setEnding('done')}>{ar ? 'أنجز' : 'Mark done'}</button>}
+          <button className="btn sm ghost" disabled={busy} onClick={() => setEnding('cancelled')}>{ar ? 'ألغِ' : 'Cancel action'}</button>
+        </div>)}
+      {ending && (
+        <div className="wf-chips" role="group" aria-label={ending === 'done' ? (ar ? 'النتيجة' : 'Outcome') : (ar ? 'سبب الإلغاء' : 'Reason to cancel')}>
+          <span className="small muted">{ending === 'done' ? (ar ? 'النتيجة:' : 'Outcome:') : (ar ? 'سبب الإلغاء:' : 'Why cancel:')}</span>
+          {list.map((p) => <button key={p[0]} className="chip" disabled={busy} onClick={() => change(ending === 'done' ? { status: 'done', outcome: p[ar ? 1 : 0] } : { status: 'cancelled', notes: p[ar ? 1 : 0] })}>{p[ar ? 1 : 0]}</button>)}
+          <button className="btn sm ghost" onClick={() => setEnding(null)}>{ar ? 'رجوع' : 'Back'}</button>
         </div>)}
     </li>
   )

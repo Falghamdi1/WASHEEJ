@@ -25,14 +25,31 @@
 | My work and notifications | `web/src/pages/Work.tsx` |
 | Dockerfile, Compose, database setup | repository root, `washeej/ops/setup.py` |
 | Fix: the page route served any file on the machine | `api/server.py` |
+| Official logo (cut from the brand sheet), navy and copper theme, light navigation | `web/src/Brand.tsx`, `tools/brand/`, `web/src/v3/v3.css` |
+| Case timeline and "your turn" line; one-click reasons and outcomes; action owner and due date | `web/src/CaseJourney.tsx`, `CaseActions.tsx`, `ops/service.py` |
+| PDF report download with sign-in on | `api/auth.py`, `server.py`, `case_report.py` |
+| Phone layout: compact header, work list as stacked rows | `web/src/v3/v3.css`, `pages/Work.tsx` |
 
 Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface (`?ui=v1`): unchanged.
 **The default interface's case page is the new one with platform mode off as well.** Approve, edit and dismiss
 decisions stay in the JSONL log; they are not in the database. The scenario lab is refused in platform mode.
 
-## 3. Tested
+## 3. Visual refinement (29 Nov)
 
-- Whole suite in this folder: **569 passed, 10 skipped** (skips need large datasets not copied here).
+The interface keeps its structure. The purple palette was replaced by the logo's navy `#0A3A63`, with copper
+`#AE7549` for decoration only. The logo is shown as on the brand sheet (mark above "WASHEEJ | وشيج", or the mark
+alone when the navigation is collapsed). The classic interface (`?ui=v1`) keeps its own look.
+
+Seen in the built-in browser: sign-in (desktop, 820px, 375px); case page (English and Arabic, 1440px; Arabic 820px and
+375px); My work (English admin, Arabic 1440px, 820px, 375px); overview and customers (Arabic); report page (both
+languages); administrator users page; junior case page (email and phone withheld); platform mode off (case page,
+tour, `?tab=evidence`). Clean reload of case, work and report pages: no console messages. The English and Arabic PDF
+downloads returned 5-page PDF files holding both logo images. Not inspected by eye: the PDF pages themselves, the supervisor
+and analyst screens, the phone layout of overview, customers and administrator pages after the header change.
+
+## 4. Tested
+
+- Whole suite in this folder: **576 passed, 10 skipped** (skips need large datasets not copied here).
 - Database: migrations up, down, up; seed twice gives the same rows; data survives reconnecting; foreign keys and role
   checks; on SQLite and on a local PostgreSQL 16.2. The application role cannot change the schema or rewrite the audit
   log or case history.
@@ -48,7 +65,7 @@ decisions stay in the JSONL log; they are not in the database. The scenario lab 
 **Not tested:** the Dockerfile and Compose themselves; PostgreSQL behind the running application (the browser run used
 SQLite); more than one process; load; any browser but the built-in one; the supervisor and analyst screens by eye.
 
-## 4. Not done
+## 5. Not done
 
 - Workstream A (digital engagement data and experiment). The `login_sessions` table exists and is empty.
 - Model evaluation (Qwen3, HUMAIN-M3, LightGBM, Jev).
@@ -58,7 +75,7 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
 - "Banking transaction records" are the monthly totals; the team data has no transaction ledger.
 - The Phase 8 fixes on `p8-agent` are not in this branch (see `01` section 6).
 
-## 5. Security and architecture concerns
+## 6. Security and architecture concerns
 
 1. **Two file-reading holes in the server that predates this work: fixed** on this branch, `p8-agent` (local),
    `washeej-next-phases` and `main` (both pushed). Other branches and any older copy still have them:
@@ -73,9 +90,15 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
    test. Sign-in rate limiting is per process and in memory.
 6. Cases refer to replayed alert numbers. A different dataset, date range or engine version can leave stored cases the
    engine no longer raises; they are hidden.
-7. The printable report's PDF button is unavailable in platform mode (its headless browser has no identity); printing
-   from the page works.
+7. To make the PDF download work with sign-in on, the server gives its own headless browser a **print token**: signed,
+   two minutes, one user and one case, that report's page and data only, GET only, loopback only. It is in the URL, so
+   it appears in the server access log. A reverse proxy on the same machine would make every request look local and
+   remove the loopback protection: block `print_token` at any proxy. The Docker image holds no browser, so PDF
+   download is not expected to work there (untested).
 8. The existing `tests/test_api.py` can write to the folder's real decision log.
 9. Inherited detection and gate faults listed in `01` section 6 remain.
 10. When a step is refused, the server's reason is shown in English even in the Arabic interface. Demo user and
     contact names are English.
+11. The logo files are cut from a JPEG brand sheet: use them on light surfaces only. Official vector files (full colour,
+    one colour, reversed) are needed.
+12. Only an action's owner can be chosen; the case reviewer cannot be reassigned from the case page.

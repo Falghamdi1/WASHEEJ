@@ -36,7 +36,8 @@ export default function Customers() {
                 <tr key={c.customer_id} className="click" tabIndex={0} onClick={() => nav(`/customers/${c.customer_id}`)} onKeyDown={(e) => e.key === 'Enter' && nav(`/customers/${c.customer_id}`)}>
                   <td><div className="ar" style={{ fontWeight: 600 }}>{c.company_name}</div><div className="small muted num">{c.customer_id}</div></td>
                   <td>{(SECTOR[c.sector] || [c.sector, c.sector])[lang === 'ar' ? 1 : 0]}</td><td>{v(c.size_band)}</td><td className="num">{c.rm_id}</td>
-                  <td><div className="row" style={{ gap: 4 }}>{c.products.map((p) => <span key={p} className="tag" title={p}>{v(p)}</span>)}</div></td>
+                  <td><div className="row prods" style={{ gap: 4 }}>{c.products.map((p) => <span key={p} className="tag" title={p}>{v(p)}</span>)}
+                    {c.products.length > 2 && <span className="tag prod-more" title={c.products.slice(2).map((p) => v(p)).join(lang === 'ar' ? '، ' : ', ')}>+{c.products.length - 2}</span>}</div></td>
                   <td><Concern c={c.latest_concern} /></td><td className="r num">{c.open_cases || ''}</td>
                 </tr>))}</tbody>
             </table>}

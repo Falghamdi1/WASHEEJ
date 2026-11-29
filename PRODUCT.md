@@ -36,7 +36,7 @@ Weekly RM queue (budget of 5 items per RM per week), drill-down into an investig
 
 ## Brand Commitments
 
-- Wordmark "WASHEEJ | وشيج", separator bar in accent blue. No logo image exists.
+- Wordmark "WASHEEJ | وشيج", separator bar in accent blue. Logo supplied by the user on 29 Nov 2026 (`assets/brand/washeej_brand_sheet.jpg`); the newer interface uses it with navy #0A3A63 and copper #AE7549.
 - Verdict colours (from PRODUCT_REQUIREMENTS.md §7.1): seasonal teal #0E9384, contraction amber #B86E00, deterioration red #C0392B, inconclusive slate #5B6B80; navy #0B1F3A, blue #2F6FDE.
 - Arabic typesetting rules: write "%15" style consistently; avoid en-dash ranges (write «من X إلى Y»).
 - No ROI claims, no claim of global novelty, no AI stock imagery.

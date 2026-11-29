@@ -1,6 +1,7 @@
 // Relationship-manager case report: an A4 document for one customer, in English or Arabic.
 // Every figure comes from /api/cases/:id/report (detector results and gate-checked evidence); this page adds
 // labels only. It is rendered outside the app shell so it prints cleanly and keeps no live connection open.
+import Logo from '../Brand'
 import { useEffect, useMemo, useState } from 'react'
 import { ArrowLeft, Download, Printer } from 'lucide-react'
 import { fmtDate, fmtMonth, fmtSAR, get } from '../api'
@@ -90,7 +91,10 @@ const COUNT_MEASURES = new Set(['digital_logins', 'active_users', 'failed_txn_co
 function useReport(id: string) {
   const [d, setD] = useState<Rep | null>(null)
   const [err, setErr] = useState<string | null>(null)
-  useEffect(() => { get<Rep>(`/api/cases/${id}/report`).then(setD).catch((e) => setErr(String(e))) }, [id])
+  useEffect(() => {
+    const token = new URLSearchParams(window.location.search).get('print_token')      // set only for the PDF renderer
+    get<Rep>(`/api/cases/${id}/report${token ? `?print_token=${encodeURIComponent(token)}` : ''}`).then(setD).catch((e) => setErr(String(e)))
+  }, [id])
   return { d, err }
 }
 
@@ -182,7 +186,7 @@ export default function Report({ id }: { id: string }) {
 
       <article className="rp-page">
         <header className="rp-mast">
-          <div className="rp-word">WASHEEJ <span>|</span> <span className="ar">وشيج</span></div>
+          <div className="rp-word"><Logo size="sm" /></div>
           <div className="rp-doc">{x(S.title)}</div>
         </header>
         <div className="rp-synth">{x(S.synthetic)} {x(S.internal)}</div>

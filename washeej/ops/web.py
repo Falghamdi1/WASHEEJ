@@ -80,11 +80,29 @@ def _allowed(view: Viewer, case: Case) -> list[str]:
     return sorted(out)
 
 
+def _owners(s: Session, view: Viewer, case: Case) -> list[dict]:
+    """Who an action on this case can be given to: managers and supervisors who can see it. Only for someone who may act."""
+    if not view.access.can("act"):
+        return []
+    people = s.scalars(select(User).where(User.role.in_(("rm", "supervisor")), User.active.is_(True)).order_by(User.id))
+    return [dict(id=u.id, name=u.name) for u in people if policy.access_for(s, u, view.access.dataset).sees_case(case.id)]
+
+
 def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
     actions = list(s.scalars(select(Action).where(Action.case_id == case.id).order_by(Action.id)))
     history = list(s.scalars(select(CaseEvent).where(CaseEvent.case_id == case.id).order_by(CaseEvent.id)))
-    names = _names(s, [case.assignee_id, case.rm_user_id, *[a.owner_id for a in actions], *[h.actor_id for h in history]])
+    coming = service.next_step(s, case, actions)
+    names = _names(s, [case.assignee_id, case.rm_user_id, coming and coming["user_id"], *[a.owner_id for a in actions],
+                       *[h.actor_id for h in history]])
+    raised = next((h.actor_id for h in history if h.event == "escalate"), None)
+    outcome = next((h.note for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), "") \
+        if case.status == "closed" else next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome), "")
     return dict(
+        next=coming and dict(step=coming["step"], action=coming.get("action"), who=names.get(coming["user_id"]),
+                             mine=coming["user_id"] == view.user_id),
+        raised_by=names.get(raised), escalated_at=next((h.created_at.isoformat() for h in history if h.event == "escalate"), None),
+        opened_at=history[0].created_at.isoformat() if history else None, contact=service.contact_state(actions), outcome=outcome,
+        owners=_owners(s, view, case),
         case_id=alert_ref, status=case.status, allowed=_allowed(view, case), action_types=list(ACTION_TYPES),
         assignee=names.get(case.assignee_id), manager=names.get(case.rm_user_id), updated_at=case.updated_at.isoformat(),
         actions=[dict(id=a.id, type=a.type, status=a.status, owner=names.get(a.owner_id), due_on=a.due_on and a.due_on.isoformat(),
@@ -108,11 +126,18 @@ def queue(request: Request, view: Viewer = Depends(signed_in)):
     def run(s: Session):
         rows = s.execute(select(Case, Detection, Customer).join(Detection, Case.detection_id == Detection.id)
                          .join(Customer, Detection.customer_id == Customer.id).where(Case.id.in_(view.access.case_ids))).all()
-        names = _names(s, [c.assignee_id for c, _, _ in rows])
-        out = [dict(case_id=d.alert_ref, customer_id=cu.customer_ref, company_name=cu.name, concern=c.concern, verdict=c.verdict,
+        actions = {}
+        for a in s.scalars(select(Action).where(Action.case_id.in_([c.id for c, _, _ in rows])).order_by(Action.id)):
+            actions.setdefault(a.case_id, []).append(a)
+        coming = {c.id: service.next_step(s, c, actions.get(c.id, [])) for c, _, _ in rows}
+        names = _names(s, [c.assignee_id for c, _, _ in rows] + [n["user_id"] for n in coming.values() if n])
+        out = [dict(next=coming[c.id] and dict(step=coming[c.id]["step"], action=coming[c.id].get("action"),
+                                               who=names.get(coming[c.id]["user_id"]), mine=coming[c.id]["user_id"] == view.user_id),
+                    contact=service.contact_state(actions.get(c.id, [])), case_id=d.alert_ref, customer_id=cu.customer_ref, company_name=cu.name, concern=c.concern, verdict=c.verdict,
                     status=c.status, assignee=names.get(c.assignee_id), mine=view.user_id in (c.assignee_id, c.rm_user_id),
                     data_month=d.data_month.isoformat()) for c, d, cu in rows if d.alert_ref in engine.cases]
-        out.sort(key=lambda r: (r["status"] == "closed", not r["mine"], r["concern"] != "high_priority", r["case_id"]))
+        out.sort(key=lambda r: (r["status"] == "closed", not (r["next"] and r["next"]["mine"]), not r["mine"],
+                                r["concern"] != "high_priority", r["case_id"]))
         return dict(cases=out)
     return _wrap(run)(request)
 

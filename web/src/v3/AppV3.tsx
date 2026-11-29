@@ -1,16 +1,17 @@
 import { useLayoutEffect, useMemo, useState } from 'react'
-import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import { Activity, BellRing, ClipboardList, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Settings as Cog, ShieldCheck, Users } from 'lucide-react'
 import { fmtDate, type CaseRow } from '../api'
 import { useT } from '../i18n'
 import CaseV3 from './CaseV3'
+import Logo from '../Brand'
 import Admin from '../pages/Admin'
 import Cases from '../pages/Cases'
 import CustomerView from '../pages/CustomerView'
 import Customers from '../pages/Customers'
 import Overview from '../pages/Overview'
 import Work from '../pages/Work'
-import { PlatformProvider, roleName, usePlatform } from '../platform'
+import { PlatformProvider, person, roleName, usePlatform } from '../platform'
 import { SimProvider, useSim } from '../sim'
 import { useData } from '../ui'
 import { forceNewUi } from '../uiv2'
@@ -81,8 +82,7 @@ function Shell() {
     <div className={`shell ui2${collapsed ? ' collapsed' : ''}`}>
       <a className="skip-link" href="#main">{ar ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
       <aside className="rail">
-        <div className="mark"><span className="txt"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></span>
-          {collapsed && <span className="ar" style={{ fontSize: 18 }}>و</span>}</div>
+        <Link to="/" className="mark" aria-label="WASHEEJ | وشيج"><Logo size="sm" markOnly={collapsed} /></Link>
         <nav className="nav" aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
           {nav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className={n.match(loc.pathname) ? 'active' : ''} title={ar ? n.ar : n.en} aria-current={n.match(loc.pathname) ? 'page' : undefined}>
@@ -99,14 +99,14 @@ function Shell() {
         <span className="simlabel" role="note">{ar ? 'بيانات اصطناعية · ليست بيانات بنك STC' : 'Synthetic data · not STC Bank data'}</span>
         {user?.demo && <span className="chip demo-chip">{ar ? 'عرض تجريبي' : 'Demo'}</span>}
         <span className="spacer" />
-        {me && <span className="chip role-chip">{me.name} · {roleName(me.role, ar)}</span>}
+        {me && <span className="chip role-chip" title={roleName(me.role, ar)}>{person(me.name)}</span>}
         {state && <span className="top-date"><span className="lbl">{ar ? 'التاريخ المحاكى' : 'Simulated date'}</span><b className="num">{fmtDate(state.today, lang)}</b></span>}
         <span className="status" aria-live="polite"><span className={`dot ${status}`} />{statusText}</span>
         <div className="seg lang" role="group" aria-label={ar ? 'اللغة' : 'Language'}>
           <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
           <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')} aria-pressed={lang === 'ar'}>عربي</button>
         </div>
-        {required && user && <button className="btn ghost sm" onClick={() => logout()} title={ar ? 'تسجيل الخروج' : 'Sign out'}><LogOut size={15} className="flip" />{ar ? 'خروج' : 'Sign out'}</button>}
+        {required && user && <button className="btn ghost sm signout" onClick={() => logout()} title={ar ? 'تسجيل الخروج' : 'Sign out'} aria-label={ar ? 'تسجيل الخروج' : 'Sign out'}><LogOut size={15} className="flip" /><span>{ar ? 'خروج' : 'Sign out'}</span></button>}
       </header>
       <main className="main" id="main" tabIndex={-1} key={loc.pathname.split('/')[1]}><Pages /></main>
     </div>

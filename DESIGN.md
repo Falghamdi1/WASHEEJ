@@ -2,6 +2,14 @@
 
 These are the durable visual decisions for the WASHEEJ web app. Product truth lives in PRODUCT.md, and the surface strategy lives in `.impeccable/surfaces/web-app.md`. Tokens are defined in `web/src/styles.css` (`:root`) and mirrored in `.impeccable/design.json`.
 
+## Newer interface (default): official brand, 29 Nov 2026
+
+The tables below describe the classic interface (`?ui=v1`). The default interface (`web/src/v3/v3.css`, scoped to
+`html.v3`) takes its identity from the official logo: navy `#0A3A63` for actions and text on light surfaces, copper
+`#AE7549` for decoration only (3.9:1 on white), light navigation with a 1px rule. Logo: `web/src/Brand.tsx`, the brand
+sheet's own lockup (mark above wordmark) or the mark alone; light surfaces only; never redrawn or rearranged. Concern
+and verdict colours are unchanged.
+
 ## Character
 
 A case-handling instrument for a relationship desk:

@@ -28,7 +28,7 @@ from washeej import config, i18n
 from washeej.agent import investigate
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
-from washeej.ops.access import Viewer, case_or_404, customer_or_404, viewer
+from washeej.ops.access import Viewer, audit_now, case_or_404, customer_or_404, viewer
 from washeej.playbook import PLAYBOOK
 from washeej.schemas import to_jsonable
 from washeej.team.concern import EXPLANATIONS, LABEL, LEVEL_LABEL, LEVELS, RULES
@@ -449,10 +449,12 @@ def case_report_pdf(case_id: str, request: Request, lang: str = "en", view: View
     """The same report as a PDF, printed by the Edge/Chrome already on this machine (headless, 127.0.0.1 only)."""
     from washeej.api.case_report import render_pdf
     case_or_404(request, view, SIM.engine, case_id)
-    if view.on:       # the headless browser would load the page without the user's identity
-        raise HTTPException(503, "PDF engine unavailable in platform mode; use the page's Print / Save as PDF instead")
+    extra = {}
+    if view.on:       # the headless browser has no sign-in: give it a two-minute link to this one report, as this user
+        extra["token"] = request.app.state.auth.sign({"u": view.access.user.email, "p": case_id, "exp": int(time.time()) + 120})
+        audit_now(request, view.user_id, "report_pdf", "alert", case_id)
     try:
-        pdf = render_pdf(str(request.base_url), case_id, lang)
+        pdf = render_pdf(str(request.base_url), case_id, lang, **extra)
     except (FileNotFoundError, RuntimeError, OSError, ValueError) as err:
         raise HTTPException(503, f"PDF engine unavailable ({err}); use the page's Print / Save as PDF instead")
     except subprocess.TimeoutExpired:

@@ -188,7 +188,7 @@ Priority follows the MUST/SHOULD/NICE split agreed in doc 03 §2.9, extended. **
 ## 7. Product design (brand, screens, assets)
 
 ### 7.1 Brand [F]
-- **Wordmark:** "WASHEEJ | وشيج", with the separator bar in accent blue. **There is no logo image.**
+- **Wordmark:** "WASHEEJ | وشيج", with the separator bar in accent blue. **Updated 29 Nov 2026:** the user supplied the official logo (`assets/brand/washeej_brand_sheet.jpg`); it replaces the earlier "no logo image" statement.
 - **Fonts:** Arial (English), IBM Plex Sans Arabic (Arabic).
 - **Theme "WASHEEJ Navy":**
 

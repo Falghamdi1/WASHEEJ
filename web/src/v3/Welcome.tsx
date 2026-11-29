@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Presentation } from 'lucide-react'
+import Logo from '../Brand'
 import { useT } from '../i18n'
 import { markIntroSeen, useAuth } from './auth'
 
@@ -18,7 +19,7 @@ export default function Welcome() {
         <button className={lang === 'ar' ? 'on ar' : 'ar'} onClick={() => setLang('ar')} aria-pressed={lang === 'ar'}>عربي</button>
       </div>
       <div className="welcome-card">
-        <div className="lb-top dark"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></div>
+        <Logo size="md" />
         <h1>{ar ? `مرحباً${who ? `، ${who}` : ''}` : `Welcome${who ? `, ${who}` : ''}`}</h1>
         <p className="muted">{ar ? 'تعرّف على وشيج في أقل من دقيقتين، أو ادخل مباشرة.' : 'See how WASHEEJ works in under two minutes, or go straight in.'}</p>
         <div className="welcome-actions">

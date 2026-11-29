@@ -79,6 +79,39 @@ def sync_cases(s: Session, engine) -> int:
     return added
 
 
+# ------------------------------------------------------------------------------------------------ where a case stands
+def next_step(s: Session, case: Case, actions: list[Action]) -> dict | None:
+    """The one thing the case is waiting for, and whose it is. None when closed."""
+    open_ = [a for a in actions if a.status in ("planned", "in_progress")]
+    if case.status == "closed":
+        return None
+    if case.status == "new":
+        return dict(step="review", user_id=case.assignee_id)
+    if case.status == "in_review":
+        junior = case.assignee_id != case.rm_user_id
+        return dict(step="escalate_or_finish" if junior else "choose_action", user_id=case.assignee_id)
+    if case.status == "escalated":
+        return dict(step="accept", user_id=case.rm_user_id)
+    if case.status == "with_supervisor":
+        supervisors = _supervisors_of(s, case.rm_user_id)
+        return dict(step="supervisor_decides", user_id=supervisors[0] if supervisors else None)
+    if case.status == "monitoring":
+        return dict(step="check_again", user_id=case.rm_user_id)
+    if open_:
+        return dict(step="carry_out", user_id=open_[-1].owner_id, action=open_[-1].type)
+    if any(a.status == "done" for a in actions):
+        return dict(step="close_or_follow_up", user_id=case.rm_user_id)
+    return dict(step="choose_action", user_id=case.rm_user_id)
+
+
+def contact_state(actions: list[Action]) -> str:
+    """none, pending or done: what has been recorded about contacting the customer. Nothing is sent by the system."""
+    contacts = [a for a in actions if a.type == "contact_customer" and a.status != "cancelled"]
+    if any(a.status in ("planned", "in_progress") for a in contacts):
+        return "pending"
+    return "done" if contacts else "none"
+
+
 # ------------------------------------------------------------------------------------------------ transitions
 # operation -> (capability, statuses it may start from, status it leads to)
 TRANSITIONS = {

@@ -194,12 +194,14 @@ def browser_args(url: str, out_pdf: str, profile_dir: str) -> list[str]:
             "--virtual-time-budget=20000", f"--print-to-pdf={out_pdf}", url]
 
 
-def render_pdf(base_url: str, case_id: str, lang: str = "en", timeout: float = 90) -> bytes:
+def render_pdf(base_url: str, case_id: str, lang: str = "en", timeout: float = 90, token: str | None = None) -> bytes:
     exe = find_browser()
     if not exe:
         raise FileNotFoundError("no local Edge or Chrome found")
     u = urlparse(base_url)
     url = f"http://127.0.0.1:{u.port or 80}/cases/{case_id}/report?lang={'ar' if lang == 'ar' else 'en'}&print=1"
+    if token:                       # platform mode: load the report as the signed-in user (washeej/api/auth.py print_link)
+        url += f"&print_token={token}"
     td = tempfile.mkdtemp(prefix="washeej_pdf_")
     try:
         out = str(Path(td) / "report.pdf")

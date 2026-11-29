@@ -1,5 +1,6 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
 import { AlertCircle, Eye, EyeOff, Loader2, LogIn, PlayCircle } from 'lucide-react'
+import Logo from '../Brand'
 import { useT } from '../i18n'
 import { useAuth } from './auth'
 
@@ -45,8 +46,8 @@ export default function Login() {
   return (
     <div className="login-page">
       <aside className="login-brand">
-        <div className="lb-top"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></div>
         <div className="lb-main">
+          <Logo size="lg" />
           <h1 className="ar" lang="ar">نفهم العلاقة قبل أن تتراجع</h1>
           <p className="lb-en">Understand the relationship before it weakens.</p>
           <ul className="lb-points">
