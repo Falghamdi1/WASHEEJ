@@ -9,7 +9,9 @@ dependencies = [
   "plotly>=5.20", "fastapi>=0.115", "uvicorn>=0.30",
 ]
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "pgserver>=0.1.4", "httpx>=0.27"]
+# platform mode (database, roles, case-to-action); not needed for the offline demo
+platform = ["sqlalchemy>=2.0", "alembic>=1.13", "psycopg[binary]>=3.2"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

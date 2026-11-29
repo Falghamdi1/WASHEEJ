@@ -1,0 +1,234 @@
+"""Case to action. Every change checks the role, the user's scope and the current status, then writes the case history,
+the audit trail and any in-application notification. Nothing here changes a verdict or contacts anyone."""
+from __future__ import annotations
+
+from datetime import date
+
+import pandas as pd
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from washeej.ops import audit, policy
+from washeej.ops.models import (ACTION_TYPES, Action, Case, CaseEvent, Customer, Detection, Escalation, EvidenceRow, Grant,
+                                Notification, Sector, Team, TeamMember, User, now)
+from washeej.workflow import report_hash
+
+
+class WorkflowError(Exception):
+    """The step is not allowed from where the case or action stands."""
+
+
+class Forbidden(Exception):
+    """The role may not do this."""
+
+
+class NotFound(Exception):
+    """Outside the user's scope, or not there: the two are deliberately indistinguishable."""
+
+
+# ------------------------------------------------------------------------------------------------ cases from the engine
+def _covering(s: Session, customer: Customer, role: str, kinds: tuple[str, ...]) -> User | None:
+    """The active user of `role` whose grants cover the customer, most specific grant first."""
+    sector = s.get(Sector, customer.sector_id).code
+    wanted = {"customer": customer.customer_ref, "portfolio": customer.rm_code, "sector": sector}
+    for kind in kinds:
+        u = s.scalars(select(User).join(Grant, Grant.user_id == User.id)
+                      .where(User.role == role, User.active.is_(True), Grant.kind == kind, Grant.value == wanted[kind])
+                      .order_by(User.id)).first()
+        if u:
+            return u
+    return None
+
+
+def notify(s: Session, user_id: int | None, case: Case, kind: str) -> None:
+    if user_id:
+        s.add(Notification(user_id=user_id, case_id=case.id, kind=kind))
+
+
+def sync_cases(s: Session, engine) -> int:
+    """Store the engine's open cases that are not stored yet. Returns how many were added."""
+    with engine.lock:
+        cases = [(c, engine.alerts[c.case_id], engine.investigations[c.case_id]) for c in engine.cases.values() if c.status == "open"]
+    known = set(s.scalars(select(Detection.alert_ref).where(Detection.dataset == engine.dataset)))
+    added = 0
+    for c, alert, inv in cases:
+        if c.case_id in known:
+            continue
+        customer = s.scalars(select(Customer).where(Customer.dataset == engine.dataset, Customer.customer_ref == c.customer_id)).first()
+        if customer is None:                                   # not seeded: it cannot be assigned or protected, so not stored
+            continue
+        det = Detection(customer_id=customer.id, dataset=engine.dataset, alert_ref=c.case_id, tier=c.tier, trigger=c.trigger,
+                        data_month=pd.Timestamp(c.data_month).date())
+        s.add(det)
+        s.flush()
+        s.add_all(EvidenceRow(detection_id=det.id, evidence_ref=e.evidence_id, tool=e.tool, hypothesis=e.hypothesis, direction=e.direction,
+                              strength=e.strength, values=dict(e.values), text=e.text, available=e.available)
+                  for e in inv.diagnosis.evidence)
+        rm = _covering(s, customer, "rm", ("customer", "portfolio", "sector"))
+        junior = _covering(s, customer, "junior", ("customer", "portfolio", "sector"))
+        assignee = junior or rm
+        case = Case(detection_id=det.id, verdict=c.verdict, confidence=c.confidence, concern=c.concern or "monitor", status="new",
+                    assignee_id=assignee.id if assignee else None, rm_user_id=rm.id if rm else None,
+                    report_sha256=report_hash(inv.report))
+        s.add(case)
+        s.flush()
+        s.add(CaseEvent(case_id=case.id, event="created", to_status="new"))
+        notify(s, case.assignee_id, case, "new_case")
+        added += 1
+    s.flush()
+    return added
+
+
+# ------------------------------------------------------------------------------------------------ transitions
+# operation -> (capability, statuses it may start from, status it leads to)
+TRANSITIONS = {
+    "start_review": ("escalate", {"new"}, "in_review"),
+    "escalate": ("escalate", {"new", "in_review"}, "escalated"),
+    "accept": ("act", {"escalated"}, "rm_review"),
+    "resume": ("act", {"monitoring"}, "rm_review"),
+    "return_from_supervisor": ("act", {"with_supervisor"}, "rm_review"),
+    "close": ("act", {"in_review", "rm_review", "monitoring"}, "closed"),
+}
+ACTION_FROM = {"rm_review", "action_open", "monitoring"}
+ACTION_STEPS = {"planned": {"in_progress", "cancelled"}, "in_progress": {"done", "cancelled"}, "done": set(), "cancelled": set()}
+
+
+def _check(s: Session, access: policy.Access, case: Case, capability: str, operation: str) -> None:
+    if not access.sees_case(case.id):
+        audit.record(s, access.user.id, operation, "case", case.id, outcome="denied", detail="outside scope")
+        raise NotFound("case not found")
+    if not access.can(capability):
+        audit.record(s, access.user.id, operation, "case", case.id, outcome="denied", detail=f"role {access.user.role}")
+        raise Forbidden(f"role '{access.user.role}' may not {operation}")
+
+
+def _move(s: Session, access: policy.Access, case: Case, event: str, to: str, note: str = "") -> None:
+    s.add(CaseEvent(case_id=case.id, actor_id=access.user.id, event=event, from_status=case.status, to_status=to, note=note))
+    audit.record(s, access.user.id, event, "case", case.id, detail=f"{case.status} -> {to}")
+    case.status = to
+    s.flush()
+
+
+def _transition(s: Session, access: policy.Access, case: Case, operation: str, note: str = "", to: str | None = None) -> None:
+    capability, sources, target = TRANSITIONS[operation]
+    _check(s, access, case, capability, operation)
+    if case.status not in sources:
+        raise WorkflowError(f"cannot {operation} a case that is '{case.status}'")
+    _move(s, access, case, operation, to or target, note)
+
+
+def start_review(s: Session, access: policy.Access, case: Case) -> None:
+    manager = access.user.role in ("rm", "supervisor")
+    _transition(s, access, case, "start_review", to="rm_review" if manager else None)
+
+
+def escalate(s: Session, access: policy.Access, case: Case, reason: str) -> None:
+    if not reason.strip():
+        raise WorkflowError("an escalation needs a reason")
+    if case.rm_user_id is None:
+        raise WorkflowError("no relationship manager covers this customer")
+    _transition(s, access, case, "escalate", reason)
+    s.add(Escalation(case_id=case.id, from_user_id=access.user.id, to_user_id=case.rm_user_id, reason=reason.strip()))
+    notify(s, case.rm_user_id, case, "escalated")
+    s.flush()
+
+
+def accept(s: Session, access: policy.Access, case: Case) -> None:
+    _transition(s, access, case, "accept")
+    for e in s.scalars(select(Escalation).where(Escalation.case_id == case.id, Escalation.resolved_at.is_(None))):
+        e.resolved_at = now()
+    s.flush()
+
+
+def _open_actions(s: Session, case: Case) -> list[Action]:
+    return list(s.scalars(select(Action).where(Action.case_id == case.id, Action.status.in_(("planned", "in_progress")))))
+
+
+def _end_monitoring(s: Session, case: Case, why: str) -> None:
+    for a in _open_actions(s, case):
+        if a.type == "continue_monitoring":
+            a.status, a.outcome, a.completed_at = "done", why, now()
+    s.flush()
+
+
+def resume(s: Session, access: policy.Access, case: Case) -> None:
+    _transition(s, access, case, "resume")
+    _end_monitoring(s, case, "review resumed")
+
+
+def close(s: Session, access: policy.Access, case: Case, explanation: str) -> None:
+    _check(s, access, case, "act", "close")
+    if not explanation.strip():
+        raise WorkflowError("closing a case needs an explanation")
+    if any(a.type != "continue_monitoring" for a in _open_actions(s, case)):
+        raise WorkflowError("finish or cancel the open actions first")
+    _transition(s, access, case, "close", explanation.strip())
+    _end_monitoring(s, case, "ended when the case was closed")
+
+
+def return_from_supervisor(s: Session, access: policy.Access, case: Case, note: str) -> None:
+    if access.user.role != "supervisor":
+        _check(s, access, case, "act", "return_from_supervisor")
+        raise Forbidden("only a supervisor returns an escalation")
+    _transition(s, access, case, "return_from_supervisor", note)
+    for a in _open_actions(s, case):
+        if a.type == "escalate_supervisor":
+            a.status, a.outcome, a.completed_at = "done", note or "returned", now()
+    notify(s, case.rm_user_id, case, "returned")
+    s.flush()
+
+
+def _supervisors_of(s: Session, user_id: int | None) -> list[int]:
+    return list(s.scalars(select(Team.supervisor_id).join(TeamMember, TeamMember.team_id == Team.id).where(TeamMember.user_id == user_id)))
+
+
+def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes: str = "", owner_id: int | None = None,
+               due_on: date | None = None) -> Action:
+    _check(s, access, case, "act", "add_action")
+    if type_ not in ACTION_TYPES:
+        raise WorkflowError(f"unknown action type '{type_}'")
+    if case.status not in ACTION_FROM:
+        raise WorkflowError(f"cannot add an action to a case that is '{case.status}'")
+    if type_ == "close_with_explanation" and not notes.strip():
+        raise WorkflowError("closing a case needs an explanation")
+    if type_ == "close_with_explanation" and _open_actions(s, case):
+        raise WorkflowError("finish or cancel the open actions first")
+    owner = s.get(User, owner_id) if owner_id else access.user
+    if owner is None or not policy.access_for(s, owner, access.dataset).sees_case(case.id) or owner.role not in ("rm", "supervisor"):
+        raise WorkflowError("the owner must be a manager or supervisor who can see this case")
+    action = Action(case_id=case.id, type=type_, owner_id=owner.id, notes=notes.strip(), due_on=due_on)
+    s.add(action)
+    s.flush()
+    to = {"escalate_supervisor": "with_supervisor", "continue_monitoring": "monitoring", "close_with_explanation": "closed"}.get(type_, "action_open")
+    if type_ == "close_with_explanation":
+        action.status, action.outcome, action.completed_at = "done", notes.strip(), now()
+    _move(s, access, case, f"add_action:{type_}", to, notes.strip())
+    if type_ == "escalate_supervisor":
+        for supervisor in _supervisors_of(s, case.rm_user_id):
+            notify(s, supervisor, case, "to_supervisor")
+    elif owner.id != access.user.id:
+        notify(s, owner.id, case, "action_assigned")
+    s.flush()
+    return action
+
+
+def update_action(s: Session, access: policy.Access, action: Action, status: str, outcome: str = "", notes: str | None = None) -> None:
+    case = s.get(Case, action.case_id)
+    _check(s, access, case, "act", "update_action")
+    if status not in ACTION_STEPS[action.status]:
+        raise WorkflowError(f"an action cannot go from '{action.status}' to '{status}'")
+    if action.type == "escalate_supervisor" and status != "cancelled":
+        raise WorkflowError("a supervisor escalation is finished by the supervisor returning it")
+    if status == "done" and not outcome.strip():
+        raise WorkflowError("a finished action needs an outcome")
+    if status == "cancelled" and not (notes or outcome).strip():
+        raise WorkflowError("a cancelled action needs a reason")
+    action.status = status
+    if notes:
+        action.notes = notes.strip()
+    if status in ("done", "cancelled"):
+        action.outcome, action.completed_at = outcome.strip() or (notes or "").strip(), now()
+    s.flush()
+    finished = not _open_actions(s, case)
+    to = "rm_review" if finished and case.status in ("action_open", "monitoring", "with_supervisor") else case.status
+    _move(s, access, case, f"action:{status}", to, outcome.strip() or (notes or "").strip())
