@@ -1,0 +1,357 @@
+"""Platform mode: switching it on, and the /api/ops routes. Who may see what is in access.py and policy.py."""
+from __future__ import annotations
+
+import threading
+from datetime import date
+
+from fastapi import APIRouter, Body, Depends, FastAPI, HTTPException, Request
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from washeej.ops import audit, db, policy, service
+from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
+from washeej.ops.models import (ACTION_TYPES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer, Detection,
+                                Grant, Notification, User, now)
+
+
+class Platform:
+    def __init__(self, url: str, sim):
+        self.engine = db.make_engine(url)
+        self.Session = db.sessions(self.engine)
+        self.sim = sim                                  # the replay: cases come from its engine
+        self._lock = threading.Lock()
+
+    def sync(self) -> None:
+        """Store new engine cases. One at a time (one process), committed before the lock is released."""
+        with self._lock, self.Session.begin() as s:
+            service.sync_cases(s, self.sim.engine)
+
+
+# ------------------------------------------------------------------------------------------------ /api/ops
+router = APIRouter(prefix="/api/ops")
+
+
+def signed_in(request: Request) -> Viewer:
+    view = viewer(request)
+    if not view.on:
+        raise HTTPException(404, "platform mode is off")
+    return view
+
+
+def _wrap(fn):
+    """Run a workflow step in one transaction and turn its refusals into HTTP answers (the refusal itself is kept)."""
+    def run(request: Request):
+        with request.app.state.platform.Session() as s:
+            try:
+                result = fn(s)
+            except service.Forbidden as err:
+                s.commit()
+                raise HTTPException(403, str(err))
+            except service.NotFound as err:
+                s.commit()
+                raise HTTPException(404, str(err))
+            except service.WorkflowError as err:
+                s.rollback()
+                raise HTTPException(409, str(err))
+            s.commit()
+            return result
+    return run
+
+
+def _stored_case(s: Session, request: Request, view: Viewer, alert_ref: str) -> Case:
+    case_or_404(request, view, request.app.state.platform.sim.engine, alert_ref)
+    case = s.scalars(select(Case).join(Detection, Case.detection_id == Detection.id)
+                     .where(Detection.alert_ref == alert_ref, Detection.dataset == view.access.dataset)).first()
+    if case is None or not view.access.sees_case(case.id):
+        raise HTTPException(404, "case not processed yet")
+    return case
+
+
+def _names(s: Session, ids) -> dict[int, str]:
+    return {u.id: u.name for u in s.scalars(select(User).where(User.id.in_({i for i in ids if i})))}
+
+
+def _allowed(view: Viewer, case: Case) -> list[str]:
+    out = [op for op, (capability, sources, _) in service.TRANSITIONS.items() if case.status in sources and view.access.can(capability)
+           and (op != "return_from_supervisor" or view.access.user.role == "supervisor")]
+    if case.status in service.ACTION_FROM and view.access.can("act"):
+        out.append("add_action")
+    return sorted(out)
+
+
+def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
+    actions = list(s.scalars(select(Action).where(Action.case_id == case.id).order_by(Action.id)))
+    history = list(s.scalars(select(CaseEvent).where(CaseEvent.case_id == case.id).order_by(CaseEvent.id)))
+    names = _names(s, [case.assignee_id, case.rm_user_id, *[a.owner_id for a in actions], *[h.actor_id for h in history]])
+    return dict(
+        case_id=alert_ref, status=case.status, allowed=_allowed(view, case), action_types=list(ACTION_TYPES),
+        assignee=names.get(case.assignee_id), manager=names.get(case.rm_user_id), updated_at=case.updated_at.isoformat(),
+        actions=[dict(id=a.id, type=a.type, status=a.status, owner=names.get(a.owner_id), due_on=a.due_on and a.due_on.isoformat(),
+                      notes=a.notes, outcome=a.outcome, created_at=a.created_at.isoformat(),
+                      completed_at=a.completed_at and a.completed_at.isoformat()) for a in actions],
+        history=[dict(event=h.event, to=h.to_status, by=names.get(h.actor_id), note=h.note, at=h.created_at.isoformat()) for h in history])
+
+
+@router.get("/me")
+def me(request: Request, view: Viewer = Depends(signed_in)):
+    u = view.access.user
+    return dict(name=u.name, email=u.email, role=u.role, customers=sorted(view.access.customer_refs),
+                can=sorted(c for c in policy.CAPABILITIES if view.access.can(c)))
+
+
+@router.get("/queue")
+def queue(request: Request, view: Viewer = Depends(signed_in)):
+    """The stored cases this user may open and that the replay has reached."""
+    engine = request.app.state.platform.sim.engine
+
+    def run(s: Session):
+        rows = s.execute(select(Case, Detection, Customer).join(Detection, Case.detection_id == Detection.id)
+                         .join(Customer, Detection.customer_id == Customer.id).where(Case.id.in_(view.access.case_ids))).all()
+        names = _names(s, [c.assignee_id for c, _, _ in rows])
+        out = [dict(case_id=d.alert_ref, customer_id=cu.customer_ref, company_name=cu.name, concern=c.concern, verdict=c.verdict,
+                    status=c.status, assignee=names.get(c.assignee_id), mine=view.user_id in (c.assignee_id, c.rm_user_id),
+                    data_month=d.data_month.isoformat()) for c, d, cu in rows if d.alert_ref in engine.cases]
+        out.sort(key=lambda r: (r["status"] == "closed", not r["mine"], r["concern"] != "high_priority", r["case_id"]))
+        return dict(cases=out)
+    return _wrap(run)(request)
+
+
+@router.get("/cases/{alert_ref}")
+def case_workflow(alert_ref: str, request: Request, view: Viewer = Depends(signed_in)):
+    return _wrap(lambda s: _workflow(s, view, _stored_case(s, request, view, alert_ref), alert_ref))(request)
+
+
+@router.post("/cases/{alert_ref}/actions")
+def new_action(alert_ref: str, request: Request, body: dict = Body(...), view: Viewer = Depends(signed_in)):
+    def run(s: Session):
+        case = _stored_case(s, request, view, alert_ref)
+        due = date.fromisoformat(body["due_on"]) if body.get("due_on") else None
+        service.add_action(s, view.access, case, str(body.get("type", "")), str(body.get("notes", ""))[:1000], body.get("owner_id"), due)
+        return _workflow(s, view, case, alert_ref)
+    return _wrap(run)(request)
+
+
+STEPS = {"start_review": lambda s, a, c, note: service.start_review(s, a, c), "escalate": service.escalate,
+         "accept": lambda s, a, c, note: service.accept(s, a, c), "resume": lambda s, a, c, note: service.resume(s, a, c),
+         "return_from_supervisor": service.return_from_supervisor, "close": service.close}
+
+
+@router.post("/cases/{alert_ref}/{step}")
+def case_step(alert_ref: str, step: str, request: Request, body: dict = Body(default={}), view: Viewer = Depends(signed_in)):
+    if step not in STEPS:
+        raise HTTPException(404, "unknown step")
+
+    def run(s: Session):
+        case = _stored_case(s, request, view, alert_ref)
+        STEPS[step](s, view.access, case, str(body.get("note", ""))[:1000])
+        return _workflow(s, view, case, alert_ref)
+    return _wrap(run)(request)
+
+
+@router.post("/actions/{action_id}")
+def change_action(action_id: int, request: Request, body: dict = Body(...), view: Viewer = Depends(signed_in)):
+    def run(s: Session):
+        action = s.get(Action, action_id)
+        if action is None or not view.access.sees_case(action.case_id):
+            raise HTTPException(404, "no such action")
+        service.update_action(s, view.access, action, str(body.get("status", "")), str(body.get("outcome", ""))[:1000],
+                              str(body["notes"])[:1000] if body.get("notes") else None)
+        case = s.get(Case, action.case_id)
+        return _workflow(s, view, case, s.get(Detection, case.detection_id).alert_ref)
+    return _wrap(run)(request)
+
+
+@router.get("/notifications")
+def notifications(request: Request, view: Viewer = Depends(signed_in)):
+    def run(s: Session):
+        rows = s.execute(select(Notification, Detection.alert_ref, Customer.name).join(Case, Notification.case_id == Case.id)
+                         .join(Detection, Case.detection_id == Detection.id).join(Customer, Detection.customer_id == Customer.id)
+                         .where(Notification.user_id == view.user_id, Case.id.in_(view.access.case_ids))
+                         .order_by(Notification.id.desc()).limit(100)).all()
+        return dict(unread=sum(n.read_at is None for n, _, _ in rows),
+                    notifications=[dict(id=n.id, kind=n.kind, case_id=ref, company_name=name, read=n.read_at is not None,
+                                        at=n.created_at.isoformat()) for n, ref, name in rows])
+    return _wrap(run)(request)
+
+
+@router.post("/notifications/{notification_id}/read")
+def read_notification(notification_id: int, request: Request, view: Viewer = Depends(signed_in)):
+    def run(s: Session):
+        n = s.get(Notification, notification_id)
+        if n is None or n.user_id != view.user_id:
+            raise HTTPException(404, "no such notification")
+        n.read_at = n.read_at or now()
+        return dict(ok=True)
+    return _wrap(run)(request)
+
+
+@router.get("/customers/{ref}/contacts")
+def contacts(ref: str, request: Request, view: Viewer = Depends(signed_in)):
+    if not view.customer(ref):
+        _audit_now(request, view.user_id, "contacts_read", "customer", ref, "denied", "outside scope")
+        raise HTTPException(404, "customer not delivered yet")
+    if not view.access.can("contacts_basic"):
+        _audit_now(request, view.user_id, "contacts_read", "customer", ref, "denied", f"role {view.access.user.role}")
+        raise HTTPException(403, "your role may not see contacts")
+    full = view.access.can("contacts_full")
+
+    def run(s: Session):
+        rows = s.scalars(select(Contact).join(Customer, Contact.customer_id == Customer.id)
+                         .where(Customer.customer_ref == ref, Customer.dataset == view.access.dataset).order_by(Contact.id))
+        out = [dict(name=c.name, position=c.position, department=c.department, verified=c.verified_at is not None,
+                    **(dict(email=c.email, phone=c.phone) if full else {})) for c in rows]
+        audit.record(s, view.user_id, "contacts_read", "customer", ref, detail="full" if full else "names and positions")
+        return dict(synthetic=True, restricted=not full, contacts=out)
+    return _wrap(run)(request)
+
+
+@router.get("/team")
+def team(request: Request, view: Viewer = Depends(signed_in)):
+    """Counts of cases and outcomes within the viewer's scope (a supervisor's teams, an analyst's sectors)."""
+    view.require(request, "team_activity")
+
+    def run(s: Session):
+        cases = list(s.scalars(select(Case).where(Case.id.in_(view.access.case_ids))))
+        actions = list(s.scalars(select(Action).where(Action.case_id.in_(view.access.case_ids))))
+        names = _names(s, [c.rm_user_id for c in cases])
+        count = lambda items: {k: items.count(k) for k in sorted(set(items))}
+        by_manager = {}
+        if view.access.user.role == "supervisor":
+            for c in cases:
+                by_manager.setdefault(names.get(c.rm_user_id) or "unassigned", []).append(c.status)
+        return dict(cases=len(cases), by_status=count([c.status for c in cases]), actions=count([a.status for a in actions]),
+                    action_types=count([a.type for a in actions]), by_manager={k: count(v) for k, v in sorted(by_manager.items())})
+    return _wrap(run)(request)
+
+
+# ------------------------------------------------------------------------------------------------ administration
+def admin_only(request: Request, view: Viewer = Depends(signed_in)) -> Viewer:
+    view.require(request, "manage_users")
+    return view
+
+
+def _user_out(s: Session, u: User) -> dict:
+    grants = s.scalars(select(Grant).where(Grant.user_id == u.id).order_by(Grant.id))
+    return dict(id=u.id, email=u.email, name=u.name, role=u.role, active=u.active,
+                grants=[dict(id=g.id, kind=g.kind, value=g.value) for g in grants])
+
+
+@router.get("/admin/users")
+def users(request: Request, view: Viewer = Depends(admin_only)):
+    return _wrap(lambda s: dict(roles=list(ROLES), grant_kinds=list(GRANT_KINDS),
+                                users=[_user_out(s, u) for u in s.scalars(select(User).order_by(User.id))]))(request)
+
+
+@router.post("/admin/users")
+def create_user(request: Request, body: dict = Body(...), view: Viewer = Depends(admin_only)):
+    from washeej.api.auth import hash_password
+    email, role, password = str(body.get("email", "")).strip().lower(), body.get("role"), str(body.get("password", ""))
+    if role not in ROLES or "@" not in email or len(password) < 10:
+        raise HTTPException(400, "an email, a known role and a password of at least 10 characters are needed")
+
+    def run(s: Session):
+        if s.scalars(select(User).where(User.email == email)).first():
+            raise HTTPException(400, "that email already has an account")
+        u = User(email=email, name=str(body.get("name") or email)[:120], role=role, password_hash=hash_password(password))
+        s.add(u)
+        s.flush()
+        audit.record(s, view.user_id, "user_created", "user", u.id, detail=role)
+        return _user_out(s, u)
+    return _wrap(run)(request)
+
+
+@router.post("/admin/users/{user_id}")
+def update_user(user_id: int, request: Request, body: dict = Body(...), view: Viewer = Depends(admin_only)):
+    if "role" in body and body["role"] not in ROLES:
+        raise HTTPException(400, "unknown role")
+    if user_id == view.user_id:
+        raise HTTPException(400, "an administrator does not change their own account here")
+
+    def run(s: Session):
+        u = s.get(User, user_id)
+        if u is None:
+            raise HTTPException(404, "no such user")
+        changed = {k: body[k] for k in ("role", "active") if k in body}
+        for k, v in changed.items():
+            setattr(u, k, bool(v) if k == "active" else v)
+        audit.record(s, view.user_id, "user_updated", "user", u.id, detail=str(changed))
+        s.flush()
+        return _user_out(s, u)
+    return _wrap(run)(request)
+
+
+@router.post("/admin/users/{user_id}/grants")
+def add_grant(user_id: int, request: Request, body: dict = Body(...), view: Viewer = Depends(admin_only)):
+    kind, value = body.get("kind"), str(body.get("value", "")).strip()
+    if kind not in GRANT_KINDS or not value:
+        raise HTTPException(400, f"kind must be one of {GRANT_KINDS} and value is needed")
+
+    def run(s: Session):
+        u = s.get(User, user_id)
+        if u is None:
+            raise HTTPException(404, "no such user")
+        if not s.scalars(select(Grant).filter_by(user_id=user_id, kind=kind, value=value)).first():
+            s.add(Grant(user_id=user_id, kind=kind, value=value))
+            audit.record(s, view.user_id, "grant_added", "user", user_id, detail=f"{kind}:{value}")
+        s.flush()
+        return _user_out(s, u)
+    return _wrap(run)(request)
+
+
+@router.delete("/admin/grants/{grant_id}")
+def remove_grant(grant_id: int, request: Request, view: Viewer = Depends(admin_only)):
+    def run(s: Session):
+        g = s.get(Grant, grant_id)
+        if g is None:
+            raise HTTPException(404, "no such grant")
+        audit.record(s, view.user_id, "grant_removed", "user", g.user_id, detail=f"{g.kind}:{g.value}")
+        s.delete(g)
+        return dict(ok=True)
+    return _wrap(run)(request)
+
+
+@router.get("/admin/audit")
+def audit_log(request: Request, limit: int = 200, view: Viewer = Depends(signed_in)):
+    view.require(request, "read_audit")
+
+    def run(s: Session):
+        rows = list(s.scalars(select(AuditEntry).order_by(AuditEntry.id.desc()).limit(max(1, min(limit, 1000)))))
+        names = _names(s, [a.actor_id for a in rows])
+        return dict(entries=[dict(at=a.created_at.isoformat(), by=names.get(a.actor_id), event=a.event, object=a.object_type,
+                                  ref=a.object_ref, outcome=a.outcome, detail=a.detail) for a in rows])
+    return _wrap(run)(request)
+
+
+# ------------------------------------------------------------------------------------------------ switching platform mode
+def enable(app: FastAPI, sim, url: str) -> Platform:
+    """Turn platform mode on: sign-in against the database, no demo session, every data route filtered."""
+    if not getattr(app.state, "ops_routes", False):
+        app.include_router(router)
+        app.state.ops_routes = True
+        # routes added after a catch-all page route would never be reached
+        app.router.routes.sort(key=lambda r: getattr(r, "path", "") == "/{path:path}")
+    plat = Platform(url, sim)
+    auth = app.state.auth
+    app.state.platform = plat
+    app.state.auth_before_platform = (auth.enabled, auth.demo, auth.lookup, auth.on_login)
+
+    def lookup(email: str) -> dict | None:
+        with plat.Session() as s:
+            u = s.scalars(select(User).where(User.email == email, User.active.is_(True))).first()
+            return None if u is None else dict(name=u.name, role=u.role, pw=u.password_hash)
+
+    def on_login(email: str, ok: bool) -> None:
+        with plat.Session.begin() as s:
+            u = s.scalars(select(User).where(User.email == email)).first()
+            audit.record(s, u.id if u else None, "login" if ok else "login_failed", "user", u.id if u else "",
+                         outcome="ok" if ok else "denied")
+
+    auth.enabled, auth.demo, auth.lookup, auth.on_login = True, False, lookup, on_login
+    return plat
+
+
+def disable(app: FastAPI) -> None:
+    auth = app.state.auth
+    auth.enabled, auth.demo, auth.lookup, auth.on_login = app.state.auth_before_platform
+    app.state.platform.engine.dispose()
+    app.state.platform = None

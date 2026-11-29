@@ -20,7 +20,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
-from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi import Body, Depends, FastAPI, HTTPException, Request
 from fastapi.responses import FileResponse, JSONResponse, Response, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -28,6 +28,7 @@ from washeej import config, i18n
 from washeej.agent import investigate
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
+from washeej.ops.access import Viewer, case_or_404, customer_or_404, viewer
 from washeej.playbook import PLAYBOOK
 from washeej.schemas import to_jsonable
 from washeej.team.concern import EXPLANATIONS, LABEL, LEVEL_LABEL, LEVELS, RULES
@@ -158,6 +159,10 @@ if os.environ.get("WASHEEJ_PRERUN"):
 app = FastAPI(title="WASHEEJ API", description=SIM_LABEL, version="3.0")
 from washeej.api import auth as _auth  # noqa: E402
 _auth.install(app)   # no-op unless WASHEEJ_AUTH=on (see washeej/api/auth.py)
+app.state.platform = None
+if os.environ.get("DATABASE_URL"):   # platform mode (docs/platform/02_Design.md): roles, scope, case-to-action
+    from washeej.ops import web as _ops
+    _ops.enable(app, SIM, os.environ["DATABASE_URL"])
 
 
 # ---------------------------------------------------------------------------------------------- helpers on engine state
@@ -191,7 +196,7 @@ def _decided() -> dict:
 
 # ---------------------------------------------------------------------------------------------- meta and control
 @app.get("/api/meta")
-def meta():
+def meta(view: Viewer = Depends(viewer)):
     return ok(dict(label=SIM_LABEL, synthetic=config.SYNTHETIC_LABEL, datasets=SIM.available(), levels=LEVELS,
                    level_labels=LEVEL_LABEL, explanations={k: LABEL[k] for k in EXPLANATIONS}, rules=RULES,
                    measures=MEAS_NAME, playbook={k: dict(title=v.title, verdict=v.verdict.value, steps=v.steps, never=v.never)
@@ -199,15 +204,28 @@ def meta():
                    reasons=REASONS))
 
 
-@app.get("/api/state")
-def state():
+def _snapshot(view: Viewer) -> dict:
     s = SIM.engine.snapshot()
     s.update(running=SIM.running, speed=SIM.speed)
-    return ok(s)
+    if view.on:                                   # counts and the last event cover the viewer's customers only
+        events = [e for e in SIM.engine.events if view.event(e)]
+        seen = [e.type for e in events if e.customer_id]
+        s["stats"].update(candidates=seen.count("detection.candidate"), cases_open=seen.count("case.created"),
+                          cases_suppressed=seen.count("case.suppressed"), cases_inconclusive=0, interactions=seen.count("record.interaction"),
+                          dq_warnings=seen.count("dq.missing_month"), customers_monitored=len(view.access.customer_refs))
+        s["last_event"] = events[-1].to_json() if events else None
+        s["n_events"] = len(events)
+    return s
+
+
+@app.get("/api/state")
+def state(view: Viewer = Depends(viewer)):
+    return ok(_snapshot(view))
 
 
 @app.post("/api/sim/control")
-def control(body: dict = Body(...)):
+def control(request: Request, body: dict = Body(...), view: Viewer = Depends(viewer)):
+    view.require(request, "run_replay")
     act = body.get("action")
     if "speed" in body:
         SIM.speed = max(0.0, float(body["speed"]))
@@ -229,11 +247,11 @@ def control(body: dict = Body(...)):
         SIM.run_to(str(SIM.engine.end.date()))
     elif act != "speed":
         raise HTTPException(400, f"unknown action {act}")
-    return state()
+    return ok(_snapshot(view))
 
 
 @app.get("/api/stream")
-async def stream(request: Request, after: int = 0):
+async def stream(request: Request, after: int = 0, view: Viewer = Depends(viewer)):
     """Server-Sent Events: every engine event in order (replayed from `after` or Last-Event-ID), then live.
     A `state` message is sent about once a second for the counters."""
     last = int(request.headers.get("last-event-id") or after)
@@ -253,11 +271,12 @@ async def stream(request: Request, after: int = 0):
             batch = e.events[last:last + 400]
             for ev in batch:
                 last = ev.seq
+                if not view.event(ev):
+                    continue
                 yield f"id: {ev.seq}\nevent: engine\ndata: {json.dumps(with_i18n(_clean(ev.to_json())), ensure_ascii=False)}\n\n"
             tick += 1
             if tick % 4 == 0 or batch:
-                s = e.snapshot()
-                s.update(running=SIM.running, speed=SIM.speed)
+                s = _snapshot(view)
                 yield f"event: state\ndata: {json.dumps(with_i18n(_clean(s)), ensure_ascii=False)}\n\n"
             if tick % 60 == 0:
                 yield ": heartbeat\n\n"
@@ -267,16 +286,21 @@ async def stream(request: Request, after: int = 0):
 
 
 # ---------------------------------------------------------------------------------------------- overview
+def _visible_rows(view: Viewer) -> list[dict]:
+    return [r for r in _case_rows() if view.alert(r["case_id"], r["customer_id"])]
+
+
 @app.get("/api/overview")
-def overview():
+def overview(view: Viewer = Depends(viewer)):
     e = SIM.engine
-    rows = _case_rows()
+    rows = _visible_rows(view)
     df = pd.DataFrame(rows)
     ctx = e.ctx
-    out = dict(today=str(e.today.date()), label=SIM_LABEL, stats=e.snapshot()["stats"], customers=0, cases=len(rows))
+    out = dict(today=str(e.today.date()), label=SIM_LABEL, stats=_snapshot(view)["stats"], customers=0, cases=len(rows))
     if ctx is None:
         return ok(out)
-    out["customers"] = int(ctx.customers.shape[0])
+    mine = ctx.customers.customer_id[ctx.customers.customer_id.map(view.customer)]
+    out["customers"] = int(len(mine))
     if len(df):
         df["month"] = pd.to_datetime(df.data_month).dt.to_period("M").astype(str)
         out["by_concern"] = df.concern.value_counts().to_dict()
@@ -293,17 +317,19 @@ def overview():
         out["explanations"] = df.primary_explanation.value_counts().to_dict()
     # portfolio activity: money in through the bank, all customers, by delivered month (with expected)
     p = ctx.preds[PRIMARY]
+    p = p[p.customer_id.isin(set(mine))]
     inf = p[p.measure == "inflow_amount"].groupby("week_start")[["value_sar", "expected_sar"]].sum(min_count=1).reset_index()
     out["activity"] = [dict(month=str(r.week_start.date()), actual=r.value_sar, expected=r.expected_sar) for r in inf.itertuples()]
-    out["unmonitored_customers"] = int(ctx.customers.shape[0] - ctx.monthly.customer_id.nunique())
-    out["recent_events"] = [ev.to_json() for ev in e.events[-12:]][::-1]
+    out["unmonitored_customers"] = int(len(set(mine) - set(ctx.monthly.customer_id)))
+    out["recent_events"] = [ev.to_json() for ev in [x for x in e.events if view.event(x)][-12:]][::-1]
     return ok(out)
 
 
 # ---------------------------------------------------------------------------------------------- cases
 @app.get("/api/cases")
-def cases(concern: str | None = None, status: str | None = None, rm: str | None = None, sector: str | None = None, q: str | None = None):
-    rows = _case_rows()
+def cases(concern: str | None = None, status: str | None = None, rm: str | None = None, sector: str | None = None, q: str | None = None,
+          view: Viewer = Depends(viewer)):
+    rows = _visible_rows(view)
     decided = _decided()
     for r in rows:
         r["decision"] = decided.get(r["case_id"])
@@ -334,8 +360,9 @@ def _series(ctx, cid: str, measure: str, upto) -> list[dict]:
 
 
 @app.get("/api/cases/{case_id}")
-def case_detail(case_id: str):
+def case_detail(case_id: str, request: Request, view: Viewer = Depends(viewer)):
     e = SIM.engine
+    case_or_404(request, view, e, case_id)
     with e.lock:
         if case_id not in e.cases:
             raise HTTPException(404, "case not processed yet")
@@ -368,10 +395,12 @@ def case_detail(case_id: str):
 
 
 @app.post("/api/cases/{case_id}/decision")
-def decide(case_id: str, body: dict = Body(...)):
+def decide(case_id: str, request: Request, body: dict = Body(...), view: Viewer = Depends(viewer)):
     e = SIM.engine
-    if case_id not in e.cases:
-        raise HTTPException(404, "case not processed yet")
+    case_or_404(request, view, e, case_id)
+    view.require(request, "act")
+    if view.on:                                    # who decided comes from the session, never from the request
+        body = {**body, "rm_id": view.access.user.email}
     rep = e.investigations[case_id].report
     try:
         d = SIM.decisions.record(rep, body.get("rm_id", e.cases[case_id].customer_id), body["decision"], body["reason"], body.get("note", ""),
@@ -385,11 +414,11 @@ def decide(case_id: str, body: dict = Body(...)):
 
 
 @app.post("/api/cases/{case_id}/local_report")
-def local_report(case_id: str, body: dict = Body(default={})):
+def local_report(case_id: str, request: Request, body: dict = Body(default={}), view: Viewer = Depends(viewer)):
     """Run the local open-weight model (qwen3:8b via Ollama) on this case. Falls back to the template if unavailable."""
     e = SIM.engine
-    if case_id not in e.cases:
-        raise HTTPException(404, "case not processed yet")
+    case_or_404(request, view, e, case_id)
+    view.require(request, "local_report")
     inv = investigate(e.ctx, e.alerts[case_id], mode="local", language=body.get("lang", "en"))
     return ok(dict(mode=inv.mode, model=inv.model, error=inv.llm_error, tools_called=inv.tools_called, attempts=inv.attempts,
                    seconds=round(inv.seconds, 1), gate=dict(passed=inv.gate.passed, failures=inv.gate.failures),
@@ -397,16 +426,18 @@ def local_report(case_id: str, body: dict = Body(default={})):
 
 
 @app.get("/api/runtime")
-def runtime_info():
+def runtime_info(view: Viewer = Depends(viewer)):
     """What runs where: model, its fingerprint, the endpoint, and the egress guard's blocked-connection count."""
     from washeej import runtime
     return ok(runtime.describe())
 
 
 @app.get("/api/cases/{case_id}/report")
-def case_report(case_id: str):
+def case_report(case_id: str, request: Request, view: Viewer = Depends(viewer)):
     """Everything the printable RM report shows, limited to data up to the case's cut-off. SYNTHETIC."""
     from washeej.api.case_report import build_report
+    if view.on:
+        case_or_404(request, view, SIM.engine, case_id)
     try:
         return ok(build_report(SIM.engine, case_id))
     except KeyError:
@@ -414,11 +445,12 @@ def case_report(case_id: str):
 
 
 @app.get("/api/cases/{case_id}/report.pdf")
-def case_report_pdf(case_id: str, request: Request, lang: str = "en"):
+def case_report_pdf(case_id: str, request: Request, lang: str = "en", view: Viewer = Depends(viewer)):
     """The same report as a PDF, printed by the Edge/Chrome already on this machine (headless, 127.0.0.1 only)."""
     from washeej.api.case_report import render_pdf
-    if case_id not in SIM.engine.cases:
-        raise HTTPException(404, "case not processed yet")
+    case_or_404(request, view, SIM.engine, case_id)
+    if view.on:       # the headless browser would load the page without the user's identity
+        raise HTTPException(503, "PDF engine unavailable in platform mode; use the page's Print / Save as PDF instead")
     try:
         pdf = render_pdf(str(request.base_url), case_id, lang)
     except (FileNotFoundError, RuntimeError, OSError, ValueError) as err:
@@ -432,17 +464,17 @@ def case_report_pdf(case_id: str, request: Request, lang: str = "en"):
 
 # ---------------------------------------------------------------------------------------------- customers
 @app.get("/api/customers")
-def customers(q: str | None = None, sector: str | None = None, rm: str | None = None):
+def customers(q: str | None = None, sector: str | None = None, rm: str | None = None, view: Viewer = Depends(viewer)):
     e = SIM.engine
     ctx = e.ctx
     if ctx is None:
         return ok(dict(customers=[]))
-    rows = pd.DataFrame(_case_rows())
+    rows = pd.DataFrame(_visible_rows(view))
     latest = rows.sort_values("data_month").groupby("customer_id").tail(1).set_index("customer_id") if len(rows) else pd.DataFrame()
     n_open = rows[rows.status == "open"].groupby("customer_id").size() if len(rows) else pd.Series(dtype=int)
     out = []
     for r in ctx.customers.itertuples():
-        if sector and r.sector != sector or rm and r.rm_id != rm:
+        if not view.customer(r.customer_id) or sector and r.sector != sector or rm and r.rm_id != rm:
             continue
         if q and q.lower() not in r.customer_id.lower() and q not in str(r.company_name):
             continue
@@ -456,7 +488,8 @@ def customers(q: str | None = None, sector: str | None = None, rm: str | None = 
 
 
 @app.get("/api/customers/{cid}")
-def customer_detail(cid: str):
+def customer_detail(cid: str, request: Request, view: Viewer = Depends(viewer)):
+    customer_or_404(request, view, cid)
     e = SIM.engine
     ctx = e.ctx
     if ctx is None or cid not in set(ctx.customers.customer_id):
@@ -465,7 +498,7 @@ def customer_detail(cid: str):
     cust = ctx.customer(cid)
     held = ctx.products_asof(cid, e.today)
     prod = ctx.products[ctx.products.customer_id == cid]
-    rows = [r for r in _case_rows() if r["customer_id"] == cid]
+    rows = [r for r in _visible_rows(view) if r["customer_id"] == cid]
     m = ctx.upto(cid, last).copy()
     m["card_sales"] = m.pos_volume + m.ecom_volume
     raw_cols = ["inflow_amount", "outflow_amount", "own_transfer_out_other_banks", "payroll_employees", "card_sales", "avg_balance",
@@ -491,9 +524,9 @@ def customer_detail(cid: str):
 
 # ---------------------------------------------------------------------------------------------- timeline
 @app.get("/api/timeline/days")
-def timeline_days():
+def timeline_days(view: Viewer = Depends(viewer)):
     e = SIM.engine
-    df = pd.DataFrame([dict(d=ev.sim_date, t=ev.type) for ev in e.events])
+    df = pd.DataFrame([dict(d=ev.sim_date, t=ev.type) for ev in e.events if view.event(ev)])
     if df.empty:
         return ok(dict(days=[]))
     g = df.groupby("d").t.agg(lambda s: dict(events=len(s), interactions=int((s == "record.interaction").sum()),
@@ -503,16 +536,17 @@ def timeline_days():
 
 
 @app.get("/api/timeline/{day}")
-def timeline_day(day: str):
+def timeline_day(day: str, view: Viewer = Depends(viewer)):
     e = SIM.engine
-    evs = [ev.to_json() for ev in e.events if ev.sim_date == day]
+    evs = [ev.to_json() for ev in e.events if ev.sim_date == day and view.event(ev)]
     d = pd.Timestamp(day)
     snap = None
     if d.day == e.snapshot_day and e.ctx is not None:
         m = d.to_period("M").to_timestamp() - pd.DateOffset(months=1)
         if d <= e.today and m >= e.source["monthly"].month.min():
-            cur = e.ctx.monthly[e.ctx.monthly.month == m]
-            prev = e.ctx.monthly[e.ctx.monthly.month == m - pd.DateOffset(months=1)]
+            visible = e.ctx.monthly[e.ctx.monthly.customer_id.map(view.customer).astype(bool)]
+            cur = visible[visible.month == m]
+            prev = visible[visible.month == m - pd.DateOffset(months=1)]
             cols = ["inflow_amount", "payroll_amount", "pos_volume", "ecom_volume", "avg_balance", "own_transfer_out_other_banks"]
             tot = lambda f: {c: float(f[c].sum()) for c in cols}
             snap = dict(month=str(m.date()), rows=int(len(cur)), totals=tot(cur), previous_totals=tot(prev) if len(prev) else None,
@@ -522,7 +556,8 @@ def timeline_day(day: str):
 
 # ---------------------------------------------------------------------------------------------- evaluation and lab
 @app.get("/api/evaluation")
-def evaluation():
+def evaluation(request: Request, view: Viewer = Depends(viewer)):
+    view.require(request, "evaluation")
     out = {}
     for n in TEAM_DATASETS:
         for kind, folder, prefix in (("phase3", "phase3", "phase3_eval_"), ("stage2", "team", "team_eval_")):
@@ -536,9 +571,10 @@ def evaluation():
 
 
 @app.get("/api/lab")
-def lab(dataset: str = "team_gen_dev", scenario: str | None = None):
+def lab(request: Request, dataset: str = "team_gen_dev", scenario: str | None = None, view: Viewer = Depends(viewer)):
     """Expected scenario vs what WASHEEJ concluded, per customer. EVALUATION ONLY: computed in eval/lab.py
     after a full engine run; the answer key never reaches the engine."""
+    view.require(request, "scenario_lab")
     from eval.lab import lab_report
     return ok(lab_report(dataset, scenario))
 

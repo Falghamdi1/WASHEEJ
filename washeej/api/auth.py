@@ -96,6 +96,8 @@ class Auth:
         self.enabled, self.demo, self.users = enabled, demo, users
         self.secret = secret or (os.environ["WASHEEJ_AUTH_SECRET"].encode() if os.environ.get("WASHEEJ_AUTH_SECRET") else secrets.token_bytes(32))
         self.failures: dict[str, list[float]] = {}
+        self.lookup = None          # platform mode (washeej/ops/web.py): where accounts come from instead of the users file
+        self.on_login = None        # platform mode: records each sign-in attempt
 
     def sign(self, payload: dict) -> str:
         body = _b64(json.dumps(payload, separators=(",", ":")).encode())
@@ -150,10 +152,12 @@ def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None,
         wait = a.throttled(key)
         if wait:
             return JSONResponse({"error": "too_many_attempts", "retry_after": wait}, status_code=429, headers={"Retry-After": str(wait)})
-        u = load_users(a.users).get(email)
+        u = a.lookup(email) if a.lookup else load_users(a.users).get(email)
         if _DUMMY is None:
             _DUMMY = hash_password("dummy-password-for-timing")
         ok = verify_password(password, u["pw"] if u else _DUMMY) and bool(u)
+        if a.on_login:
+            a.on_login(email, ok)
         if not ok:
             a.failures.setdefault(key, []).append(time.time())
             return JSONResponse({"error": "invalid_credentials"}, status_code=401)

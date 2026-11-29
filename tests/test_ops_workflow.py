@@ -159,3 +159,19 @@ def test_nothing_is_visible_or_changeable_outside_the_users_grants(world):
     with pytest.raises(service.NotFound):
         service.start_review(world, junior, outside)
     assert not junior.sees_case(outside.id)
+
+
+def test_requests_arriving_together_store_each_case_once(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from types import SimpleNamespace
+
+    from washeej.ops.web import Platform
+    url = sqlite_url(tmp_path)
+    engine, Session = seeded(url)
+    engine.dispose()
+    plat = Platform(url, SimpleNamespace(engine=engine_state()))
+    with ThreadPoolExecutor(8) as ex:
+        list(ex.map(lambda _: plat.sync(), range(8)))
+    with plat.Session() as s:
+        assert s.query(Detection).count() == sum(c.status == "open" for c in engine_state().cases.values())
+    plat.engine.dispose()
