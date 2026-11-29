@@ -1,0 +1,44 @@
+# WASHEEJ platform, SYNTHETIC demo. WRITTEN, NOT YET RUN. Settings and passwords come from .env (see deploy/env.example).
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: washeej
+      POSTGRES_USER: washeej_owner
+      POSTGRES_PASSWORD: ${WASHEEJ_OWNER_DB_PASSWORD:?set it in .env}
+    volumes:
+      - washeej-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U washeej_owner -d washeej"]
+      interval: 3s
+      retries: 20
+    # no "ports": the database is reachable only from the other containers
+    restart: unless-stopped
+
+  setup:                       # one shot, as the owner: migrations, the application role, demo data
+    build: .
+    command: python -m washeej.ops.setup
+    environment:
+      DATABASE_URL: postgresql://washeej_owner:${WASHEEJ_OWNER_DB_PASSWORD}@db:5432/washeej
+      WASHEEJ_APP_DB_PASSWORD: ${WASHEEJ_APP_DB_PASSWORD:?set it in .env}
+      WASHEEJ_SEED_PASSWORD: ${WASHEEJ_SEED_PASSWORD:?set it in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  app:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://washeej_app:${WASHEEJ_APP_DB_PASSWORD}@db:5432/washeej
+      WASHEEJ_AUTH_SECRET: ${WASHEEJ_AUTH_SECRET:?set it in .env}
+      WASHEEJ_PRERUN: ${WASHEEJ_PRERUN:-2026-01-02}
+      WASHEEJ_OFFLINE: "0"
+    ports:
+      - "127.0.0.1:8600:8600"  # this machine only; put TLS in front before anything else
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  washeej-db:

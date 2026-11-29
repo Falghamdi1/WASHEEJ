@@ -205,7 +205,7 @@ class Notification(Row, Base):
 
 
 class AuditEntry(Row, Base):
-    """Append only. In PostgreSQL the application role has no UPDATE or DELETE on it (deploy/postgres/roles.sql)."""
+    """Append only. In PostgreSQL the application role has no UPDATE or DELETE on it (washeej/ops/roles.sql)."""
     __tablename__ = "audit_log"
     actor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     event: Mapped[str] = mapped_column(String(40))

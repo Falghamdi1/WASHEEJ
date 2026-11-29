@@ -13,7 +13,7 @@ pytest.importorskip("alembic")
 from washeej.ops import db, seed                      # noqa: E402
 from washeej.ops.models import Base                   # noqa: E402
 
-ROLES_SQL = Path(__file__).resolve().parents[1] / "deploy" / "postgres" / "roles.sql"
+ROLES_SQL = Path(__file__).resolve().parents[1] / "washeej" / "ops" / "roles.sql"
 
 
 @pytest.fixture(scope="module")
@@ -119,3 +119,20 @@ def test_the_application_role_cannot_change_the_schema_or_rewrite_the_audit_log(
             c.exec_driver_sql(forbidden)
     app.dispose()
     engine.dispose()
+
+
+@needs_data
+def test_setup_creates_the_application_role_and_can_run_again(postgres):
+    from washeej.ops import setup
+    owner_url = _fresh_database(postgres, "wj_setup")
+    password = "it's-a-throwaway-%password"                       # quotes and percent signs must survive
+    setup.provision(owner_url, password)
+    setup.provision(owner_url, password)
+    app = db.make_engine(sa.engine.make_url(owner_url).set(username="washeej_app", password=password).render_as_string(hide_password=False))
+    with db.sessions(app).begin() as s:                            # seeding works with the application's own rights
+        seed.seed(s, "team_v1", "synthetic-demo-pass")
+    with pytest.raises(sa.exc.ProgrammingError), app.begin() as c:
+        c.exec_driver_sql("DROP TABLE users")
+    app.dispose()
+    with pytest.raises(ValueError):
+        setup.provision(owner_url, "short")
