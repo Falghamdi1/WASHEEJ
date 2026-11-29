@@ -99,7 +99,7 @@ and a facility case raised on balance misses it too.
 
 | Part | Usable signal | Step 3 |
 |---|---|---|
-| A | Met in-sample only; fragile | The user's decision |
+| A | Met in-sample only; fragile | Dropped by the user, 29 Nov |
 | B | None | Stops |
 | C (scope) | Yes | Proceeds |
 
