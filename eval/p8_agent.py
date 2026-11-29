@@ -28,7 +28,7 @@ from washeej import config
 
 NAMES = {split: tuple(f"team_v41_central_{split}{i}" for i in (1, 2, 3)) for split in ("dev", "val")}
 OUT = config.RESULTS / "data_intelligence"
-SWITCHES = ("off", "A", "B", "C", "AB", "AC", "BC", "ABC")
+SWITCHES = ("off", "A", "B", "C", "AB", "AC", "BC", "ABC", "D")          # D: Phase 8b missing sources
 FINGERPRINTED = ("team_v1", "team_v41_central_val1", "dev")          # monthly team data, v3.1 validation, weekly ledger
 FINGERPRINTS = config.ROOT / "tests" / "fixtures" / "p8_off_fingerprints.json"
 THREE = ("T_renewal", "T_restructure", "T_treasury")

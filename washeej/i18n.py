@@ -216,6 +216,25 @@ PHRASES: dict[str, str] = {
     "Failed-transaction history too short to compare.": "سجل العمليات الفاشلة أقصر من أن يسمح بالمقارنة.",
     "Not enough months to assess persistence.": "عدد الأشهر غير كافٍ لتقييم الاستمرارية.",
     "The latest month is back within the expected range.": "عاد الشهر الأخير إلى النطاق المتوقع.",
+    # missing sources (Program Phase 8b, switch off by default)
+    "Days past due were not received, so a payroll fall or an early repayment cannot be told apart from arrears.":
+        "لم تصل بيانات أيام التأخر، لذا لا يمكن تمييز انخفاض الرواتب أو السداد المبكر عن حالة التأخر.",
+    "Days past due were not received, so financial strain cannot be judged.": "لم تصل بيانات أيام التأخر، لذا لا يمكن تقييم الضغط المالي.",
+    "Credit limit use was not received.": "لم تصل بيانات استخدام الحد الائتماني.",
+    "Digital activity was not received, so engagement cannot be judged.": "لم تصل بيانات النشاط الرقمي، لذا لا يمكن تقييم التفاعل.",
+    "Payroll headcount through this bank was not received.": "لم تصل بيانات عدد موظفي الرواتب عبر البنك.",
+    "POS sales were not received.": "لم تصل بيانات مبيعات نقاط البيع.",
+    "E-commerce sales were not received, so a move of sales between channels cannot be ruled out.":
+        "لم تصل بيانات المبيعات الإلكترونية، لذا لا يمكن استبعاد انتقال المبيعات بين القنوات.",
+    "Loan balances were not received, so an early repayment cannot be checked.": "لم تصل أرصدة التمويل، لذا لا يمكن التحقق من السداد المبكر.",
+    "The product register was not received, so product closures cannot be checked.":
+        "لم يصل سجل المنتجات، لذا لا يمكن التحقق من إغلاق المنتجات.",
+    "The company's recorded headcount was not received.": "لم يصل عدد الموظفين المسجل للشركة.",
+    "No customer interactions were received for this period, so complaints, requests and offers cannot be checked.":
+        "لم تصل أي تفاعلات للعملاء خلال هذه الفترة، لذا لا يمكن التحقق من الشكاوى والطلبات والعروض.",
+    "Customer interactions were not received, so a facility renewal cannot be ruled out.":
+        "لم تصل تفاعلات العملاء، لذا لا يمكن استبعاد تجديد التسهيل.",
+    "Service complaints were not received.": "لم تصل شكاوى الخدمة.",
     # the ten questions: fixed answers
     "No product family shows a move away from the bank.": "لا تُظهر أي عائلة منتجات انتقالاً عن البنك.",
     "No expected range available yet (short history).": "لا يتوفر نطاق متوقع بعد (تاريخ قصير).",
@@ -271,6 +290,16 @@ PHRASES: dict[str, str] = {
 TEMPLATES: list[tuple[str, str]] = [
     # ---- evidence: baseline_calendar_check
     ("No expected range for {t} yet (short history).", "لا يوجد نطاق متوقع لـ{t} بعد (تاريخ قصير)."),
+    ("{t} was not received for part or all of the period behind this alert, so no change is stated.",
+     "لم تصل بيانات {t} لكامل الفترة خلف هذا التنبيه أو لجزء منها، لذا لا يُذكر أي تغيّر."),
+    ("{t} was not received for the latest month, so persistence cannot be judged.",
+     "لم تصل بيانات {t} للشهر الأخير، لذا لا يمكن تقييم الاستمرارية."),
+    ("Payroll through this bank now covers {n1} employees against a usual {n2} ({p}%).",
+     "تغطي الرواتب عبر هذا البنك الآن {n1} موظفاً مقابل {n2} في المعتاد ({p}%)."),
+    ("Repayments are up to {n} days past due: signs of financial strain.", "تأخر السداد حتى {n} يوماً بعد الاستحقاق: مؤشرات على ضغط مالي."),
+    ("Failed transactions average {n1} a month, {n2} times the usual {n3}. Repeated service problems often come before a customer "
+     "moves activity.", "متوسط العمليات الفاشلة {n1} شهرياً، أي {n2} ضعف المعتاد البالغ {n3}. وتكرار مشكلات الخدمة يسبق غالباً "
+     "انتقال العميل بنشاطه."),
     ("{t} is {p1}% against its own recent level but {p2}% after allowing for how sector peers moved in the same months "
      "(Hijri events in window: {t2}): the sector moved the same way.",
      "{t}: {p1}% مقارنة بمستواه المعتاد، لكن {p2}% بعد احتساب حركة النظراء في القطاع خلال الأشهر نفسها "

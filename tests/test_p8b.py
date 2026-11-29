@@ -1,10 +1,13 @@
 """Program Phase 8b: missing data sources are marked, never read as zero. SYNTHETIC DATA ONLY.
 Acceptance: deliverables/data_intelligence/30_Phase8b_Build.md. A small made-up bank of six customers."""
+import json
+
 import numpy as np
 import pandas as pd
 import pytest
 
-from washeej import i18n
+from eval import p8_agent as P
+from washeej import config, i18n
 from washeej.context import PRIMARY, SECONDARY
 from washeej.diagnose import diagnose
 from washeej.gate import apply_gate
@@ -189,7 +192,7 @@ def test_every_sentence_has_arabic_and_the_template_report_passes_the_gate(monke
     assert apply_gate(template_report(a, dx), dx, a).failures == []
 
 
-@pytest.mark.parametrize("claim", ["Payroll through this bank rose 60%.", "ارتفعت الرواتب عبر البنك بنسبة %60."])
+@pytest.mark.parametrize("claim", ["Payroll through this bank rose 60%.", "ارتفعت الرواتب بنسبة %60."])
 def test_a_false_direction_on_a_changed_item_is_still_blocked(monkeypatch, claim):
     items = run(monkeypatch, "product_usage_check", bank(FALL, headcount=np.nan))
     (payroll,) = [e for e in items if e.available and "payroll_headcount_change_pct" in e.values and e.direction == "for"]
@@ -199,3 +202,10 @@ def test_a_false_direction_on_a_changed_item_is_still_blocked(monkeypatch, claim
     base = template_report(a, dx)
     bad = Report(**{**base.model_dump(), "statements": [Statement(text=claim, kind="fact", evidence_ids=[payroll.evidence_id])]})
     assert any("opposite direction" in f for f in apply_gate(bad, dx, a).failures)
+
+
+def test_weekly_output_is_unchanged_with_the_switch_on(monkeypatch):
+    if not (config.SYNTH / "dev").exists():
+        pytest.skip("dataset dev is not on this machine")
+    monkeypatch.setenv("WASHEEJ_AGENT_P8", "D")
+    assert P.fingerprint("dev") == json.loads(P.FINGERPRINTS.read_text(encoding="utf-8"))["dev"]

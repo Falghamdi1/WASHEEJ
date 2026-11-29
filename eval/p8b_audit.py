@@ -1,6 +1,6 @@
 """Program Phase 8b: what each evidence tool says when a data source is missing. SYNTHETIC DATA ONLY.
 
-  python -m eval.p8b_audit [--limit-variants N]
+  python -m eval.p8b_audit [--limit-variants N]      # WASHEEJ_AGENT_P8=D audits the Phase 8b fixes
 
 Method and acceptance: deliverables/data_intelligence/29_Phase8b_Audit.md (committed first). Sources are removed from a
 copy in memory; no file changes, no hidden label is read. Alerts raised on the full data are kept so runs pair.
@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from collections import Counter
 
@@ -198,8 +199,9 @@ def main() -> None:
     print("control identical on", len(full), "cases", flush=True)
     variants = [(s, m) for s in SOURCES for m in ("never", "stopped") if not (m == "stopped" and s in NO_STOPPED)]
     results = []
-    out = P.OUT / "p8b_audit.json"
-    head = dict(label=config.SYNTHETIC_LABEL, dataset=DATASET, months=[str(m.date()) for m in sample],
+    switch = os.environ.get("WASHEEJ_AGENT_P8")                   # run with the switch set to audit the fixes
+    out = P.OUT / ("p8b_audit.json" if switch is None else f"p8b_audit_{switch}.json")
+    head = dict(label=config.SYNTHETIC_LABEL, switch=os.environ.get("WASHEEJ_AGENT_P8"), dataset=DATASET, months=[str(m.date()) for m in sample],
                 cases=len(full), verdicts=dict(Counter(r["verdict"] for r in full.values())), control="identical")
     for source, mode in variants[:args.limit_variants]:
         results.append(audit_one(base, sample, full, source, mode))
