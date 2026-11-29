@@ -34,7 +34,7 @@ search over a few thousand atoms can meet a bar by chance.
 **Why:**
 | Pattern | Called deterioration | Evidence behind it | Against its twin |
 |---|---:|---|---|
-| Renewal | 61/129 | Facility closed (WCF) plus early repayment | None of the 61 had a recognised renewal note by the alert date (cases with a note within 120 days: 0 deterioration of 60). 13 get a note only after the alert's month (median 7 days after), 44 never |
+| Renewal | 61/129 | Facility closed (WCF) plus early repayment | None of the 61 had a recognised renewal note within the 120 days the rule reads (0 deterioration among the 60 cases that had one). 44 never have one, 9 only after the alert date, 8 an older one (2 of them 121 to 365 days old) |
 | Restructuring | 48/131 | Payroll headcount fall, on a payroll trigger | P04 shows the same items; payroll, headcount, money in and balance overlap |
 | Treasury | 38/87 | Transfers to own accounts at other banks | P03 has the same item with a larger rise (median 7.5 times against 4.5), overlapping |
 
@@ -44,8 +44,12 @@ search over a few thousand atoms can meet a bar by chance.
 - It does not hold up. Chosen on two datasets and measured on the third, **all three break a limit** (P05 each time; the
   group has 23 cases, so one case is 4.3 points of a 5-point limit). It also has no plain reading as a reason.
 - Against its own twin only: restructuring has no condition that holds out of dataset; treasury has weak, unstable ones.
-- The one plain signal found: a **replacement facility opened in the last 6 months**. It matches 10 of the 61 renewal
-  deterioration cases and no other deterioration case of any group: 2.9 of the 10 points needed.
+- Plain rules that can be stated as a reason, counted as if each flipped every case it matches (an upper bound):
+  - a **replacement facility opened in the last 6 months**: 10 of the 61 renewal cases, no other deterioration case;
+  - reading renewal notes back **365 days** instead of 120: 4 more pooled cases (2 of them renewal), and it also matches
+    one case each of P03, P06, P07, P09 and P12.
+  - **Together: 14 of 347, 4.0 of the 10 points needed.**
+- The alert date is the month's last day, so notes and closures are read to the same date (no mismatch there).
 
 ## 4. Part B: distress recognition (contraction 25/58)
 
@@ -60,7 +64,7 @@ search over a few thousand atoms can meet a bar by chance.
 | Money in down 20% or more | 62% | 65% | 36% |
 
 **Signal (bar: 15 points with almost no healthy case):** none. Best within limits 6.9 points in-sample, 0 on every
-held-out dataset. **Part B stops** (`25` section 7).
+left-out development dataset. **Part B stops** (`25` section 7).
 
 ## 5. Part C: single-product declines (23/79)
 
@@ -77,24 +81,27 @@ and a facility case raised on balance misses it too.
 
 **Signal (bar: 15 points):**
 - **Scope only: found and stable.** `digital logins last month not down more than 27% AND transfers to own accounts at
-  most 1.86 times usual` (no relationship-wide sign): 31.6 points in-sample; 35, 27 and 33 on the held-out dataset, all
-  within the wider-decline limit. Shuffled data reached at most 19 (it often reaches 15 by chance, so the size and the
+  most 1.86 times usual` (no relationship-wide sign): 31.6 points in-sample; 35, 27 and 33 on the left-out development
+  dataset, all within the wider-decline limit. Shuffled data reached at most 19 (it often reaches 15 by chance, so the size and the
   stability matter, not the in-sample pass).
-- Changing scope alone leaves every verdict and concern level unchanged (`concern.assess` does not read scope), so
-  guardrails 1 to 7 cannot move. It **does** change the report wording and the recommended action (PB-DET-01 to
-  PB-DET-02), so a wider decline wrongly marked single-product gets the narrower action.
+- Changing scope alone should leave verdicts and concern levels unchanged (read from the code: the level rules do not
+  use scope), so guardrails 1 to 7 should not move; `judge` will confirm. It **does** change the report wording, the
+  recommended action (PB-DET-01 to PB-DET-02) and the next-step text that follows it, so a wider decline wrongly marked
+  single-product gets the narrower action.
 - Wrong-scope cases are 25, so a perfect scope rule gives at most 48/79 (61%) against the 44% needed.
-- Changing the inconclusive verdicts as well met the bar in-sample but not on all three held-out datasets. Not needed.
+- Changing the inconclusive verdicts as well met the bar in-sample but not on all three left-out development datasets. Not needed.
 - `_scope` is shared with the weekly path; the rule has to be switch-gated and checked there.
+- **The searched thresholds are not the rule.** Step 3 writes it from the cause: a payroll branch, a facility closure
+  on a non-dormancy trigger, and "no relationship-wide sign" read from the existing transfer and engagement evidence.
+  Its gain is then measured with `judge --split dev`; the figures above do not carry over to it.
 
 ## 6. Outcome
 
 | Part | Usable signal | Step 3 |
 |---|---|---|
-| A | Met in-sample only; fragile | Your decision |
+| A | Met in-sample only; fragile | The user's decision |
 | B | None | Stops |
 | C (scope) | Yes | Proceeds |
 
-Recommendation for A: in step 3 try plain rules on development data only (replacement facility; any other rule that can
-be stated as a reason). If together they do not reach 10 points within the limits, drop A before the freeze. The
-data-mined condition of section 3 should not become a rule.
+Recommendation for A: stop it. The plain rules found reach at most 4.0 of the 10 points, and the data-mined condition
+of section 3 should not become a rule.
