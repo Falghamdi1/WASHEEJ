@@ -73,7 +73,8 @@ def _names(s: Session, ids) -> dict[int, str]:
 
 def _allowed(view: Viewer, case: Case) -> list[str]:
     out = [op for op, (capability, sources, _) in service.TRANSITIONS.items() if case.status in sources and view.access.can(capability)
-           and (op != "return_from_supervisor" or view.access.user.role == "supervisor")]
+           and (op != "return_from_supervisor" or view.access.user.role == "supervisor")
+           and (op != "escalate" or case.rm_user_id != view.access.user.id)]
     if case.status in service.ACTION_FROM and view.access.can("act"):
         out.append("add_action")
     return sorted(out)

@@ -1,0 +1,78 @@
+// Platform mode (roles, case-to-action). The server decides: when /api/ops/me answers 404 the app behaves as before.
+// What is shown here is convenience only; every permission is enforced by the server.
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
+import { post } from './api'
+
+export type Me = { name: string; email: string; role: Role; customers: string[]; can: string[] }
+export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior'
+export type Action = { id: number; type: string; status: string; owner: string | null; due_on: string | null; notes: string; outcome: string; created_at: string; completed_at: string | null }
+export type Workflow = {
+  case_id: string; status: string; allowed: string[]; action_types: string[]; assignee: string | null; manager: string | null; actions: Action[]
+  history: { event: string; to: string; by: string | null; note: string; at: string }[]
+}
+
+type Ctx = { loading: boolean; me: Me | null; can: (capability: string) => boolean }
+const C = createContext<Ctx>({ loading: false, me: null, can: () => true })
+
+export function PlatformProvider({ children }: { children: ReactNode }) {
+  const [state, setState] = useState<{ loading: boolean; me: Me | null }>({ loading: true, me: null })
+  useEffect(() => {
+    fetch('/api/ops/me').then(async (r) => setState({ loading: false, me: r.ok ? await r.json() : null })).catch(() => setState({ loading: false, me: null }))
+  }, [])
+  // platform mode off: nothing is restricted (the server restricts nothing either)
+  const can = (capability: string) => !state.me || state.me.can.includes(capability)
+  return <C.Provider value={{ ...state, can }}>{children}</C.Provider>
+}
+export const usePlatform = () => useContext(C)
+
+/** A change request. Returns the new data, or the server's reason for refusing it. */
+export async function send<T>(path: string, body: unknown = {}): Promise<{ data: T; error: null } | { data: null; error: string }> {
+  try {
+    return { data: await post<T>(path, body), error: null }
+  } catch (e) {
+    const text = String(e)
+    const detail = /"detail":\s*"([^"]+)"/.exec(text)
+    return { data: null, error: detail ? detail[1] : text }
+  }
+}
+
+type Pair = [string, string]
+const pick = (map: Record<string, Pair>, key: string, ar: boolean) => (map[key] || [key, key])[ar ? 1 : 0]
+const ROLE: Record<string, Pair> = {
+  admin: ['System administrator', 'مدير النظام'], rm: ['Relationship manager', 'مدير علاقة'], supervisor: ['Team supervisor', 'مشرف الفريق'],
+  analyst: ['Banking analyst', 'محلل مصرفي'], junior: ['Junior team member', 'عضو فريق مبتدئ'],
+}
+const STATUS: Record<string, Pair> = {
+  new: ['New', 'جديدة'], in_review: ['In review', 'قيد المراجعة'], escalated: ['Escalated to the manager', 'مصعّدة إلى المدير'],
+  rm_review: ['With the relationship manager', 'لدى مدير العلاقة'], action_open: ['Action in progress', 'إجراء قيد التنفيذ'],
+  monitoring: ['Being monitored', 'قيد المتابعة'], with_supervisor: ['With the supervisor', 'لدى المشرف'], closed: ['Closed', 'مغلقة'],
+}
+const ACTION: Record<string, Pair> = {
+  contact_customer: ['Contact the customer', 'التواصل مع العميل'], relationship_review: ['Schedule a relationship review', 'تحديد موعد لمراجعة العلاقة'],
+  request_information: ['Request more information', 'طلب معلومات إضافية'], refer_department: ['Refer to another department', 'إحالة إلى إدارة أخرى'],
+  escalate_supervisor: ['Escalate to a supervisor', 'تصعيد إلى المشرف'], continue_monitoring: ['Keep monitoring', 'مواصلة المتابعة'],
+  close_with_explanation: ['Close with an explanation', 'إغلاق مع توضيح'],
+}
+const ACTION_STATUS: Record<string, Pair> = { planned: ['Planned', 'مخطط'], in_progress: ['In progress', 'قيد التنفيذ'], done: ['Done', 'منجز'], cancelled: ['Cancelled', 'ملغى'] }
+const NOTICE: Record<string, Pair> = {
+  new_case: ['New case assigned to you', 'حالة جديدة أسندت إليك'], escalated: ['A case was escalated to you', 'صُعّدت إليك حالة'],
+  to_supervisor: ['A case needs your decision', 'حالة تحتاج قرارك'], returned: ['The supervisor returned a case', 'أعاد المشرف الحالة'],
+  action_assigned: ['An action was assigned to you', 'أسند إليك إجراء'],
+}
+const STEP: Record<string, Pair> = {
+  start_review: ['Start review', 'ابدأ المراجعة'], escalate: ['Escalate to the manager', 'صعّد إلى المدير'], accept: ['Accept the case', 'استلم الحالة'],
+  resume: ['Back to review', 'أعد للمراجعة'], return_from_supervisor: ['Return to the manager', 'أعد إلى المدير'], close: ['Close the case', 'أغلق الحالة'],
+}
+export const roleName = (k: string, ar: boolean) => pick(ROLE, k, ar)
+export const statusName = (k: string, ar: boolean) => pick(STATUS, k, ar)
+export const actionName = (k: string, ar: boolean) => pick(ACTION, k, ar)
+export const actionStatusName = (k: string, ar: boolean) => pick(ACTION_STATUS, k, ar)
+export const noticeName = (k: string, ar: boolean) => pick(NOTICE, k, ar)
+export const stepName = (k: string, ar: boolean) => pick(STEP, k, ar)
+export const historyName = (event: string, ar: boolean) => {
+  const [head, tail] = event.split(':')
+  if (head === 'created') return ar ? 'أُنشئت الحالة' : 'Case created'
+  if (head === 'add_action') return `${ar ? 'إجراء' : 'Action'}: ${actionName(tail, ar)}`
+  if (head === 'action') return `${ar ? 'حالة الإجراء' : 'Action'}: ${actionStatusName(tail, ar)}`
+  return stepName(event, ar)
+}

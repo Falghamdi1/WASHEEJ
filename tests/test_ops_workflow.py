@@ -175,3 +175,10 @@ def test_requests_arriving_together_store_each_case_once(tmp_path):
     with plat.Session() as s:
         assert s.query(Detection).count() == sum(c.status == "open" for c in engine_state().cases.values())
     plat.engine.dispose()
+
+
+def test_a_manager_does_not_escalate_a_case_to_themselves(world):
+    case = a_case_for(world, "junior.food")
+    with pytest.raises(service.WorkflowError):
+        service.escalate(world, acc_rm(world, case), case, "please review")
+    assert case.status == "new"

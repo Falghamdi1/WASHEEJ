@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import Contacts from '../Contacts'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
 import { errorText, intent as intentLabel, measure as measureLabel } from '../plain'
@@ -74,6 +75,7 @@ export default function CustomerView() {
         </div>
         <div className="right"><span className="small muted">{t('delivered_to')} <b>{fmtMonth(d.last_delivered_month, lang)}</b></span></div>
       </div>
+      <Contacts customerId={c.customer_id} />
       {ui2 && <CustomerSummary series={d.series} />}
       {ui2 && (
         <div className="seg tabs" role="tablist" style={{ marginBottom: 14, width: 'fit-content', maxWidth: '100%', overflowX: 'auto' }}>

@@ -127,6 +127,8 @@ def escalate(s: Session, access: policy.Access, case: Case, reason: str) -> None
         raise WorkflowError("an escalation needs a reason")
     if case.rm_user_id is None:
         raise WorkflowError("no relationship manager covers this customer")
+    if case.rm_user_id == access.user.id:
+        raise WorkflowError("you are this case's relationship manager: review it, or escalate to a supervisor")
     _transition(s, access, case, "escalate", reason)
     s.add(Escalation(case_id=case.id, from_user_id=access.user.id, to_user_id=case.rm_user_id, reason=reason.strip()))
     notify(s, case.rm_user_id, case, "escalated")

@@ -1,13 +1,16 @@
 import { useLayoutEffect, useMemo, useState } from 'react'
 import { NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { Activity, BellRing, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Settings as Cog, Users } from 'lucide-react'
+import { Activity, BellRing, ClipboardList, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Settings as Cog, ShieldCheck, Users } from 'lucide-react'
 import { fmtDate, type CaseRow } from '../api'
 import { useT } from '../i18n'
-import CaseView from '../pages/CaseView'
+import CaseV3 from './CaseV3'
+import Admin from '../pages/Admin'
 import Cases from '../pages/Cases'
 import CustomerView from '../pages/CustomerView'
 import Customers from '../pages/Customers'
 import Overview from '../pages/Overview'
+import Work from '../pages/Work'
+import { PlatformProvider, roleName, usePlatform } from '../platform'
 import { SimProvider, useSim } from '../sim'
 import { useData } from '../ui'
 import { forceNewUi } from '../uiv2'
@@ -29,14 +32,29 @@ const NAV = [
 ]
 const OLD: Record<string, string> = { '/live': '/monitoring/live', '/timeline': '/monitoring/trends', '/lab': '/monitoring/scenarios', '/evaluation': '/monitoring/evaluation', '/runtime': '/settings/system' }
 
+// platform mode adds two destinations and hides what the role cannot open (the server refuses it either way)
+function useNav() {
+  const { me, can } = usePlatform()
+  if (!me) return NAV
+  const work = { to: '/work', en: 'My work', ar: 'عملي', icon: <ClipboardList size={18} />, match: (p: string) => p.startsWith('/work') }
+  const admin = { to: '/admin', en: 'Users and access', ar: 'المستخدمون والصلاحيات', icon: <ShieldCheck size={18} />, match: (p: string) => p.startsWith('/admin') }
+  const settings = NAV[NAV.length - 1]
+  if (can('manage_users')) return [admin, NAV.find((n) => n.to === '/monitoring')!, settings]
+  return [work, ...NAV.filter((n) => n.to !== '/monitoring' || can('evaluation'))]
+}
+
 function Pages() {
+  const { me, can, loading } = usePlatform()
+  if (loading) return null          // the role decides the routes: do not redirect before it is known
   return (
     <Routes>
-      <Route path="/" element={<Overview />} />
+      <Route path="/" element={me && can('manage_users') ? <Navigate to="/admin" replace /> : <Overview />} />
+      <Route path="/work" element={me ? <Work /> : <Navigate to="/" replace />} />
+      <Route path="/admin" element={me && can('manage_users') ? <Admin /> : <Navigate to="/" replace />} />
       <Route path="/customers" element={<Customers />} />
       <Route path="/customers/:id" element={<CustomerView />} />
       <Route path="/cases" element={<Cases />} />
-      <Route path="/cases/:id" element={<CaseView />} />
+      <Route path="/cases/:id" element={<CaseV3 />} />
       <Route path="/monitoring/:tab?" element={<Monitoring />} />
       <Route path="/settings/:tab?" element={<Settings />} />
       {Object.entries(OLD).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
@@ -51,6 +69,8 @@ function Shell() {
   const loc = useLocation()
   const { state, connected } = useSim()
   const { user, required, logout } = useAuth()
+  const { me } = usePlatform()
+  const nav = useNav()
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('wj.rail') === '1' } catch { return false } })
   const toggle = () => setCollapsed((c) => { try { localStorage.setItem('wj.rail', c ? '0' : '1') } catch { /* */ } return !c })
   const { data: cs } = useData<{ cases: CaseRow[] }>('/api/cases')
@@ -64,7 +84,7 @@ function Shell() {
         <div className="mark"><span className="txt"><span className="w">WASHEEJ</span><span className="mark-sep">|</span><span className="ar">وشيج</span></span>
           {collapsed && <span className="ar" style={{ fontSize: 18 }}>و</span>}</div>
         <nav className="nav" aria-label={ar ? 'التنقل الرئيسي' : 'Main'}>
-          {NAV.map((n) => (
+          {nav.map((n) => (
             <NavLink key={n.to} to={n.to} end={n.to === '/'} className={n.match(loc.pathname) ? 'active' : ''} title={ar ? n.ar : n.en} aria-current={n.match(loc.pathname) ? 'page' : undefined}>
               {n.icon}<span>{ar ? n.ar : n.en}</span>
               {n.to === '/cases' && waiting > 0 && <b className="badge" aria-label={ar ? `${waiting} بانتظار قرارك` : `${waiting} waiting for you`}>{waiting}</b>}
@@ -79,6 +99,7 @@ function Shell() {
         <span className="simlabel" role="note">{ar ? 'بيانات اصطناعية · ليست بيانات بنك STC' : 'Synthetic data · not STC Bank data'}</span>
         {user?.demo && <span className="chip demo-chip">{ar ? 'عرض تجريبي' : 'Demo'}</span>}
         <span className="spacer" />
+        {me && <span className="chip role-chip">{me.name} · {roleName(me.role, ar)}</span>}
         {state && <span className="top-date"><span className="lbl">{ar ? 'التاريخ المحاكى' : 'Simulated date'}</span><b className="num">{fmtDate(state.today, lang)}</b></span>}
         <span className="status" aria-live="polite"><span className={`dot ${status}`} />{statusText}</span>
         <div className="seg lang" role="group" aria-label={ar ? 'اللغة' : 'Language'}>
@@ -101,12 +122,14 @@ function Gate() {
   if (a.required && !embed && loc.pathname === '/' && !introSeen(a.user)) return <Navigate to="/welcome" replace />
   return (
     <SimProvider>
+      <PlatformProvider key={a.user?.email ?? 'local'}>
       {embed ? <div className="embed ui2"><Pages /></div> : (
         <Routes>
           <Route path="/welcome" element={<Welcome />} />
           <Route path="/tour" element={<Walkthrough />} />
           <Route path="*" element={<Shell />} />
         </Routes>)}
+      </PlatformProvider>
     </SimProvider>
   )
 }
