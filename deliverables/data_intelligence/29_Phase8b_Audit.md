@@ -61,29 +61,42 @@ all 752 cases. Outputs: `p8b_audit.json`, `p8b_checks.json` in `data/processed/a
 | Source removed | What fails | Verdicts changed |
 |---|---|---|
 | Arrears | `distress_check` says nothing (292); `product_usage_check` still claims deterioration, "with no arrears" (29) | 44 in both modes, **38 inconclusive to contraction** |
-| Interactions | `interactions_check` "No recorded interactions" (752); `service_quality_check` "0 service complaint(s)" (501); `product_usage_check` states (11) or is silent (15) | 9 |
+| Interactions | `interactions_check` "No recorded interactions" (752); `service_quality_check` still counts complaints as zero (501: 27 sentences say "0 service complaint(s)", 474 say failures are at the usual level and hold the zero only in their values); `product_usage_check` states (11) or is silent (15) | 9 |
 | Product register | `product_usage_check` "No product drop-off detected across 0 products held" (707); silent (5) | 15 |
-| E-commerce | `product_usage_check` "no e-commerce channel" (53); stopped: baseline tools state a fall (persistence 44, sector 35) | 7 never; 33 stopped, **26 inconclusive to seasonal** |
-| POS | `product_usage_check` silent (53); stopped: baseline tools state a fall (persistence 47, sector 47, calendar 13) | 12 never; 38 stopped, **27 inconclusive to seasonal** |
-| Payroll | `product_usage_check` silent (25); stopped: "-100.0%" from three baseline tools (44 each) | 20 |
-| Digital | `engagement_check` says nothing (373); stopped: three baseline tools state a fall (63 each) | 6 |
-| Average balance | stopped: three baseline tools state a fall (173 each) | 2 never; 4 stopped |
+| E-commerce | `product_usage_check` "no e-commerce channel" (53); stopped: sector states a fall (35); persistence misreads the gap (44), see below | 7 never; 33 stopped, **26 inconclusive to seasonal** |
+| POS | `product_usage_check` silent (53); stopped: sector (47) and calendar (13) state a fall; persistence misreads the gap (47) | 12 never; 38 stopped, **27 inconclusive to seasonal** |
+| Payroll | `product_usage_check` silent (25); stopped: calendar and sector state "-100.0%" (44 each); persistence misreads the gap (44) | 20 |
+| Digital | `engagement_check` says nothing (373); stopped: calendar and sector state a fall (63 each); persistence misreads the gap (63) | 6 |
+| Average balance | stopped: calendar and sector state a fall (173 each); persistence misreads the gap (173) | 2 never; 4 stopped |
 | Loan balances | `product_usage_check` silent (4) | 3 |
 | Credit use | `distress_check` states "0.0% used" (4) | 0 |
 | Own transfers, outflows, failed transactions, coverage table | passes: marked unavailable | 43, 20, 8, 1 |
 | Recorded headcount | passes by the letter, but **`product_usage_check` crashes** (`ValueError`, 650 calls) and loses all product evidence | 33, 30 of them deterioration to inconclusive |
 
+**Persistence reads a gap as recovery or as nothing.** It drops the missing months and treats the last delivered month
+as "the latest", giving either "below range for 0 months but the latest month is back within the expected range" (which
+counts against both deterioration and contraction) or "below the expected range in 0 of the last 0 months and remains
+below it".
+
+**Not every changed verdict is a fault.** Evidence that is gone should stop supporting a verdict (for example payroll and
+loan balances: deterioration to inconclusive). The faults are:
+
 - **Missing read as a sector-wide season.** When a whole feed stops, the customer and its peers all read -100%, so
   `sector_compare` says they moved together and cases become **seasonal**, which closes them with no action.
-- **The evidence gate passed every case** in every removal: the sentences match the tool values, and the values are
-  wrong. The gate checks that a figure comes from a tool, not that the tool had data.
-- **Marked is not enough on its own.** With own transfers or failed transactions removed, the tools say unavailable, yet
-  some cases move from inconclusive to deterioration (11 and 4) because counter-evidence disappeared.
+- **The headcount crash.**
+- **A verdict appears because counter-evidence disappeared:** arrears, 38 inconclusive to contraction (the "no sign of
+  financial strain" item goes); own transfers, 11, and failed transactions, 4, inconclusive to deterioration, even
+  though those tools do say unavailable. Marking a source unavailable does not prevent this.
+
+**The evidence gate passed every case** in every removal: the sentences match the tool values, and the values are wrong.
+The gate checks that a figure comes from a tool, not that the tool had data.
 
 ### 4.3 Detection (frozen, outside 8b; recorded only)
 
 The product-stop rule reads a missing value as "not used". In stopped mode it raised product-stop signals that the full
 data does not: payroll 821, POS 353, loan balances 388, arrears 0 (customer and product pairs, `dev1`, 1,000 customers).
+Months the coverage table marks as not received are already dropped before this rule, so this needs a feed that stops
+while coverage still says "received".
 
 ### 4.4 Limits
 
@@ -97,11 +110,18 @@ differently.
 |---|---|---|
 | F1 | Calendar check builds card sales from POS plus e-commerce instead of failing | Yes, on card-sales alerts: measure before adopting |
 | F2 | Baseline and sector sums use only months with a value; a window with a missing month is marked unavailable | Yes, only where a month is missing |
-| F3 | Missing arrears, credit use or digital: an unavailable item; no "no arrears", no "0% used"; no deterioration claim that needs arrears | Intended no |
+| F3 | Missing arrears, credit use or digital: an unavailable item; no "no arrears", no "0% used"; no deterioration claim that needs arrears. Does **not** stop the 38 arrears moves to contraction | Intended no |
 | F4 | Missing payroll, POS, e-commerce, loan balances, product register or headcount: an unavailable item, no crash, no "no drop-off" or "no channel" | Intended no |
 | F5 | An empty interactions table: unavailable, not "0 interactions" or "0 complaints" | Intended no |
+| F6 | Persistence is unavailable when the latest month's value is missing | Yes, only where it is missing |
+
+**A design choice for you (not in F1 to F6):** to stop verdicts appearing when a key source is missing (arrears, own
+transfers, failed transactions), a missing source would have to weigh against the hypotheses, as
+`data_coverage_check` does for a missing month. That makes more cases inconclusive.
 
 Proposed rule, as in 8a: behind a switch that is off by default, acceptance of section 2 plus identical output with all
-sources present (T2 fingerprints), and F1 and F2 measured on development data because they change real verdicts.
-With the switch off, **none of these reach the demo**, including F1. Not proposed here: the detector (4.3) and a
+sources present (T2 fingerprints), and F1, F2 and F6 measured on development data because they can change real verdicts.
+With the switch off, **none of these reach the demo**, including F1, which affects `team_v1` today; putting it on
+the demo path is a separate approval and would change those cases' evidence and the T2 fingerprints. Agent figures
+measured earlier on this monthly data were measured with the F1 failure present. Not proposed here: the detector (4.3) and a
 per-source coverage record, both separate decisions.
