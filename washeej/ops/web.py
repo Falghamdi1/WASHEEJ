@@ -96,7 +96,7 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
                        *[h.actor_id for h in history]])
     raised = next((h.actor_id for h in history if h.event == "escalate"), None)
     outcome = next((h.note for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), "") \
-        if case.status == "closed" else next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome), "")
+        if case.status == "closed" else next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome and a.type not in service.ROUTING_ACTIONS), "")
     return dict(
         next=coming and dict(step=coming["step"], action=coming.get("action"), who=names.get(coming["user_id"]),
                              mine=coming["user_id"] == view.user_id),

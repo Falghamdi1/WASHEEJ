@@ -261,7 +261,7 @@ html.v3 summary { cursor: pointer; }
 .wf-buttons select { max-width: 100%; }
 .wf-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .wf-chips .chip { white-space: normal; text-align: start; }
-.chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+html.v3 .chip.on { background: var(--navy); border-color: var(--navy); color: #fff; }
 .wf-action-head { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
 .wf-prepare { display: grid; gap: 6px; padding: 8px 10px; background: #fff; border: 1px solid var(--rule); border-radius: var(--radius-sm); }
 .contacts-inline .contact { padding: 6px 0; }

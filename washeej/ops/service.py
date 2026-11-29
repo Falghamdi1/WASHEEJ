@@ -80,6 +80,9 @@ def sync_cases(s: Session, engine) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ where a case stands
+ROUTING_ACTIONS = {"escalate_supervisor", "continue_monitoring"}     # finishing these does not carry out the step
+
+
 def next_step(s: Session, case: Case, actions: list[Action]) -> dict | None:
     """The one thing the case is waiting for, and whose it is. None when closed."""
     open_ = [a for a in actions if a.status in ("planned", "in_progress")]
@@ -99,7 +102,7 @@ def next_step(s: Session, case: Case, actions: list[Action]) -> dict | None:
         return dict(step="check_again", user_id=case.rm_user_id)
     if open_:
         return dict(step="carry_out", user_id=open_[-1].owner_id, action=open_[-1].type)
-    if any(a.status == "done" for a in actions):
+    if any(a.status == "done" and a.type not in ROUTING_ACTIONS for a in actions):
         return dict(step="close_or_follow_up", user_id=case.rm_user_id)
     return dict(step="choose_action", user_id=case.rm_user_id)
 

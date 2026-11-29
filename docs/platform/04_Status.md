@@ -30,7 +30,9 @@
 | PDF report download with sign-in on | `api/auth.py`, `server.py`, `case_report.py` |
 | Phone layout: compact header, work list as stacked rows | `web/src/v3/v3.css`, `pages/Work.tsx` |
 
-Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface (`?ui=v1`): unchanged.
+Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface (`?ui=v1`) keeps its pages and
+look, with two shared changes from the refinement: the browser-tab icon is now the logo mark, and the printable report
+(one page for both interfaces) shows the logo in its header.
 **The default interface's case page is the new one with platform mode off as well.** Approve, edit and dismiss
 decisions stay in the JSONL log; they are not in the database. The scenario lab is refused in platform mode.
 

@@ -149,6 +149,7 @@ def test_escalation_to_a_supervisor_and_back(world):
     assert case.status == "with_supervisor" and notices(world, boss.user, "to_supervisor")
     service.return_from_supervisor(world, boss, case, "Proceed with the review")
     assert case.status == "rm_review" and action.status == "done" and notices(world, rm_of(world, case), "returned")
+    assert service.next_step(world, case, [action])["step"] == "choose_action"      # the step itself is still to do
 
 
 def test_nothing_is_visible_or_changeable_outside_the_users_grants(world):
