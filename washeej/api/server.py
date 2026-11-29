@@ -539,6 +539,8 @@ def evaluation():
 def lab(dataset: str = "team_gen_dev", scenario: str | None = None):
     """Expected scenario vs what WASHEEJ concluded, per customer. EVALUATION ONLY: computed in eval/lab.py
     after a full engine run; the answer key never reaches the engine."""
+    if dataset not in TEAM_DATASETS:          # the name becomes part of a file path
+        raise HTTPException(404, "unknown dataset")
     from eval.lab import lab_report
     return ok(lab_report(dataset, scenario))
 
@@ -552,8 +554,9 @@ if WEB.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        f = WEB / path
-        if path and f.exists() and f.is_file():
+        # only files inside the built web app: the address can contain "..", backslashes or a drive letter
+        f = (WEB / path).resolve()
+        if path and f.is_relative_to(WEB.resolve()) and f.is_file():
             return FileResponse(f)
         # the page shell must never be cached: after a rebuild it names new hashed asset files
         return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})
