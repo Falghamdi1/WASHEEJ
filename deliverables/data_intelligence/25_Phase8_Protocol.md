@@ -91,8 +91,9 @@ section 2 (its denominator does not depend on the verdict); its starting value i
 7. Distress cases given a deterioration verdict: no rise.
 8. Forbidden claims 0; gate pass 100% in template mode.
 
-**Clarifications (29 Nov, written with the harness, before any case was counted or scored for this phase).** Each only
-fixes a unit the text above left open, and where two readings existed the stricter one is taken:
+**Clarifications (29 Nov, added after approval, with the harness, before any case was counted or scored for this
+phase).** They fix units the text above left open. Guardrails on both units is the stricter reading; measuring Parts A to
+C on the "after" unit only is a choice (requiring both units would have been stricter):
 - Two units: **first** (`12` §2: first alert; decliners and distress, first alert from onset-9 to onset+2) and **after**
   (first alert from the pattern or onset month to 5 months later; decliners, distress and patterned healthy only).
 - Parts A, B and C are measured on **after**.

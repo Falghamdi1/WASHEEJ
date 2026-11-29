@@ -58,7 +58,7 @@ def _frame(groups, unit_names=("first", "after")):
         i = 0
         for role, scenario, verdict, scope, concern, n in groups:
             for _ in range(n):
-                rows.append(dict(unit=unit, customer_id=f"c{i}", role=role, scenario_id=scenario, scenario_secondary="",
+                rows.append(dict(unit=unit, customer_id=f"c{i}", alert_id=f"a{i}", role=role, scenario_id=scenario, scenario_secondary="",
                                  verdict=verdict, scope=scope, concern=concern, gate_passed=True, forbidden=0))
                 i += 1
     return pd.DataFrame(rows)
@@ -130,6 +130,40 @@ def test_a_part_with_under_twenty_cases_is_not_judged():
     on = _change(off, "P13", 10, verdict="contraction")
     b = P.judge(off, on)["parts"]["B"]
     assert not b["judged"] and not b["passes"]
+
+
+# ------------------------------------------------------------------------------------------- guards
+def test_start_dates_must_match_the_missing_months_of_feed_gap_customers():
+    truth = pd.DataFrame(dict(customer_id=["f"], role=["healthy"], scenario_secondary=["T_feed"]))
+    starts = pd.DataFrame(dict(customer_id=["f"], t0_month=pd.to_datetime(["2025-03-01"])))
+    gaps = pd.DataFrame(dict(customer_id=["f", "f"], month=pd.to_datetime(["2025-03-01", "2025-04-01"])))
+    P.check_starts(truth, starts, gaps)
+    with pytest.raises(AssertionError):
+        P.check_starts(truth, starts.assign(t0_month=pd.Timestamp("2025-02-01")), gaps)
+    with pytest.raises(AssertionError):                                  # nothing to check against is not a pass
+        P.check_starts(truth.assign(scenario_secondary=""), starts, gaps)
+
+
+def test_pairing_requires_the_same_alert():
+    off = _frame(BASE)
+    on = off.copy()
+    on.loc[0, "alert_id"] = "another"
+    with pytest.raises(AssertionError):
+        P.judge(off, on)
+
+
+def test_validation_needs_the_frozen_commit_and_is_judged_once_per_switch(tmp_path):
+    head, other = "a" * 40, "b" * 40
+    P.val_guard("A", head, head=head, dirty=False, out=tmp_path)
+    for frozen, dirty in ((None, False), (other, False), (head, True)):
+        with pytest.raises(AssertionError):
+            P.val_guard("A", frozen, head=head, dirty=dirty, out=tmp_path)
+    (tmp_path / "p8_judge_val_A.json").write_text(json.dumps(dict(frozen_commit=head)), encoding="utf-8")
+    with pytest.raises(AssertionError):                                  # A already judged
+        P.val_guard("A", head, head=head, dirty=False, out=tmp_path)
+    P.val_guard("B", head, head=head, dirty=False, out=tmp_path)         # another part, same frozen code
+    with pytest.raises(AssertionError):                                  # changed code after seeing validation
+        P.val_guard("B", other, head=other, dirty=False, out=tmp_path)
 
 
 # ------------------------------------------------------------------------------------------- T1: the harness reproduces 12 §6.7

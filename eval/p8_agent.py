@@ -14,6 +14,7 @@ import argparse
 import hashlib
 import json
 import os
+import subprocess
 import sys
 from concurrent.futures import ProcessPoolExecutor
 
@@ -70,7 +71,26 @@ def cases_path(split: str, switch: str):
     return OUT / f"p8_cases_{split}_{switch}.parquet"
 
 
+def val_guard(switch: str, frozen: str | None, head: str, dirty: bool, out=OUT) -> None:
+    """Validation is one go / no-go: frozen committed code, one judgement per switch, the same commit for all of them."""
+    assert frozen and head.startswith(frozen) and len(frozen) >= 7, "validation needs --frozen-commit equal to the checked-out commit"
+    assert not dirty, "validation needs no uncommitted change under washeej/ or eval/"
+    done = {p.stem.removeprefix("p8_judge_val_"): json.loads(p.read_text(encoding="utf-8")) for p in out.glob("p8_judge_val_*.json")}
+    assert switch not in done, f"switch {switch} has already been judged on validation"
+    assert all(r["frozen_commit"] == head for r in done.values()), "validation was already judged with other code"
+
+
+def guard_if_val(args) -> str | None:
+    if args.split != "val" or args.switch == "off":
+        return None
+    git = lambda *a: subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    head = git("rev-parse", "HEAD")
+    val_guard(args.switch, args.frozen_commit, head, bool(git("status", "--porcelain", "--", "washeej", "eval")))
+    return head
+
+
 def main_cases(args) -> None:
+    guard_if_val(args)
     names = NAMES[args.split]
     if args.switch == "off":
         os.environ.pop("WASHEEJ_AGENT_P8", None)
@@ -99,8 +119,18 @@ def after_unit(cases: pd.DataFrame, truth: pd.DataFrame, starts: pd.DataFrame) -
     return j[rel.between(0, PH.AFTER_MONTHS)].groupby("customer_id", sort=False).head(1).drop(columns="t0_month").reset_index(drop=True)
 
 
+def check_starts(truth: pd.DataFrame, starts: pd.DataFrame, gaps: pd.DataFrame) -> int:
+    """The re-derived start months are only trusted if, for every feed-gap customer, it is the first missing month."""
+    feed = truth[(truth.role == "healthy") & (truth.scenario_secondary == "T_feed")].customer_id
+    first_gap, t0 = gaps.groupby("customer_id").month.min(), starts.set_index("customer_id").t0_month
+    wrong = [c for c in feed if first_gap.get(c) != t0[c]]
+    assert len(feed) and not wrong, f"pattern start does not match the first missing month: {len(wrong)} of {len(feed)} feed-gap customers"
+    return int(len(feed))
+
+
 def units(cases: pd.DataFrame, names) -> pd.DataFrame:
-    truth, starts = load_truth(names), PH.pattern_starts(names)[0]
+    truth, (starts, gaps) = load_truth(names), PH.pattern_starts(names)
+    check_starts(truth, starts, gaps)
     first = A.one_case_per_customer(cases, truth).assign(unit="first")
     after = after_unit(cases, truth, starts).assign(unit="after")
     return pd.concat([first, after], ignore_index=True)
@@ -139,8 +169,9 @@ def part_indicator(part: str, verdict: pd.Series, scope: pd.Series) -> pd.Series
 def judge(off: pd.DataFrame, on: pd.DataFrame, on_alerts: pd.DataFrame | None = None) -> dict:
     """`off` and `on`: one row per (unit, customer), same customers and same alerts. Section 5 of the protocol."""
     key = ["unit", "customer_id"]
-    m = off.merge(on[key + ["verdict", "scope", "concern"]], on=key, suffixes=("", "_on"), validate="1:1")
+    m = off.merge(on[key + ["alert_id", "verdict", "scope", "concern"]], on=key, suffixes=("", "_on"), validate="1:1")
     assert len(m) == len(off) == len(on), "switch off and on must cover the same cases"
+    assert (m.alert_id == m.alert_id_on).all(), "switch off and on must be paired on the same alert"
     rng = np.random.default_rng(SEED)
     det = lambda d, s: d["verdict" + s] == "deterioration"
     con = lambda d, s: d["verdict" + s] == "contraction"
@@ -222,9 +253,10 @@ def main_count(args) -> None:
 
 
 def main_judge(args) -> None:
+    frozen = guard_if_val(args)
     names = NAMES[args.split]
     off, on = (pd.read_parquet(cases_path(args.split, s)) for s in ("off", args.switch))
-    res = dict(label=config.SYNTHETIC_LABEL, split=args.split, switch=args.switch, **judge(units(off, names), units(on, names), on))
+    res = dict(label=config.SYNTHETIC_LABEL, split=args.split, switch=args.switch, frozen_commit=frozen, **judge(units(off, names), units(on, names), on))
     (OUT / f"p8_judge_{args.split}_{args.switch}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
@@ -236,6 +268,7 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")
     ap.add_argument("--switch", choices=SWITCHES, default="off")
+    ap.add_argument("--frozen-commit")                      # required for validation with a part switched on
     ap.add_argument("--workers", type=int, default=1)       # each worker holds a whole dataset in memory
     ns = ap.parse_args()
     cmds[ns.cmd](ns)
