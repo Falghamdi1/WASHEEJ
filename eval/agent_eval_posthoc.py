@@ -21,10 +21,10 @@ from washeej.sim import team_generator_v3 as G
 AFTER_MONTHS = 5
 
 
-def pattern_starts() -> tuple[pd.DataFrame, pd.DataFrame]:
+def pattern_starts(names=None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """customer -> month of t0 (the generator's own stream), and the public not-received months."""
     starts, gaps = [], []
-    for name in A.NAMES:
+    for name in names or A.NAMES:
         d = config.SYNTH / name
         cfg = json.loads((d / "meta" / "v3_config.json").read_text(encoding="utf-8"))
         cal = G._Cal(cfg["start"], cfg["months"])

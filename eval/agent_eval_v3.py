@@ -61,6 +61,11 @@ NEED = {"P01": ["inflow_outflow_compare"], "P02": ["inflow_outflow_compare"], "T
 # ===================================================================================== cases (public data only)
 def case_rows(name: str) -> pd.DataFrame:
     assert name in NAMES
+    return rows_for(name)
+
+
+def rows_for(name: str) -> pd.DataFrame:
+    """The case table of any dataset (Phase 8 uses it on development data). Public data only."""
     from washeej.diagnose import STANDARD_UNKNOWNS, diagnose
     from washeej.gate import apply_gate
     from washeej.playbook import actions_for

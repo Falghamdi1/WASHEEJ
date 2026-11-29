@@ -1,7 +1,8 @@
-# Program Phase 8 protocol: investigation of a case (DRAFT, awaiting approval)
+# Program Phase 8 protocol: investigation of a case
 
 **All data are SYNTHETIC.** Nothing here measures a bank, STC Bank or a real customer. Written 29 Nov 2026, branch
-`p8-agent` (off `washeej-next-phases` at adde39d). **No code has been changed and nothing has been scored for this phase.**
+`p8-agent` (off `washeej-next-phases` at adde39d). **Approved by the user on 29 Nov 2026**, including the pass rules and
+limits of section 5, before any code was changed or any case scored for this phase.
 
 ## 1. Decisions already taken (29 Nov 2026, the user)
 
@@ -89,6 +90,17 @@ section 2 (its denominator does not depend on the verdict); its starting value i
 6. Contraction verdicts on healthy customers without a contraction pattern: rise by at most **0.5 points**.
 7. Distress cases given a deterioration verdict: no rise.
 8. Forbidden claims 0; gate pass 100% in template mode.
+
+**Clarifications (29 Nov, written with the harness, before any case was counted or scored for this phase).** Each only
+fixes a unit the text above left open, and where two readings existed the stricter one is taken:
+- Two units: **first** (`12` §2: first alert; decliners and distress, first alert from onset-9 to onset+2) and **after**
+  (first alert from the pattern or onset month to 5 months later; decliners, distress and patterned healthy only).
+- Parts A, B and C are measured on **after**.
+- Guardrails 1 to 7 are computed on **both** units and must hold on both. Guardrail 8 covers every alert.
+- Guardrail 4's "other" healthy cases exclude those whose main pattern is one of Part A's three.
+- Part C's "wider declines" are all decline pathways other than P04-P06; correct means deterioration and not single-product.
+- "Points" are shares of the group's cases. The switch's value names the parts that are on (`A`, `B`, `C`, `ABC`).
+- A part's rule and every guardrail are coded in `eval/p8_agent.py` (`judge`).
 
 A part that passes its rule but breaks a guardrail is not adopted. If the combined set breaks a guardrail that the
 parts do not, nothing combined is adopted. "No change adopted" is a valid result.
