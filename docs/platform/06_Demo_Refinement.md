@@ -15,6 +15,8 @@
 | One chart per case, tied to the headline figures (and the employee count for payroll customers); the separate chart panel is gone | `CaseStory.tsx`, `washeej/api/story.py` |
 | Competing explanations as cards: plain meaning, status, supporting and contradicting evidence; one "what we do not know" list. The score bars are gone | `CaseStory.tsx` |
 | The headline is the customer; the leading explanation is labelled "not established" | `CaseV3.tsx`, `CasesV3.tsx` |
+| Wording follows the strength of the evidence: a close call says "two explanations fit about equally" | `story.py`, `CaseStory.tsx` |
+| Customers page: renamed in the navigation; its content is unchanged | `AppV3.tsx` |
 | Six demonstration scenarios on Overview and a switcher on the case page, picked by rule from the current cases | `washeej/api/story.py`, `Scenarios.tsx` |
 
 The classic interface (`?ui=v1`) is unchanged. Detection, investigation, evidence gate and playbook are unchanged.
@@ -24,10 +26,13 @@ Detection and investigation, the evidence gate, approve / change / dismiss, the 
 download, roles and scope, Arabic and English, the live simulation lab.
 
 ## 3. Same figures everywhere
-`tests/test_demo_story.py` checks that the chart months add up to the alert's own totals for every case, that the employee
+`tests/test_demo_story.py` checks that, in the case months, the chart's actual and expected values add up to the alert's own
+totals for every case, that the employee
 count equals the figure in the payroll evidence, and that scenarios are chosen from current cases only. The headline difference
 compares the three case months with what was expected for them; the employee count compares the last of those months with the
-six months before them. Both periods are written on screen.
+six months before them. Both periods are written on screen. In four cases (including the seasonal scenario) today's re-estimate
+of "expected" differs from what was expected when the case was raised; there the case months show the alert's own monthly
+average and the screen says so.
 
 ## 4. Demonstration scenarios (manager RM-008, replay date 3 Jan 2026)
 | Story | Rule | Case today |
@@ -62,5 +67,6 @@ See the end of this file.
 - User notes and recorded outcomes keep the language they were written in.
 - The "Chart beside the explanations": the current interface had score bars next to the explanation names and a separate chart
   panel; both are replaced. If another chart was meant, say which screen.
-- No "Frontend Design" skill is installed; the Impeccable guidance and a manual review were used.
+- No skill named "Frontend Design" is installed. The closest listed are `taste-skill` and `ui-ux-pro-max`; they were not used.
+  The Impeccable guidance and a manual review were.
 - Before and after screenshots: `docs/platform/screens/`.

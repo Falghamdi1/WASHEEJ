@@ -38,7 +38,8 @@ function NoCustomerData() {
   return (
     <div className="page"><Empty title={ar ? 'مسؤول النظام لا يرى بيانات العملاء' : 'The administrator sees no customer data'}>
       <p className="small muted">{ar ? 'إدارة المستخدمين والصلاحيات في الإعدادات.' : 'Users, access and the audit log are in Settings.'}</p>
-      <Link className="btn primary sm" to="/settings/users">{ar ? 'المستخدمون والصلاحيات' : 'Users and access'}</Link>
+      <p className="row" style={{ justifyContent: 'center' }}><Link className="btn primary sm" to="/settings/users">{ar ? 'المستخدمون والصلاحيات' : 'Users and access'}</Link>
+        <Link className="btn sm" to="/monitoring/live">{ar ? 'المراقبة وأدوات التشغيل' : 'Monitoring and replay controls'}</Link></p>
     </Empty></div>
   )
 }

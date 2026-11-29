@@ -27,7 +27,17 @@ def story_block(ctx, alert, evidence) -> dict:
     m = next((x for x in alert.measures if x.measure == measure), None)
     win = None if m is None else dict(actual_total=m.actual_sar, expected_total=m.expected_sar, change_pct=m.change_pct,
                                       months=int(sum(1 for x in points if x["in_window"])))
-    out = dict(measure=measure, unit="count" if measure == "digital_logins" else "SAR", summed=measure in SUMMED, points=points,
+    # The expected values the chart holds are today's estimate, which can differ from what was expected when the case was
+    # raised. In the case months the chart must show the alert's own figure: then it is drawn as that monthly average.
+    flat = False
+    case_months = [x for x in points if x["in_window"]]
+    if win and case_months:
+        if any(x["expected"] is None for x in case_months) or abs(sum(x["expected"] for x in case_months) - win["expected_total"]) >= 1:
+            flat = True
+            for x in case_months:
+                x["expected"] = win["expected_total"] / len(case_months)
+                x["lower"] = None
+    out = dict(expected_flat=flat, measure=measure, unit="count" if measure == "digital_logins" else "SAR", summed=measure in SUMMED, points=points,
                window=win, window_from=str(window[0].date()), window_to=str(window[-1].date()), employees=None)
     rows = ctx.upto(alert.customer_id, end)
     now, usual = _avg(rows, "payroll_employees", window[-1:]), _avg(rows, "payroll_employees", base)
@@ -41,6 +51,23 @@ def story_block(ctx, alert, evidence) -> dict:
             now_month=str(window[-1].date()), usual_from=str(base[0].date()), usual_to=str(base[-1].date()),
             series=[dict(month=str(r.month.date()), employees=_num(r.payroll_employees)) for r in rows.itertuples()])
     return out
+
+
+TIE = 0.15
+
+
+def lead_state(asm) -> dict:
+    """How firmly the leading explanation leads: supported, possible, tie (with a rival about as strong) or none."""
+    if asm is None:
+        return dict(state="none", rival=None)
+    live = {x.name: x for x in asm.explanations if x.status in ("supported", "possible")}
+    top = live.get(asm.primary_explanation)
+    if top is None:
+        return dict(state="none", rival=None)
+    if top.status == "supported":
+        return dict(state="supported", rival=None)
+    rivals = sorted((x for x in live.values() if x.name != top.name and top.score - x.score <= TIE), key=lambda x: -x.score)
+    return dict(state="tie", rival=rivals[0].name) if rivals else dict(state="possible", rival=None)
 
 
 # ------------------------------------------------------------------------------------------------ demonstration scenarios
@@ -60,7 +87,7 @@ RULES = [  # key, matches(facts), rank(facts) - highest first
         lambda f: (len(f["drops"]), f["month"])),
     ("benign", lambda f: f["case"].status == "suppressed" and f["asm"].primary_explanation in ("seasonal", "channel_migration", "temporary_disruption"),
         lambda f: (len(f["live"]), f["month"])),
-    ("conflicting", lambda f: len(f["live"]) >= 2 and f["live"][0].score - f["live"][1].score <= 0.15,
+    ("conflicting", lambda f: len(f["live"]) >= 2 and f["live"][0].score - f["live"][1].score <= TIE,
         lambda f: (sum(len(x.evidence_against) for x in f["live"]), f["month"])),
     ("insufficient", lambda f: f["asm"].concern == "inconclusive", lambda f: (f["asm"].primary_explanation == "insufficient_evidence", f["month"])),
     ("multi_product", lambda f: len(f["drops"]) >= 2, lambda f: (f["asm"].concern in ("high_priority", "early_warning"), len(f["drops"]), f["month"])),

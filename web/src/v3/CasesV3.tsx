@@ -24,7 +24,7 @@ const S = (key: string, en: string, ar: string, group: Group, rank: number): Sta
 
 /** One plain label per case. Approved sorts after everything else. */
 export function caseStatus(r: Pick<CaseRow, 'decision' | 'status' | 'concern'>, wf?: string): Status {
-  if (r.decision === 'approve') return S('approved', 'Approved', 'معتمدة', 'done', 9)
+  if (r.decision === 'approve') return wf === 'action_open' ? S('approved', 'Approved · action open', 'معتمدة · الإجراء مفتوح', 'done', 9) : S('approved', 'Approved', 'معتمدة', 'done', 9)
   if (r.decision === 'dismiss') return S('dismissed', 'Dismissed', 'مرفوضة', 'done', 7)
   if (wf === 'closed') return S('closed', 'Closed', 'مغلقة', 'done', 8)
   if (wf === 'escalated') return S('escalated', 'Escalated to manager', 'صُعّدت للمدير', 'attention', 0)
@@ -98,7 +98,9 @@ export default function CasesV3() {
                       <tr key={r.case_id} className="click" onClick={() => nav(`/cases/${r.case_id}`)} tabIndex={0} onKeyDown={(e) => e.key === 'Enter' && nav(`/cases/${r.case_id}`)}>
                         <td className="c-status"><span className={`st st-${st.key}`}>{ar ? st.ar : st.en}</span></td>
                         <td className="c-cust"><div className="ar">{r.company_name}</div><div className="small muted">{sec(r.sector)} · <span className="num">{r.rm_id}</span></div></td>
-                        <td className="c-what"><div>{trigger(r.trigger, lang)}</div><div className="small muted">{ar ? 'يُرجّح: ' : 'Leading: '}<Expl e={r.primary_explanation} /></div></td>
+                        <td className="c-what"><div>{trigger(r.trigger, lang)}</div><div className="small muted">{r.lead?.state === 'tie' && r.lead.rival
+                          ? <>{ar ? 'متقاربان: ' : 'Equal fit: '}<Expl e={r.primary_explanation} /> / <Expl e={r.lead.rival} /></>
+                          : <>{r.lead?.state === 'supported' ? (ar ? 'يُرجّح: ' : 'Leading: ') : (ar ? 'محتمل: ' : 'Possible: ')}<Expl e={r.primary_explanation} /></>}</div></td>
                         <td className="c-level"><Concern c={r.concern} /></td>
                         <td className="r num c-short">{r.shortfall_sar ? fmtMoney(r.shortfall_sar, lang) : '-'}</td>
                         <td className="c-next">{next ? <>{next.mine && <span className="pill your-turn">{ar ? 'دورك' : 'Your turn'}</span>}<span>{nextName(next, ar)}</span>{!next.mine && <span className="small muted">{person(next.who)}</span>}</> : <span className="muted">-</span>}</td>

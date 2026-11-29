@@ -5,6 +5,7 @@ import { fmtDate, fmtMoney, fmtMonth, fmtNum, fmtSAR, type CaseRow, type EngineE
 import { useT, type Key } from '../i18n'
 import { trigger } from '../plain'
 import { useSim } from '../sim'
+import { usePlatform } from '../platform'
 import { useUiV2 } from '../uiv2'
 import OverviewExtras from '../v3/OverviewExtras'
 import Scenarios from '../v3/Scenarios'
@@ -27,6 +28,7 @@ export default function Overview() {
   const hideGuide = () => { setGuide(false); try { localStorage.setItem('wj.guide', 'off') } catch { /* */ } }
   const nav = useNavigate()
   const ui2 = useUiV2()
+  const { can } = usePlatform()
   const { data, loading } = useData<OverviewData>('/api/overview')
   const cc = data?.customer_concern || {}
   const withCase = Object.values(cc).reduce((a, b) => a + b, 0)
@@ -171,7 +173,7 @@ export default function Overview() {
           <details className="more">
             <summary>{ar ? 'مزيد من التفاصيل' : 'More detail'} <span className="muted">{ar ? 'التفسيرات، الاتجاه، النشاط' : 'explanations, trend, activity'}</span></summary>
             <div className="stack">
-              <p className="small ov-links"><Link to="/monitoring/trends">{ar ? 'اتجاهات النشاط' : 'Trends over time'}</Link><Link to="/monitoring/live">{ar ? 'المحاكاة الحية' : 'Live simulation'}</Link><Link to="/monitoring/scenarios">{ar ? 'تحليل السيناريوهات' : 'Scenario analysis'}</Link><Link to="/monitoring/evaluation">{ar ? 'أداء الكشف' : 'Detection performance'}</Link></p>
+              <p className="small ov-links"><Link to="/monitoring/trends">{ar ? 'اتجاهات النشاط' : 'Trends over time'}</Link><Link to="/monitoring/live">{ar ? 'المحاكاة الحية' : 'Live simulation'}</Link>{can('scenario_lab') && <Link to="/monitoring/scenarios">{ar ? 'تحليل السيناريوهات' : 'Scenario analysis'}</Link>}{can('evaluation') && <Link to="/monitoring/evaluation">{ar ? 'أداء الكشف' : 'Detection performance'}</Link>}</p>
               {whySheet}{secondary}</div>
           </details>)}
         {ui2 && <OverviewExtras />}

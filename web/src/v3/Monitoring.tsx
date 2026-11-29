@@ -21,11 +21,12 @@ export default function Monitoring() {
   const ar = lang === 'ar'
   const { me, can } = usePlatform()
   const lab = !me || can('live_lab')          // the lab: own replay of any dataset; others keep the product engine's feed
-  if (!TABS.some((x) => x.id === tab)) return <Navigate to="/monitoring/trends" replace />
+  const tabs = TABS.filter((x) => (x.id === 'evaluation' ? can('evaluation') : x.id === 'scenarios' ? can('scenario_lab') : true))
+  if (!tabs.some((x) => x.id === tab)) return <Navigate to="/monitoring/trends" replace />
   return (
     <>
       <nav className="subtabs" aria-label={ar ? 'المتابعة والتحليلات' : 'Monitoring and analytics'}>
-        {TABS.map((x) => <NavLink key={x.id} to={`/monitoring/${x.id}`} className={({ isActive }) => (isActive ? 'on' : '')}>{ar ? x.ar : x.en}</NavLink>)}
+        {tabs.map((x) => <NavLink key={x.id} to={`/monitoring/${x.id}`} className={({ isActive }) => (isActive ? 'on' : '')}>{ar ? x.ar : x.en}</NavLink>)}
       </nav>
       {tab === 'trends' && <Timeline />}
       {tab === 'live' && (lab ? <LiveLab /> : <Live />)}

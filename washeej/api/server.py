@@ -26,7 +26,7 @@ from fastapi.staticfiles import StaticFiles
 
 from washeej import config, i18n
 from washeej.agent import investigate
-from washeej.api.story import scenarios, story_block
+from washeej.api.story import lead_state, scenarios, story_block
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
 from washeej.ops.access import Viewer, audit_now, case_or_404, customer_or_404, viewer
@@ -187,6 +187,7 @@ def _case_rows() -> list[dict]:
                          trigger=c.trigger, verdict=c.verdict, confidence=c.confidence, concern=c.concern,
                          concern_label=LEVEL_LABEL.get(c.concern, c.concern), status=c.status, suppression_reason=c.suppression_reason,
                          primary_explanation=asm.primary_explanation if asm else None, breadth=asm.breadth if asm else None,
+                         lead=lead_state(asm),
                          action_id=c.action_id, action_title=c.action_title, headline=c.headline,
                          priority_sar=priority(a, inv.diagnosis), shortfall_sar=a.revenue_at_risk_sar))
     return rows
@@ -394,7 +395,7 @@ def case_detail(case_id: str, request: Request, view: Viewer = Depends(viewer)):
                       onboard_date=str(cust.onboard_date)),
         alert=to_jsonable(a), measure=meas, measure_label=MEAS_NAME.get(meas, meas),
         series=_series(ctx, a.customer_id, meas, a.as_of),
-        story=story_block(ctx, a, dx.evidence),
+        story=story_block(ctx, a, dx.evidence), lead=lead_state(asm),
         diagnosis=to_jsonable(dx), report=to_jsonable(rep), gate=dict(passed=inv.gate.passed, failures=inv.gate.failures),
         assessment=asm.to_json() if asm else None,
         recommendation=to_jsonable(rc), playbook_alternatives=sorted(set(k for k, v in PLAYBOOK.items() if v.verdict == rep.verdict) | {"PB-INC-01"}),

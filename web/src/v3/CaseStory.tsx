@@ -4,9 +4,12 @@ import { CircleHelp, Lightbulb, Minus, Plus } from 'lucide-react'
 import { fmtMonth, fmtNum, fmtSAR } from '../api'
 import { useT } from '../i18n'
 import { EXPL_HELP, measure as measureName, stripIds } from '../plain'
+import { EXPL } from '../i18n'
 import { axisStyle, Chart, Expl } from '../ui'
 
+export type Lead = { state: 'supported' | 'possible' | 'tie' | 'none'; rival: string | null }
 export type Story = {
+  expected_flat: boolean
   measure: string; unit: string; summed: boolean; window_from: string; window_to: string
   points: { month: string; actual: number | null; expected: number | null; lower: number | null; in_window: boolean }[]
   window: { actual_total: number; expected_total: number; change_pct: number; months: number } | null
@@ -51,17 +54,26 @@ const WHY: Record<string, [string, string]> = {
   insufficient_evidence: ['Something changed, but the evidence does not yet say why. Watch before acting.', 'تغيّر شيء ما، لكن الأدلة لا تبين السبب بعد. تابع قبل التصرف.'],
 }
 
-export function WhyItMatters({ story, concern, primary, status, next, nextDetail }: { story: Story; concern: string; primary: string; status?: string; next: string; nextDetail?: string }) {
+/** The business meaning, said only as firmly as the evidence allows. */
+export function whySentence(concern: string, primary: string, lead: Lead, lang: 'en' | 'ar'): string {
+  const i = lang === 'ar' ? 1 : 0
+  const name = (e: string) => (EXPL[e] ? EXPL[e][i] : e.replace(/_/g, ' '))
+  if (lead.state === 'tie' && lead.rival) return i ? `تفسيران متقاربان: «${name(primary)}» و«${name(lead.rival)}». الأدلة لا ترجّح أياً منهما بعد.`
+    : `Two explanations fit about equally: "${name(primary)}" and "${name(lead.rival)}". The evidence does not yet favour either.`
+  if (concern === 'inconclusive' || lead.state === 'none') return WHY.insufficient_evidence[i]
+  const text = (WHY[primary] || WHY.insufficient_evidence)[i]
+  return lead.state === 'supported' ? text : `${text.split('. ')[0].replace(/\.$/, '')}.`
+}
+
+export function WhyItMatters({ story, concern, primary, lead, status, next, nextDetail }: { story: Story; concern: string; primary: string; lead: Lead; status?: string; next: string; nextDetail?: string }) {
   const { lang } = useT()
   const ar = lang === 'ar'
-  const uncertain = concern === 'inconclusive'
-  const why = uncertain ? WHY.insufficient_evidence : WHY[primary] || WHY.insufficient_evidence
   return (
     <section className="why3" aria-labelledby="why3-h">
       <h2 id="why3-h"><Lightbulb size={18} />{ar ? 'لماذا يهم' : 'Why it matters'}{status && <span className="why3-status">{status}</span>}</h2>
       <div className="why3-cols">
         <div><h3>{ar ? 'ما الذي حدث؟' : 'What happened?'}</h3><p>{whatHappened(story, lang)}</p></div>
-        <div><h3>{ar ? 'لماذا يهم البنك؟' : 'Why should the bank care?'}</h3><p>{why[ar ? 1 : 0]}</p></div>
+        <div><h3>{ar ? 'لماذا يهم البنك؟' : 'Why should the bank care?'}</h3><p>{whySentence(concern, primary, lead, lang)}</p></div>
         <div className="why3-next"><h3>{ar ? 'ما الخطوة التالية؟' : 'What should happen next?'}</h3><p><b>{next}</b></p>{nextDetail && <p className="small">{nextDetail}</p>}</div>
       </div>
     </section>
@@ -102,6 +114,7 @@ export function StoryPanel({ story }: { story: Story }) {
       <p className="story-legend" aria-hidden><span><i className="lg-actual" />{L('Actual', 'الفعلي')}</span><span><i className="lg-window" />{L('Months in this case', 'أشهر هذه الحالة')}</span><span><i className="lg-expected" />{L('Expected', 'المتوقع')}</span></p>
       <Chart option={opt} height={250} />
       <p className="small muted">{L('Expected means what this customer’s own history and its sector led us to expect.', 'المتوقع: ما رجّحه سجل العميل وقطاعه.')}
+        {story.expected_flat && <> {L('In the case months the line is the monthly average of what was expected when the case was raised; earlier months show today’s estimate.', 'في أشهر الحالة يمثل الخط المتوسط الشهري لما كان متوقعاً عند رصدها؛ وما قبلها تقدير اليوم.')}</>}
         {e?.recorded != null && <> {L(`The company’s recorded headcount is ${e.recorded}.`, `عدد موظفي المنشأة المسجل ${e.recorded}.`)}</>}</p>
     </div></section>
   )

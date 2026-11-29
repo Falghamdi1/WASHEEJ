@@ -34,6 +34,7 @@ def test_chart_months_add_up_to_the_alert_totals_for_every_case(engine):
             assert abs(sum(p["actual"] or 0 for p in window) - m.actual_sar) < 1, cid
             assert s["window"]["actual_total"] == m.actual_sar and s["window"]["expected_total"] == m.expected_sar
             assert s["window"]["change_pct"] == m.change_pct
+            assert abs(sum(p["expected"] for p in window) - m.expected_sar) < 1, cid
 
 
 def test_headcount_is_the_same_figure_the_evidence_uses(engine):
@@ -68,6 +69,17 @@ def test_scenarios_are_picked_by_rule_from_current_cases(engine):
     assert scenarios(engine, lambda cid, cust: False) == []
     one = engine.cases[got["payroll_decline"]["case_id"]].customer_id
     assert {s["customer_id"] for s in scenarios(engine, lambda cid, cust: cust == one)} <= {one}
+
+
+def test_a_close_call_is_never_worded_as_a_lead(engine):
+    from washeej.api.story import lead_state, scenarios
+    got = {s["key"]: s["case_id"] for s in scenarios(engine, lambda cid, cust: True)}
+    assert lead_state(engine.assessments[got["conflicting"]])["state"] == "tie"
+    assert lead_state(engine.assessments[got["payroll_decline"]])["state"] == "supported"
+    for cid, a in engine.assessments.items():
+        s = lead_state(a)
+        if s["state"] == "supported":
+            assert any(x.name == a.primary_explanation and x.status == "supported" for x in a.explanations), cid
 
 
 def test_the_story_code_reads_no_answer_key():

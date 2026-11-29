@@ -8,7 +8,7 @@ import { errorText } from '../plain'
 import { SECTOR, useT } from '../i18n'
 import { decided, family, intent, outcome, reason as reasonLabel, stripIds } from '../plain'
 import { useSim } from '../sim'
-import { Explanations, StoryPanel, WhyItMatters, type Story } from './CaseStory'
+import { Explanations, StoryPanel, WhyItMatters, type Lead, type Story } from './CaseStory'
 import Scenarios from './Scenarios'
 import CaseActions from '../CaseActions'
 import CaseJourney from '../CaseJourney'
@@ -26,6 +26,7 @@ type Detail = {
   alert: { window: { start: string; end: string }; as_of: string; detector: string; tier: string; corroborated_by: string[]; calendar_overlap: string[]; measures: { measure: string; actual_sar: number; expected_sar: number; change_pct: number; weeks_below_band: number; weeks_in_window: number }[] }
   measure: string; measure_label: string
   story: Story
+  lead: Lead
   diagnosis: { verdict: string; confidence: string; scope: string; persistence: string; rule: string; hypotheses: { name: string; support: number; against: number; score: number; label: string }[]; evidence: Ev[]; missing_evidence: string[] }
   report: { headline: string; statements: { text: string; kind: string; evidence_ids: string[] }[]; recommended_action_id: string; next_investigation: string; generated_by: string }
   gate: { passed: boolean; failures: string[] }
@@ -133,7 +134,9 @@ export default function CaseV3() {
       <header className="c3-head">
         <div className="c3-title">
           <div className="row"><Concern c={d.case.concern} lg /><h1 className="ar"><Link to={`/customers/${d.customer.customer_id}`}>{d.customer.company_name}</Link></h1></div>
-          <p className="c3-leading">{ar ? 'أقوى تفسير حتى الآن (لم يثبت):' : 'Leading explanation so far (not established):'} <b><Expl e={primary} /></b></p>
+          <p className="c3-leading">{d.lead.state === 'tie' && d.lead.rival
+            ? <>{ar ? 'تفسيران متقاربان:' : 'Two explanations fit about equally:'} <b><Expl e={primary} /></b> {ar ? 'و' : 'and'} <b><Expl e={d.lead.rival} /></b></>
+            : <>{ar ? 'أقوى تفسير حتى الآن (لم يثبت):' : 'Leading explanation so far (not established):'} <b><Expl e={primary} /></b></>}</p>
           <p className="muted">
             {sector} · {ar ? 'بيانات' : 'data for'} {fmtMonth(d.case.data_month, lang)}
             {' · '}{ar ? 'الثقة' : 'confidence'}: <b>{v(d.diagnosis.confidence)}</b>
@@ -149,7 +152,7 @@ export default function CaseV3() {
         </div>
       </header>
 
-      <WhyItMatters story={d.story} concern={d.case.concern} primary={primary} status={last ? decided(last.decision, lang) : undefined}
+      <WhyItMatters story={d.story} concern={d.case.concern} primary={primary} lead={d.lead} status={last ? decided(last.decision, lang) : undefined}
         next={a?.suppressed ? (ar ? 'لا يلزم إجراء' : 'No action needed') : tx(d.recommendation.action_title)}
         nextDetail={a?.suppressed ? tx(a.suppression_reason) : tx(d.recommendation.steps[0])} />
 
