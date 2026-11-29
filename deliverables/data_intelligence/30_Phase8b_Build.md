@@ -61,7 +61,7 @@ where only a sector peer had a flagged month**, which the list left out. F2's pe
 drops that peer). No other alert changed. Verdict moves: 2 card-sales inconclusive to seasonal, 1 peer-flagged
 inconclusive to deterioration. `team_v1`: only the 9 card-sales alerts, calendar item only, no verdict or concern move.
 
-**Item 3.** In the stopped runs, cases moving to seasonal fell from 27 (POS) and 26 (e-commerce) to 1 and 0, but 4 cases
+**Item 3.** In the stopped runs, cases moving to seasonal fell from 30 (POS) and 28 (e-commerce) to 1 and 0, but 4 cases
 still move (POS 1, digital 1, average balance 2). In each, the customer's own message calls the dip seasonal and the
 "customer-specific change" evidence against it is gone with the source. Seasonal closes a case, so this matters.
 Headcount missing: 33 verdict changes to 0. Arrears missing: the 38 inconclusive-to-contraction moves remain (named in
