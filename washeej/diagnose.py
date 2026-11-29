@@ -47,7 +47,7 @@ def _scope(alert: Alert, evidence: list[EvidenceItem]) -> str:
     m = {x.measure: x.change_pct for x in alert.measures}
     if any(e.tool == "product_usage_check" and "pos_change_pct" in e.values and e.direction == "for" for e in evidence):
         return "single_product"
-    total = m.get("collections_total", 0)
+    total = m.get("collections_total", m.get("inflow_amount", 0))   # weekly ledger / monthly data
     families = sum(1 for e in evidence if e.direction == "for" and e.hypothesis == "deterioration"
                    and e.tool in ("product_usage_check", "transfer_destination_check", "counterparty_check"))
     if total <= -15 and families >= 2:
