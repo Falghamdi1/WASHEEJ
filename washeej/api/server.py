@@ -588,8 +588,9 @@ if WEB.exists():
 
     @app.get("/{path:path}")
     def spa(path: str):
-        f = WEB / path
-        if path and f.exists() and f.is_file():
+        # only files inside the built web app: the address can contain "..", backslashes or a drive letter
+        f = (WEB / path).resolve()
+        if path and f.is_relative_to(WEB.resolve()) and f.is_file():
             return FileResponse(f)
         # the page shell must never be cached: after a rebuild it names new hashed asset files
         return FileResponse(WEB / "index.html", headers={"Cache-Control": "no-cache"})

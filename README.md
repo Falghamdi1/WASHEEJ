@@ -46,6 +46,19 @@ WASHEEJ_OFFLINE=1 ...                                               # same, and 
 ```
 Optional local model: install Ollama, `ollama pull qwen3:8b`, set `OLLAMA_NO_CLOUD=1`, then press the local-model button on a case's report tab (or set `WASHEEJ_ARABIC_READER=hybrid` for the Arabic note reader).
 
+## Platform mode (branch `platform-evolution`)
+Optional, off unless `DATABASE_URL` is set; without it the demo above is unchanged. It adds sign-in against a database,
+five roles with backend-enforced scope (portfolio, sector, named customers), case-to-action with escalation and in-app
+notifications, restricted company contacts, an audit trail, and PostgreSQL migrations. SYNTHETIC data; a prototype, not
+banking-grade security.
+
+| Document | What it covers |
+|---|---|
+| `docs/platform/01_Current_Architecture.md` | What existed before, and inherited faults |
+| `docs/platform/02_Design.md` | Architecture, schema, access matrix, workflow |
+| `docs/platform/03_Setup_and_Operations.md` | Running it locally, Docker, backup and recovery |
+| `docs/platform/04_Status.md` | What was built and tested, what remains |
+
 ## Read in this order
 | File | What it covers |
 |---|---|
