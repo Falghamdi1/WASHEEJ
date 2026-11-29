@@ -51,7 +51,7 @@ changed; gate failures 0; forbidden claims 0. `judge` reports Part C as not pass
 (`inflow_outflow_compare`: payments following collections down also fits "the whole relationship moving";
 `service_quality_check`: repeated failures often precede a move). The case counts by evidence item had been seen first.
 
-| "After" unit | Single-product gain | Wider loss (at most 7 cases = 4.5 points) |
+| "After" unit | Single-product gain | Wider loss (limit 5 points: at most 7 cases) |
 |---|---:|---:|
 | First rule | 22 (27.8 points) | 15 (9.7 points) |
 | Plus any money-in item | 17 (21.5) | 8 (5.2) |
