@@ -26,7 +26,7 @@ Read `README.md`, then `PRODUCT_REQUIREMENTS.md`, `TECHNICAL_ARCHITECTURE.md` an
 - Every phase in `ROADMAP.md` §10 has an acceptance test. Write the test first, and do not move on until it passes.
 
 ## Style
-- Brand colours and verdict colours: `PRODUCT_REQUIREMENTS.md` §7.1. Wordmark "WASHEEJ | وشيج"; there is no logo image.
+- Brand colours and verdict colours: `PRODUCT_REQUIREMENTS.md` §7.1. Wordmark "WASHEEJ | وشيج". Official logo (supplied by the user, 29 Nov 2026): `assets/brand/washeej_brand_sheet.jpg`; use it through `web/src/Brand.tsx` as the sheet draws it, never redrawn or rearranged (`DESIGN.md`).
 - Arabic text: avoid en-dash ranges (write «من X إلى Y»), and keep "%" placement consistent ("%15").
 
 ## Legacy scripts
