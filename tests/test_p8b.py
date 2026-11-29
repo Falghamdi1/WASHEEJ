@@ -128,6 +128,14 @@ def test_missing_credit_use_is_not_stated_as_zero(monkeypatch, change):
     assert "% used" not in said(items) and "not rising" not in said(items) and marked(items)
 
 
+def test_arrears_on_time_still_count_when_credit_use_is_missing(monkeypatch):
+    """Revision after the audit rerun (doc 30 section 4): dropping this item moved cases to contraction."""
+    (item,) = [e for e in run(monkeypatch, "distress_check", bank(FALL, missing=["utilization"])) if e.available]
+    assert (item.hypothesis, item.direction, item.strength) == ("contraction", "against", 0.2)
+    assert "no sign of arrears" in item.text and "credit" not in item.text and not any("credit" in k for k in item.values)
+    assert i18n.has(item.text)
+
+
 def test_missing_digital_activity_is_marked(monkeypatch):
     items = run(monkeypatch, "engagement_check", bank(FALL, missing=["digital_logins", "active_users"]))
     assert not said(items) and marked(items)

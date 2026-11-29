@@ -297,6 +297,8 @@ TEMPLATES: list[tuple[str, str]] = [
     ("Payroll through this bank now covers {n1} employees against a usual {n2} ({p}%).",
      "تغطي الرواتب عبر هذا البنك الآن {n1} موظفاً مقابل {n2} في المعتاد ({p}%)."),
     ("Repayments are up to {n} days past due: signs of financial strain.", "تأخر السداد حتى {n} يوماً بعد الاستحقاق: مؤشرات على ضغط مالي."),
+    ("Money in changed {p1}% but repayments are on time (maximum {n} days past due): no sign of arrears.",
+     "تغيّرت الأموال الواردة بنسبة {p1}% لكن السداد منتظم (أقصى تأخر {n} يوماً): لا مؤشر على تأخر في السداد."),
     ("Failed transactions average {n1} a month, {n2} times the usual {n3}. Repeated service problems often come before a customer "
      "moves activity.", "متوسط العمليات الفاشلة {n1} شهرياً، أي {n2} ضعف المعتاد البالغ {n3}. وتكرار مشكلات الخدمة يسبق غالباً "
      "انتقال العميل بنشاطه."),

@@ -366,16 +366,15 @@ def distress_check(ctx, alert: Alert) -> list[EvidenceItem]:
                   f"{_r((u_w or 0) * 100)}% used (usually {_r((u_b or 0) * 100)}%): signs of financial strain.")
         ev.add("contraction", "for", s, v, strain)
         ev.add("deterioration", "against", s * 0.5, v, "Arrears point to the customer's own finances rather than a move of activity.")
-    elif no_use:
-        return ev.items                               # "credit use is not rising" cannot be said
-    elif u_b and u_w is not None and u_w - u_b >= 0.15:
+    elif not no_use and u_b and u_w is not None and u_w - u_b >= 0.15:
         ev.add("contraction", "for", 0.2, v, f"Credit limit use rose to {_r(u_w * 100)}% from {_r(u_b * 100)}%.")
     else:
         ch_in = _chg(_avg(m, "inflow_amount", w), _avg(m, "inflow_amount", base))
         if ch_in is not None and ch_in <= -20:
             v2 = {"max_days_past_due": int(dpd), "money_in_change_pct": _r(ch_in)}
+            rest = ": no sign of arrears." if no_use else " and credit use is not rising: no sign of financial strain."
             ev.add("contraction", "against", 0.2, v2, f"Money in changed {_r(ch_in)}% but repayments are on time "
-                   f"(maximum {int(dpd)} days past due) and credit use is not rising: no sign of financial strain.")
+                   f"(maximum {int(dpd)} days past due){rest}")
     return ev.items
 
 

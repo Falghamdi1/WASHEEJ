@@ -182,6 +182,7 @@ def audit_one(base, sample, full_run, source: str, mode: str) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit-variants", type=int)
+    ap.add_argument("--sources", nargs="+", choices=SOURCES)        # rerun part of the audit
     args = ap.parse_args()
     base = TeamContext.load(DATASET)
     sample = sample_alerts(base.alerts)
@@ -203,6 +204,9 @@ def main() -> None:
     out = P.OUT / ("p8b_audit.json" if switch is None else f"p8b_audit_{switch}.json")
     head = dict(label=config.SYNTHETIC_LABEL, switch=os.environ.get("WASHEEJ_AGENT_P8"), dataset=DATASET, months=[str(m.date()) for m in sample],
                 cases=len(full), verdicts=dict(Counter(r["verdict"] for r in full.values())), control="identical")
+    if args.sources:
+        variants = [v for v in variants if v[0] in args.sources]
+        out = out.with_stem(out.stem + "_part")
     for source, mode in variants[:args.limit_variants]:
         results.append(audit_one(base, sample, full, source, mode))
         out.write_text(json.dumps(dict(**head, results=results), indent=1, ensure_ascii=False), encoding="utf-8")
