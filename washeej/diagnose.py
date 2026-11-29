@@ -8,6 +8,7 @@ Scores are evidence balances, NOT calibrated probabilities.
 """
 from __future__ import annotations
 
+import os
 from dataclasses import dataclass
 
 from washeej.schemas import Alert, Diagnosis, EvidenceItem, HypothesisScore, HYPOTHESES, Verdict
@@ -55,6 +56,26 @@ def _scope(alert: Alert, evidence: list[EvidenceItem]) -> str:
     return "multi_product"
 
 
+def _part_c_on() -> bool:
+    """Program Phase 8a switch, off by default and read on every call. The value names the parts that are on."""
+    return os.environ.get("WASHEEJ_AGENT_P8") in ("C", "AC", "BC", "ABC")
+
+
+def _one_product(evidence: list[EvidenceItem]) -> bool:
+    """The decline sits in payroll or one lending product and nothing relationship-wide moved
+    (deliverables/data_intelligence/28_Phase8_Step3.md). Reads the monthly tools' value keys only."""
+    signs = [e for e in evidence if e.direction == "for" and e.hypothesis == "deterioration" and e.available]
+    if any(e.tool in ("transfer_destination_check", "engagement_check", "inflow_outflow_compare") for e in signs):
+        return False
+    usage = [e.values for e in signs if e.tool == "product_usage_check"]
+    products = {code for v in usage for code in str(v.get("closed_products") or "").split(", ") if code}
+    if any("payroll_headcount_change_pct" in v for v in usage):
+        products.add("PAYROLL")
+    if any("financing_outstanding_now_sar" in v for v in usage) and not products & {"WCF", "ASSET_FIN"}:
+        products.add("LOAN")                # repaid early, with no lending product recorded as closed
+    return len(products) == 1 and products <= {"PAYROLL", "WCF", "ASSET_FIN", "LOAN"}
+
+
 def _persistence(evidence: list[EvidenceItem]) -> str:
     for e in evidence:
         if e.tool == "persistence_check" and e.available:
@@ -85,6 +106,8 @@ def diagnose(alert: Alert, evidence: list[EvidenceItem], cfg: DiagnoseConfig = D
     if verdict == Verdict.CONTRACTION:
         missing.append("Recent financial statements or management accounts")
     scope = "n/a" if verdict in (Verdict.SEASONAL, Verdict.INCONCLUSIVE) else _scope(alert, evidence)
+    if verdict == Verdict.DETERIORATION and scope == "multi_product" and _part_c_on() and _one_product(evidence):
+        scope = "single_product"
     return Diagnosis(alert_id=alert.alert_id, verdict=verdict, confidence=confidence, scope=scope,
                      persistence=_persistence(evidence), hypotheses=scores, evidence=evidence, missing_evidence=missing,
                      margin=margin, rule=f"verdict if top score >= {tau} and margin >= {delta}; else inconclusive")
