@@ -60,11 +60,13 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
 
 ## 5. Security and architecture concerns
 
-1. **Two file-reading holes on the demo branch, `main` and `origin/main`.** Fixed on this branch only.
+1. **Two file-reading holes in the server that predates this work.** Fixed here, and committed locally on
+   `washeej-next-phases` (c850193) and `p8-agent` (c4c8d03). **Still open on `main`, `origin/main` and
+   `origin/washeej-next-phases`**: nothing has been pushed.
    - The page route serves any readable file. It is outside the sign-in guard, so `WASHEEJ_AUTH=on` does not protect
      it; `data/auth/users.json` (password hashes) is readable through it.
    - `/api/lab?dataset=` returns any `.json` file (with sign-in on, to any signed-in user).
-   The default `127.0.0.1` binding limits both to this machine. Do not expose that server until fixed.
+   The default `127.0.0.1` binding limits both to this machine. Do not expose an unfixed copy.
 2. The live event stream applies the user's scope as it was when the connection opened.
 3. `/docs` and `/openapi.json` describe the API to anyone who can reach it (no data).
 4. Append-only history is enforced by the database only in PostgreSQL with the application role, not in SQLite.
