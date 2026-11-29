@@ -62,7 +62,7 @@ export default function Login() {
   const open = async (key: string) => {
     choose(true)
     setEntering(key)
-    nav(key === 'admin' ? '/admin' : '/work', { replace: true })        // set before the session exists, so the app opens there
+    nav(key === 'admin' ? '/settings/users' : '/', { replace: true })        // set before the session exists, so the app opens there
     if (!(await enterAs(key))) { setEntering(null); setErr(msg('error')) }
   }
   return (

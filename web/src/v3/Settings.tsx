@@ -1,7 +1,9 @@
 import { NavLink, Navigate, useNavigate, useParams } from 'react-router-dom'
 import { LogOut, Presentation } from 'lucide-react'
 import { useT } from '../i18n'
+import Admin from '../pages/Admin'
 import Runtime from '../pages/Runtime'
+import { usePlatform } from '../platform'
 import { Sheet } from '../ui'
 import { setUiV2, useUiV2 } from '../uiv2'
 import { useAuth } from './auth'
@@ -20,12 +22,17 @@ export default function Settings() {
   const nav = useNavigate()
   const ui2 = useUiV2()
   const { user, required, logout } = useAuth()
-  if (!TABS.some((x) => x.id === tab)) return <Navigate to="/settings/system" replace />
+  const { me, can, loading } = usePlatform()
+  if (loading) return null
+  const manages = !!me && can('manage_users')
+  const tabs = manages ? [{ id: 'users', en: 'Users and access', ar: 'المستخدمون والصلاحيات' }, ...TABS] : TABS
+  if (!tabs.some((x) => x.id === tab)) return <Navigate to={manages ? '/settings/users' : '/settings/system'} replace />
   return (
     <>
       <nav className="subtabs" aria-label={ar ? 'الإعدادات' : 'Settings'}>
-        {TABS.map((x) => <NavLink key={x.id} to={`/settings/${x.id}`} className={({ isActive }) => (isActive ? 'on' : '')}>{ar ? x.ar : x.en}</NavLink>)}
+        {tabs.map((x) => <NavLink key={x.id} to={`/settings/${x.id}`} className={({ isActive }) => (isActive ? 'on' : '')}>{ar ? x.ar : x.en}</NavLink>)}
       </nav>
+      {tab === 'users' && manages && <Admin />}
       {tab === 'system' && <Runtime />}
       {tab === 'interface' && (
         <div className="page"><div className="page-head"><div><h1>{ar ? 'اللغة والواجهة' : 'Language and interface'}</h1></div></div>

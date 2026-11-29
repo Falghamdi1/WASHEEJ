@@ -6,6 +6,8 @@ import { useT, type Key } from '../i18n'
 import { trigger } from '../plain'
 import { useSim } from '../sim'
 import { useUiV2 } from '../uiv2'
+import OverviewExtras from '../v3/OverviewExtras'
+import Scenarios from '../v3/Scenarios'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Expl, Sheet, Skel, SkelRows, useData } from '../ui'
 
 type OverviewData = {
@@ -107,7 +109,7 @@ export default function Overview() {
         </div>
         <div className="brief-actions">
           {review > 0 && <Link className="btn primary" to="/cases">{ar ? 'افتح قائمة المراجعة' : 'Open the review queue'}<ArrowRight size={15} className="flip" /></Link>}
-          <button className={`btn${review > 0 ? '' : ' primary'}`} onClick={() => nav('/live')}><RadioTower size={15} />{t('start_sim')}</button>
+          <button className={`btn${review > 0 ? '' : ' primary'}`} onClick={() => nav(ui2 ? '/monitoring/live' : '/live')}><RadioTower size={15} />{t('start_sim')}</button>
         </div>
       </header>
 
@@ -124,6 +126,7 @@ export default function Overview() {
         </section>)}
 
       <div className="stack">
+        {ui2 && <Scenarios />}
         <div className="grid g-2-1">
           {/* ------------------------------------------------ the queue */}
           <Sheet title={ar ? 'الأهم أولاً' : 'Most urgent first'} meta={ar ? 'حسب المستوى ثم النقص المرجّح' : 'by level, then weighted shortfall'} flush>
@@ -167,8 +170,11 @@ export default function Overview() {
         {ui2 && (
           <details className="more">
             <summary>{ar ? 'مزيد من التفاصيل' : 'More detail'} <span className="muted">{ar ? 'التفسيرات، الاتجاه، النشاط' : 'explanations, trend, activity'}</span></summary>
-            <div className="stack">{whySheet}{secondary}</div>
+            <div className="stack">
+              <p className="small ov-links"><Link to="/monitoring/trends">{ar ? 'اتجاهات النشاط' : 'Trends over time'}</Link><Link to="/monitoring/live">{ar ? 'المحاكاة الحية' : 'Live simulation'}</Link><Link to="/monitoring/scenarios">{ar ? 'تحليل السيناريوهات' : 'Scenario analysis'}</Link><Link to="/monitoring/evaluation">{ar ? 'أداء الكشف' : 'Detection performance'}</Link></p>
+              {whySheet}{secondary}</div>
           </details>)}
+        {ui2 && <OverviewExtras />}
       </div>
     </div>
   )

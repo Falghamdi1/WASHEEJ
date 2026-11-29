@@ -26,6 +26,7 @@ from fastapi.staticfiles import StaticFiles
 
 from washeej import config, i18n
 from washeej.agent import investigate
+from washeej.api.story import scenarios, story_block
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
 from washeej.ops.access import Viewer, audit_now, case_or_404, customer_or_404, viewer
@@ -361,6 +362,14 @@ def _series(ctx, cid: str, measure: str, upto) -> list[dict]:
     return out
 
 
+@app.get("/api/scenarios")
+def demo_scenarios(view: Viewer = Depends(viewer)):
+    """Demonstration stories picked by rule from the current cases this viewer may see. SYNTHETIC DATA."""
+    e = SIM.engine
+    with e.lock:
+        return ok(dict(label=config.SYNTHETIC_LABEL, scenarios=scenarios(e, view.alert)))
+
+
 @app.get("/api/cases/{case_id}")
 def case_detail(case_id: str, request: Request, view: Viewer = Depends(viewer)):
     e = SIM.engine
@@ -385,6 +394,7 @@ def case_detail(case_id: str, request: Request, view: Viewer = Depends(viewer)):
                       onboard_date=str(cust.onboard_date)),
         alert=to_jsonable(a), measure=meas, measure_label=MEAS_NAME.get(meas, meas),
         series=_series(ctx, a.customer_id, meas, a.as_of),
+        story=story_block(ctx, a, dx.evidence),
         diagnosis=to_jsonable(dx), report=to_jsonable(rep), gate=dict(passed=inv.gate.passed, failures=inv.gate.failures),
         assessment=asm.to_json() if asm else None,
         recommendation=to_jsonable(rc), playbook_alternatives=sorted(set(k for k, v in PLAYBOOK.items() if v.verdict == rep.verdict) | {"PB-INC-01"}),

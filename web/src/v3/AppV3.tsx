@@ -1,19 +1,17 @@
-import { useLayoutEffect, useMemo, useState } from 'react'
+import { useLayoutEffect, useMemo, useState, type ReactElement } from 'react'
 import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import { Activity, BellRing, ClipboardList, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Repeat, Settings as Cog, ShieldCheck, Users } from 'lucide-react'
+import { BellRing, LayoutDashboard, LogOut, PanelLeftClose, PanelLeftOpen, Repeat, Settings as Cog, Users } from 'lucide-react'
 import { fmtDate, type CaseRow } from '../api'
 import { useT } from '../i18n'
 import CaseV3 from './CaseV3'
+import CasesV3 from './CasesV3'
 import Logo from '../Brand'
-import Admin from '../pages/Admin'
-import Cases from '../pages/Cases'
 import CustomerView from '../pages/CustomerView'
 import Customers from '../pages/Customers'
 import Overview from '../pages/Overview'
-import Work from '../pages/Work'
 import { PlatformProvider, person, roleName, usePlatform } from '../platform'
 import { SimProvider, useSim } from '../sim'
-import { useData } from '../ui'
+import { Empty, useData } from '../ui'
 import { forceNewUi } from '../uiv2'
 import { AuthProvider, introSeen, useAuth } from './auth'
 import Login, { CHOOSE_KEY } from './Login'
@@ -23,39 +21,40 @@ import Walkthrough from './Walkthrough'
 import Welcome from './Welcome'
 import './v3.css'
 
-// UI v3: five destinations, one visual identity. Reuses the existing pages and API; only the frame, the order and the first-run flow are new.
+// UI v3: exactly four destinations for every role: Overview, Cases, Customers, Settings. Monitoring and analytics are opened
+// from the Overview, administration from Settings. What a role may see is decided by the server.
 const NAV = [
-  { to: '/', en: 'Overview', ar: 'نظرة عامة', icon: <LayoutDashboard size={18} />, match: (p: string) => p === '/' },
-  { to: '/customers', en: 'Customer relationships', ar: 'علاقات العملاء', icon: <Users size={18} />, match: (p: string) => p.startsWith('/customers') },
-  { to: '/cases', en: 'Alerts and investigations', ar: 'التنبيهات والتحقيقات', icon: <BellRing size={18} />, match: (p: string) => p.startsWith('/cases') },
-  { to: '/monitoring', en: 'Monitoring and analytics', ar: 'المتابعة والتحليلات', icon: <Activity size={18} />, match: (p: string) => p.startsWith('/monitoring') },
+  { to: '/', en: 'Overview', ar: 'نظرة عامة', icon: <LayoutDashboard size={18} />, match: (p: string) => p === '/' || p.startsWith('/monitoring') },
+  { to: '/cases', en: 'Cases', ar: 'الحالات', icon: <BellRing size={18} />, match: (p: string) => p.startsWith('/cases') },
+  { to: '/customers', en: 'Customers', ar: 'العملاء', icon: <Users size={18} />, match: (p: string) => p.startsWith('/customers') },
   { to: '/settings', en: 'Settings', ar: 'الإعدادات', icon: <Cog size={18} />, match: (p: string) => p.startsWith('/settings') },
 ]
-const OLD: Record<string, string> = { '/live': '/monitoring/live', '/timeline': '/monitoring/trends', '/lab': '/monitoring/scenarios', '/evaluation': '/monitoring/evaluation', '/runtime': '/settings/system' }
+const OLD: Record<string, string> = { '/live': '/monitoring/live', '/timeline': '/monitoring/trends', '/lab': '/monitoring/scenarios', '/evaluation': '/monitoring/evaluation', '/runtime': '/settings/system', '/work': '/cases', '/admin': '/settings/users' }
 
-// platform mode adds two destinations and hides what the role cannot open (the server refuses it either way)
-function useNav() {
-  const { me, can } = usePlatform()
-  if (!me) return NAV
-  const work = { to: '/work', en: 'My work', ar: 'عملي', icon: <ClipboardList size={18} />, match: (p: string) => p.startsWith('/work') }
-  const admin = { to: '/admin', en: 'Users and access', ar: 'المستخدمون والصلاحيات', icon: <ShieldCheck size={18} />, match: (p: string) => p.startsWith('/admin') }
-  const settings = NAV[NAV.length - 1]
-  if (can('manage_users')) return [admin, NAV.find((n) => n.to === '/monitoring')!, settings]
-  return [work, ...NAV.filter((n) => n.to !== '/monitoring' || can('evaluation'))]
+/** The administrator manages users and sees no customer data: say so instead of showing an empty or refused page. */
+function NoCustomerData() {
+  const { lang } = useT()
+  const ar = lang === 'ar'
+  return (
+    <div className="page"><Empty title={ar ? 'مسؤول النظام لا يرى بيانات العملاء' : 'The administrator sees no customer data'}>
+      <p className="small muted">{ar ? 'إدارة المستخدمين والصلاحيات في الإعدادات.' : 'Users, access and the audit log are in Settings.'}</p>
+      <Link className="btn primary sm" to="/settings/users">{ar ? 'المستخدمون والصلاحيات' : 'Users and access'}</Link>
+    </Empty></div>
+  )
 }
 
 function Pages() {
   const { me, can, loading } = usePlatform()
-  if (loading) return null          // the role decides the routes: do not redirect before it is known
+  if (loading) return null          // the role decides what is shown: do not render before it is known
+  const admin = !!me && can('manage_users')
+  const data = (page: ReactElement) => (admin ? <NoCustomerData /> : page)
   return (
     <Routes>
-      <Route path="/" element={me && can('manage_users') ? <Navigate to="/admin" replace /> : <Overview />} />
-      <Route path="/work" element={me ? <Work /> : <Navigate to="/" replace />} />
-      <Route path="/admin" element={me && can('manage_users') ? <Admin /> : <Navigate to="/" replace />} />
-      <Route path="/customers" element={<Customers />} />
-      <Route path="/customers/:id" element={<CustomerView />} />
-      <Route path="/cases" element={<Cases />} />
-      <Route path="/cases/:id" element={<CaseV3 />} />
+      <Route path="/" element={data(<Overview />)} />
+      <Route path="/customers" element={data(<Customers />)} />
+      <Route path="/customers/:id" element={data(<CustomerView />)} />
+      <Route path="/cases" element={data(<CasesV3 />)} />
+      <Route path="/cases/:id" element={data(<CaseV3 />)} />
       <Route path="/monitoring/:tab?" element={<Monitoring />} />
       <Route path="/settings/:tab?" element={<Settings />} />
       {Object.entries(OLD).map(([from, to]) => <Route key={from} path={from} element={<Navigate to={to} replace />} />)}
@@ -71,7 +70,7 @@ function Shell() {
   const { state, connected } = useSim()
   const { user, required, logout } = useAuth()
   const { me } = usePlatform()
-  const nav = useNav()
+  const nav = NAV
   const [collapsed, setCollapsed] = useState(() => { try { return localStorage.getItem('wj.rail') === '1' } catch { return false } })
   const toggle = () => setCollapsed((c) => { try { localStorage.setItem('wj.rail', c ? '0' : '1') } catch { /* */ } return !c })
   const { data: cs } = useData<{ cases: CaseRow[] }>('/api/cases')

@@ -119,6 +119,18 @@ def test_only_analysts_and_supervisors_get_the_live_lab(platform, key, allowed):
         assert c.get("/api/live/datasets").status_code == 403
 
 
+def test_demo_scenarios_stay_inside_what_each_role_may_see(platform):
+    mine = browser(platform)
+    assert enter(mine, "rm").status_code == 200
+    allowed = set(mine.get("/api/ops/me").json()["customers"])
+    got = mine.get("/api/scenarios").json()["scenarios"]
+    assert got and {x["customer_id"] for x in got} <= allowed
+    boss = browser(platform)
+    assert enter(boss, "admin").status_code == 200
+    assert boss.get("/api/scenarios").json()["scenarios"] == []
+    assert browser(platform).get("/api/scenarios").status_code == 401
+
+
 def test_every_entry_is_recorded_and_a_disabled_account_is_refused(platform):
     c = browser(platform)
     assert enter(c, "analyst").status_code == 200
