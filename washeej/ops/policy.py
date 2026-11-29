@@ -22,7 +22,7 @@ CAPABILITIES: dict[str, frozenset[str]] = {k: frozenset(v) for k, v in {
     "local_report": {"rm", "supervisor"},
     "team_activity": {"supervisor", "analyst"},
     "evaluation": {"admin", "analyst"},                        # aggregate results measured against ground truth
-    "scenario_lab": {"admin"},                                 # lists every synthetic customer against its hidden answer
+    "scenario_lab": set(),                                     # nobody: it lists every customer, ignoring grants
     "run_replay": {"admin"},
     "manage_users": {"admin"},
     "read_audit": {"admin"},

@@ -575,6 +575,8 @@ def lab(request: Request, dataset: str = "team_gen_dev", scenario: str | None = 
     """Expected scenario vs what WASHEEJ concluded, per customer. EVALUATION ONLY: computed in eval/lab.py
     after a full engine run; the answer key never reaches the engine."""
     view.require(request, "scenario_lab")
+    if dataset not in TEAM_DATASETS:          # the name becomes part of a file path
+        raise HTTPException(404, "unknown dataset")
     from eval.lab import lab_report
     return ok(lab_report(dataset, scenario))
 

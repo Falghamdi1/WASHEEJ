@@ -32,3 +32,17 @@ def test_pages_and_built_files_are_still_served(client):
     assert page.status_code == 200 and "<div id=\"root\">" in page.text
     asset = next((config.ROOT / "web" / "dist" / "assets").iterdir())
     assert client.get(f"/assets/{asset.name}").status_code == 200
+
+
+@pytest.mark.parametrize("name", ["/../../../../platform/probe", r"\..\..\..\..\platform\probe", "x/../../../../platform/probe"])
+def test_the_scenario_lab_reads_only_known_datasets(client, name):
+    """The dataset name becomes part of a file name: anything but a known dataset is refused before that."""
+    probe = config.DATA / "platform" / "probe.json"
+    probe.parent.mkdir(parents=True, exist_ok=True)
+    (config.RESULTS / "phase3").mkdir(parents=True, exist_ok=True)
+    probe.write_text('{"customers": [], "summary": [], "probe": "OUTSIDE-FILE-READ"}', encoding="utf-8")
+    try:
+        r = client.get("/api/lab", params={"dataset": name})
+        assert r.status_code == 404 and "OUTSIDE-FILE-READ" not in r.text
+    finally:
+        probe.unlink()

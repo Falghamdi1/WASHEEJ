@@ -42,7 +42,6 @@ All tables have `id`, `created_at`; changeable rows also `updated_at`. Foreign k
 | `case_events` | case_id, from_status, to_status, actor_id, note | the full history; append only |
 | `escalations` | case_id, from_user, to_user, reason, resolved_at | |
 | `actions` | case_id, type, status, owner_id, due_on, notes, outcome, completed_at | |
-| `decisions` | case_id, decision, reason, final_action_id, report_sha256, actor_id | the existing approve, edit, dismiss record |
 | `notifications` | user_id, case_id, kind, read_at | inside the application only |
 | `audit_log` | actor_id, event, object_type, object_ref, outcome, detail | append only; the application role cannot update or delete |
 
@@ -66,11 +65,14 @@ cases assigned to them, within their grants.
 | Select and track actions | no | yes | yes | no | no |
 | Record approve, edit, dismiss | no | yes | yes | no | no |
 | Team activity and outcomes | no | no | own teams | aggregates in scope | no |
-| Evaluation and scenario pages (read ground truth) | yes | no | no | yes | no |
+| Evaluation page (aggregate results) | yes | no | no | yes | no |
+| Scenario lab (every customer against its hidden answer) | no | no | no | no | no |
 | Run the replay clock | yes | no | no | no | no |
 | Read the audit log | yes | no | no | no | no |
 
-- **The administrator sees no customer data** (least privilege). Say so if an administrator should.
+- **The administrator sees no customer records** (least privilege). The audit log they read does contain customer
+  identifiers. Say so if an administrator should see customers.
+- Approve, edit and dismiss decisions are **not** in the database: they stay in the existing append-only JSONL log.
 - Enforced in one policy module and applied as a filter in the queries, not in the browser. Every existing route that
   returns customer data goes through it: cases, case detail, decision and local-report posts, customers, overview,
   timeline, the event stream, the printable report and its PDF.

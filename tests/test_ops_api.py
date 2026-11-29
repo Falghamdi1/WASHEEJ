@@ -164,7 +164,7 @@ def test_the_event_stream_carries_only_visible_customers(platform):
     assert refs and refs <= mine
 
 
-@pytest.mark.parametrize("path,allowed", [("/api/evaluation", {"admin", "analyst"}), ("/api/lab", {"admin"}),
+@pytest.mark.parametrize("path,allowed", [("/api/evaluation", {"admin", "analyst"}), ("/api/lab", set()),
                                           ("/api/ops/admin/users", {"admin"}), ("/api/ops/admin/audit", {"admin"}),
                                           ("/api/ops/team", {"supervisor", "analyst"})])
 def test_restricted_pages(platform, path, allowed):
