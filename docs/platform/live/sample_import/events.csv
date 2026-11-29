@@ -1,0 +1,11 @@
+event_id,customer_id,event_date,event_type,channel,text_ar
+STE-001,ST-001,2025-01-10,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-002,ST-004,2025-02-11,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-003,ST-007,2025-03-12,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-004,ST-010,2025-04-13,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-005,ST-013,2025-05-14,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-006,ST-016,2025-06-15,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-007,ST-019,2025-07-16,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-008,ST-022,2025-08-17,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-009,ST-025,2025-09-18,inquiry,phone,استفسار عن كشف الحساب الشهري
+STE-010,ST-028,2025-01-10,inquiry,phone,استفسار عن كشف الحساب الشهري

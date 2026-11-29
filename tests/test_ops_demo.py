@@ -109,6 +109,16 @@ def test_scope_and_redaction_are_unchanged(platform):
     assert any(junior.get(f"/api/cases/{r}").status_code == 404 for r in theirs)
 
 
+@pytest.mark.parametrize("key,allowed", [("analyst", True), ("supervisor", True), ("rm", False), ("junior", False), ("admin", False)])
+def test_only_analysts_and_supervisors_get_the_live_lab(platform, key, allowed):
+    c = browser(platform)
+    assert enter(c, key).status_code == 200
+    assert (c.get("/api/live/state").status_code == 200) is allowed
+    assert (c.post("/api/live/control", json={"action": "pause"}).status_code in (200, 409)) is allowed
+    if not allowed:
+        assert c.get("/api/live/datasets").status_code == 403
+
+
 def test_every_entry_is_recorded_and_a_disabled_account_is_refused(platform):
     c = browser(platform)
     assert enter(c, "analyst").status_code == 200

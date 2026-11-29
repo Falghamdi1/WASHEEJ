@@ -3,6 +3,7 @@ import { ChevronsRight, FastForward, Pause, Play, RotateCcw, SkipForward, Square
 import { fmtDate, fmtMonth, fmtNum, get } from '../api'
 import { useT } from '../i18n'
 import { useSim } from '../sim'
+import { usePlatform } from '../platform'
 import { axisStyle, Chart, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRow, Sheet } from '../ui'
 
 const SPEEDS: [number, 'slow' | 'normal_speed' | 'fast' | 'faster' | 'max'][] = [[1, 'slow'], [4, 'normal_speed'], [15, 'fast'], [60, 'faster'], [0, 'max']]
@@ -15,6 +16,8 @@ const STAGE_OF: Record<string, number> = {
 export default function Live() {
   const { t, lang, tx, v } = useT()
   const { state, events, control, connected } = useSim()
+  const { me, can } = usePlatform()
+  const controls = !me || can('run_replay')        // the server refuses the rest; don't offer buttons that cannot work
   const [filter, setFilter] = useState<'all' | 'cases' | 'records' | 'dq'>('all')
   const [datasets, setDatasets] = useState<string[]>([])
   const [ds, setDs] = useState('')
@@ -65,7 +68,8 @@ export default function Live() {
         <div><h1>{t('live_title')}</h1><div className="sub">{t('live_sub')}</div></div>
       </div>
       <div className="stack">
-        <section className="sheet" aria-label={lang === 'ar' ? 'أدوات التحكم في المحاكاة' : 'Simulation controls'}>
+        {!controls && <p className="small muted">{lang === 'ar' ? 'هذه هي تغذية المحرك المشترك للمنتج، للقراءة فقط. التحكم فيه للمسؤول؛ ومختبر المحاكاة متاح للمحلل والمشرف.' : "This is the product's shared engine feed, read only. Its controls are for the administrator; the simulation lab is for analysts and supervisors."}</p>}
+        {controls && <section className="sheet" aria-label={lang === 'ar' ? 'أدوات التحكم في المحاكاة' : 'Simulation controls'}>
           <div className="bd transport">
             <div className="row" style={{ gap: 6 }}>
               <button className="btn primary play" disabled={!connected || done} onClick={() => control({ action: running ? 'pause' : 'start' })}>
@@ -92,7 +96,7 @@ export default function Live() {
               </div>
             </details>
           </div>
-        </section>
+        </section>}
 
         <div className="pipe" aria-label={lang === 'ar' ? 'مراحل المعالجة' : 'Pipeline'}>
           {stages.map(([k, v, d], i) => (

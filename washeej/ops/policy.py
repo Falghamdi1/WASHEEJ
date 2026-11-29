@@ -24,6 +24,7 @@ CAPABILITIES: dict[str, frozenset[str]] = {k: frozenset(v) for k, v in {
     "evaluation": {"admin", "analyst"},                        # aggregate results measured against ground truth
     "scenario_lab": set(),                                     # nobody: it lists every customer, ignoring grants
     "run_replay": {"admin"},
+    "live_lab": {"analyst", "supervisor"},                   # own replay of any synthetic dataset; sees all its customers
     "manage_users": {"admin"},
     "read_audit": {"admin"},
 }.items()}

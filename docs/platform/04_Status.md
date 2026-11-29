@@ -37,6 +37,10 @@ look, with two shared changes from the refinement: the browser-tab icon is now t
 **The default interface's case page is the new one with platform mode off as well.** Approve, edit and dismiss
 decisions stay in the JSONL log; they are not in the database. The scenario lab is refused in platform mode.
 
+## Live simulation lab (29 Nov, branch `live-simulation`)
+
+Live Monitoring now has its own lab engine for analysts and supervisors: any compatible synthetic dataset, replayed record by record, with the unchanged monthly detector. Audit, root cause, architecture, test matrix and limits: [05_Live_Simulation.md](05_Live_Simulation.md).
+
 ## 3. Visual refinement (29 Nov)
 
 The interface keeps its structure. The purple palette was replaced by the logo's navy `#0A3A63`, with copper

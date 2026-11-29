@@ -288,11 +288,12 @@ class Engine:
         return p
 
     def snapshot(self) -> dict:
-        with self.lock:
-            last = self.events[-1] if self.events else None
-            secs = self.stats["wall_seconds"] or 1e-9
-            return dict(label=SIM_LABEL, dataset=self.dataset, status=self.status, today=str(self.today.date()),
-                        start=str(self.start.date()), end=str(self.end.date()), stats=dict(self.stats),
-                        records_per_second=round(self.stats["records_processed"] / secs, 1),
-                        last_event=last.to_json() if last else None, n_events=len(self.events),
-                        last_delivered_month=None if self._last_delivered_month() is None else str(self._last_delivered_month().date()))
+        # no lock: a month-end run holds it for seconds and the page would freeze; these are reads of finished values
+        last = self.events[-1] if self.events else None
+        secs = self.stats["wall_seconds"] or 1e-9
+        last_month = self._last_delivered_month()
+        return dict(label=SIM_LABEL, dataset=self.dataset, status=self.status, today=str(self.today.date()),
+                    start=str(self.start.date()), end=str(self.end.date()), stats=dict(self.stats),
+                    records_per_second=round(self.stats["records_processed"] / secs, 1),
+                    last_event=last.to_json() if last else None, n_events=len(self.events),
+                    last_delivered_month=None if last_month is None else str(last_month.date()))

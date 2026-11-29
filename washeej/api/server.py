@@ -160,6 +160,8 @@ app = FastAPI(title="WASHEEJ API", description=SIM_LABEL, version="3.0")
 from washeej.api import auth as _auth  # noqa: E402
 _auth.install(app)   # no-op unless WASHEEJ_AUTH=on (see washeej/api/auth.py)
 app.state.platform = None
+from washeej.api import live_lab as _live_lab  # noqa: E402
+app.include_router(_live_lab.router)   # the live simulation lab: its own engines, never the product's
 if os.environ.get("DATABASE_URL"):   # platform mode (docs/platform/02_Design.md): roles, scope, case-to-action
     from washeej.ops import web as _ops
     _ops.enable(app, SIM, os.environ["DATABASE_URL"])

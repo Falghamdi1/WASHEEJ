@@ -29,3 +29,6 @@ data/processed/analysis_results/early_v3/cache/
 
 # platform mode: local development database
 data/platform/
+
+# live simulation lab: per-run evaluation files (regenerated; the matrix summary is in docs/platform/live/)
+data/processed/analysis_results/live_lab/
