@@ -60,7 +60,14 @@ as decided for the lab.
 - Real customer contact, e-mail or bank actions.
 
 ## 7. Tests
-See the end of this file.
+30 Nov, after the last code commit (`a2c3560`):
+- Full suite: **622 passed, 4 skipped, 1 failed**. The failure was a memory allocation error in
+  `tests/test_p6_artifact_scan.py`; that file run alone: 3 passed.
+- Two earlier full runs, made while the live matrix was running, crashed with a memory access error and gave no count.
+- Seen in the built-in browser: Overview, Cases, case pages (payroll decline, financing, conflicting, seasonal) in English;
+  case, explanations and Cases in Arabic; case and Cases at phone width; administrator and analyst views. English and
+  Arabic PDF reports downloaded as PDF files (not read page by page).
+- Not seen by eye: junior and supervisor views, tablet width, Customers and Settings at phone width after this change.
 
 ## 8. Limits
 - The administrator sees Overview, Cases and Customers as an empty state with a link to Users and access.
