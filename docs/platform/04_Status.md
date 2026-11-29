@@ -26,12 +26,13 @@
 | Dockerfile, Compose, database setup | repository root, `washeej/ops/setup.py` |
 | Fix: the page route served any file on the machine | `api/server.py` |
 
-Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface: unchanged.
+Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic interface (`?ui=v1`): unchanged.
+**The default interface's case page is the new one with platform mode off as well.** Approve, edit and dismiss
+decisions stay in the JSONL log; they are not in the database. The scenario lab is refused in platform mode.
 
 ## 3. Tested
 
-- Whole suite in this folder: **557 passed, 10 skipped** (skips need large datasets not copied here). The
-  file-serving tests were added after that run and pass with `test_api.py` (14 passed).
+- Whole suite in this folder: **569 passed, 10 skipped** (skips need large datasets not copied here).
 - Database: migrations up, down, up; seed twice gives the same rows; data survives reconnecting; foreign keys and role
   checks; on SQLite and on a local PostgreSQL 16.2. The application role cannot change the schema or rewrite the audit
   log or case history.
@@ -41,6 +42,7 @@ Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic i
   simultaneous requests store a case once.
 - Browser, local server, platform mode: sign-in as junior, manager and administrator; escalate, accept, add a contact
   task; English and Arabic case page; administrator page at phone width. No console errors.
+- Browser, platform mode off: the guided tour (7 slides), the case page in Arabic, `?tab=` links, no console errors.
 - The files the Docker image would copy were rehearsed outside Docker (build data, set up, sign in).
 
 **Not tested:** the Dockerfile and Compose themselves; PostgreSQL behind the running application (the browser run used
@@ -58,8 +60,11 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
 
 ## 5. Security and architecture concerns
 
-1. **Path traversal on the demo and main branches.** The page route on `washeej-next-phases` serves any readable file
-   to anyone who can reach the server, without sign-in. Fixed here only. Keep that server on this machine until fixed.
+1. **Two file-reading holes on the demo branch, `main` and `origin/main`.** Fixed on this branch only.
+   - The page route serves any readable file. It is outside the sign-in guard, so `WASHEEJ_AUTH=on` does not protect
+     it; `data/auth/users.json` (password hashes) is readable through it.
+   - `/api/lab?dataset=` returns any `.json` file (with sign-in on, to any signed-in user).
+   The default `127.0.0.1` binding limits both to this machine. Do not expose that server until fixed.
 2. The live event stream applies the user's scope as it was when the connection opened.
 3. `/docs` and `/openapi.json` describe the API to anyone who can reach it (no data).
 4. Append-only history is enforced by the database only in PostgreSQL with the application role, not in SQLite.
@@ -71,3 +76,5 @@ SQLite); more than one process; load; any browser but the built-in one; the supe
    from the page works.
 8. The existing `tests/test_api.py` can write to the folder's real decision log.
 9. Inherited detection and gate faults listed in `01` section 6 remain.
+10. When a step is refused, the server's reason is shown in English even in the Arabic interface. Demo user and
+    contact names are English.

@@ -17,7 +17,7 @@ const C = createContext<Ctx>({ loading: false, me: null, can: () => true })
 export function PlatformProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<{ loading: boolean; me: Me | null }>({ loading: true, me: null })
   useEffect(() => {
-    fetch('/api/ops/me').then(async (r) => setState({ loading: false, me: r.ok ? await r.json() : null })).catch(() => setState({ loading: false, me: null }))
+    fetch('/api/ops/me').then(async (r) => setState({ loading: false, me: r.ok && (r.headers.get('content-type') || '').includes('json') ? await r.json() : null })).catch(() => setState({ loading: false, me: null }))
   }, [])
   // platform mode off: nothing is restricted (the server restricts nothing either)
   const can = (capability: string) => !state.me || state.me.can.includes(capability)

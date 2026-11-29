@@ -18,7 +18,8 @@ synthetic records -> engine (unchanged: detect, investigate, gate)
 
 - **The engine, detector, tools, diagnosis and gate do not change.** The new package reads engine cases and never
   writes back into a verdict.
-- **Off by default.** With `DATABASE_URL` unset the application behaves exactly as today. Setting it turns on
+- **Off by default.** With `DATABASE_URL` unset there is no sign-in or database and the API answers as before. The
+  redesigned case page (section 5) applies in both modes. Setting it turns on
   "platform mode", which also requires sign-in.
 - One process, one database. No queues, no extra services.
 

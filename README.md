@@ -47,7 +47,9 @@ WASHEEJ_OFFLINE=1 ...                                               # same, and 
 Optional local model: install Ollama, `ollama pull qwen3:8b`, set `OLLAMA_NO_CLOUD=1`, then press the local-model button on a case's report tab (or set `WASHEEJ_ARABIC_READER=hybrid` for the Arabic note reader).
 
 ## Platform mode (branch `platform-evolution`)
-Optional, off unless `DATABASE_URL` is set; without it the demo above is unchanged. It adds sign-in against a database,
+Optional, off unless `DATABASE_URL` is set; without it there is no sign-in or database and the API answers as before.
+On this branch the **case page of the default interface is redesigned in both modes** (the classic `?ui=v1` interface
+is unchanged). Platform mode adds sign-in against a database,
 five roles with backend-enforced scope (portfolio, sector, named customers), case-to-action with escalation and in-app
 notifications, restricted company contacts, an audit trail, and PostgreSQL migrations. SYNTHETIC data; a prototype, not
 banking-grade security.
