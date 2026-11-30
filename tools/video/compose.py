@@ -73,13 +73,13 @@ def centre(b):
 #   source: a shot name, or ("scroll", name)
 #   extras: caption=id, click=(target xy, at second), move=(target xy), highlight=box, fade=cross-fade into it
 CAPTIONS = {
-    "entry": "Sign in, then choose your perspective: Relationship Manager",
+    "entry": "Enter the demo and choose the Relationship Manager perspective",
     "overview": "One view of the relationships that need attention",
     "cases": "Cases waiting for the manager come first",
     "why": "What happened, why it matters, what next. It passed the evidence check.",
     "figures": "Payroll 19.1% below expected. 9 employees paid, usually 13.",
     "for": "Evidence points to activity moving elsewhere: other-bank transfers 5.69× usual",
-    "against": "Other explanations were tested against the evidence, and weakened",
+    "against": "Seasonality and business contraction: weakened by the evidence",
     "unknown": "What is still unknown is stated plainly",
     "decide": "The manager decides: accept the escalation, approve the step",
     "task": "A contact task with an owner and a date. Nothing is sent to the customer.",
@@ -166,10 +166,11 @@ def render(name: str, body: str, transparent: bool = True) -> Image.Image:
 def overlays() -> dict:
     out = {}
     for key, text in CAPTIONS.items():
-        left = key in ("task", "report", "downloaded")                # bottom left: clear of the button or the table
+        left = key in ("task", "report")                              # bottom left: clear of the button or the table
+        right = key == "downloaded"                                   # top right: beside the button it speaks of
         top = key == "unknown"                                          # top: the list it names is at the bottom
-        out[key] = render(f"cap_{key}", f"""<div style="position:absolute;left:{'36px' if left else '0'};right:{'auto' if left else '0'};{'top:34px' if top else 'bottom:34px'};display:flex;justify-content:center">
-          <div style="max-width:{(380 if key != 'task' else 640) if left else 1420}px;background:rgba(8,40,70,.95);color:#fff;font-size:33px;font-weight:600;line-height:1.35;padding:16px 30px;
+        out[key] = render(f"cap_{key}", f"""<div style="position:absolute;left:{'36px' if left else 'auto' if right else '0'};right:{'auto' if left else '36px' if right else '0'};{'top:34px' if top else 'top:120px' if right else 'bottom:34px'};display:flex;justify-content:center">
+          <div style="max-width:{640 if key == 'task' else 380 if left or right else 1420}px;background:rgba(8,40,70,.95);color:#fff;font-size:33px;font-weight:600;line-height:1.35;padding:16px 30px;
             border-radius:14px;box-shadow:0 14px 40px rgba(8,30,55,.35);display:flex;gap:18px;align-items:center;text-align:center">
             <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#d79a6a"></span>{text}</div></div>""")
     out["tag"] = render("tag", """<div style="position:absolute;right:18px;bottom:10px;background:#fff4e0;color:#5c3a00;border:1px solid #e9c58c;
