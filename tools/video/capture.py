@@ -2,7 +2,7 @@
 SYNTHETIC DATA. Every state is the result of a real click or input on the real page; the cursor is drawn later at the
 logged element positions. Writes frames and capture_log.json.
 
-  python tools/video/capture.py <outdir> [base_url]
+  python tools/video/capture.py <outdir> [base_url] [en|ar]      # ar records the Arabic, right-to-left interface
 """
 from __future__ import annotations
 
@@ -22,6 +22,13 @@ import websockets
 
 OUT = Path(sys.argv[1])
 BASE = sys.argv[2] if len(sys.argv) > 2 else "http://localhost:8630"
+LANG = sys.argv[3] if len(sys.argv) > 3 else "en"
+AR = LANG == "ar"
+# the labels of the controls clicked, as the application writes them
+UI = dict(enter="الدخول إلى العرض التجريبي", accept="استلم الحالة", approve="اعتماد", record="تسجيل القرار", approved="اعتُمدت", confirm="تأكيد",
+          download="تنزيل PDF", note="الأدلة تحتاج إلى تقدير المدير") if AR else dict(
+          enter="Enter the demo", accept="Accept the case", approve="Approve", record="Record decision", approved="Approved", confirm="Confirm",
+          download="Download PDF", note="The evidence needs the manager’s judgement")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 W, H, DPR, PORT = 1440, 810, 8 / 3, 9333                 # frames are 3840 x 2160
 CASE = "ALM-00026"
@@ -45,7 +52,7 @@ def prestage() -> dict:
     w = api(op, f"/api/ops/cases/{CASE}")
     assert w["status"] == "new", f"recording copy is not fresh: {w['status']}"
     api(op, f"/api/ops/cases/{CASE}/start_review", {})
-    w = api(op, f"/api/ops/cases/{CASE}/escalate", {"note": "The evidence needs the manager’s judgement"})
+    w = api(op, f"/api/ops/cases/{CASE}/escalate", {"note": UI["note"]})
     return dict(by="junior.food", steps=["start_review", "escalate"], status=w["status"])
 
 
@@ -156,12 +163,12 @@ async def run(page: Page, downloads: Path):
     await page.cmd("Emulation.setEmulatedMedia", features=[{"name": "prefers-reduced-motion", "value": "reduce"}])
     await page.cmd("Browser.setDownloadBehavior", behavior="allow", downloadPath=str(downloads))
     await page.goto("/", "document.querySelector('form')")
-    await page.js("localStorage.setItem('wj.lang','en'); sessionStorage.clear(); 1")
+    await page.js(f"localStorage.setItem('wj.lang','{LANG}'); sessionStorage.clear(); 1")
     await page.goto("/", "document.querySelector('.login-card')")
 
     # 1. entry and role
-    await page.shot("01_signin", {"enter": btn("Enter the demo")})
-    await page.click(btn("Enter the demo"), "Enter the demo")
+    await page.shot("01_signin", {"enter": btn(UI["enter"])})
+    await page.click(btn(UI["enter"]), "Enter the demo")
     await page.until("document.querySelectorAll('.views li button').length===5")
     await page.settle(0.8)
     rm = "document.querySelector('.views li button')"
@@ -211,20 +218,20 @@ async def run(page: Page, downloads: Path):
     # 5. act
     await page.scroll("14_to_decide", top_of(".c3-flow"), 20)
     await page.settle(0.8)
-    accept = btn("Accept the case")
+    accept = btn(UI["accept"])
     await page.shot("15_before_accept", {"accept": accept, "panel": "document.querySelector('.c3-next')"})
     await page.click(accept, "Accept the case")
     await page.until("document.querySelector('.wf-buttons select')")
     await page.settle(1.2)
-    approve = btn("Approve")
+    approve = btn(UI["approve"])
     await page.shot("16_accepted", {"approve": approve, "panel": "document.querySelector('.c3-next')"})
     await page.click(approve, "Approve")
-    await page.until(btn("Record decision"))
+    await page.until(btn(UI["record"]))
     await page.settle(0.6)
-    record = btn("Record decision")
+    record = btn(UI["record"])
     await page.shot("17_decision_form", {"record": record, "panel": "document.querySelector('.c3-next')"})
     await page.click(record, "Record decision")
-    await page.until("[...document.querySelectorAll('.c3-decide b')].some(b=>b.textContent.includes('Approved'))")
+    await page.until("[...document.querySelectorAll('.c3-decide b')].some(b=>b.textContent.includes('" + UI["approved"] + "'))")
     await page.settle(4.2)                                   # let the toast pass
     select = "document.querySelector('.wf-buttons select')"
     await page.shot("18_approved", {"select": select, "panel": "document.querySelector('.c3-next')"})
@@ -239,7 +246,7 @@ async def run(page: Page, downloads: Path):
     page.log.append(dict(kind="input", label="follow up by 2026-01-08"))
     await page.js("document.querySelector('.wf-form').scrollIntoView({block:'end'})")
     await page.settle(0.8)
-    confirm = btn("Confirm")
+    confirm = btn(UI["confirm"])
     await page.shot("19_contact_form", {"form": "document.querySelector('.wf-form')", "confirm": confirm, "date": date, "panel": "document.querySelector('.c3-next')"})
     await page.click(confirm, "Confirm contact task")
     await page.until("document.querySelector('.wf-actions li') && !document.querySelector('.wf-form')")
@@ -260,7 +267,7 @@ async def run(page: Page, downloads: Path):
     await page.until("document.querySelector('.rp-page') && document.querySelector('.rp-charts svg')")
     await page.js(SCROLLER)
     await page.settle(2.5)
-    download = btn("Download PDF")
+    download = btn(UI["download"])
     await page.shot("23_report", {"download": download, "page": "document.querySelector('.rp-page')"})
     await page.scroll("24_report_scroll", "620", 24)
     await page.settle(0.8)
@@ -268,7 +275,7 @@ async def run(page: Page, downloads: Path):
     await page.scroll("26_report_back", "0", 12)
     await page.settle(0.5)
     await page.click(download, "Download PDF")
-    pdf = downloads / f"WASHEEJ_case_{CASE}_en_SYNTHETIC.pdf"
+    pdf = downloads / f"WASHEEJ_case_{CASE}_{LANG}_SYNTHETIC.pdf"
     for _ in range(600):
         if pdf.exists() and pdf.stat().st_size > 1000 and not list(downloads.glob("*.crdownload")):
             break

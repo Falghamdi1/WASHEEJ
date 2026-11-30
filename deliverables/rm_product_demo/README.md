@@ -61,7 +61,34 @@ suggested step; recording a contact task with owner and date; case timeline; ful
 | Completing the contact and recording its outcome | available, left out so that no interaction is shown that did not happen |
 | A separate approval step by a second person | not implemented; escalation to a supervisor exists and was left out for time |
 | Real sign-in for the role, bank connection, real data | the perspective entry is a demo feature on synthetic data |
-| Arabic version of the video | the application supports Arabic; not produced |
+
+## Arabic version
+`WASHEEJ_RM_Product_Demo_AR.mp4`: 54.8 s, the Arabic right-to-left interface, the same journey, timings and music
+(`capture_log_ar.json`). Zooms and caption positions are mirrored. The report is the Arabic one and its PDF download was confirmed.
+
+| From (s) | Caption |
+|---|---|
+| 0.0 | ادخل العرض التجريبي واختر منظور مدير العلاقة |
+| 3.7 | نظرة واحدة على العلاقات التي تحتاج إلى انتباهك |
+| 10.3 | الحالات التي تنتظر مدير العلاقة تظهر أولاً |
+| 14.2 | ما الذي حدث، ولماذا يهم، وما الخطوة التالية. واجتاز الشرح فحص الأدلة. |
+| 20.0 | الرواتب أقل من المتوقع بنسبة %19.1، وعدد الموظفين المدفوعة رواتبهم 9 بدلاً من 13 |
+| 23.7 | الأدلة تشير إلى انتقال جزء من النشاط: التحويلات إلى بنوك أخرى 5.69 أضعاف المعتاد |
+| 28.4 | الموسمية وانكماش النشاط: أضعفتهما الأدلة |
+| 30.4 | ما لا نعرفه بعد مذكور بوضوح |
+| 32.9 | القرار لمدير العلاقة: استلام الحالة ثم اعتماد الخطوة |
+| 38.5 | مهمة تواصل بمسؤول وتاريخ متابعة. لا يُرسل شيء إلى العميل. |
+| 43.1 | سُجّلت المهمة ولم تُنفّذ: التواصل مع العميل لا يزال معلّقاً |
+| 46.6 | تقرير التحقيق الكامل |
+| 50.5 | تم تنزيل التقرير بصيغة PDF |
+| 52.3 | الشعار و«افهم العلاقة قبل أن تضعف» |
+
+- **Please read these captions** before presenting; no second Arabic reader has checked them.
+- **English left on screen:** the role chip «Relationship manager RM-008», «Junior team member, food» in the case timeline, and the
+  representatives' names in the contact box (synthetic demo accounts). The sign-in screen keeps its English tagline line.
+- **Fixed while making it:** on the Arabic case page the payroll chart hid the last digit of its axis figures (80 thousand
+  read as 8). The chart is now drawn left-to-right with right-to-left labels. Other Arabic charts were not checked for this.
+- Rebuild: add `http://localhost:8630 ar` to the capture command and `--ar` to the compose command.
 
 ## Rebuild
 ```

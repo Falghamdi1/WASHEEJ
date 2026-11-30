@@ -1,7 +1,8 @@
 """Edit the captured states into the demo video: camera moves, the cursor at the logged element positions, captions, a
 persistent "Synthetic data" tag, cross-fades, an original music bed and the closing card.
 
-  python tools/video/compose.py <frames dir> <out.mp4> [--preview]      # --preview writes one still per segment only
+  python tools/video/compose.py <frames dir> <out.mp4> [--preview] [--ar]
+  --preview writes one still per segment only; --ar edits an Arabic recording (right-to-left captions, mirrored camera)
 """
 from __future__ import annotations
 
@@ -20,7 +21,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = Path(sys.argv[1])
 OUT = Path(sys.argv[2])
 PREVIEW = "--preview" in sys.argv
-WORK = SRC.parent / "compose"
+AR = "--ar" in sys.argv
+WORK = SRC.parent / ("compose_ar" if AR else "compose")
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
 FPS, W, H, FW, FH = 30, 1920, 1080, 3840, 2160
 NAVY, COPPER = (10, 58, 99), (174, 117, 73)
@@ -88,12 +90,36 @@ CAPTIONS = {
     "downloaded": "Report downloaded as a PDF",
 }
 
+CAPTIONS_AR = {
+    "entry": "ادخل العرض التجريبي واختر منظور مدير العلاقة",
+    "overview": "نظرة واحدة على العلاقات التي تحتاج إلى انتباهك",
+    "cases": "الحالات التي تنتظر مدير العلاقة تظهر أولاً",
+    "why": "ما الذي حدث، ولماذا يهم، وما الخطوة التالية. واجتاز الشرح فحص الأدلة.",
+    "figures": "الرواتب أقل من المتوقع بنسبة <bdi>%19.1</bdi>، وعدد الموظفين المدفوعة رواتبهم 9 بدلاً من 13",
+    "for": "الأدلة تشير إلى انتقال جزء من النشاط: التحويلات إلى بنوك أخرى <bdi>5.69</bdi> أضعاف المعتاد",
+    "against": "الموسمية وانكماش النشاط: أضعفتهما الأدلة",
+    "unknown": "ما لا نعرفه بعد مذكور بوضوح",
+    "decide": "القرار لمدير العلاقة: استلام الحالة ثم اعتماد الخطوة",
+    "task": "مهمة تواصل بمسؤول وتاريخ متابعة. لا يُرسل شيء إلى العميل.",
+    "status": "سُجّلت المهمة ولم تُنفّذ: التواصل مع العميل لا يزال معلّقاً",
+    "report": "تقرير التحقيق الكامل",
+    "downloaded": "تم تنزيل التقرير بصيغة PDF",
+}
+if AR:
+    CAPTIONS = CAPTIONS_AR
+
+
+def mx(f: float) -> float:
+    """A horizontal position as a share of the picture, mirrored for the right-to-left interface."""
+    return FW * (1 - f if AR else f)
+
+
 Q = "05_queue"
 C = "07_case_top"
 S = "09_chart"
 E = "11_expl"
 rm_click = centre(box("02_chooser", "rm"))
-chooser_cam = (FW * 0.70, FH * 0.47, 1.45)
+chooser_cam = (mx(0.70), FH * 0.47, 1.45)
 panel = lambda shot: focus(box(shot, "panel"), 1.75, lift=0.02)
 why_cam = focus(box(C, "why"), 1.55)
 stats_cam = focus(box(S, "story"), 1.55, lift=0.0)
@@ -102,13 +128,13 @@ against_cam = focus(union(box(E, "second"), box(E, "third")), 1.75, pad=1.08, li
 journey_cam = focus(union(box("22_journey", "why"), box("22_journey", "journey")), 1.5)
 form_box = box("19_contact_form", "form")
 form_cam = focus(form_box, 1.55, pad=1.04, lift=0.02)
-form_cam = (form_cam[0] - FW / form_cam[2] * 0.2, form_cam[1], form_cam[2])
+form_cam = (form_cam[0] + (1 if AR else -1) * FW / form_cam[2] * 0.2, form_cam[1], form_cam[2])
 
 SEG = [
-    (1.5, "01_signin", [(0, FULL), (1.5, (FW * 0.55, FH * 0.5, 1.07))], dict(caption="entry", click=(centre(box("01_signin", "enter")), 1.25))),
-    (2.2, "02_chooser", [(0, (FW * 0.55, FH * 0.5, 1.07)), (0.8, chooser_cam)], dict(caption="entry", click=(rm_click, 1.85), fade=0.25)),
-    (1.8, "03_overview", [(0, FULL), (1.8, (FW * 0.52, FH * 0.47, 1.06))], dict(caption="overview", fade=0.35)),
-    (0.8, ("scroll", "04_to_queue"), [(0, (FW * 0.52, FH * 0.47, 1.06)), (0.8, FULL)], dict(caption="overview")),
+    (1.5, "01_signin", [(0, FULL), (1.5, (mx(0.55), FH * 0.5, 1.07))], dict(caption="entry", click=(centre(box("01_signin", "enter")), 1.25))),
+    (2.2, "02_chooser", [(0, (mx(0.55), FH * 0.5, 1.07)), (0.8, chooser_cam)], dict(caption="entry", click=(rm_click, 1.85), fade=0.25)),
+    (1.8, "03_overview", [(0, FULL), (1.8, (mx(0.52), FH * 0.47, 1.06))], dict(caption="overview", fade=0.35)),
+    (0.8, ("scroll", "04_to_queue"), [(0, (mx(0.52), FH * 0.47, 1.06)), (0.8, FULL)], dict(caption="overview")),
     (2.7, Q, [(0, FULL), (0.9, focus(box(Q, "queue"), 1.6, lift=0.0)), (2.7, focus(box(Q, "queue"), 1.68, lift=0.0))],
      dict(caption="overview", highlight=(box(Q, "first"), 1.0))),
     (1.3, Q, [(0, focus(box(Q, "queue"), 1.68, lift=0.0)), (0.7, FULL)], dict(caption="overview", click=(centre(box(Q, "cases")), 1.15))),
@@ -136,7 +162,7 @@ SEG = [
     (0.6, "25_report_lower", [(0, (FW / 2, FH * 0.46, 1.1))], dict(caption="report")),
     (0.4, ("scroll", "26_report_back"), [(0, (FW / 2, FH * 0.46, 1.1)), (0.4, FULL)], dict(caption="report")),
     (0.7, "23_report", [(0, FULL)], dict(caption="report", click=(centre(box("23_report", "download")), 0.55))),
-    (1.8, "27_downloaded", [(0, FULL), (1.8, (FW * 0.55, FH * 0.44, 1.12))], dict(caption="downloaded", fade=0.2)),
+    (1.8, "27_downloaded", [(0, FULL), (1.8, (mx(0.55), FH * 0.44, 1.12))], dict(caption="downloaded", fade=0.2)),
     (2.5, "end", [(0, FULL)], dict(fade=0.4)),
 ]
 
@@ -169,12 +195,14 @@ def overlays() -> dict:
         left = key in ("task", "report")                              # bottom left: clear of the button or the table
         right = key == "downloaded"                                   # top right: beside the button it speaks of
         top = key == "unknown"                                          # top: the list it names is at the bottom
-        out[key] = render(f"cap_{key}", f"""<div style="position:absolute;left:{'36px' if left else 'auto' if right else '0'};right:{'auto' if left else '36px' if right else '0'};{'top:34px' if top else 'top:120px' if right else 'bottom:34px'};display:flex;justify-content:center">
-          <div style="max-width:{640 if key == 'task' else 380 if left or right else 1420}px;background:rgba(8,40,70,.95);color:#fff;font-size:33px;font-weight:600;line-height:1.35;padding:16px 30px;
+        at_left, at_right = (right, left) if AR else (left, right)
+        out[key] = render(f"cap_{key}", f"""<div dir="ltr" style="position:absolute;left:{'36px' if at_left else 'auto' if at_right else '0'};right:{'auto' if at_left else '36px' if at_right else '0'};{'top:34px' if top else 'top:120px' if right else 'bottom:34px'};display:flex;justify-content:center">
+          <div dir="{'rtl' if AR else 'ltr'}" style="max-width:{640 if key == 'task' else 380 if left or right else 1420}px;background:rgba(8,40,70,.95);color:#fff;font-size:33px;font-weight:600;line-height:1.35;padding:16px 30px;
             border-radius:14px;box-shadow:0 14px 40px rgba(8,30,55,.35);display:flex;gap:18px;align-items:center;text-align:center">
-            <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#d79a6a"></span>{text}</div></div>""")
-    out["tag"] = render("tag", """<div style="position:absolute;right:18px;bottom:10px;background:#fff4e0;color:#5c3a00;border:1px solid #e9c58c;
-        font-size:17px;font-weight:600;border-radius:999px;padding:4px 14px">Synthetic data · prototype</div>""")
+            <span style="flex:none;width:12px;height:12px;border-radius:50%;background:#d79a6a"></span><span>{text}</span></div></div>""")
+    synthetic = "بيانات اصطناعية · نموذج أولي" if AR else "Synthetic data · prototype"
+    out["tag"] = render("tag", f"""<div dir="{'rtl' if AR else 'ltr'}" style="position:absolute;{'left' if AR else 'right'}:18px;bottom:10px;background:#fff4e0;color:#5c3a00;border:1px solid #e9c58c;
+        font-size:17px;font-weight:600;border-radius:999px;padding:4px 14px">{synthetic}</div>""")
     mark = (ROOT / "web" / "public" / "brand" / "washeej-mark.png").as_uri()
     word = (ROOT / "web" / "public" / "brand" / "washeej-wordmark.png").as_uri()
     out["end"] = render("end", f"""<div style="width:{W}px;height:{H}px;background:linear-gradient(180deg,#ffffff,#eef2f7);display:flex;
@@ -182,7 +210,7 @@ def overlays() -> dict:
         <img src="{mark}" style="width:260px;height:auto"><img src="{word}" style="width:683px;height:auto;margin-top:34px">
         <div dir="rtl" style="font-family:PlexAr;font-weight:600;font-size:52px;color:#0a3a63;margin-top:46px">افهم العلاقة قبل أن تضعف</div>
         <div style="width:90px;height:4px;background:#ae7549;border-radius:2px;margin-top:34px"></div>
-        <div style="font-size:21px;color:#566577;margin-top:34px">Synthetic data · prototype, not connected to a bank</div></div>""", transparent=False)
+        <div dir="{'rtl' if AR else 'ltr'}" style="font-size:21px;color:#566577;margin-top:34px">{'بيانات اصطناعية · نموذج أولي غير متصل بأي بنك' if AR else 'Synthetic data · prototype, not connected to a bank'}</div></div>""", transparent=False)
     return out
 
 
@@ -318,7 +346,7 @@ def main() -> None:
     ov, cur = overlays(), cursor_image()
     total = sum(s[0] for s in SEG)
     print(f"duration {total:.2f}s, {len(SEG)} segments")
-    state = {"from": (FW * 0.62, FH * 0.8)}
+    state = {"from": (mx(0.62), FH * 0.8)}
     if PREVIEW:
         at = 0.0
         for i, (dur, src, moves, ex) in enumerate(SEG):

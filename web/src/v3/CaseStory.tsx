@@ -89,11 +89,14 @@ export function StoryPanel({ story }: { story: Story }) {
   const pts = story.points
   const money = (v: number) => (story.unit === 'count' ? fmtNum(Math.round(v)) : fmtSAR(v, lang))
   const wins = pts.filter((p) => p.in_window)
+  // The chart is drawn left-to-right (in a right-to-left page SVG hides the last digit of the axis figures);
+  // an Arabic figure with its unit is embedded right-to-left so it still reads correctly.
+  const axis = (v: number) => (ar ? `‫${money(v)}‬` : money(v))
   const opt = {
     grid: { left: 8, right: 12, top: 12, bottom: 4, containLabel: true },
-    tooltip: { trigger: 'axis', valueFormatter: (v: number) => (v == null ? '-' : money(v)) },
+    tooltip: { trigger: 'axis', valueFormatter: (v: number) => (v == null ? '-' : axis(v)) },
     xAxis: { type: 'category', data: pts.map((p) => fmtMonth(p.month, lang)), ...axisStyle, splitLine: { show: false } },
-    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: (v: number) => money(v) } },
+    yAxis: { type: 'value', ...axisStyle, axisLabel: { ...axisStyle.axisLabel, formatter: axis } },
     series: [
       { name: L('Actual', 'الفعلي'), type: 'bar', barMaxWidth: 18, data: pts.map((p) => ({ value: p.actual, itemStyle: { color: p.in_window ? '#a3241a' : '#8ba0bb', borderRadius: [3, 3, 0, 0] } })) },
       { name: L('Expected', 'المتوقع'), type: 'line', data: pts.map((p) => p.expected), symbol: 'none', lineStyle: { color: '#0a3a63', type: 'dashed', width: 2 }, itemStyle: { color: '#0a3a63' },
@@ -112,7 +115,7 @@ export function StoryPanel({ story }: { story: Story }) {
         {e && <div><span>{L('Employees paid', 'الموظفون المدفوعة رواتبهم')} · {fmtMonth(e.now_month, lang)}</span><b className={`num ${e.now < e.usual ? 'neg' : ''}`}>{e.now} <small>{L('usual', 'المعتاد')} {e.usual} ({range(e.usual_from, e.usual_to, lang)})</small></b></div>}
       </div>}
       <p className="story-legend" aria-hidden><span><i className="lg-actual" />{L('Actual', 'الفعلي')}</span><span><i className="lg-window" />{L('Months in this case', 'أشهر هذه الحالة')}</span><span><i className="lg-expected" />{L('Expected', 'المتوقع')}</span></p>
-      <Chart option={opt} height={250} />
+      <div dir="ltr"><Chart option={opt} height={250} /></div>
       <p className="small muted">{L('Expected means what this customer’s own history and its sector led us to expect.', 'المتوقع: ما رجّحه سجل العميل وقطاعه.')}
         {story.expected_flat && <> {L('In the case months the line is the monthly average of what was expected when the case was raised; earlier months show today’s estimate.', 'في أشهر الحالة يمثل الخط المتوسط الشهري لما كان متوقعاً عند رصدها؛ وما قبلها تقدير اليوم.')}</>}
         {e?.recorded != null && <> {L(`The company’s recorded headcount is ${e.recorded}.`, `عدد موظفي المنشأة المسجل ${e.recorded}.`)}</>}</p>
