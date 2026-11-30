@@ -1,0 +1,825 @@
+[
+ {
+  "kind": "prestage",
+  "by": "junior.food",
+  "steps": [
+   "start_review",
+   "escalate"
+  ],
+  "status": "escalated"
+ },
+ {
+  "kind": "shot",
+  "file": "01_signin.png",
+  "boxes": {
+   "enter": [
+    2259,
+    1437,
+    1067,
+    123
+   ]
+  },
+  "url": "/"
+ },
+ {
+  "kind": "click",
+  "label": "Enter the demo",
+  "at": [
+   2793,
+   1498
+  ],
+  "box": [
+   2259,
+   1437,
+   1067,
+   123
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "02_chooser.png",
+  "boxes": {
+   "rm": [
+    2259,
+    652,
+    1067,
+    227
+   ]
+  },
+  "url": "/"
+ },
+ {
+  "kind": "click",
+  "label": "Relationship manager",
+  "at": [
+   2793,
+   765
+  ],
+  "box": [
+   2259,
+   652,
+   1067,
+   227
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "03_overview.png",
+  "boxes": {
+   "hero": [
+    704,
+    235,
+    2058,
+    92
+   ],
+   "scn": [
+    704,
+    541,
+    3061,
+    911
+   ]
+  },
+  "url": "/"
+ },
+ {
+  "kind": "scroll",
+  "name": "04_to_queue",
+  "files": [
+   "04_to_queue_001.jpg",
+   "04_to_queue_002.jpg",
+   "04_to_queue_003.jpg",
+   "04_to_queue_004.jpg",
+   "04_to_queue_005.jpg",
+   "04_to_queue_006.jpg",
+   "04_to_queue_007.jpg",
+   "04_to_queue_008.jpg",
+   "04_to_queue_009.jpg",
+   "04_to_queue_010.jpg",
+   "04_to_queue_011.jpg",
+   "04_to_queue_012.jpg",
+   "04_to_queue_013.jpg",
+   "04_to_queue_014.jpg",
+   "04_to_queue_015.jpg",
+   "04_to_queue_016.jpg",
+   "04_to_queue_017.jpg",
+   "04_to_queue_018.jpg",
+   "04_to_queue_019.jpg",
+   "04_to_queue_020.jpg",
+   "04_to_queue_021.jpg",
+   "04_to_queue_022.jpg"
+  ],
+  "start": 0,
+  "end": 410.734375
+ },
+ {
+  "kind": "shot",
+  "file": "05_queue.png",
+  "boxes": {
+   "queue": [
+    704,
+    399,
+    2012,
+    1262
+   ],
+   "first": [
+    707,
+    541,
+    2007,
+    202
+   ],
+   "cases": [
+    43,
+    296,
+    541,
+    96
+   ]
+  },
+  "url": "/"
+ },
+ {
+  "kind": "click",
+  "label": "Cases",
+  "at": [
+   313,
+   345
+  ],
+  "box": [
+   43,
+   296,
+   541,
+   96
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "06_cases.png",
+  "boxes": {
+   "row": [
+    707,
+    797,
+    3056,
+    249
+   ],
+   "group": [
+    707,
+    696,
+    3056,
+    1088
+   ]
+  },
+  "url": "/cases"
+ },
+ {
+  "kind": "click",
+  "label": "open case ALM-00026",
+  "at": [
+   2235,
+   922
+  ],
+  "box": [
+   707,
+   797,
+   3056,
+   249
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "07_case_top.png",
+  "boxes": {
+   "why": [
+    704,
+    673,
+    3061,
+    517
+   ],
+   "what": [
+    707,
+    790,
+    1019,
+    397
+   ],
+   "care": [
+    1725,
+    790,
+    1019,
+    397
+   ],
+   "next": [
+    2744,
+    790,
+    1019,
+    397
+   ],
+   "journey": [
+    704,
+    1227,
+    3061,
+    439
+   ],
+   "title": [
+    704,
+    301,
+    3061,
+    335
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "scroll",
+  "name": "08_to_chart",
+  "files": [
+   "08_to_chart_001.jpg",
+   "08_to_chart_002.jpg",
+   "08_to_chart_003.jpg",
+   "08_to_chart_004.jpg",
+   "08_to_chart_005.jpg",
+   "08_to_chart_006.jpg",
+   "08_to_chart_007.jpg",
+   "08_to_chart_008.jpg",
+   "08_to_chart_009.jpg",
+   "08_to_chart_010.jpg",
+   "08_to_chart_011.jpg",
+   "08_to_chart_012.jpg",
+   "08_to_chart_013.jpg",
+   "08_to_chart_014.jpg",
+   "08_to_chart_015.jpg",
+   "08_to_chart_016.jpg",
+   "08_to_chart_017.jpg",
+   "08_to_chart_018.jpg",
+   "08_to_chart_019.jpg",
+   "08_to_chart_020.jpg",
+   "08_to_chart_021.jpg",
+   "08_to_chart_022.jpg"
+  ],
+  "start": 0,
+  "end": 562.640625
+ },
+ {
+  "kind": "shot",
+  "file": "09_chart.png",
+  "boxes": {
+   "story": [
+    704,
+    202,
+    1880,
+    1191
+   ],
+   "stats": [
+    749,
+    312,
+    1789,
+    197
+   ],
+   "chart": [
+    749,
+    608,
+    1789,
+    667
+   ],
+   "decide": [
+    2626,
+    202,
+    1139,
+    820
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "scroll",
+  "name": "10_to_expl",
+  "files": [
+   "10_to_expl_001.jpg",
+   "10_to_expl_002.jpg",
+   "10_to_expl_003.jpg",
+   "10_to_expl_004.jpg",
+   "10_to_expl_005.jpg",
+   "10_to_expl_006.jpg",
+   "10_to_expl_007.jpg",
+   "10_to_expl_008.jpg",
+   "10_to_expl_009.jpg",
+   "10_to_expl_010.jpg",
+   "10_to_expl_011.jpg",
+   "10_to_expl_012.jpg",
+   "10_to_expl_013.jpg",
+   "10_to_expl_014.jpg",
+   "10_to_expl_015.jpg",
+   "10_to_expl_016.jpg",
+   "10_to_expl_017.jpg",
+   "10_to_expl_018.jpg",
+   "10_to_expl_019.jpg",
+   "10_to_expl_020.jpg",
+   "10_to_expl_021.jpg",
+   "10_to_expl_022.jpg"
+  ],
+  "start": 563,
+  "end": 1027.40625
+ },
+ {
+  "kind": "shot",
+  "file": "11_expl.png",
+  "boxes": {
+   "lead": [
+    704,
+    344,
+    999,
+    881
+   ],
+   "second": [
+    1735,
+    344,
+    999,
+    881
+   ],
+   "third": [
+    2766,
+    344,
+    999,
+    881
+   ],
+   "grid": [
+    704,
+    344,
+    3061,
+    1411
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "scroll",
+  "name": "12_to_missing",
+  "files": [
+   "12_to_missing_001.jpg",
+   "12_to_missing_002.jpg",
+   "12_to_missing_003.jpg",
+   "12_to_missing_004.jpg",
+   "12_to_missing_005.jpg",
+   "12_to_missing_006.jpg",
+   "12_to_missing_007.jpg",
+   "12_to_missing_008.jpg",
+   "12_to_missing_009.jpg",
+   "12_to_missing_010.jpg",
+   "12_to_missing_011.jpg",
+   "12_to_missing_012.jpg",
+   "12_to_missing_013.jpg",
+   "12_to_missing_014.jpg",
+   "12_to_missing_015.jpg",
+   "12_to_missing_016.jpg",
+   "12_to_missing_017.jpg",
+   "12_to_missing_018.jpg"
+  ],
+  "start": 1027,
+  "end": 1066.359375
+ },
+ {
+  "kind": "shot",
+  "file": "13_missing.png",
+  "boxes": {
+   "missing": [
+    704,
+    1751,
+    3061,
+    330
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "scroll",
+  "name": "14_to_decide",
+  "files": [
+   "14_to_decide_001.jpg",
+   "14_to_decide_002.jpg",
+   "14_to_decide_003.jpg",
+   "14_to_decide_004.jpg",
+   "14_to_decide_005.jpg",
+   "14_to_decide_006.jpg",
+   "14_to_decide_007.jpg",
+   "14_to_decide_008.jpg",
+   "14_to_decide_009.jpg",
+   "14_to_decide_010.jpg",
+   "14_to_decide_011.jpg",
+   "14_to_decide_012.jpg",
+   "14_to_decide_013.jpg",
+   "14_to_decide_014.jpg",
+   "14_to_decide_015.jpg",
+   "14_to_decide_016.jpg",
+   "14_to_decide_017.jpg",
+   "14_to_decide_018.jpg",
+   "14_to_decide_019.jpg",
+   "14_to_decide_020.jpg"
+  ],
+  "start": 1066,
+  "end": 562.640625
+ },
+ {
+  "kind": "shot",
+  "file": "15_before_accept.png",
+  "boxes": {
+   "accept": [
+    2672,
+    757,
+    280,
+    69
+   ],
+   "panel": [
+    2626,
+    202,
+    1139,
+    820
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "click",
+  "label": "Accept the case",
+  "at": [
+   2812,
+   792
+  ],
+  "box": [
+   2672,
+   757,
+   280,
+   69
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "16_accepted.png",
+  "boxes": {
+   "approve": [
+    2672,
+    616,
+    224,
+    69
+   ],
+   "panel": [
+    2626,
+    202,
+    1139,
+    836
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "click",
+  "label": "Approve",
+  "at": [
+   2784,
+   650
+  ],
+  "box": [
+   2672,
+   616,
+   224,
+   69
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "17_decision_form.png",
+  "boxes": {
+   "record": [
+    2698,
+    1060,
+    335,
+    69
+   ],
+   "panel": [
+    2626,
+    202,
+    1139,
+    1307
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "click",
+  "label": "Record decision",
+  "at": [
+   2866,
+   1095
+  ],
+  "box": [
+   2698,
+   1060,
+   335,
+   69
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "18_approved.png",
+  "boxes": {
+   "select": [
+    2672,
+    752,
+    624,
+    85
+   ],
+   "panel": [
+    2626,
+    202,
+    1139,
+    831
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "click",
+  "label": "open Add an action",
+  "at": [
+   2984,
+   794
+  ],
+  "box": [
+   2672,
+   752,
+   624,
+   85
+  ]
+ },
+ {
+  "kind": "input",
+  "label": "choose action: Contact the customer"
+ },
+ {
+  "kind": "input",
+  "label": "follow up by 2026-01-08"
+ },
+ {
+  "kind": "shot",
+  "file": "19_contact_form.png",
+  "boxes": {
+   "form": [
+    2672,
+    741,
+    1048,
+    1419
+   ],
+   "confirm": [
+    2698,
+    2064,
+    165,
+    69
+   ],
+   "date": [
+    2698,
+    1794,
+    379,
+    85
+   ],
+   "panel": [
+    2626,
+    63,
+    1139,
+    2292
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "click",
+  "label": "Confirm contact task",
+  "at": [
+   2780,
+   2099
+  ],
+  "box": [
+   2698,
+   2064,
+   165,
+   69
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "20_task_recorded.png",
+  "boxes": {
+   "task": [
+    2672,
+    1030,
+    1048,
+    260
+   ],
+   "panel": [
+    2626,
+    481,
+    1139,
+    1112
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "scroll",
+  "name": "21_to_journey",
+  "files": [
+   "21_to_journey_001.jpg",
+   "21_to_journey_002.jpg",
+   "21_to_journey_003.jpg",
+   "21_to_journey_004.jpg",
+   "21_to_journey_005.jpg",
+   "21_to_journey_006.jpg",
+   "21_to_journey_007.jpg",
+   "21_to_journey_008.jpg",
+   "21_to_journey_009.jpg",
+   "21_to_journey_010.jpg",
+   "21_to_journey_011.jpg",
+   "21_to_journey_012.jpg",
+   "21_to_journey_013.jpg",
+   "21_to_journey_014.jpg",
+   "21_to_journey_015.jpg",
+   "21_to_journey_016.jpg",
+   "21_to_journey_017.jpg",
+   "21_to_journey_018.jpg",
+   "21_to_journey_019.jpg",
+   "21_to_journey_020.jpg"
+  ],
+  "start": 475,
+  "end": 0
+ },
+ {
+  "kind": "shot",
+  "file": "22_journey.png",
+  "boxes": {
+   "journey": [
+    704,
+    1227,
+    3061,
+    483
+   ],
+   "why": [
+    704,
+    673,
+    3061,
+    517
+   ],
+   "report": [
+    704,
+    558,
+    254,
+    69
+   ]
+  },
+  "url": "/cases/ALM-00026"
+ },
+ {
+  "kind": "api",
+  "label": "workflow after actions",
+  "status": "action_open",
+  "contact": "pending",
+  "next": {
+   "step": "carry_out",
+   "action": "contact_customer",
+   "who": "Relationship manager RM-008 (demo)",
+   "mine": true
+  },
+  "actions": [
+   [
+    "contact_customer",
+    "planned",
+    "2026-01-08"
+   ]
+  ],
+  "history": [
+   "created",
+   "start_review",
+   "escalate",
+   "accept",
+   "add_action:contact_customer"
+  ]
+ },
+ {
+  "kind": "click",
+  "label": "Full report",
+  "at": [
+   831,
+   593
+  ],
+  "box": [
+   704,
+   558,
+   254,
+   69
+  ]
+ },
+ {
+  "kind": "shot",
+  "file": "23_report.png",
+  "boxes": {
+   "download": [
+    2623,
+    32,
+    356,
+    85
+   ],
+   "page": [
+    862,
+    149,
+    2116,
+    9041
+   ]
+  },
+  "url": "/cases/ALM-00026/report?lang=en"
+ },
+ {
+  "kind": "scroll",
+  "name": "24_report_scroll",
+  "files": [
+   "24_report_scroll_001.jpg",
+   "24_report_scroll_002.jpg",
+   "24_report_scroll_003.jpg",
+   "24_report_scroll_004.jpg",
+   "24_report_scroll_005.jpg",
+   "24_report_scroll_006.jpg",
+   "24_report_scroll_007.jpg",
+   "24_report_scroll_008.jpg",
+   "24_report_scroll_009.jpg",
+   "24_report_scroll_010.jpg",
+   "24_report_scroll_011.jpg",
+   "24_report_scroll_012.jpg",
+   "24_report_scroll_013.jpg",
+   "24_report_scroll_014.jpg",
+   "24_report_scroll_015.jpg",
+   "24_report_scroll_016.jpg",
+   "24_report_scroll_017.jpg",
+   "24_report_scroll_018.jpg",
+   "24_report_scroll_019.jpg",
+   "24_report_scroll_020.jpg",
+   "24_report_scroll_021.jpg",
+   "24_report_scroll_022.jpg",
+   "24_report_scroll_023.jpg",
+   "24_report_scroll_024.jpg"
+  ],
+  "start": 0,
+  "end": 620
+ },
+ {
+  "kind": "shot",
+  "file": "25_report_lower.png",
+  "boxes": {},
+  "url": "/cases/ALM-00026/report?lang=en"
+ },
+ {
+  "kind": "scroll",
+  "name": "26_report_back",
+  "files": [
+   "26_report_back_001.jpg",
+   "26_report_back_002.jpg",
+   "26_report_back_003.jpg",
+   "26_report_back_004.jpg",
+   "26_report_back_005.jpg",
+   "26_report_back_006.jpg",
+   "26_report_back_007.jpg",
+   "26_report_back_008.jpg",
+   "26_report_back_009.jpg",
+   "26_report_back_010.jpg",
+   "26_report_back_011.jpg",
+   "26_report_back_012.jpg"
+  ],
+  "start": 620,
+  "end": 0
+ },
+ {
+  "kind": "click",
+  "label": "Download PDF",
+  "at": [
+   2800,
+   75
+  ],
+  "box": [
+   2623,
+   32,
+   356,
+   85
+  ]
+ },
+ {
+  "kind": "download",
+  "file": "WASHEEJ_case_ALM-00026_en_SYNTHETIC.pdf",
+  "bytes": 373845,
+  "starts": "%PDF-"
+ },
+ {
+  "kind": "shot",
+  "file": "27_downloaded.png",
+  "boxes": {
+   "download": [
+    2623,
+    32,
+    356,
+    85
+   ]
+  },
+  "url": "/cases/ALM-00026/report?lang=en"
+ }
+]
