@@ -33,13 +33,23 @@ Working prototype on SYNTHETIC data. Phases 0 to 7 are complete; validation resu
 - Deliverables: `deliverables/presentation/` (EN and AR decks, PPTX and PDF) and `deliverables/launch_video/`.
 Not production software: no real bank data, no bank integration, no model approval.
 
-### Quick start
+### Run the demo (current interface)
+Needs Python 3.11+ and Node. Run from the repository root (Git Bash paths on Windows; use `.venv/bin` on macOS/Linux).
 ```bash
-python -m venv .venv && .venv/Scripts/pip install -e . pytest      # Windows paths; use .venv/bin on macOS/Linux
-python -m washeej.sim.generator dev && python -m washeej.pipeline dev
-python -m pytest -q
-# the demo: web app + API on http://127.0.0.1:8600
-(cd web && npm install && npm run build)
+python -m venv .venv
+.venv/Scripts/pip install -e .
+.venv/Scripts/python -m washeej.team.load        # builds the synthetic demo dataset (not stored in Git)
+(cd web && npm install && npm run build)         # builds the web interface (not stored in Git)
+.venv/Scripts/python -m washeej.demo             # then open http://localhost:8601 and use demo access
+```
+The demo starts with sign-in and one-click demo access, the engine advanced to a fixed date, and outside connections blocked.
+
+### Development
+```bash
+.venv/Scripts/pip install pytest
+.venv/Scripts/python -m washeej.sim.generator dev && .venv/Scripts/python -m washeej.pipeline dev
+.venv/Scripts/python -m pytest -q
+# server without sign-in, on http://127.0.0.1:8600
 WASHEEJ_PRERUN=2026-01-02 .venv/Scripts/uvicorn washeej.api.server:app --port 8600
 WASHEEJ_OFFLINE=1 ...                                               # same, and block + count any outside connection ("Where this runs" page)
 # legacy, not part of the demo: .venv/Scripts/streamlit run app/app.py   (http://127.0.0.1:8501)
@@ -53,6 +63,15 @@ is unchanged). Platform mode adds sign-in against a database,
 five roles with backend-enforced scope (portfolio, sector, named customers), case-to-action with escalation and in-app
 notifications, restricted company contacts, an audit trail, and PostgreSQL migrations. SYNTHETIC data; a prototype, not
 banking-grade security.
+
+### Run the role-based demo (perspective chooser, live simulation lab)
+After the steps under "Run the demo" above (dataset and web build):
+```bash
+.venv/Scripts/pip install -e ".[platform]"
+cp deploy/env.example .env                       # then set WASHEEJ_SEED_PASSWORD (at least 10 characters)
+.venv/Scripts/python deploy/run_local.py         # then open http://127.0.0.1:8611 and choose "Enter the demo"
+```
+It listens on this machine only. The perspective entry needs no password and is a demo feature, not authentication.
 
 | Document | What it covers |
 |---|---|
