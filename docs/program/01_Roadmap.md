@@ -1,0 +1,114 @@
+# WASHEEJ post-hackathon program: roadmap and decisions needed
+
+4 Dec 2026. Follows the baseline audit (`00_Baseline_Audit.md`). All data are SYNTHETIC until authorised bank data exists.
+
+**5 Dec 2026: the user approved P1-P12 as recommended.** P6 (Docker) still needs a separate yes for the download itself.
+Stage 2 scoring starts only after its written protocol is approved.
+
+## 1. Decisions (approved 5 Dec 2026 as recommended)
+
+Several parts of the new brief meet decisions already on record. Each needs your call.
+
+| # | Question | Why it matters | Recommendation |
+|---|---|---|---|
+| P1 | Correct the presentation's "LightGBM · Logistic Regression" claim before it reaches STC Bank? | Neither is in the product (audit §0) | Yes: say "statistical baselines and rules; LightGBM and logistic regression planned for evaluation" |
+| P2 | Show a risk percentage on the RM screen? | Decisions D-2/D-3: no probability on screen unless calibrated on real outcomes; only synthetic data exist | Keep D-2/D-3. Show a level (normal to high priority), evidence strength and data sufficiency; compute calibration internally only |
+| P3 | External model APIs as an option? | The 17 Nov decision and `CLAUDE.md`: local model only, no cloud APIs | Keep local-only. A bank-hosted model is a pilot question for STC Bank |
+| P4 | What should LightGBM and logistic regression be asked to do? | Both kinds of model already failed early warning under a pre-registered protocol; the synthetic data carry no pre-onset signal (AUC about 0.5) | Target **detection after onset** and **ranking of open cases**, keep early warning as a reported secondary result, and promise no uplift. Needs a new protocol and fresh seeds |
+| P5 | Merge the agent fixes from `p8-agent` (F1-F6 behind an off switch, R1) and `fix-local-report-gate` into this branch? | F1 is a live error on card-sales alerts; R1 changes the scope wording | Merge into `post-hackathon` (not `main`); then decide separately whether to turn F1 on |
+| P6 | Install Docker Desktop on this machine? | The Docker files were never built; testing them needs a download | Yes, or test on another machine with Docker |
+| P7 | Back up the once-only result files in `WASHEEJ_HANDOVER` (untracked)? | They are the only copies of the validation and sealed-test scores | Copy them to a dated folder outside the repository; do not push them |
+| P8 | Add a read-only reviewer role? | Asked for in the brief; five roles exist today | Yes, small change in Stage 3 |
+| P9 | Program branch and folder | `WASHEEJ_PLATFORM` is the folder the demo runs from; it is now on `post-hackathon`, so the first program commit there changes the live demo | Program work in a separate worktree (`git worktree add ../WASHEEJ_PROGRAM post-hackathon`), this folder back on `demo-ui`; merge to `main` only with approval |
+| P10 | Where analytical data live | The brief puts transactions, summaries and baselines in PostgreSQL; `CLAUDE.md` says Parquet + DuckDB and the engine reads Parquet | Keep analytics (activity, baselines, features) in Parquet/DuckDB; put workflow, investigations, assessments, recommendations, model versions and prediction logs in PostgreSQL. Revisit when bank data arrive |
+| P11 | Deep learning (temporal and sequence models in the brief's Phase 6) | `CLAUDE.md`: "No deep learning" | Keep it out unless you change the rule |
+| P12 | The test-run line in the demo decision log (audit §5, fault 6) | The demo shows ALM-00033 as approved because of test runs | Remove the test lines after a backup, then fix the test so it cannot write there |
+
+## 2. Stages
+
+Complexity: S (days), M (one to two weeks), L (several weeks). Value is for the STC Bank evaluation.
+
+### Stage 2: Predictive engine (LightGBM and logistic regression)
+- **Now:** no learned model in the product; experiments failed early warning; LightGBM never evaluated by WASHEEJ.
+- **Weaknesses:** no single feature table with an as-of date; each experiment built its own; the deck overstates.
+- **Proposed:**
+  1. One leakage-safe feature table, customer x month, built only from data available on the prediction date, with a
+     short list of features that each have a banking meaning (money in and out against own history and sector, payroll
+     count and amount, card sales, transfers to own accounts elsewhere, balances, product use, persistence, volatility,
+     Hijri and salary-cycle position, data coverage).
+  2. Separate targets: **current deterioration** (after onset, now) and **deterioration within 30 / 60 / 90 days**.
+  3. Logistic regression (scaled, regularised, class weights, coefficients reported as associations) and LightGBM
+     (small, monotone where sensible, early stopping on a time split).
+  4. Same splits for every method: the existing detector, lag-12, Gregorian-only, simple RM rules, both models, and a
+     combination only if it beats both on development.
+  5. A written protocol before any scoring; fresh generator-v4 seeds for validation and a sealed test; customers split
+     by time and by customer.
+  6. Every metric the brief lists, by sector, size and scenario, plus calibration and false alerts per customer.
+- **Depends on:** P2, P4; generator v4 (frozen) for fresh seeds; compute (about 5 hours per 60 datasets at 3 workers).
+- **Complexity:** L. **Value:** high for credibility (a fair, honest comparison); product uplift uncertain.
+- **Accept when:** protocol approved before scoring; one-time sealed test; baselines reported where they win; model
+  behind an off switch and the product byte-identical with it off; no percentage shown on the RM screen.
+
+### Stage 3: Product foundation
+- **Now:** database for users, cases and actions in platform mode; decisions in a JSONL file; engine state in memory;
+  Docker never built; one large API file; no health endpoint or structured logs.
+- **Proposed:** tables for investigations, evidence, alternative explanations, recommendations, risk assessments,
+  model versions and prediction logs; decisions moved from JSONL into the database (one-way migration, old file kept);
+  PostgreSQL as the Compose default; frontend and optional Ollama services; health and readiness endpoints; structured
+  logs; API split into routers by domain with pagination and filters; read-only reviewer role; tested backup and restore.
+- **Depends on:** P6 (Docker), P8. **Complexity:** L. **Value:** high (a bank will test exactly this).
+- **Accept when:** a clean clone starts with documented `docker compose` commands and passes a smoke test; cases,
+  decisions and actions survive restarts; migrations go up and down; the suite passes on PostgreSQL; nothing removed.
+
+### Stage 4: Investigation intelligence
+- **Now:** deterministic diagnosis with three hypotheses plus INCONCLUSIVE and eight named explanations; known gate and
+  scope faults; local reports pass the gate 86% of the time.
+- **Proposed:** merge the Phase 8 fixes (P5); gate checks direction over the whole clause and rejects repetition;
+  evidence typed as supporting, contradicting, neutral, missing, delayed or unreliable; explanations added where the
+  data can show them (product-specific decline, payment-channel change, payer migration, payroll change, refinancing,
+  recovery); measure the agent's tool choices against the case; Arabic report quality.
+- **Depends on:** P5. **Complexity:** M-L. **Value:** high (this is what distinguishes WASHEEJ).
+- **Accept when:** a pre-written agent protocol (as in Phase 8) passes on held-out cases; the gate is never loosened;
+  no evidence invented; missing data never read as zero.
+
+### Stage 5: RM workflow and case management
+- **Now:** cases, escalations, actions with owner, status and outcome, notifications and history in the database
+  (platform mode); recommendations come from the playbook; decisions still in JSONL.
+- **Weaknesses:** no approval step beyond escalation; no single customer view of products, baselines, sector and past
+  actions together; small interface faults.
+- **Proposed:** recommendation records with reason, evidence, owner, priority, status, time and outcome (the actions
+  table holds most of this); supervisor approval step; customer view separating product-level from relationship-wide
+  change; resolution notes; fix the Overview footer and English refusal messages.
+- **Depends on:** Stage 3 tables. **Complexity:** M. **Value:** high for RMs and supervisors.
+- **Accept when:** every recommendation has the seven fields; full history survives restarts; no automatic contact.
+
+### Stage 6: Further models
+- **Now:** none run except logistic, gradient boosting and a hazard model in earlier experiments.
+- **Weaknesses:** the data carry little early signal, so most methods will look alike on it.
+- **Candidates, in order:** CUSUM or change-point detection on monthly series (cheap, explainable); discrete-time
+  hazard (time to deterioration); Isolation Forest (unusual customers); a survival forest only if the hazard model shows
+  value. XGBoost and CatBoost only if LightGBM shows value. Each as an isolated experiment on the Stage 2 protocol.
+- **Depends on:** Stage 2 harness; packages not installed (lifelines, scikit-survival, ruptures) need a download.
+  **Complexity:** M per model. **Value:** medium; kept only with measured gain.
+- **Accept when:** each beats the Stage 2 baselines on development under the same protocol, then passes one sealed test.
+
+### Stage 7: Integration and regression
+- **Now:** 623 tests pass; live-lab matrix 12/12; no single regression report across detection, agent and workflow.
+- **Proposed:** integrate what passed; full suite, live-lab matrix, Stage 2 comparison and agent protocol rerun;
+  written changelog.
+- **Depends on:** Stages 2-6. **Complexity:** M. **Value:** high (evidence that nothing regressed).
+- **Accept when:** every suite and comparison is rerun on the final commit, and each change has a keep or drop decision.
+
+### Stage 8: STC Bank preparation
+- **Now:** hackathon deck and videos; deck overstates the models (P1).
+- **Proposed:** demo script, architecture diagram, technical document, discovery questions (data, integration,
+  segments, frequency, risk definitions, false-alert tolerance, RM workflow, hosting and security, pilot success), and a
+  pilot proposal written as a proposal, not an agreement.
+- **Depends on:** Stage 7. **Complexity:** M. **Value:** high for the meeting.
+- **Accept when:** every figure in the material traces to a result file on the final commit; nothing claims
+  production readiness or compliance.
+
+## 3. Suggested order
+
+P1, P5, P7, P9 and P12 are small and can happen now. Then Stage 2 and Stage 3 can run side by side (models versus database and
+Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief orders them.
