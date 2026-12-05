@@ -22,9 +22,11 @@ def test_switch_off_output_is_unchanged(name, monkeypatch):
 
 
 # ------------------------------------------------------------------------------------------- T3: the gate is the one at adde39d
+# plus one stricter check: fix-local-report-gate (merged into post-hackathon 5 Dec 2026, program decision P5) adds rule 8,
+# "no statement is repeated". Nothing was loosened. Any other change to gate.py must fail here.
 def test_gate_is_unchanged():
     blob = subprocess.run(["git", "hash-object", "washeej/gate.py"], cwd=config.ROOT, capture_output=True, text=True, check=True)
-    assert blob.stdout.strip() == "a785c519c5b1389334cb4388edd5f59e7921f3c9"
+    assert blob.stdout.strip() == "3e33c8da990dd8f7cc3a1c03dd4da1228b686b33"   # was a785c51 before rule 8
 
 
 # ------------------------------------------------------------------------------------------- units

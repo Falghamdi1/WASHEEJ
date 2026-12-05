@@ -81,7 +81,7 @@ def diagnose(alert: Alert, evidence: list[EvidenceItem], cfg: DiagnoseConfig = D
         confidence = "high" if (margin >= 0.4 and top.score >= 0.6) else "medium"
     else:
         verdict, confidence = Verdict.INCONCLUSIVE, "n/a"
-    missing = [e.text for e in evidence if not e.available] + STANDARD_UNKNOWNS
+    missing = list(dict.fromkeys([e.text for e in evidence if not e.available] + STANDARD_UNKNOWNS))   # one line per gap
     if verdict == Verdict.CONTRACTION:
         missing.append("Recent financial statements or management accounts")
     scope = "n/a" if verdict in (Verdict.SEASONAL, Verdict.INCONCLUSIVE) else _scope(alert, evidence)

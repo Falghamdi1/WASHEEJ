@@ -112,3 +112,35 @@ Complexity: S (days), M (one to two weeks), L (several weeks). Value is for the 
 
 P1, P5, P7, P9 and P12 are small and can happen now. Then Stage 2 and Stage 3 can run side by side (models versus database and
 Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief orders them.
+
+## 4. Progress
+
+**5 Dec 2026**
+- **P9.** Program work moved to the worktree `WASHEEJ_PROGRAM` (branch `post-hackathon`); `WASHEEJ_PLATFORM` is back on
+  `demo-ui` (same commit as before, so the demo did not change). The program folder uses copies of the synthetic
+  datasets and the web build; it reads and writes nothing in the demo folder.
+- **P7.** 289 untracked result files from `WASHEEJ_HANDOVER` (1.2 GB) copied to
+  `C:\Users\falgh\Washeej\backups\once_only_results_20261205\` with a SHA-256 manifest; all 289 verified. Originals left
+  in place. Not in git.
+- **P12.** Cause: `SIM.load()` built a new decision log on the demo path, undoing each test file's redirect, so
+  `tests/test_api.py` appended an ALM-00033 approval by RM-001 on every run. CL-00082's RM is RM-002, so the interface
+  never sends RM-001 for that case: all 12 ALM-00033 / RM-001 lines were test lines and were removed (13 lines to 1; the
+  ALM-00030 decision from platform mode kept). Backup: `backups\demo_decision_log_20261205\`. `tests/conftest.py` now
+  redirects any decision log aimed at the demo folder and fails the run if that folder changes. The fix is on
+  `post-hackathon` only: a test run from `WASHEEJ_PLATFORM` (`demo-ui`) can still write there until it is merged.
+- **P5.** `p8-agent` (F1-F6 behind `WASHEEJ_AGENT_P8`, off; R1) and `fix-local-report-gate` merged into
+  `post-hackathon`. One conflict in `server.py` (`/api/lab`): kept both the role check and the dataset guard. F1 stays
+  off until decided separately. The engine code hash changes with this merge. Two follow-ups from combining the
+  branches: (a) with the Phase 8 fixes on, two tools can name the same missing source, and the template repeated it,
+  which the new repetition rule rightly rejected; `diagnose.py` now lists each missing item once (no change when there
+  are no duplicates; the switch-off fingerprints still match). (b) The Phase 8 test that pins `gate.py` now pins the
+  version with the repetition rule (stricter, nothing loosened).
+- **Tests on `post-hackathon`:** 704 passed, 6 skipped, 1 failed (the gate pin above), then the pin was updated and its
+  file passes. Skips need data not in this folder (two new ones need Phase 8 validation data). The demo decision log
+  was byte-identical before and after.
+- **P1.** Corrected copy `final_submission/WASHEEJ_Final_Submission_v2.pptx` and `.pdf`: slide 4's prediction step
+  reads "Statistical baseline · persistence rule"; technologies read Python, statsmodels, "LightGBM/LR planned",
+  FastAPI · React, Ollama · Qwen3 8B (scikit-learn removed: not used by the product). No other slide or note mentions
+  either model. The submitted files are unchanged. The 59.7% / 1.71% figures were not changed; they come from the
+  November code (audit §0).
+- **P6.** Waiting for a yes to the Docker Desktop download.
