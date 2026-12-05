@@ -89,3 +89,10 @@ def test_outcome_rules(small_ctx, post, status):
     assert o.status == status and "Not evidence" in o.note
     if status != "insufficient_follow_up":
         assert o.pre_change_pct == pytest.approx(-30.0)
+
+
+def test_tests_never_write_the_demo_decision_log():
+    """P12: conftest sends any DecisionLog on the demo path to a temporary folder."""
+    from washeej import config
+    log = DecisionLog(config.SYNTH / "live_runs" / "team_v1_decisions.jsonl")
+    assert log.path.resolve().parent != (config.SYNTH / "live_runs").resolve()

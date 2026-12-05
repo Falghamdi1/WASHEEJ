@@ -61,3 +61,47 @@ def small_ctx(tmp_path_factory):
     generate("dev", 60, d)
     build("dev", d)
     return DataContext.load("dev", d)
+
+
+# --- The demo decision log is never written by tests (program decision P12, 5 Dec 2026) ---------------------------
+# SIM.load() builds a new DecisionLog on the demo path, which undid each test file's redirect to a temporary file.
+# Every DecisionLog aimed at the demo folder is sent to a session temporary folder instead, and the session fails if
+# any file in the demo folder changed.
+
+def _demo_log_dir():
+    from washeej import config
+    return (config.SYNTH / "live_runs").resolve()
+
+
+def _snapshot(d):
+    import hashlib
+    return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(d.glob("*")) if p.is_file()} if d.exists() else {}
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _never_write_demo_decision_log(tmp_path_factory):
+    from pathlib import Path
+    from washeej import workflow
+    demo, safe = _demo_log_dir(), tmp_path_factory.mktemp("decision_logs")
+    original_init = workflow.DecisionLog.__init__
+
+    def redirected_init(self, path):
+        p = Path(path)
+        if p.resolve().parent == demo:
+            p = safe / p.name
+        original_init(self, p)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(workflow.DecisionLog, "__init__", redirected_init)
+        yield safe
+
+
+def pytest_sessionstart(session):
+    session.config._demo_log_before = _snapshot(_demo_log_dir())
+
+
+def pytest_sessionfinish(session, exitstatus):
+    before = getattr(session.config, "_demo_log_before", None)
+    if before is not None and _snapshot(_demo_log_dir()) != before:
+        print("\nFAIL: the test run changed the demo decision log folder", _demo_log_dir())
+        session.exitstatus = 1
