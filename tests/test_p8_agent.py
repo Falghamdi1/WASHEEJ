@@ -17,8 +17,7 @@ def test_switch_off_output_is_unchanged(name, monkeypatch):
     if not (config.SYNTH / name).exists():
         pytest.skip(f"dataset {name} is not on this machine")
     monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
-    saved = json.loads(P.FINGERPRINTS.read_text(encoding="utf-8"))[name]
-    assert P.fingerprint(name) == saved
+    assert P.fingerprint(name) == P.reference(name)
 
 
 # ------------------------------------------------------------------------------------------- T3: the gate is the one at adde39d

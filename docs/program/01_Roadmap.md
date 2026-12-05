@@ -137,11 +137,12 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
     `diagnose.py` lists each missing item once. After the fix: 0 rejections, all 5,652 pass the gate, and exactly those
     49 reports differ from the Phase 8 reference; no concern level or gate result changed.
   - The Phase 8 test that pins `gate.py` now pins the version with rule 8 (stricter; nothing loosened).
-  - **Open:** the Phase 8 switch-off fingerprint for `team_v41_central_val1` no longer matches its 29 Nov reference
-    (because of those 49 reports); `team_v1` and `dev` still match. The reference was not re-recorded; that needs
-    your decision.
-- **Tests on `post-hackathon`** (with `team_v41_central_val1` copied in): 706 passed, 5 skipped, 1 failed (the open
-  fingerprint above). The skips need data not in this folder. P12 guard checked for real: with the cleaned demo log
+  - The Phase 8 switch-off fingerprint for `team_v41_central_val1` no longer matched its 29 Nov reference (because
+    of those 49 reports); `team_v1` and `dev` still match. **5 Dec, approved by the user:** a new val1 reference is
+    recorded in `tests/fixtures/p8_off_fingerprints_post_p5.json`; the 29 Nov file is kept unchanged, and the test
+    uses the newer entry where one exists (`eval/p8_agent.py: reference`).
+- **Tests on `post-hackathon`** (with `team_v41_central_val1` copied in): 706 passed, 5 skipped, 1 failed before
+  the new val1 reference; after it (6 Dec): 707 passed, 5 skipped, 0 failed (712 tests, exit 0). The skips need data not in this folder. P12 guard checked for real: with the cleaned demo log
   copied into this folder, the seven test files that load the simulator left it byte-identical, and a probe test that
   writes to it made the run fail (exit 1).
 - **P1.** Corrected copy `final_submission/WASHEEJ_Final_Submission_v2.pptx` and `.pdf`: slide 4's prediction step

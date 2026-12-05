@@ -30,7 +30,8 @@ NAMES = {split: tuple(f"team_v41_central_{split}{i}" for i in (1, 2, 3)) for spl
 OUT = config.RESULTS / "data_intelligence"
 SWITCHES = ("off", "A", "B", "C", "AB", "AC", "BC", "ABC", "D")          # D: Phase 8b missing sources
 FINGERPRINTED = ("team_v1", "team_v41_central_val1", "dev")          # monthly team data, v3.1 validation, weekly ledger
-FINGERPRINTS = config.ROOT / "tests" / "fixtures" / "p8_off_fingerprints.json"
+FINGERPRINTS = config.ROOT / "tests" / "fixtures" / "p8_off_fingerprints.json"          # 29 Nov, never rewritten
+FINGERPRINTS_POST_P5 = config.ROOT / "tests" / "fixtures" / "p8_off_fingerprints_post_p5.json"   # 5 Dec, after rule 8
 THREE = ("T_renewal", "T_restructure", "T_treasury")
 SEED, N_BOOT, MIN_CASES, EPS = 20261129, 2000, 20, 1e-9
 
@@ -55,6 +56,12 @@ def fingerprint(name: str) -> dict:
                    concern=assess(a, dx, g.final_report).concern if team else None)
         h.update(json.dumps(row, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8"))
     return dict(alerts=len(ctx.alerts), sha256=h.hexdigest())
+
+
+def reference(name: str) -> dict:
+    """The switch-off reference for a dataset: the 5 Dec post-P5 entry where one was recorded, else the 29 Nov one."""
+    newer = json.loads(FINGERPRINTS_POST_P5.read_text(encoding="utf-8")) if FINGERPRINTS_POST_P5.exists() else {}
+    return newer.get(name) or json.loads(FINGERPRINTS.read_text(encoding="utf-8"))[name]
 
 
 def main_fingerprint(args) -> None:

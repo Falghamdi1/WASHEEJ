@@ -1,0 +1,7 @@
+{
+ "_note": "Switch-off reference recorded 5 Dec 2026 on post-hackathon after merging fix-local-report-gate (program decision P5; user approved a new val1 reference). Gate rule 8 rejects repeated statements; template_report now states a repeated data-gap finding once and cites every source. Exactly 49 of 5,652 val1 alerts differ from the 29 Nov reference; no concern level or gate verdict changed. team_v1 and dev still match the 29 Nov file, which is kept unchanged.",
+ "team_v41_central_val1": {
+  "alerts": 5652,
+  "sha256": "3562392de777a436b25a0439bda76ca8c69fafaebfa12e57567c976585537a71"
+ }
+}
