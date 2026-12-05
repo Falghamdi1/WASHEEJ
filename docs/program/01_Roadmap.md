@@ -130,17 +130,26 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   `post-hackathon` only: a test run from `WASHEEJ_PLATFORM` (`demo-ui`) can still write there until it is merged.
 - **P5.** `p8-agent` (F1-F6 behind `WASHEEJ_AGENT_P8`, off; R1) and `fix-local-report-gate` merged into
   `post-hackathon`. One conflict in `server.py` (`/api/lab`): kept both the role check and the dataset guard. F1 stays
-  off until decided separately. The engine code hash changes with this merge. Two follow-ups from combining the
-  branches: (a) with the Phase 8 fixes on, two tools can name the same missing source, and the template repeated it,
-  which the new repetition rule rightly rejected; `diagnose.py` now lists each missing item once (no change when there
-  are no duplicates; the switch-off fingerprints still match). (b) The Phase 8 test that pins `gate.py` now pins the
-  version with the repetition rule (stricter, nothing loosened).
-- **Tests on `post-hackathon`:** 704 passed, 6 skipped, 1 failed (the gate pin above), then the pin was updated and its
-  file passes. Skips need data not in this folder (two new ones need Phase 8 validation data). The demo decision log
-  was byte-identical before and after.
+  off until decided separately. The engine code hash changes with this merge. Follow-ups from combining the branches:
+  - The new gate rule 8 (no repeated statement) rejected template reports that repeat a finding word for word. With
+    the switch off this happened on 49 of 5,652 `team_v41_central_val1` alerts (0 of 200 on `team_v1`, the demo data):
+    two or three tools report the same data gap. `report.py` now states such a finding once and cites every source;
+    `diagnose.py` lists each missing item once. After the fix: 0 rejections, all 5,652 pass the gate, and exactly those
+    49 reports differ from the Phase 8 reference; no concern level or gate result changed.
+  - The Phase 8 test that pins `gate.py` now pins the version with rule 8 (stricter; nothing loosened).
+  - **Open:** the Phase 8 switch-off fingerprint for `team_v41_central_val1` no longer matches its 29 Nov reference
+    (because of those 49 reports); `team_v1` and `dev` still match. The reference was not re-recorded; that needs
+    your decision.
+- **Tests on `post-hackathon`** (with `team_v41_central_val1` copied in): 706 passed, 5 skipped, 1 failed (the open
+  fingerprint above). The skips need data not in this folder. P12 guard checked for real: with the cleaned demo log
+  copied into this folder, the seven test files that load the simulator left it byte-identical, and a probe test that
+  writes to it made the run fail (exit 1).
 - **P1.** Corrected copy `final_submission/WASHEEJ_Final_Submission_v2.pptx` and `.pdf`: slide 4's prediction step
-  reads "Statistical baseline · persistence rule"; technologies read Python, statsmodels, "LightGBM/LR planned",
-  FastAPI · React, Ollama · Qwen3 8B (scikit-learn removed: not used by the product). No other slide or note mentions
+  reads "Statistical baseline · persistence rule"; technologies read Python, pandas, "LightGBM/LR planned",
+  FastAPI · React, Ollama · Qwen3 8B (scikit-learn and statsmodels are not on the demo path: the monthly baseline is
+  pandas/NumPy robust medians). No other slide or note mentions
   either model. The submitted files are unchanged. The 59.7% / 1.71% figures were not changed; they come from the
   November code (audit §0).
 - **P6.** Waiting for a yes to the Docker Desktop download.
+- **Environment.** `WASHEEJ_PROGRAM` borrows `WASHEEJ_PLATFORM`'s Python environment. Before installing anything for
+  Stages 2-6, give it its own environment so the demo's is not changed.

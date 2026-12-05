@@ -217,3 +217,19 @@ def test_weekly_output_is_unchanged_with_the_switch_on(monkeypatch):
         pytest.skip("dataset dev is not on this machine")
     monkeypatch.setenv("WASHEEJ_AGENT_P8", "D")
     assert P.fingerprint("dev") == json.loads(P.FINGERPRINTS.read_text(encoding="utf-8"))["dev"]
+
+
+def test_the_template_says_a_repeated_finding_once_and_cites_every_source(monkeypatch):
+    """Several tools can report the same data gap word for word; gate rule 8 rejects repetition, so the template
+    states it once with all the evidence ids (seen on 49 of 5,652 team_v41_central_val1 alerts, 5 Dec 2026)."""
+    ctx = bank(**SCENARIOS[0])
+    items = [e for tool in T.TEAM_TOOLS for e in run(monkeypatch, tool, ctx, on=False)]
+    a = alert()
+    dx = diagnose(a, items)
+    first = next(e for e in dx.evidence if e.available)
+    twin = first.model_copy(update={"evidence_id": first.evidence_id + "-TWIN"})
+    dx = dx.model_copy(update={"evidence": [first, twin] + [e for e in dx.evidence if e is not first]})
+    r = template_report(a, dx)
+    said = [s for s in r.statements if s.text == first.text]
+    assert len(said) == 1 and said[0].evidence_ids == [first.evidence_id, twin.evidence_id]
+    assert apply_gate(r, dx, a).failures == []

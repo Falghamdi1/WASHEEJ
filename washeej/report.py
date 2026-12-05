@@ -34,7 +34,11 @@ def template_report(alert: Alert, dx: Diagnosis) -> Report:
         if not e.available or e.direction == "neutral" and e.hypothesis != "none":
             continue
         if e.direction == "neutral" or e.hypothesis in top or e.strength >= 0.4:
-            statements.append(Statement(text=e.text, kind="fact", evidence_ids=[e.evidence_id]))
+            same = next((s for s in statements if s.text == e.text), None)
+            if same:                                   # several tools can report the same data gap: say it once,
+                same.evidence_ids.append(e.evidence_id)   # citing all of them (gate rule 8 rejects repetition)
+            else:
+                statements.append(Statement(text=e.text, kind="fact", evidence_ids=[e.evidence_id]))
     support_ids = [e.evidence_id for e in dx.evidence if e.direction == "for" and e.hypothesis == v.value][:3]
     statements.append(Statement(text=_ASSUMPTION[v], kind="assumption", evidence_ids=support_ids))
     for m in dx.missing_evidence[:4]:
