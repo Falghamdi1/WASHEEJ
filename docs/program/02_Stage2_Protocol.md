@@ -1,0 +1,341 @@
+# Program Stage 2: predictive engine protocol (pre-registration, DRAFT)
+
+**SYNTHETIC DATA ONLY.** Written 6 Dec 2026 on branch `post-hackathon`, **before any Stage 2 score**. Nothing has been
+generated, fitted or scored for Stage 2. Status: **DRAFT, awaiting your approval.** Once approved, it is not changed to
+improve a result. A change after approval is recorded as an amendment, with its date and reason, before the affected
+split is scored.
+
+Inputs:
+- the program roadmap `01_Roadmap.md` §2 (Stage 2) and decisions P2 and P4 (approved 5 Dec 2026);
+- the baseline audit `00_Baseline_Audit.md` §3-4;
+- the Phase 7 protocol and results (`deliverables/data_intelligence/20`, `21`, `23`, `24`);
+- the generator v4 freeze (`17`).
+
+Section order follows the Phase 7 protocol so the two can be compared line by line.
+
+## 0. What we already know, and what this stage can and cannot show
+
+- **Early warning (onset still ahead) carries almost no signal in the synthetic data.** Customer AUC before onset is
+  about 0.45-0.53 (`18`).
+- In Phase 7:
+  - logistic regression (C1) and scikit-learn gradient boosting (C3) gained 0.0-0.3 points of early recall on
+    development (`21` §2);
+  - the after-onset add-on (C4) gained 3.7 points on the sealed test but **failed** the false-positive rule (`24` §1).
+- **A null result on early warning is the expected outcome here, and it will be reported as such.**
+- LightGBM is close to C3. It is included because the brief and the presentation name it, not because it is expected to
+  do better.
+- **What a pass can support:** an integration proposal for you to approve (§8). It does not support a claim about real
+  banking performance.
+
+## 1. Questions (estimands), always reported apart
+
+| ID | Question | Population at assessment time t | Role |
+|---|---|---|---|
+| **E2** | **Current deterioration:** is a decliner warned within 60 days after onset? NOT early warning | Decliners and distress customers; every stress-set customer (§3) for false positives | **Primary** |
+| **R** | **Ranking of open cases:** among the customers S0 has an open warning on at t, are the deteriorating ones near the top? | Customers with an S0 warning at t, per RM portfolio (`rm_id`) and per bank | **Primary** |
+| **E1** | **Early warning:** will onset fall within h days of t? h = 30, 60, 90 | Customers not yet at onset; decliners censored at onset | Secondary, reported with its chance level |
+
+- **Current deterioration is never mixed with future deterioration** (brief §3.3):
+  - E2 and E1 have separate targets, models and tables;
+  - an E2 result is never called early warning.
+- **Time to deterioration (brief §3.3).** Phase 7 already fitted a discrete-time hazard model (C2) on the same generator.
+  That result answers the question for this data, so it is cited, not re-run. Separate horizon models are used here.
+  The hazard form returns in Stage 6 only if E1 shows any signal.
+- The 7-day weekly track from Phase 7 is not repeated. Its Phase 7 result stands.
+
+### 1.1 R in detail (new in Stage 2)
+
+- **Population:**
+  - Each assessment month t, the customers on whom S0 has a warning at t (the product's open cases).
+  - Evaluated per RM portfolio (`rm_id`, 8 per bank dataset) and pooled per bank.
+- **Today's order (the baseline):** as the product sorts the case list (`washeej/api/server.py:352`): concern level
+  (`LEVEL_RANK`), then `priority_sar`, then `case_id`.
+  - The harness computes concern and `priority_sar` with the product's own code (diagnosis, concern layer) on the
+    first-release tables.
+- **Positive:** a decliner whose onset is on or before t + 60 days.
+  - Distress is handled as in §3.
+  - Healthy, look-alike and recovery customers are negatives.
+  - A variant with "onset on or before t" is reported beside it.
+- **The model only reorders.** It never adds or removes an open case. So the false-positive count is S0's by
+  construction, and the false-positive rule is checked as "unchanged" (§9 test 6).
+- **Metrics:**
+  - precision at k and decliners in the top k, for k = 5 (the Overview's "Top 5") and k = 10, per RM portfolio and month;
+  - average precision over each bank-month's open cases;
+  - all paired against today's order, with a bootstrap over customers.
+
+## 2. Same data for everyone: first-release data
+
+Unchanged from Phase 7 §2, and built with the same code (`eval.p7_harness.first_release`):
+- month m is assessed on day 1 of the next month, or day 6 for bank B;
+- only rows available by then are used;
+- a month with nothing available is **missing, never zero**;
+- an earlier month keeps its first-release value.
+
+Every system, S0 included, reads these copies.
+
+## 3. Units, eligibility, labels
+
+- **Unit:** one row per customer and assessment month, monthly track only.
+- **Eligible:** at least 12 months of history, and the month's data received.
+  - A month not received is not a row. Its absence is a coverage feature of later rows (§4.1).
+- **Labels:**
+  - Labels come from the hidden truth table. Only Stage 2 code under `eval/` reads it, and only to build targets and
+    scores.
+  - E2 and E1 targets use `onset_at` only.
+  - No E1 row is at or after onset.
+- **Never a feature:**
+  - every field in `eval.p7_harness.HIDDEN_FIELDS`;
+  - `scenario_id`, `variant`, `role`;
+  - product close reasons;
+  - any date after t.
+  - Amendment D1 terms apply in full.
+- **Roles:**
+  - A warning on a healthy, look-alike or recovery customer is a **false positive**. Together these customers are the
+    "stress set".
+  - **Distress** is reported two ways: counted as correct (headline, as decided on 24 Nov) and excluded.
+  - Payroll-split customers are reported only.
+
+## 4. Systems compared (all fixed now)
+
+| ID | System | Notes |
+|---|---|---|
+| S0 | Today's engine ("WASHEEJ warning"), reference | Must reproduce `early_eval`'s saved Phase 7 results (§9 test 1) |
+| B1 | Lag-12 detector | As Phase 7 B1 |
+| B2 | Gregorian-only detector | As Phase 7 B2 |
+| B3 | Level-6, level-6-sector, RM rules | As Phase 7 B3 |
+| L-E2, L-h | Logistic regression for E2, and per horizon h for E1 | §4.2 |
+| G-E2, G-h | LightGBM for E2, and per horizon h for E1 | §4.3 |
+| L-R, G-R | Logistic regression and LightGBM fitted on S0-open customer-months, for R | Same settings |
+| K1-K5 | Combinations | §4.4 |
+
+The "Hijri-aware" weekly baselines (`washeej/baselines.py`) are on the weekly ledger path, not the monthly path these
+data use. Calendar position enters here as features (§4.1). The B2 Gregorian-only detector is the calendar baseline.
+
+### 4.1 Feature table (one, shared by every model)
+
+- **One table:** customer × assessment month.
+- **Built only from the first-release copies**, from rows available at the assessment date. Code under `eval/`; the
+  table is never written to `washeej/`.
+- **Limit: about 30 columns.** Every column has a banking meaning written next to it in the code.
+- Most columns are existing Phase 7 indicators (`eval/event_features.py`); new ones are marked **new**.
+
+| Brief item | Columns |
+|---|---|
+| Transaction activity, money in and out | `inflow_ratio`, `outflow_ratio` (month against own 12-month median) |
+| Multiple windows, trend | **new** `inflow_ratio_3m` (last 3 months against the previous 12); **new** `inflow_slope_6m` (slope of log money in over 6 months) |
+| Persistence | **new** `months_below_expected` (consecutive months below the customer's own expected range, S0's expectation) |
+| Volatility | **new** `inflow_vol_12m` (sd of the monthly log change over 12 months) |
+| Sector-relative | **new** `inflow_ratio_vs_sector` (customer ratio minus its sector's median ratio that month, from first-release data of other customers) |
+| Payer concentration, counterparties | `payer_count_ratio`, `collections_ratio`, `payer_lost_n`, `payer_lost_share` |
+| Local transfers, own accounts elsewhere | `own_out_ratio`, `own_out_excess_share`, `m_own_ratio` |
+| Payroll | `pay_benef_ratio`, `pay_files_ratio`, `pay_late_excess`, `headcount_ratio`, `payroll_amt_ratio` |
+| POS / card sales | `card_ratio` |
+| Balances | `bal_mean_ratio`, `bal_min_ratio`, `buffer_ratio`, `m_balance_ratio` |
+| Product use | `fac_early_repay`, `fac_renewal`; **new** `products_held_change_12m` |
+| Seasonal and Hijri | **new** `ramadan_share_m`, `ramadan_share_next` (share of the month and of the next month in Ramadan, Umm al-Qura definitions from `code/analysis/hijri_test.py`; the calendar is known in advance, so this is not leakage) |
+| Engagement | `logins_ratio`, `users_ratio`, `failed_ratio` **only if the bank delivers them**; the harness reports availability per bank first (as `p6_signals.availability`). No engagement data are invented |
+| Data coverage | **new** `months_received_12m`, `last_month_late`, `last_month_missing` |
+| Notes (banks A and C only) | the bank-delivered note kinds in `event_features.CATEGORIES["notes"]`, as of t. **Decision S2-2** |
+
+- **Missing values:**
+  - Logistic regression: neutral value plus one missing flag per group.
+  - LightGBM: native missing handling.
+  - A missing month is never read as zero activity.
+- **Per bank, only delivered columns** (as Phase 7 `p6_signals.COLS`). Bank B is monthly only.
+- **Salary-day position** (27th) is not used. At monthly granularity every month contains it.
+- **Fixed ablations, reported for every model:**
+  - without whole-payer indicators (`payer_lost_n`, `payer_lost_share`), because of the residual in `17` §4;
+  - without `fac_renewal`;
+  - without note features.
+
+### 4.2 Logistic regression
+
+- **Settings:**
+  - standardised on training rows only;
+  - L2 penalty;
+  - `class_weight="balanced"`;
+  - C chosen from {0.01, 0.1, 1} by leave-one-seed-out on development, on PR-AUC.
+- **Reported:**
+  - pairs with |r| > 0.8 and features with a VIF above 10. They are reported, not dropped automatically;
+  - coefficients, with the label "association in synthetic data, not a cause".
+
+### 4.3 LightGBM (4.7.0, already installed)
+
+- **Settings (fixed now):**
+  - binary objective;
+  - `learning_rate` 0.05;
+  - `num_leaves` from {7, 15}, chosen on development;
+  - `min_data_in_leaf` 200;
+  - `feature_fraction` 0.8;
+  - `lambda_l2` 1.0;
+  - up to 1,000 rounds, with early stopping after 50 rounds on the **last 6 months of development time** (a time split,
+    never a random one);
+  - `deterministic=True`, `num_threads=1`, `seed=20261206`.
+- **Monotone constraints, declared now** (risk rises as the value falls):
+  - `inflow_ratio`, `inflow_ratio_3m`, `payer_count_ratio`, `bal_mean_ratio`;
+  - and rises as the value rises: `months_below_expected`, `own_out_ratio`.
+  - Every other column is unconstrained.
+- **Reported:** feature importance (gain), with the same "not a cause" label. No SHAP package is installed, and none is
+  added.
+
+### 4.4 Combinations (pre-listed; brief §3.4)
+
+| ID | Form | For |
+|---|---|---|
+| K1 | **Added:** warn if S0 warns or the model's score ≥ its threshold | E2, E1 |
+| K2 | **Rule-based corroboration:** a model warning counts only where S0's expected-value check shows at least one month below range | E2 |
+| K3 | **Blend:** mean of calibrated L and G scores, added to S0 | E2, E1 |
+| K4 | **Vote:** 2 of 3 (S0, L ≥ threshold, G ≥ threshold) | E2 |
+| K5 | **Separate responsibilities:** S0 decides which cases open; the model orders cases only *within* each concern level | R |
+
+- **Stacking is not included.** Three development seeds are too few to fit a second-level model without fitting it on
+  the same rows it is judged on.
+- **A combination is kept only if it beats each of its parts on development** (brief: "only retain combinations that
+  demonstrate measurable improvements").
+- K1 is the form that decides for E2 and E1, because the product keeps the engine (as Phase 7).
+
+### 4.5 Calibration and the risk record (brief §3.6), internal only
+
+- **Calibration** is fitted on development out-of-fold scores: Platt for logistic regression, isotonic for LightGBM.
+  Brier score and reliability curves are reported. **No probability or percentage is shown on the RM screen** (D-2,
+  D-3, P2).
+- **Internal record per customer and month**, for Stage 5 to present as levels:
+  - current condition (S0 concern level and the E2 score band);
+  - future risk band per horizon, only if E1 passes, else "not assessed";
+  - evidence strength (from the diagnosis);
+  - data sufficiency (the coverage columns);
+  - model uncertainty (disagreement between L and G, and the spread across leave-one-seed-out refits).
+- **Bands:** three levels cut at development score quantiles fixed before validation. On validation the decliner share
+  must rise across the bands, or the bands are not used.
+
+## 5. Thresholds: a matched false-positive budget
+
+Unchanged from Phase 7 §5:
+- each alert-producing system's threshold is set per bank on development, as the lowest at which its stress-set
+  false-positive rate stays within **S0's rate + 0.5 points**;
+- PR-AUC is reported beside it, threshold-free;
+- the 2% target is shown as a separate objective;
+- no customer is removed to meet it.
+
+R has no threshold (§1.1).
+
+## 6. Splits and use of data
+
+The frozen generator ties a split to its seed block: seeds 82xxx produce validation data, 83xxx sealed-test data, and
+any other block development data (`simgen/generator_v4.py:45`, `:921`). Fresh seeds must therefore be **unused numbers
+inside those blocks**. Every seed in a dataset manifest in the three worktrees was checked on 6 Dec 2026. The used ones
+are 71001-3, 72001-3, 72011-3, 73011-4, 81001-3, 82001-3, 83001-4 and 91001-3; 72014-72019 are also reserved by the
+Phase 8 protocol.
+
+| Split | Seeds | Use |
+|---|---|---|
+| Development | 81001-81003 (existing; banks A-D, three regimes) | Fit, choose settings, set thresholds and select. Customers are split by seed (leave one seed out) **and** by time (early stopping and LightGBM selection on the last 6 months) |
+| Validation | **82004-82006** (new) | Frozen candidates only. **At most 3 scored versions**, each counted and recorded |
+| Sealed test | **83005-83008** (new; banks A-E) | Generated only after one candidate per question is frozen and committed. **Scored once** |
+
+- **New runner:** `simgen/run_v4.py` is hash-frozen, so the new seeds are generated by a **new** runner,
+  `eval/s2_generate.py`. It calls the frozen `generate_v4` unchanged. The freeze tests must still pass.
+- **What new seeds do and do not give:**
+  - They give new customers.
+  - They reuse the three known start dates per split (start date = seed mod 3).
+  - They reuse the known decliner variants. The test-only variants were seen in the Phase 7 sealed results.
+  - So the sealed test is fresh data, not unseen shapes.
+- **The central regime decides.** Pessimistic and favourable are reported.
+- **Bank E** (sealed test only): detection is scored as a fifth population with bank A's frozen models, as in Phase 7.
+  Mapping is not re-tested.
+
+## 7. Metrics (Wilson 95% intervals; by bank, regime, pathway, sector, size band)
+
+- **E2 and E1, at the matched threshold:**
+  - precision, recall, **F1** (never computed before), false-positive rate on the stress set;
+  - false alerts per customer per year;
+  - recall with its chance level (E1).
+- **Threshold-free:**
+  - PR-AUC;
+  - ROC-AUC on person-periods, reported beside PR-AUC because classes are imbalanced.
+- **Calibration (internal):** Brier score and a reliability curve.
+- **Lead time:**
+  - the distribution of days from onset to first warning (E2);
+  - days before onset (E1).
+- **R:** §1.1.
+- **Baselines B1-B3 and S0 are reported beside every figure, including where they win.**
+
+## 8. Decision rules (central regime, banks A-D pooled; fixed now)
+
+Phase 7's rules are kept as they were, **including rule 2**, the one C4 failed. Loosening a rule that a previous
+candidate failed would be changing the protocol to improve a result.
+
+**E2.** A system is recommended only if, on validation and then on the sealed test:
+1. recall within 60 days of onset rises by **at least 3 points** over S0, with the 95% interval of the paired difference
+   above 0;
+2. **no bank's** stress-set false-positive rate exceeds S0's by more than 0.5 points;
+3. at least half the gain is kept without whole-payer indicators and without `fac_renewal`.
+
+**R.** A reorder is recommended only if:
+1. decliners among the top 5 per RM portfolio-month rise by **at least 3 points** of precision over today's order,
+   pooled, with the 95% paired interval above 0;
+2. no bank's precision at 5 falls by more than 1 point;
+3. at least half the gain is kept without whole-payer indicators.
+
+**E1 (secondary).** As Phase 7: recall at h = 30 or 60 rises by at least 2 points, with the interval above 0, rules 2 and
+3 as for E2. **Expected: no system passes.** That outcome is reported plainly; nothing about early warning is promised.
+
+**A pass recommends only an integration proposal.** That proposal:
+- needs your approval;
+- puts the model behind an off switch, with the product byte-identical when it is off;
+- keeps the evidence gate and human review;
+- shows no probability on screen;
+- never lets the model act as evidence of cause (D1).
+
+**Otherwise:** today's engine is kept for that question, and the report says why.
+
+## 9. Harness acceptance tests (written and passing before any score)
+
+1. S0 path on `p7fr_p6v4_*_dev1-3` reproduces Phase 7's saved S0 results exactly.
+2. **Feature table:**
+   - no value at t uses a row available after t;
+   - a missing month is missing, never zero;
+   - no hidden field or forbidden column is present (checked by name and by a shuffled-label leak test: shuffled
+     labels must give PR-AUC at chance).
+3. **Labels:** no E1 row at or after onset; targets from `onset_at` only.
+4. **Today's order:** the harness's order of open cases on `team_v1` equals the product's `/api/cases` order.
+5. **Determinism:** LightGBM and logistic regression refits on the same data give identical scores.
+6. **R never adds or removes a case:** the set of open cases is identical before and after reordering.
+7. **Thresholds:** every added system's stress-set rate is at most S0 + 0.5 points on development.
+8. **Seeds:** the new runner refuses any seed in the used list (§6). The generator freeze tests pass.
+9. **Product unchanged:** the full test suite passes, and the Phase 8 switch-off fingerprints still match.
+
+## 10. Not done in Stage 2
+
+- No change to `washeej/`, the generator, the demo, `main` or the RM screen.
+- No probability or percentage on screen.
+- No repeated tuning on validation (at most 3 counted versions).
+- No difficult case removed.
+- No deep learning (P11).
+- No new package installed.
+- No real or confidential data.
+- No external model provider.
+
+## 11. Cost (measured 6 Dec 2026 on this machine)
+
+- **New data:**
+  - validation, 36 datasets: about 2.4 GB;
+  - sealed test, 60 datasets: about 5.5 GB;
+  - first-release copies: about 0.4 GB;
+  - these sizes are taken from the Phase 7 equivalents.
+- **Development data:** 36 datasets plus first-release copies, about 2.6 GB. They are in `WASHEEJ_HANDOVER`, not in this
+  folder (decision S2-3).
+- **Free disk on C:** 23 GB (96% used). The total need is about 11 GB plus feature caches.
+- **Time:**
+  - generation is not yet timed, and will be measured on the first dataset and reported;
+  - Phase 7 scoring took about 5 hours per 60 datasets at 3 workers;
+  - the concern layer for R adds the per-alert investigation, about the cost of the Phase 8 fingerprint run.
+
+## 12. Decisions needed before Stage 2 starts
+
+| # | Question | Recommendation |
+|---|---|---|
+| S2-1 | Fresh seeds: validation 82004-82006, sealed test 83005-83008, through a new runner (the frozen generator ties splits to seed blocks) | Yes |
+| S2-2 | Note features: Amendment D1 forbids "text annotations". Phase 7 (approved) used the bank-delivered note *kinds* known at t, not the generator's annotations | Include them as in Phase 7, with the "without notes" ablation reported; or exclude them entirely |
+| S2-3 | Development data: copy 2.6 GB from `WASHEEJ_HANDOVER` into this folder (gitignored, with a checksum manifest), or read it in place | Copy, so this folder stays independent of the other worktree |
+| S2-4 | The R rule's numbers (at least 3 points at top 5; no bank down more than 1 point) | Approve as written; they cannot change after approval |
