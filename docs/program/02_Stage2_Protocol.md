@@ -58,6 +58,9 @@ Section order follows the Phase 7 protocol so the two can be compared line by li
   - A variant with "onset on or before t" is reported beside it.
 - **The model only reorders.** It never adds or removes an open case. So the false-positive count is S0's by
   construction, and the false-positive rule is checked as "unchanged" (§9 test 6).
+- **Eligible units:** only portfolio-months with **more than k** open cases count for a top-k metric. Reordering cannot
+  change precision at k where there are k cases or fewer. The number of eligible units is reported, per bank and
+  pooled.
 - **Metrics:**
   - precision at k and decliners in the top k, for k = 5 (the Overview's "Top 5") and k = 10, per RM portfolio and month;
   - average precision over each bank-month's open cases;
@@ -78,9 +81,13 @@ Every system, S0 included, reads these copies.
 - **Unit:** one row per customer and assessment month, monthly track only.
 - **Eligible:** at least 12 months of history, and the month's data received.
   - A month not received is not a row. Its absence is a coverage feature of later rows (§4.1).
-- **Labels:**
+- **Labels (Amendment D1 mechanics):**
   - Labels come from the hidden truth table. Only Stage 2 code under `eval/` reads it, and only to build targets and
     scores.
+  - Targets are written to a **training-only table**, separate from the feature table. Each row carries the date its
+    label became known, and each split has an as-of cutoff. A manifest records the source datasets, cutoffs and the
+    code commit.
+  - This extends D1/D-3 beyond Phase 7, so it needs your approval first (**decision S2-0**).
   - E2 and E1 targets use `onset_at` only.
   - No E1 row is at or after onset.
 - **Never a feature:**
@@ -99,7 +106,7 @@ Every system, S0 included, reads these copies.
 
 | ID | System | Notes |
 |---|---|---|
-| S0 | Today's engine ("WASHEEJ warning"), reference | Must reproduce `early_eval`'s saved Phase 7 results (§9 test 1) |
+| S0 | Today's engine ("WASHEEJ warning"), reference, at the code on `post-hackathon` when Stage 2 starts (draft written at `35188ef`, engine code hash `c16d776a4916d3e2`; this differs from `demo-ui` by the P5 merges: R1 scope, gate rule 8, merged repeated statements). The commit and hash used are recorded in every result file | Must reproduce `early_eval`'s saved Phase 7 results (§9 test 1) |
 | B1 | Lag-12 detector | As Phase 7 B1 |
 | B2 | Gregorian-only detector | As Phase 7 B2 |
 | B3 | Level-6, level-6-sector, RM rules | As Phase 7 B3 |
@@ -194,7 +201,19 @@ data use. Calendar position enters here as features (§4.1). The B2 Gregorian-on
   demonstrate measurable improvements").
 - K1 is the form that decides for E2 and E1, because the product keeps the engine (as Phase 7).
 
-### 4.5 Calibration and the risk record (brief §3.6), internal only
+### 4.5 From development to validation: one candidate per question
+
+- **Exactly one candidate per question** (E2, R, E1) goes to validation. That limits how often an interval can pass by
+  chance.
+- **Selection rule on development:**
+  - among the systems that meet rules 2 and 3 of §8, take the one with the largest gain on rule 1;
+  - a tie (gains within 0.5 points) goes to the simpler system, in this order: L, G, K2, K1, K3, K4 (K5 for R);
+  - if no system meets rules 2 and 3 on development, that question has **no candidate**, and today's engine is kept for
+    it.
+- **A "version"** is one frozen, committed set of all chosen candidates.
+- **The cap of 3** counts validation scoring runs in total, not runs per system.
+
+### 4.6 Calibration and the risk record (brief §3.6), internal only
 
 - **Calibration** is fitted on development out-of-fold scores: Platt for logistic regression, isotonic for LightGBM.
   Brier score and reliability curves are reported. **No probability or percentage is shown on the RM screen** (D-2,
@@ -289,9 +308,16 @@ candidate failed would be changing the protocol to improve a result.
 
 **Otherwise:** today's engine is kept for that question, and the report says why.
 
+**If nothing passes:**
+- A question whose candidate fails validation gets **no sealed test**.
+- If no question passes validation, seeds 83005-83008 are **never generated**, so they stay fresh for a later protocol.
+  This also saves about 5.5 GB of disk.
+
 ## 9. Harness acceptance tests (written and passing before any score)
 
-1. S0 path on `p7fr_p6v4_*_dev1-3` reproduces Phase 7's saved S0 results exactly.
+1. S0 path on `p7fr_p6v4_*_dev1-3` reproduces Phase 7's saved S0 results exactly. This is checked by **recomputing
+   and comparing values**, never by finding a cached score: the engine code hash changed with the P5 merges, so cached
+   scores keyed on the old hash would only look missing. Any difference is reported and explained before going on.
 2. **Feature table:**
    - no value at t uses a row available after t;
    - a missing month is missing, never zero;
@@ -335,6 +361,7 @@ candidate failed would be changing the protocol to improve a result.
 
 | # | Question | Recommendation |
 |---|---|---|
+| S2-0 | Extend Amendment D1 / Extension D-3 to the candidates pre-registered in this protocol. As worded, D-3 covers only Phase 7 candidates | Yes, on the same terms: training-only labels, as-of cutoff, manifest, off switch, no probability on screen |
 | S2-1 | Fresh seeds: validation 82004-82006, sealed test 83005-83008, through a new runner (the frozen generator ties splits to seed blocks) | Yes |
 | S2-2 | Note features: Amendment D1 forbids "text annotations". Phase 7 (approved) used the bank-delivered note *kinds* known at t, not the generator's annotations | Include them as in Phase 7, with the "without notes" ablation reported; or exclude them entirely |
 | S2-3 | Development data: copy 2.6 GB from `WASHEEJ_HANDOVER` into this folder (gitignored, with a checksum manifest), or read it in place | Copy, so this folder stays independent of the other worktree |
