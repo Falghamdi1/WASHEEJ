@@ -24,7 +24,8 @@ from washeej.context import DataContext
 from washeej.diagnose import DiagnoseConfig, diagnose
 from washeej.gate import apply_gate, check
 from washeej.playbook import PLAYBOOK, actions_for, default_action
-from washeej.report import template_report
+from washeej.i18n import tr
+from washeej.report import fixed_headline, template_report
 from washeej.schemas import Alert, Diagnosis, EvidenceItem, GateResult, Report, Statement, Verdict
 from washeej.tools import TOOLS, run_all
 
@@ -154,11 +155,13 @@ def _check_with_abstain(rep: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseC
     return check(rep, dx, alert, cfg)
 
 
-def _parse_report(text: str, alert: Alert, dx: Diagnosis) -> Report:
+def _parse_report(text: str, alert: Alert, dx: Diagnosis, language: str = "en") -> Report:
     sub = json.loads(text)
     verdict = Verdict(sub["verdict"])
+    headline = fixed_headline(verdict, dx.scope)      # the model's own headline is ignored
     return Report(alert_id=alert.alert_id, customer_id=alert.customer_id, verdict=verdict,
-                  confidence=dx.confidence if verdict == dx.verdict else "n/a", headline=str(sub["headline"])[:200],
+                  confidence=dx.confidence if verdict == dx.verdict else "n/a",
+                  headline=tr(headline) if language == "ar" else headline,
                   statements=[Statement(text=str(s["text"]), kind=s["kind"], evidence_ids=[str(x) for x in s.get("evidence_ids", [])])
                               for s in sub["statements"]],
                   missing_evidence=dx.missing_evidence, recommended_action_id=default_action(verdict, dx.scope),
@@ -216,7 +219,7 @@ def local_investigate(alert: Alert, dx: Diagnosis, evidence: list[EvidenceItem],
         account(res)
         inv.raw_outputs.append(res.content)
         try:
-            rep = _parse_report(res.content, alert, dx)
+            rep = _parse_report(res.content, alert, dx, language)
             inv.json_valid.append(True)
             failures = _check_with_abstain(rep, dx, alert, cfg)
         except (json.JSONDecodeError, KeyError, ValueError, TypeError) as e:

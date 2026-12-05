@@ -19,6 +19,13 @@ _HEAD = {
 }
 
 
+def fixed_headline(verdict: Verdict, scope: str) -> str:
+    """The headline for a verdict and scope. Local-model reports use it too: a model-written headline once stated the
+    opposite direction and passed the gate, which checks numbers and banned claims, not meaning."""
+    return _HEAD[verdict] + {"single_product": " (single product)", "multi_product": " (several products)",
+                             "relationship_wide": " (relationship-wide)"}.get(scope, "")
+
+
 def template_report(alert: Alert, dx: Diagnosis) -> Report:
     v = dx.verdict
     top = {h.name for h in sorted(dx.hypotheses, key=lambda h: h.score, reverse=True)[:2]}
@@ -33,8 +40,6 @@ def template_report(alert: Alert, dx: Diagnosis) -> Report:
     for m in dx.missing_evidence[:4]:
         statements.append(Statement(text=m, kind="unknown"))
     action = default_action(v, dx.scope)
-    scope_txt = {"single_product": " (single product)", "multi_product": " (several products)",
-                 "relationship_wide": " (relationship-wide)"}.get(dx.scope, "")
     return Report(alert_id=alert.alert_id, customer_id=alert.customer_id, verdict=v, confidence=dx.confidence,
-                  headline=_HEAD[v] + scope_txt, statements=statements, missing_evidence=dx.missing_evidence,
+                  headline=fixed_headline(v, dx.scope), statements=statements, missing_evidence=dx.missing_evidence,
                   recommended_action_id=action, next_investigation=PLAYBOOK[action].steps[0], generated_by="template")
