@@ -16,6 +16,7 @@ from eval import early_eval as E
 from eval import p7_dev as P7
 from eval import p7_harness as H
 from eval import s2_dev as S
+from eval import s2_v2_data as DATA
 from eval import s2_v2_dev as V
 from washeej import config
 
@@ -113,7 +114,7 @@ def main() -> None:
     out = dict(label=config.SYNTHETIC_LABEL, banks={})
     for b in V.BANKS:
         sc, ctx = V.oof_scores(b), V.Ctx(b)
-        D = S.load_bank(b)
+        D = DATA.load_central(b)
         out["banks"][b] = dict(d2_stress_score_distribution=d2_score_distribution(b, sc, ctx), d3_added_false_positives=d3_composition(b, sc, ctx),
                                d5_discrimination_calibration=d5_discrimination(b, sc), d4_feature_group_drop=d4_group_drop(b, D, ctx))
         (V.OUT / "diagnostics.json").write_text(json.dumps(out, indent=1, default=float), encoding="utf-8")
