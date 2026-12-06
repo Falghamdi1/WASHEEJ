@@ -6,7 +6,14 @@ from pathlib import Path
 import pytest
 
 from eval import s2_seeds as S
+from eval import s2_freeze as FZ
 from washeej import config
+
+
+def sealed_test_allowed() -> bool:
+    """The sealed test may exist only after a recorded validation pass (and the user's approval, recorded in the roadmap)."""
+    r = config.RESULTS / "stage2" / "validation" / "validation_v1.json"
+    return r.exists() and bool(json.loads(r.read_text(encoding="utf-8")).get("decision", {}).get("passes"))
 
 
 def test_used_seeds_are_refused_and_fresh_seeds_are_not_used():
@@ -22,7 +29,8 @@ def test_every_seed_in_a_local_manifest_is_in_the_used_list():
     for f in config.SYNTH.glob("*/meta/*.json"):
         seen |= {int(m) for m in re.findall(r'"seed"\s*:\s*(\d+)', f.read_text(encoding="utf-8"))}
     seen = {s for s in seen if s >= 60000}
-    assert seen <= S.USED, sorted(seen - S.USED)
+    allowed = S.USED | (set(S.FRESH["val"]) if FZ.SPEC.exists() else set()) | (set(S.FRESH["test"]) if sealed_test_allowed() else set())
+    assert seen <= allowed, sorted(seen - allowed)
 
 
 def test_fresh_seeds_fall_in_the_right_frozen_generator_split():
@@ -34,7 +42,10 @@ def test_job_names_continue_the_phase7_numbering_and_are_new():
     names = [j[0] for split in S.FRESH for j in S.jobs(split)]
     assert len(names) == len(set(names)) == 36 + 60          # validation 4 banks x 3 regimes x 3 seeds; test 5 x 3 x 4
     assert all(re.fullmatch(r"p6v4_[a-e]_(pessimistic|central|favourable)_(val[456]|test[5678])", n) for n in names)
-    assert not any((config.SYNTH / n).exists() for n in names), "a Stage 2 dataset exists before its stage"
+    val = [n for n in names if re.search(r"_val[456]$", n)]
+    test = [n for n in names if re.search(r"_test[5678]$", n)]
+    assert FZ.SPEC.exists() or not any((config.SYNTH / n).exists() for n in val), "validation data exist but the candidate is not frozen"
+    assert sealed_test_allowed() or not any((config.SYNTH / n).exists() for n in test), "sealed-test data exist without a recorded validation pass"
 
 
 def test_sealed_test_is_refused_until_candidates_are_frozen(monkeypatch, tmp_path):
@@ -251,8 +262,6 @@ def test_shuffled_labels_give_chance_level_on_real_features():
 
 
 # ------------------------------------------------------------------------------------------------ the freeze
-from eval import s2_freeze as FZ
-
 frozen = pytest.mark.skipif(not FZ.SPEC.exists(), reason="E2 candidate not frozen yet")
 
 

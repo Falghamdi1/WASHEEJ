@@ -185,3 +185,8 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   development run, with the label table and manifest written to disk under `stage2/`.
 - R sample size counted from S0 flags and `rm_id` only: 494 eligible units at k = 5 and 16 at k = 10 (central, development); bank B 10. Amendment A2 proposed in the protocol, awaiting the user's decision.
 - Amendment A2 approved (00029e3). Development run done (`eval/s2_dev.py`, `eval/s2_select.py`, report `03_Stage2_Development_Results.md`, commit 4d06e89): E2 candidate K1_G (+9.2 points, meets rule 1 on development), E1 candidate K1_L (+0.12, not shown), R candidate R_L (+2.3 points, decisive, below the 3-point bar). No validation seed generated, nothing frozen; sending E1 and R to validation is the user's decision.
+- **E2 frozen (6 Dec, commit 292ea8f):** user approved sending only E2 (LightGBM added to S0, candidate `E2:K1_G`) to validation; E1 and R are not validated.
+  Frozen file, models and criteria: `deliverables/program_stage2/frozen_candidates.json`. Full suite before the freeze: 731 tests, 0 failed, 4 skipped; Phase 8
+  fingerprints match; engine code hash `c16d776a4916d3e2`; `washeej/` unchanged since the P5 merge. **Rule for the sealed test (83005-83008): it is generated only
+  after a recorded validation pass AND the user's explicit approval.** `eval/s2_seeds.py` (hashed, so not edited) only checks that the frozen file exists.
+
