@@ -189,4 +189,9 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   Frozen file, models and criteria: `deliverables/program_stage2/frozen_candidates.json`. Full suite before the freeze: 731 tests, 0 failed, 4 skipped; Phase 8
   fingerprints match; engine code hash `c16d776a4916d3e2`; `washeej/` unchanged since the P5 merge. **Rule for the sealed test (83005-83008): it is generated only
   after a recorded validation pass AND the user's explicit approval.** `eval/s2_seeds.py` (hashed, so not edited) only checks that the frozen file exists.
+- **E2 validation, version 1 of 3, 6 Dec 2026 (report `04_Stage2_Validation_Results.md`):** the frozen E2 candidate **does not meet its frozen criteria**.
+  Rule 1 met (pooled 501 -> 679 of 1,620 decliners, +10.99 points, interval [9.51, 12.59]); rule 3 met (+7.10 points without whole-payer and renewals);
+  **rule 2 not met**: stress-set share warned rose by +0.296 (A), +0.682 (B), +0.801 (C) and +0.450 (D) points against the 0.5-point allowance. Today's engine is kept for E2;
+  the model is not integrated; nothing re-tuned. The sealed test (83005-83008) is **not generated**. Seeds 82004-82006 are consumed. Full suite after the run: 734 tests, 0 failed, 4 skipped.
+  E2 is detection after onset, not early prediction. Next steps are the user's decision.
 
