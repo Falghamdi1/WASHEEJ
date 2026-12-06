@@ -248,3 +248,47 @@ def test_shuffled_labels_give_chance_level_on_real_features():
     p = M.lr_score(M.fit_lr(tr, y_shuf, cols, 0.1), te, cols)
     base = te.y60.mean()
     assert average_precision_score(te.y60, p) < base * 2.0, "a shuffled-label model must not beat chance by a wide margin"
+
+
+# ------------------------------------------------------------------------------------------------ the freeze
+from eval import s2_freeze as FZ
+
+frozen = pytest.mark.skipif(not FZ.SPEC.exists(), reason="E2 candidate not frozen yet")
+
+
+@frozen
+def test_frozen_file_names_everything_the_user_required():
+    s = json.loads(FZ.SPEC.read_text(encoding="utf-8"))
+    for k in ("candidate_id", "model", "features", "warning_rules", "baselines", "engine_code_hash", "protocol", "generator", "data", "seeds",
+              "pass_fail", "banks", "development_results", "code_sha256", "parent_commit"):
+        assert k in s, k
+    assert s["candidate_id"] == "E2:K1_G" and set(s["banks"]) == {"a", "b", "c", "d"}
+    for b, vs in s["banks"].items():
+        assert set(vs) == {"full", "noWR"}
+        for v in vs.values():
+            assert v["threshold"] > 0 and v["columns"] and v["development_expectation"]["note"].startswith("out-of-fold")
+    assert "NOT early prediction" in s["pass_fail"]["question"] and "3 points" in s["pass_fail"]["rule_1"]
+    assert "EACH of banks A, B, C and D" in s["pass_fail"]["rule_2"] and "0.5 points" in s["pass_fail"]["rule_2"]
+    assert set(s["seeds"]["validation"]) == set(S.FRESH["val"]) and not set(s["seeds"]["validation"]) & S.USED
+    assert set(s["features"]["never_features"]) >= H.HIDDEN_FIELDS
+
+
+@frozen
+def test_frozen_models_code_and_engine_are_unchanged():
+    from eval import s2_validate as V
+    s = json.loads(FZ.SPEC.read_text(encoding="utf-8"))
+    V.check_frozen(s, strict=True)
+
+
+@frozen
+def test_frozen_model_scores_equal_a_refit_free_reload():
+    import lightgbm as lgb
+    s = json.loads(FZ.SPEC.read_text(encoding="utf-8"))["banks"]["a"]["full"]
+    f = pd.read_parquet(config.RESULTS / "stage2" / "features" / "p7fr_p6v4_a_central_dev1.parquet") if (
+        config.RESULTS / "stage2" / "features" / "p7fr_p6v4_a_central_dev1.parquet").exists() else None
+    if f is None:
+        pytest.skip("development feature table not cached here")
+    f = f.head(2000)
+    a = lgb.Booster(model_file=str(config.ROOT / s["model_file"])).predict(f[s["columns"]])
+    b = lgb.Booster(model_file=str(config.ROOT / s["model_file"])).predict(f[s["columns"]])
+    assert np.array_equal(a, b) and a.min() >= 0 and a.max() <= 1

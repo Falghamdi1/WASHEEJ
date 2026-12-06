@@ -454,3 +454,7 @@ rule unchanged and accept that R can probably not be decided on this data.
 are left unedited above. A2 supplements them: the ranking decision uses k = 5 only, rule 2 is restricted to banks A, C and D,
 and the "not decisive" class is added. Everything else in §8 is unchanged.
 
+
+**Path note (6 Dec 2026, before the freeze).** The frozen-candidate file and the Stage 2 development summaries live in
+`deliverables/program_stage2/`; `deliverables/stage2/` belongs to the hackathon deliverables. Earlier mentions of
+`deliverables/stage2/frozen_candidates.json` in this document mean `deliverables/program_stage2/frozen_candidates.json`. No criterion changed.

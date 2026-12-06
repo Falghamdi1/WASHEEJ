@@ -1,0 +1,113 @@
+{
+ "per_bank_regime": {
+  "a/central": {
+   "units_with_any_case": 967,
+   "mean_open": 3.12,
+   "max_open": 12,
+   "units_gt5": 90,
+   "units_gt10": 2,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 2
+  },
+  "a/favourable": {
+   "units_with_any_case": 966,
+   "mean_open": 3.12,
+   "max_open": 12,
+   "units_gt5": 94,
+   "units_gt10": 2,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 2
+  },
+  "a/pessimistic": {
+   "units_with_any_case": 968,
+   "mean_open": 3.11,
+   "max_open": 12,
+   "units_gt5": 90,
+   "units_gt10": 2,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 2
+  },
+  "b/central": {
+   "units_with_any_case": 753,
+   "mean_open": 2.02,
+   "max_open": 8,
+   "units_gt5": 10,
+   "units_gt10": 0,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 0
+  },
+  "b/favourable": {
+   "units_with_any_case": 760,
+   "mean_open": 2.0,
+   "max_open": 8,
+   "units_gt5": 11,
+   "units_gt10": 0,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 0
+  },
+  "b/pessimistic": {
+   "units_with_any_case": 749,
+   "mean_open": 2.02,
+   "max_open": 9,
+   "units_gt5": 10,
+   "units_gt10": 0,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 0
+  },
+  "c/central": {
+   "units_with_any_case": 1008,
+   "mean_open": 4.52,
+   "max_open": 12,
+   "units_gt5": 302,
+   "units_gt10": 10,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 3
+  },
+  "c/favourable": {
+   "units_with_any_case": 1005,
+   "mean_open": 4.54,
+   "max_open": 12,
+   "units_gt5": 299,
+   "units_gt10": 10,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 3
+  },
+  "c/pessimistic": {
+   "units_with_any_case": 1008,
+   "mean_open": 4.5,
+   "max_open": 12,
+   "units_gt5": 299,
+   "units_gt10": 8,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 3
+  },
+  "d/central": {
+   "units_with_any_case": 940,
+   "mean_open": 3.16,
+   "max_open": 19,
+   "units_gt5": 92,
+   "units_gt10": 4,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 2
+  },
+  "d/favourable": {
+   "units_with_any_case": 945,
+   "mean_open": 3.13,
+   "max_open": 19,
+   "units_gt5": 94,
+   "units_gt10": 3,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 1
+  },
+  "d/pessimistic": {
+   "units_with_any_case": 939,
+   "mean_open": 3.15,
+   "max_open": 19,
+   "units_gt5": 93,
+   "units_gt10": 4,
+   "seeds_gt5_of3": 3,
+   "seeds_gt10_of3": 2
+  }
+ },
+ "note": "S0 flags and rm_id only; no label read"
+}

@@ -1,0 +1,1625 @@
+{
+ "e2": {
+  "question": "e2",
+  "metric": "det60",
+  "systems": {
+   "K1_L": {
+    "k_system": 575,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": 0.030864197530864196,
+    "ci95": [
+     0.022839506172839506,
+     0.03888888888888889
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.03271604938271605,
+     "ci95": [
+      0.024074074074074074,
+      0.04197530864197531
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.03194444444444444,
+     "gain_without_notes": 0.034722222222222224
+    },
+    "beats_parts": true
+   },
+   "K2_L": {
+    "k_system": 569,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": 0.027160493827160494,
+    "ci95": [
+     0.019753086419753086,
+     0.03518518518518519
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.02345679012345679,
+     "ci95": [
+      0.016666666666666666,
+      0.030864197530864196
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K1_G": {
+    "k_system": 674,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": 0.09197530864197531,
+    "ci95": [
+     0.07777777777777778,
+     0.10617283950617284
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.07222222222222222,
+     "ci95": [
+      0.05925925925925926,
+      0.08580246913580247
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.09444444444444444,
+     "gain_without_notes": 0.08611111111111111
+    },
+    "beats_parts": true
+   },
+   "K2_G": {
+    "k_system": 629,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": 0.06419753086419754,
+    "ci95": [
+     0.05246913580246913,
+     0.07654320987654321
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.04506172839506173,
+     "ci95": [
+      0.03518518518518519,
+      0.05617283950617284
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K3": {
+    "k_system": 672,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": 0.09074074074074075,
+    "ci95": [
+     0.07716049382716049,
+     0.10493827160493827
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.06604938271604938,
+     "ci95": [
+      0.053703703703703705,
+      0.07779320987654313
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K4": {
+    "k_system": 215,
+    "k_s0": 525,
+    "n": 1620,
+    "gain": -0.19135802469135801,
+    "ci95": [
+     -0.21358024691358024,
+     -0.17160493827160495
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.005185185185185185,
+      "s0": 0.40469135802469136,
+      "diff_points": -39.951
+     },
+     "b": {
+      "system": 0.0032828282828282827,
+      "s0": 0.1787878787878788,
+      "diff_points": -17.551
+     },
+     "c": {
+      "system": 0.011369509043927648,
+      "s0": 0.5633074935400517,
+      "diff_points": -55.194
+     },
+     "d": {
+      "system": 0.005555555555555556,
+      "s0": 0.37883597883597886,
+      "diff_points": -37.328
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": -0.19444444444444445,
+     "ci95": [
+      -0.21481481481481482,
+      -0.17405864197530874
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   }
+  },
+  "eligible": [
+   "K1_L",
+   "K1_G"
+  ],
+  "selected": "K1_G",
+  "selected_meets_rule1_on_development": true,
+  "selected_reading": "gain shown"
+ },
+ "e1_30": {
+  "question": "e1_30",
+  "metric": "early30",
+  "systems": {
+   "K1_L": {
+    "k_system": 157,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": 0.0012345679012345679,
+    "ci95": [
+     0.0,
+     0.0030864197530864196
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0012345679012345679,
+     "ci95": [
+      0.0,
+      0.0030864197530864196
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.002777777777777778,
+     "gain_without_notes": 0.001388888888888889
+    },
+    "beats_parts": true
+   },
+   "K2_L": {
+    "k_system": 156,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   },
+   "K1_G": {
+    "k_system": 159,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": 0.0024691358024691358,
+    "ci95": [
+     0.0006172839506172839,
+     0.0049382716049382715
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rule3": false,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.002777777777777778,
+     "gain_without_notes": 0.0
+    },
+    "beats_parts": true
+   },
+   "K2_G": {
+    "k_system": 156,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K3": {
+    "k_system": 158,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": 0.001851851851851852,
+    "ci95": [
+     0.0,
+     0.004320987654320987
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0012345679012345679,
+     "ci95": [
+      0.0,
+      0.0030864197530864196
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K4": {
+    "k_system": 1,
+    "k_s0": 155,
+    "n": 1620,
+    "gain": -0.09506172839506173,
+    "ci95": [
+     -0.10925925925925926,
+     -0.08024691358024691
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.0032098765432098763,
+      "s0": 0.40469135802469136,
+      "diff_points": -40.148
+     },
+     "b": {
+      "system": 0.0012626262626262627,
+      "s0": 0.1787878787878788,
+      "diff_points": -17.753
+     },
+     "c": {
+      "system": 0.0069767441860465115,
+      "s0": 0.5633074935400517,
+      "diff_points": -55.633
+     },
+     "d": {
+      "system": 0.0015873015873015873,
+      "s0": 0.37883597883597886,
+      "diff_points": -37.725
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": -0.09506172839506173,
+     "ci95": [
+      -0.10987654320987654,
+      -0.0808641975308642
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   }
+  },
+  "eligible": [
+   "K1_L"
+  ],
+  "selected": "K1_L",
+  "selected_meets_rule1_on_development": false,
+  "selected_reading": "not shown (interval includes 0)"
+ },
+ "e1_60": {
+  "question": "e1_60",
+  "metric": "early60",
+  "systems": {
+   "K1_L": {
+    "k_system": 135,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.001388888888888889,
+     "gain_without_notes": 0.001388888888888889
+    },
+    "beats_parts": true
+   },
+   "K2_L": {
+    "k_system": 134,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   },
+   "K1_G": {
+    "k_system": 135,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0012345679012345679,
+     "ci95": [
+      0.0,
+      0.0030864197530864196
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.001388888888888889,
+     "gain_without_notes": 0.0
+    },
+    "beats_parts": true
+   },
+   "K2_G": {
+    "k_system": 136,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": 0.0012345679012345679,
+    "ci95": [
+     0.0,
+     0.0030864197530864196
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.001851851851851852,
+     "ci95": [
+      0.0,
+      0.004320987654320987
+     ]
+    },
+    "rule3": true,
+    "beats_parts": true
+   },
+   "K3": {
+    "k_system": 135,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K4": {
+    "k_system": 1,
+    "k_s0": 134,
+    "n": 1620,
+    "gain": -0.08209876543209876,
+    "ci95": [
+     -0.0962962962962963,
+     -0.0691358024691358
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.003950617283950617,
+      "s0": 0.40469135802469136,
+      "diff_points": -40.074
+     },
+     "b": {
+      "system": 0.0015151515151515152,
+      "s0": 0.1787878787878788,
+      "diff_points": -17.727
+     },
+     "c": {
+      "system": 0.008527131782945736,
+      "s0": 0.5633074935400517,
+      "diff_points": -55.478
+     },
+     "d": {
+      "system": 0.0031746031746031746,
+      "s0": 0.37883597883597886,
+      "diff_points": -37.566
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": -0.08209876543209876,
+     "ci95": [
+      -0.09567901234567901,
+      -0.0691358024691358
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   }
+  },
+  "eligible": [
+   "K1_L",
+   "K1_G",
+   "K2_G"
+  ],
+  "selected": "K1_L",
+  "selected_meets_rule1_on_development": false,
+  "selected_reading": "not shown (interval includes 0)"
+ },
+ "e1_90": {
+  "question": "e1_90",
+  "metric": "early90",
+  "systems": {
+   "K1_L": {
+    "k_system": 111,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rule3": false,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.0,
+     "gain_without_notes": 0.0
+    },
+    "beats_parts": true
+   },
+   "K2_L": {
+    "k_system": 111,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   },
+   "K1_G": {
+    "k_system": 112,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": true,
+    "notes_ablation": {
+     "banks": [
+      "a",
+      "c"
+     ],
+     "gain_with_notes": 0.0,
+     "gain_without_notes": 0.0
+    },
+    "beats_parts": true
+   },
+   "K2_G": {
+    "k_system": 114,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": 0.001851851851851852,
+    "ci95": [
+     0.0,
+     0.004320987654320987
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": false,
+    "beats_parts": true
+   },
+   "K3": {
+    "k_system": 112,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": 0.0006172839506172839,
+    "ci95": [
+     0.0,
+     0.001851851851851852
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.4096296296296296,
+      "s0": 0.40469135802469136,
+      "diff_points": 0.494
+     },
+     "b": {
+      "system": 0.18358585858585857,
+      "s0": 0.1787878787878788,
+      "diff_points": 0.48
+     },
+     "c": {
+      "system": 0.568217054263566,
+      "s0": 0.5633074935400517,
+      "diff_points": 0.491
+     },
+     "d": {
+      "system": 0.3835978835978836,
+      "s0": 0.37883597883597886,
+      "diff_points": 0.476
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": 0.0006172839506172839,
+     "ci95": [
+      0.0,
+      0.001851851851851852
+     ]
+    },
+    "rule3": true,
+    "beats_parts": false
+   },
+   "K4": {
+    "k_system": 1,
+    "k_s0": 111,
+    "n": 1620,
+    "gain": -0.06790123456790123,
+    "ci95": [
+     -0.0808641975308642,
+     -0.05617283950617284
+    ],
+    "stress_fp_by_bank": {
+     "a": {
+      "system": 0.0034567901234567903,
+      "s0": 0.40469135802469136,
+      "diff_points": -40.123
+     },
+     "b": {
+      "system": 0.0012626262626262627,
+      "s0": 0.1787878787878788,
+      "diff_points": -17.753
+     },
+     "c": {
+      "system": 0.0069767441860465115,
+      "s0": 0.5633074935400517,
+      "diff_points": -55.633
+     },
+     "d": {
+      "system": 0.002380952380952381,
+      "s0": 0.37883597883597886,
+      "diff_points": -37.646
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "gain": -0.06790123456790123,
+     "ci95": [
+      -0.08024691358024691,
+      -0.05554012345679021
+     ]
+    },
+    "rule3": false,
+    "beats_parts": false
+   }
+  },
+  "eligible": [
+   "K1_G"
+  ],
+  "selected": "K1_G",
+  "selected_meets_rule1_on_development": false,
+  "selected_reading": "not shown (interval includes 0)"
+ },
+ "e1_candidate": {
+  "horizon": "e1_30",
+  "system": "K1_L",
+  "gain": 0.0012345679012345679
+ },
+ "R": {
+  "question": "R",
+  "metric": "precision at 5 per RM portfolio-month",
+  "eligible_units_checked_against_A2": {
+   "pooled": {
+    "5": 494,
+    "10": 16
+   },
+   "bank": {
+    "a": 90,
+    "b": 10,
+    "c": 302,
+    "d": 92
+   }
+  },
+  "today_precision_at_5_pooled": 0.2433198380566802,
+  "eligible_units_pooled": 494,
+  "clusters": 77,
+  "systems": {
+   "K5_G": {
+    "diff": 0.027125506072874492,
+    "ci95": [
+     0.01834450034227555,
+     0.03625514763376401
+    ],
+    "units": 494,
+    "clusters": 77,
+    "width": 0.017910647291488457,
+    "decisive": true,
+    "by_bank": {
+     "a": {
+      "eligible_units": 90,
+      "diff": 0.026666666666666672,
+      "today": 0.23555555555555557,
+      "system": 0.26222222222222225
+     },
+     "b": {
+      "eligible_units": 10,
+      "diff": 0.04,
+      "today": 0.48,
+      "system": 0.52
+     },
+     "c": {
+      "eligible_units": 302,
+      "diff": 0.02913907284768212,
+      "today": 0.21258278145695364,
+      "system": 0.24172185430463577
+     },
+     "d": {
+      "eligible_units": 92,
+      "diff": 0.01956521739130435,
+      "today": 0.3260869565217392,
+      "system": 0.34565217391304354
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "diff": 0.022672064777327937,
+     "ci95": [
+      0.013279544523779845,
+      0.03221616888152089
+     ]
+    },
+    "rule3": true,
+    "distress_counted_as_non_hit": {
+     "diff": 0.02753036437246964,
+     "ci95": [
+      0.019696823446823445,
+      0.037068240374941705
+     ]
+    },
+    "k10_descriptive_only": {
+     "units": 16,
+     "diff": -0.012499999999999997,
+     "ci95": [
+      -0.03333333333333333,
+      0.007142857142857145
+     ]
+    }
+   },
+   "K5_L": {
+    "diff": 0.024696356275303644,
+    "ci95": [
+     0.01531241690346464,
+     0.03413174310314529
+    ],
+    "units": 494,
+    "clusters": 77,
+    "width": 0.01881932619968065,
+    "decisive": true,
+    "by_bank": {
+     "a": {
+      "eligible_units": 90,
+      "diff": 0.02222222222222222,
+      "today": 0.23555555555555557,
+      "system": 0.2577777777777778
+     },
+     "b": {
+      "eligible_units": 10,
+      "diff": -0.019999999999999997,
+      "today": 0.48,
+      "system": 0.45999999999999996
+     },
+     "c": {
+      "eligible_units": 302,
+      "diff": 0.03245033112582782,
+      "today": 0.21258278145695364,
+      "system": 0.24503311258278146
+     },
+     "d": {
+      "eligible_units": 92,
+      "diff": 0.006521739130434786,
+      "today": 0.3260869565217392,
+      "system": 0.33260869565217394
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "diff": 0.019838056680161944,
+     "ci95": [
+      0.009359319806128317,
+      0.029924577112077112
+     ]
+    },
+    "rule3": true,
+    "distress_counted_as_non_hit": {
+     "diff": 0.024291497975708502,
+     "ci95": [
+      0.015529346526041102,
+      0.03389393305439329
+     ]
+    },
+    "k10_descriptive_only": {
+     "units": 16,
+     "diff": -0.012500000000000004,
+     "ci95": [
+      -0.03333333333333335,
+      0.0
+     ]
+    }
+   },
+   "R_G": {
+    "diff": 0.027125506072874492,
+    "ci95": [
+     0.018278854409419846,
+     0.036450732123705906
+    ],
+    "units": 494,
+    "clusters": 77,
+    "width": 0.01817187771428606,
+    "decisive": true,
+    "by_bank": {
+     "a": {
+      "eligible_units": 90,
+      "diff": 0.026666666666666672,
+      "today": 0.23555555555555557,
+      "system": 0.26222222222222225
+     },
+     "b": {
+      "eligible_units": 10,
+      "diff": 0.02,
+      "today": 0.48,
+      "system": 0.5
+     },
+     "c": {
+      "eligible_units": 302,
+      "diff": 0.029801324503311258,
+      "today": 0.21258278145695364,
+      "system": 0.2423841059602649
+     },
+     "d": {
+      "eligible_units": 92,
+      "diff": 0.01956521739130435,
+      "today": 0.3260869565217392,
+      "system": 0.34565217391304354
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "diff": 0.023481781376518223,
+     "ci95": [
+      0.013360473208072373,
+      0.033675893048690245
+     ]
+    },
+    "rule3": true,
+    "distress_counted_as_non_hit": {
+     "diff": 0.026720647773279354,
+     "ci95": [
+      0.018677624570186305,
+      0.03647313941187095
+     ]
+    },
+    "k10_descriptive_only": {
+     "units": 16,
+     "diff": -0.012499999999999997,
+     "ci95": [
+      -0.03333333333333333,
+      0.007142857142857145
+     ]
+    }
+   },
+   "R_L": {
+    "diff": 0.023076923076923075,
+    "ci95": [
+     0.013740294204370472,
+     0.03224453839238766
+    ],
+    "units": 494,
+    "clusters": 77,
+    "width": 0.018504244188017188,
+    "decisive": true,
+    "by_bank": {
+     "a": {
+      "eligible_units": 90,
+      "diff": 0.02,
+      "today": 0.23555555555555557,
+      "system": 0.25555555555555554
+     },
+     "b": {
+      "eligible_units": 10,
+      "diff": 5.551115123125783e-18,
+      "today": 0.48,
+      "system": 0.48
+     },
+     "c": {
+      "eligible_units": 302,
+      "diff": 0.029801324503311258,
+      "today": 0.21258278145695364,
+      "system": 0.2423841059602649
+     },
+     "d": {
+      "eligible_units": 92,
+      "diff": 0.006521739130434786,
+      "today": 0.3260869565217392,
+      "system": 0.332608695652174
+     }
+    },
+    "rule2": true,
+    "without_whole_payer_and_renewals": {
+     "diff": 0.02064777327935223,
+     "ci95": [
+      0.009731985847604511,
+      0.031395411352838215
+     ]
+    },
+    "rule3": true,
+    "distress_counted_as_non_hit": {
+     "diff": 0.022267206477732792,
+     "ci95": [
+      0.013383814575605115,
+      0.032062125010563075
+     ]
+    },
+    "k10_descriptive_only": {
+     "units": 16,
+     "diff": -0.012500000000000004,
+     "ci95": [
+      -0.03333333333333335,
+      0.0
+     ]
+    }
+   }
+  },
+  "eligible": [
+   "K5_G",
+   "K5_L",
+   "R_G",
+   "R_L"
+  ],
+  "selected": "R_L",
+  "selected_meets_rule1_on_development": false,
+  "selected_reading": "gain shown"
+ },
+ "breakdowns": {
+  "e2": {
+   "S0": {
+    "sector": {
+     "construction": {
+      "n": 181,
+      "detected": 66
+     },
+     "food_restaurants": {
+      "n": 203,
+      "detected": 55
+     },
+     "healthcare": {
+      "n": 196,
+      "detected": 57
+     },
+     "logistics": {
+      "n": 174,
+      "detected": 59
+     },
+     "manufacturing": {
+      "n": 163,
+      "detected": 57
+     },
+     "real_estate": {
+      "n": 164,
+      "detected": 43
+     },
+     "retail": {
+      "n": 206,
+      "detected": 76
+     },
+     "technology": {
+      "n": 176,
+      "detected": 53
+     },
+     "wholesale": {
+      "n": 157,
+      "detected": 59
+     }
+    },
+    "size_band": {
+     "large": {
+      "n": 147,
+      "detected": 44
+     },
+     "medium": {
+      "n": 411,
+      "detected": 139
+     },
+     "micro": {
+      "n": 376,
+      "detected": 118
+     },
+     "small": {
+      "n": 686,
+      "detected": 224
+     }
+    },
+    "scenario_id": {
+     "P01": {
+      "n": 280,
+      "detected": 34
+     },
+     "P02": {
+      "n": 77,
+      "detected": 4
+     },
+     "P03": {
+      "n": 181,
+      "detected": 64
+     },
+     "P04": {
+      "n": 229,
+      "detected": 87
+     },
+     "P05": {
+      "n": 147,
+      "detected": 55
+     },
+     "P06": {
+      "n": 129,
+      "detected": 23
+     },
+     "P07": {
+      "n": 147,
+      "detected": 70
+     },
+     "P08": {
+      "n": 116,
+      "detected": 24
+     },
+     "P09": {
+      "n": 115,
+      "detected": 34
+     },
+     "P10": {
+      "n": 77,
+      "detected": 42
+     },
+     "P11": {
+      "n": 78,
+      "detected": 66
+     },
+     "P12": {
+      "n": 44,
+      "detected": 22
+     }
+    }
+   },
+   "K1_G": {
+    "sector": {
+     "construction": {
+      "n": 181,
+      "detected": 93
+     },
+     "food_restaurants": {
+      "n": 203,
+      "detected": 63
+     },
+     "healthcare": {
+      "n": 196,
+      "detected": 77
+     },
+     "logistics": {
+      "n": 174,
+      "detected": 80
+     },
+     "manufacturing": {
+      "n": 163,
+      "detected": 71
+     },
+     "real_estate": {
+      "n": 164,
+      "detected": 64
+     },
+     "retail": {
+      "n": 206,
+      "detected": 89
+     },
+     "technology": {
+      "n": 176,
+      "detected": 67
+     },
+     "wholesale": {
+      "n": 157,
+      "detected": 70
+     }
+    },
+    "size_band": {
+     "large": {
+      "n": 147,
+      "detected": 65
+     },
+     "medium": {
+      "n": 411,
+      "detected": 173
+     },
+     "micro": {
+      "n": 376,
+      "detected": 143
+     },
+     "small": {
+      "n": 686,
+      "detected": 293
+     }
+    },
+    "scenario_id": {
+     "P01": {
+      "n": 280,
+      "detected": 62
+     },
+     "P02": {
+      "n": 77,
+      "detected": 10
+     },
+     "P03": {
+      "n": 181,
+      "detected": 88
+     },
+     "P04": {
+      "n": 229,
+      "detected": 88
+     },
+     "P05": {
+      "n": 147,
+      "detected": 55
+     },
+     "P06": {
+      "n": 129,
+      "detected": 23
+     },
+     "P07": {
+      "n": 147,
+      "detected": 94
+     },
+     "P08": {
+      "n": 116,
+      "detected": 27
+     },
+     "P09": {
+      "n": 115,
+      "detected": 55
+     },
+     "P10": {
+      "n": 77,
+      "detected": 58
+     },
+     "P11": {
+      "n": 78,
+      "detected": 77
+     },
+     "P12": {
+      "n": 44,
+      "detected": 37
+     }
+    }
+   }
+  }
+ },
+ "note": "No frozen_candidates.json is written and no validation seed is generated here. Whether a selected candidate that does not meet rule 1 on development goes to validation is the user's decision."
+}

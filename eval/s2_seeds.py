@@ -21,7 +21,7 @@ USED = frozenset({71001, 71002, 71003, 72001, 72002, 72003, 72011, 72012, 72013,
                   91001, 91002, 91003})
 FRESH = {"val": (82004, 82005, 82006), "test": (83005, 83006, 83007, 83008)}
 BANKS = {"val": ("a", "b", "c", "d"), "test": ("a", "b", "c", "d", "e")}
-FROZEN = config.ROOT / "deliverables" / "stage2" / "frozen_candidates.json"      # written when the candidates are committed
+FROZEN = config.ROOT / "deliverables" / "program_stage2" / "frozen_candidates.json"      # written when the candidates are committed
 
 
 def guard(seed: int) -> int:

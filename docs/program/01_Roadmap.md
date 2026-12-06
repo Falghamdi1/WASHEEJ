@@ -160,7 +160,7 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 - Protocol `02_Stage2_Protocol.md` approved as drafted (decisions S2-0 to S2-4 as recommended); `CLAUDE.md` records the
   D1/D-3 extension (S2-0). Amendment A1 (definitions only, before any model) is appended to the protocol.
 - Built, not scored: `eval/s2_seeds.py` (fresh-seed guard and generator runner; the sealed test is refused until
-  `deliverables/stage2/frozen_candidates.json` exists), `eval/s2_features.py` (one feature table), `eval/s2_labels.py`
+  `deliverables/program_stage2/frozen_candidates.json` exists), `eval/s2_features.py` (one feature table), `eval/s2_labels.py`
   (training-only labels), `eval/s2_rank.py` (case ordering, top-k, paired bootstrap), `eval/s2_s0.py` (S0 re-score and
   comparison with Phase 7). 14 harness tests pass (`tests/test_s2_harness.py`).
 - Development data (36 v4 datasets and their first-release copies, 2.9 GB) copied to this folder, 1,455 files verified by
