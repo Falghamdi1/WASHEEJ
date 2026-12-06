@@ -170,3 +170,81 @@ def test_paired_bootstrap_is_deterministic():
     b = a.assign(precision=[.4, .2, .6, .2, .2, .2])
     r1, r2 = (R.paired_bootstrap(a, b, "rm_id", "precision") for _ in range(2))
     assert r1 == r2 and abs(r1["diff"] - 0.1) < 1e-12 and r1["clusters"] == 3
+
+
+# ------------------------------------------------------------------------------------------------ models
+from eval import s2_models as M
+
+
+def _toy_xy(n=3000, seed=0):
+    r = np.random.default_rng(seed)
+    f = pd.DataFrame(dict(inflow_ratio=r.normal(0, 1, n), months_below_expected=r.integers(0, 6, n).astype(float),
+                          own_out_ratio=r.gamma(2, 0.5, n), payer_count_ratio=r.normal(1, .3, n)))
+    f.loc[r.random(n) < .1, "payer_count_ratio"] = np.nan
+    y = (r.random(n) < 1 / (1 + np.exp(-(-3 - 1.2 * f.inflow_ratio + 0.4 * f.months_below_expected)))).astype(int)
+    return f, y
+
+
+def test_both_models_are_deterministic():
+    f, y = _toy_xy()
+    cols = list(f.columns)
+    a, b = (M.lr_score(M.fit_lr(f, y, cols, 0.1), f, cols) for _ in range(2))
+    assert np.array_equal(a, b)
+    stop = np.arange(len(f)) >= len(f) - 600
+    g, h = (M.lgbm_score(M.fit_lgbm(f, y, cols, 7, stop), f, cols) for _ in range(2))
+    assert np.array_equal(g, h)
+
+
+def test_lightgbm_obeys_the_declared_monotone_constraints_and_logistic_flags_missing_groups():
+    f, y = _toy_xy()
+    cols = list(f.columns)
+    m = M.fit_lgbm(f, y, cols, 7, np.arange(len(f)) >= len(f) - 600)
+    grid = pd.DataFrame(dict(inflow_ratio=np.linspace(-3, 3, 50), months_below_expected=2.0, own_out_ratio=1.0, payer_count_ratio=1.0))
+    p = M.lgbm_score(m, grid, cols)
+    assert (np.diff(p) <= 1e-12).all(), "risk must not rise as inflow_ratio rises"
+    X = M.lr_matrix(f, cols)
+    assert "miss_engagement" not in X and X["payer_count_ratio"].notna().all() and (X["payer_count_ratio"] != 0).all()
+
+
+def test_time_split_stops_on_the_last_months_of_each_dataset_only():
+    m = pd.Series(pd.date_range("2024-01-01", periods=24, freq="MS").tolist() * 2)
+    d = pd.Series(["a"] * 24 + ["b"] * 24)
+    s = M.time_split(m, d)
+    assert s.sum() == 12 and not s[:18].any() and s[18:24].all() and not s[24:42].any() and s[42:].all()
+
+
+def test_calibrators_stay_in_unit_interval_and_brier_is_exact():
+    r = np.random.default_rng(3)
+    p = r.random(500)
+    y = (r.random(500) < p).astype(int)
+    for kind in ("platt", "isotonic"):
+        q = M.calibrator(kind, p, y)(p)
+        assert q.min() >= 0 and q.max() <= 1
+    assert M.brier(np.array([0.0, 1.0]), np.array([0, 0])) == 0.5
+
+
+@needs_dev
+def test_shuffled_labels_give_chance_level_on_real_features():
+    """Leak test (protocol 9.2): labels shuffled across customers, fitted on one seed and scored on another, must score at
+    the base rate. Any feature carrying the answer by another route would lift it."""
+    from sklearn.metrics import average_precision_score
+    from eval import s2_features as S
+    cols = [c for c in S.columns("a") if c in S.table("p6v4_a_central_dev1", DEV, "a").columns]
+    dev2 = "p7fr_p6v4_a_central_dev2"
+    if not (config.SYNTH / dev2 / "public").exists():
+        pytest.skip("dev2 not here")
+    fs, ys = [], []
+    for fr, src in ((DEV, "p6v4_a_central_dev1"), (dev2, "p6v4_a_central_dev2")):
+        f = S.table(src, fr, "a")
+        lab = L.label_table(f, L.truth(fr))
+        x = f.merge(lab[lab.e1_row][["customer_id", "month", "y60"]], on=["customer_id", "month"])
+        fs.append(x)
+    tr, te = fs
+    rng = np.random.default_rng(11)
+    ids = tr.customer_id.unique()
+    swap = dict(zip(ids, rng.permutation(ids)))
+    first = tr.groupby("customer_id").y60.max()                      # customer-level shuffle: months of one customer keep one label
+    y_shuf = tr.customer_id.map(lambda c: first[swap[c]]).to_numpy()
+    p = M.lr_score(M.fit_lr(tr, y_shuf, cols, 0.1), te, cols)
+    base = te.y60.mean()
+    assert average_precision_score(te.y60, p) < base * 2.0, "a shuffled-label model must not beat chance by a wide margin"
