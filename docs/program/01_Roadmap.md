@@ -176,7 +176,7 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 | 4 | Today's order equals the product's `/api/cases` order | **partial**: the sort key and `LEVEL_RANK` match `server.py`; not yet compared with real `/api/cases` output |
 | 5 | Determinism of both models | passed (toy data; also LightGBM monotone constraints obeyed) |
 | 6 | Reordering never adds or removes a case | passed |
-| 7 | Thresholds within S0 + 0.5 points on development | **pending** |
+| 7 | Thresholds within S0 + 0.5 points on development | holds on development **by construction** (matched thresholds; +0.48 to +0.49 points in every bank for the E2 candidate); not evidence |
 | 8 | Seeds: used seeds refused; freeze tests pass | passed |
 | 9 | Product unchanged: full suite and Phase 8 fingerprints | **pending** (the code hash is unchanged so far) |
 
@@ -184,3 +184,4 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   at k = 5 and 10 from S0 flags and `rm_id`, before any label touches R (Amendment A1 item 10); (3) model code and the
   development run, with the label table and manifest written to disk under `stage2/`.
 - R sample size counted from S0 flags and `rm_id` only: 494 eligible units at k = 5 and 16 at k = 10 (central, development); bank B 10. Amendment A2 proposed in the protocol, awaiting the user's decision.
+- Amendment A2 approved (00029e3). Development run done (`eval/s2_dev.py`, `eval/s2_select.py`, report `03_Stage2_Development_Results.md`, commit 4d06e89): E2 candidate K1_G (+9.2 points, meets rule 1 on development), E1 candidate K1_L (+0.12, not shown), R candidate R_L (+2.3 points, decisive, below the 3-point bar). No validation seed generated, nothing frozen; sending E1 and R to validation is the user's decision.
