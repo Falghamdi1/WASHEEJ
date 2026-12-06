@@ -170,7 +170,7 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 
 | # | Test | Status |
 |---|---|---|
-| 1 | S0 reproduces Phase 7 values | **pending**: re-score of the 36 development copies running; expect differences from R1 and rule 8, to be reported per column |
+| 1 | S0 reproduces Phase 7 values | **passed 6 Dec**: all 36 development copies re-scored with code `c16d776a4916d3e2`; cases, flags and first-visible-change identical to Phase 7 (`633f7f1610e9924b`), warning sets identical |
 | 2 | Feature table: no later data, missing never zero, no hidden field, shuffled-label leak test | **partial**: new columns cut-tested, missing months, forbidden names and a shuffled-label test (logistic, bank A, passes) done; Phase 7 base indicators not cut-tested |
 | 3 | Labels: no E1 row at or after onset, onset only | passed (toy truth) |
 | 4 | Today's order equals the product's `/api/cases` order | **partial**: the sort key and `LEVEL_RANK` match `server.py`; not yet compared with real `/api/cases` output |
@@ -183,3 +183,4 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 - Next, in order: (1) finish the S0 re-score and run `python -m eval.s2_s0 compare`; (2) count eligible R units per bank
   at k = 5 and 10 from S0 flags and `rm_id`, before any label touches R (Amendment A1 item 10); (3) model code and the
   development run, with the label table and manifest written to disk under `stage2/`.
+- R sample size counted from S0 flags and `rm_id` only: 494 eligible units at k = 5 and 16 at k = 10 (central, development); bank B 10. Amendment A2 proposed in the protocol, awaiting the user's decision.

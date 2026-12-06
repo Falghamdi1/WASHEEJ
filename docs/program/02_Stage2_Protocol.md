@@ -404,3 +404,36 @@ definitions the approved text left open or described imprecisely. Where A1 and t
     portfolio-months with more than k open cases) is counted per bank for k = 5 and k = 10, from S0 flags and `rm_id`
     only. If the counts are too thin to decide rule 1, changing the unit (for example bank-month) or k is **your
     decision**, recorded as Amendment A2 before any label is joined to R.
+
+## Amendment A2 (6 Dec 2026, PROPOSED, awaiting the user's decision; no label has touched R)
+
+**Why.** A1 item 10 required counting eligible R units from S0 flags and `rm_id` only, before any label. Development data,
+S0 re-scored (all 36 copies identical to Phase 7), RM portfolio-months with at least one open case and with more than k:
+
+| Bank (central, 3 seeds) | Units with a case | Open cases per unit, mean / max | > 5 open | > 10 open |
+|---|---:|---|---:|---:|
+| A | 967 | 3.1 / 12 | 90 | 2 |
+| B | 753 | 2.0 / 8 | 10 | 0 |
+| C | 1,008 | 4.5 / 12 | 302 | 10 |
+| D | 940 | 3.2 / 19 | 92 | 4 |
+| Pooled | 3,668 | | **494** | **16** |
+
+Pessimistic and favourable regimes are the same within a few units. Results file (not in git):
+`data/processed/analysis_results/stage2/r_eligible_units.json`.
+
+**Reading.**
+- The approved "more than k" rule leaves **494 of 3,668 units at k = 5** and **16 at k = 10**. k = 10 cannot decide
+  anything, and bank B has 10 units at k = 5, so rule 2 of R ("no bank falls by more than 1 point") would be decided by a
+  handful of units there.
+- Most RM-months simply have few open cases; reordering cannot help a list of 3.
+
+**Proposed (recommended):**
+1. **k = 5 at RM portfolio-month is the only deciding R metric** (the Overview's "Top 5"). k = 10 is **reported only**.
+2. **Rule 2 of R applies only to banks with at least 30 eligible units on development** (A, C, D). Bank B is reported, not a
+   gate. The number 30 is fixed here, before any label.
+3. Rule 1 (at least 3 points of precision at 5, paired 95% interval above 0, pooled) and rule 3 stay as approved.
+4. The number of eligible units and clusters is printed beside every R interval; an interval wider than 6 points is
+   reported as "not decisive", not as a pass.
+
+**Alternatives:** (a) bank-month as the unit, all RMs pooled (many units, but not what an RM sees); (b) keep the approved
+rule unchanged and accept that R can probably not be decided on this data.
