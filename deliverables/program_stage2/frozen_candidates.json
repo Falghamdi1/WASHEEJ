@@ -1,0 +1,1165 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "frozen_on": "2026-12-06",
+ "approved_by_user": "6 Dec 2026: send only E2 (LightGBM added) to validation; E1 and R are not validated",
+ "candidate_id": "E2:K1_G",
+ "candidate": "today's engine S0 warnings OR the LightGBM E2 score at or above the frozen threshold, repeat warnings suppressed for 3 months",
+ "parent_commit": "7ebdafa80e61811530aa549b65df842dacece1bb",
+ "engine_code_hash": "c16d776a4916d3e2",
+ "protocol": {
+  "file": "docs/program/02_Stage2_Protocol.md",
+  "sha256": "c39ca1d67c6d39abf579153449c826313f4bd557a4f7b7da237b521a98123567",
+  "amendments": "A1 (definitions) and A2 (ranking; not used by E2) approved 6 Dec 2026"
+ },
+ "generator": "simgen/generator_v4.py frozen at 17_Generator_v4_Freeze.md (hashes in code_sha256)",
+ "data": {
+  "trained_on": "central development seeds 81001-81003, p7fr_p6v4_<bank>_central_dev1-3 (first-release copies)",
+  "validation": "seeds 82004-82006, p6v4_<bank>_{pessimistic,central,favourable}_val{4,5,6}, banks A-D, 36 datasets, first-release copies; NOT generated at freeze time",
+  "sealed_test": "seeds 83005-83008; not generated; used only if this candidate passes validation"
+ },
+ "model": {
+  "implementation": "lightgbm 4.7.0 LGBMClassifier, binary objective, unweighted",
+  "learning_rate": 0.05,
+  "num_leaves": "per bank (banks[b][variant].lightgbm_leaves)",
+  "min_child_samples": 200,
+  "colsample_bytree": 0.8,
+  "reg_lambda": 1.0,
+  "n_estimators": 1000,
+  "early_stopping_rounds": 50,
+  "early_stopping_set": "last 6 calendar months of each development dataset (time split)",
+  "deterministic": true,
+  "force_row_wise": true,
+  "n_jobs": 1,
+  "random_state": 20261206,
+  "monotone_constraints": {
+   "inflow_ratio": -1,
+   "inflow_ratio_3m": -1,
+   "payer_count_ratio": -1,
+   "bal_mean_ratio": -1,
+   "months_below_expected": 1,
+   "own_out_ratio": 1
+  },
+  "target": "y_e2: a decliner's assessment months with onset <= A <= onset + 60 days; every eligible month of healthy and recovery customers",
+  "scoring": "raw score >= threshold; NOT a probability; no calibration is applied"
+ },
+ "features": {
+  "definition": "eval/s2_features.py (Phase 7 indicators of eval/event_features.py per bank, plus the new columns of Amendment A1), first-release data, 12+ months of history",
+  "per_bank_columns": {
+   "a": [
+    "payer_lost_n",
+    "payer_lost_share",
+    "payer_count_ratio",
+    "collections_ratio",
+    "bal_mean_ratio",
+    "bal_min_ratio",
+    "buffer_ratio",
+    "pay_benef_ratio",
+    "pay_files_ratio",
+    "pay_late_excess",
+    "own_out_ratio",
+    "own_out_excess_share",
+    "card_ratio",
+    "fac_early_repay",
+    "fac_renewal",
+    "logins_ratio",
+    "users_ratio",
+    "failed_ratio",
+    "note_exit_signal",
+    "note_external_offer",
+    "note_price_negotiation",
+    "note_service_failure",
+    "note_complaint",
+    "note_distress",
+    "note_management_change",
+    "note_statement_request",
+    "note_seasonal_explanation",
+    "note_other_bank",
+    "note_type_lender",
+    "note_type_user_removed",
+    "note_type_clearance",
+    "inflow_ratio",
+    "outflow_ratio",
+    "m_balance_ratio",
+    "headcount_ratio",
+    "payroll_amt_ratio",
+    "m_own_ratio",
+    "inflow_ratio_own",
+    "inflow_ratio_3m",
+    "inflow_slope_6m",
+    "months_below_expected",
+    "inflow_vol_12m",
+    "products_held_change_12m",
+    "ramadan_share_m",
+    "ramadan_share_next",
+    "months_received_12m",
+    "prev_month_late",
+    "prev_month_missing"
+   ],
+   "b": [
+    "inflow_ratio",
+    "outflow_ratio",
+    "m_balance_ratio",
+    "headcount_ratio",
+    "payroll_amt_ratio",
+    "m_own_ratio",
+    "logins_ratio",
+    "users_ratio",
+    "failed_ratio",
+    "card_ratio",
+    "inflow_ratio_own",
+    "inflow_ratio_3m",
+    "inflow_slope_6m",
+    "months_below_expected",
+    "inflow_vol_12m",
+    "products_held_change_12m",
+    "ramadan_share_m",
+    "ramadan_share_next",
+    "months_received_12m",
+    "prev_month_late",
+    "prev_month_missing"
+   ],
+   "c": [
+    "payer_lost_n",
+    "payer_lost_share",
+    "payer_count_ratio",
+    "collections_ratio",
+    "bal_mean_ratio",
+    "bal_min_ratio",
+    "buffer_ratio",
+    "pay_benef_ratio",
+    "pay_files_ratio",
+    "pay_late_excess",
+    "own_out_ratio",
+    "own_out_excess_share",
+    "card_ratio",
+    "fac_early_repay",
+    "fac_renewal",
+    "logins_ratio",
+    "users_ratio",
+    "failed_ratio",
+    "note_exit_signal",
+    "note_external_offer",
+    "note_price_negotiation",
+    "note_service_failure",
+    "note_complaint",
+    "note_distress",
+    "note_management_change",
+    "note_statement_request",
+    "note_seasonal_explanation",
+    "note_other_bank",
+    "note_type_lender",
+    "note_type_user_removed",
+    "note_type_clearance",
+    "inflow_ratio",
+    "outflow_ratio",
+    "m_balance_ratio",
+    "headcount_ratio",
+    "payroll_amt_ratio",
+    "m_own_ratio",
+    "inflow_ratio_own",
+    "inflow_ratio_3m",
+    "inflow_slope_6m",
+    "months_below_expected",
+    "inflow_vol_12m",
+    "products_held_change_12m",
+    "ramadan_share_m",
+    "ramadan_share_next",
+    "months_received_12m",
+    "prev_month_late",
+    "prev_month_missing"
+   ],
+   "d": [
+    "payer_lost_n",
+    "payer_lost_share",
+    "payer_count_ratio",
+    "collections_ratio",
+    "bal_mean_ratio",
+    "bal_min_ratio",
+    "buffer_ratio",
+    "own_out_ratio",
+    "own_out_excess_share",
+    "card_ratio",
+    "fac_early_repay",
+    "fac_renewal",
+    "logins_ratio",
+    "users_ratio",
+    "failed_ratio",
+    "inflow_ratio",
+    "outflow_ratio",
+    "m_balance_ratio",
+    "headcount_ratio",
+    "payroll_amt_ratio",
+    "m_own_ratio",
+    "inflow_ratio_own",
+    "inflow_ratio_3m",
+    "inflow_slope_6m",
+    "months_below_expected",
+    "inflow_vol_12m",
+    "products_held_change_12m",
+    "ramadan_share_m",
+    "ramadan_share_next",
+    "months_received_12m",
+    "prev_month_late",
+    "prev_month_missing"
+   ]
+  },
+  "never_features": [
+   "driver_at",
+   "first_observable_at",
+   "footprint_start_at",
+   "has_footprint",
+   "lead_days_planned",
+   "onset_at",
+   "outcome_at",
+   "outcome_confirmed_at",
+   "recovery_at",
+   "regime",
+   "role",
+   "scenario_id",
+   "scenario_secondary",
+   "severity",
+   "variant"
+  ]
+ },
+ "warning_rules": {
+  "suppression_months": 3,
+  "window_before_onset_months": 9,
+  "min_history_months": 12,
+  "assessment_day": {
+   "a": 1,
+   "c": 1,
+   "d": 1,
+   "e": 1,
+   "b": 6
+  }
+ },
+ "baselines": {
+  "S0": "WASHEEJ warning (early_warning and high_priority) of today's engine, re-scored on the validation copies",
+  "others": [
+   "Detector only: lag12",
+   "Detector only: level6",
+   "Detector only: level6_sector",
+   "RM rule: money in -20%",
+   "RM rules combined (any of the four)",
+   "B2 Gregorian-only"
+  ],
+  "note": "baselines are reported beside every figure, including where they win; computed after the decision"
+ },
+ "seeds": {
+  "model": 20261206,
+  "bootstrap": 20261206,
+  "bootstrap_resamples": 2000,
+  "validation": [
+   82004,
+   82005,
+   82006
+  ],
+  "development": [
+   81001,
+   81002,
+   81003
+  ]
+ },
+ "pass_fail": {
+  "question": "E2: detection within 60 days AFTER onset. This is NOT early prediction, and a pass is not evidence of early warning.",
+  "metric": "share of decliners with a first warning at or before 60 days after onset (`det60`, as Phase 7 and the development run)",
+  "population": "central regime, banks A-D pooled (validation seeds 82004-82006); other regimes and bank-level results are reported",
+  "rule_1": "pooled gain in det60 of S0 + candidate over S0 is at least 3 points and the 95% paired bootstrap interval (2,000 resamples over decliners, seed 20261206) has a lower bound above 0",
+  "rule_2": "in EACH of banks A, B, C and D the stress-set (healthy and recovery) share warned at any time rises by no more than 0.5 points over S0 (point estimate, as Phase 7 decided it); every bank is reported with exact counts and a paired interval, and one bank over the allowance fails the rule",
+  "rule_3": "the ablation without whole-payer indicators and facility renewals keeps at least half of the pooled gain",
+  "passes": "all three rules met",
+  "fails": "any rule not met: today's engine is kept for E2, the model is not integrated, nothing is re-tuned on validation",
+  "no_change_after_validation": "model, features, thresholds, criteria and evaluation code are not modified after any validation score is read; a refit would be a new, separately approved version (at most 3 versions in total; this is version 1)",
+  "reading": "a pass shows the gain generalised to new synthetic customers from the same generator; it does not show real-world performance and not early prediction. Intervals that include 0 are reported as 'not shown'"
+ },
+ "banks": {
+  "a": {
+   "full": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_a_full.txt",
+    "model_sha256": "f379837229f5fffcda331f064b0ca27552ece19b476002253842d18caba032f7",
+    "best_iteration": 1000,
+    "columns": [
+     "payer_lost_n",
+     "payer_lost_share",
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "pay_benef_ratio",
+     "pay_files_ratio",
+     "pay_late_excess",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "fac_renewal",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "note_exit_signal",
+     "note_external_offer",
+     "note_price_negotiation",
+     "note_service_failure",
+     "note_complaint",
+     "note_distress",
+     "note_management_change",
+     "note_statement_request",
+     "note_seasonal_explanation",
+     "note_other_bank",
+     "note_type_lender",
+     "note_type_user_removed",
+     "note_type_clearance",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.32049,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 101,
+      "n": 270,
+      "rate": 0.3741,
+      "ci95": [
+       0.3185,
+       0.4332
+      ]
+     },
+     "K1_G_det60": {
+      "k": 124,
+      "n": 270,
+      "rate": 0.4593,
+      "ci95": [
+       0.4008,
+       0.5189
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 1639,
+      "n": 4050,
+      "rate": 0.4047,
+      "ci95": [
+       0.3897,
+       0.4199
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 1659,
+      "n": 4050,
+      "rate": 0.4096,
+      "ci95": [
+       0.3946,
+       0.4249
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 188,
+      "n": 270,
+      "rate": 0.6963,
+      "ci95": [
+       0.639,
+       0.7481
+      ]
+     },
+     "stress_fp": {
+      "k": 1641,
+      "n": 4050,
+      "rate": 0.4052,
+      "ci95": [
+       0.3902,
+       0.4204
+      ]
+     }
+    }
+   },
+   "noWR": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_a_noWR.txt",
+    "model_sha256": "8f0788fe320b749fbb8eceb8e9a9b1808755ceaf36abcf60d4471bdae205154b",
+    "best_iteration": 1000,
+    "columns": [
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "pay_benef_ratio",
+     "pay_files_ratio",
+     "pay_late_excess",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "note_exit_signal",
+     "note_external_offer",
+     "note_price_negotiation",
+     "note_service_failure",
+     "note_complaint",
+     "note_distress",
+     "note_management_change",
+     "note_statement_request",
+     "note_seasonal_explanation",
+     "note_other_bank",
+     "note_type_lender",
+     "note_type_user_removed",
+     "note_type_clearance",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.2847,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 101,
+      "n": 270,
+      "rate": 0.3741,
+      "ci95": [
+       0.3185,
+       0.4332
+      ]
+     },
+     "K1_G_det60": {
+      "k": 118,
+      "n": 270,
+      "rate": 0.437,
+      "ci95": [
+       0.3792,
+       0.4967
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 1639,
+      "n": 4050,
+      "rate": 0.4047,
+      "ci95": [
+       0.3897,
+       0.4199
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 1659,
+      "n": 4050,
+      "rate": 0.4096,
+      "ci95": [
+       0.3946,
+       0.4249
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 186,
+      "n": 270,
+      "rate": 0.6889,
+      "ci95": [
+       0.6313,
+       0.7411
+      ]
+     },
+     "stress_fp": {
+      "k": 1646,
+      "n": 4050,
+      "rate": 0.4064,
+      "ci95": [
+       0.3914,
+       0.4216
+      ]
+     }
+    }
+   }
+  },
+  "b": {
+   "full": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_b_full.txt",
+    "model_sha256": "60f13f8c825752d893d70fe8ce99d3da757ba1ad53c57c7985c77baab0c6156c",
+    "best_iteration": 995,
+    "columns": [
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "card_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.27259,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 71,
+      "n": 360,
+      "rate": 0.1972,
+      "ci95": [
+       0.1594,
+       0.2414
+      ]
+     },
+     "K1_G_det60": {
+      "k": 91,
+      "n": 360,
+      "rate": 0.2528,
+      "ci95": [
+       0.2107,
+       0.3001
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 708,
+      "n": 3960,
+      "rate": 0.1788,
+      "ci95": [
+       0.1672,
+       0.191
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 727,
+      "n": 3960,
+      "rate": 0.1836,
+      "ci95": [
+       0.1718,
+       0.1959
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 146,
+      "n": 360,
+      "rate": 0.4056,
+      "ci95": [
+       0.3561,
+       0.457
+      ]
+     },
+     "stress_fp": {
+      "k": 719,
+      "n": 3960,
+      "rate": 0.1816,
+      "ci95": [
+       0.1699,
+       0.1939
+      ]
+     }
+    }
+   },
+   "noWR": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_b_noWR.txt",
+    "model_sha256": "60f13f8c825752d893d70fe8ce99d3da757ba1ad53c57c7985c77baab0c6156c",
+    "best_iteration": 995,
+    "columns": [
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "card_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.27259,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 71,
+      "n": 360,
+      "rate": 0.1972,
+      "ci95": [
+       0.1594,
+       0.2414
+      ]
+     },
+     "K1_G_det60": {
+      "k": 91,
+      "n": 360,
+      "rate": 0.2528,
+      "ci95": [
+       0.2107,
+       0.3001
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 708,
+      "n": 3960,
+      "rate": 0.1788,
+      "ci95": [
+       0.1672,
+       0.191
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 727,
+      "n": 3960,
+      "rate": 0.1836,
+      "ci95": [
+       0.1718,
+       0.1959
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 146,
+      "n": 360,
+      "rate": 0.4056,
+      "ci95": [
+       0.3561,
+       0.457
+      ]
+     },
+     "stress_fp": {
+      "k": 719,
+      "n": 3960,
+      "rate": 0.1816,
+      "ci95": [
+       0.1699,
+       0.1939
+      ]
+     }
+    }
+   }
+  },
+  "c": {
+   "full": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_c_full.txt",
+    "model_sha256": "0803ac865ff47fff1c62f118d48a255f3ccbfc355f928c48bd5b7d664a5312a9",
+    "best_iteration": 1000,
+    "columns": [
+     "payer_lost_n",
+     "payer_lost_share",
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "pay_benef_ratio",
+     "pay_files_ratio",
+     "pay_late_excess",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "fac_renewal",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "note_exit_signal",
+     "note_external_offer",
+     "note_price_negotiation",
+     "note_service_failure",
+     "note_complaint",
+     "note_distress",
+     "note_management_change",
+     "note_statement_request",
+     "note_seasonal_explanation",
+     "note_other_bank",
+     "note_type_lender",
+     "note_type_user_removed",
+     "note_type_clearance",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.35353,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 181,
+      "n": 450,
+      "rate": 0.4022,
+      "ci95": [
+       0.3579,
+       0.4482
+      ]
+     },
+     "K1_G_det60": {
+      "k": 226,
+      "n": 450,
+      "rate": 0.5022,
+      "ci95": [
+       0.4562,
+       0.5482
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 2180,
+      "n": 3870,
+      "rate": 0.5633,
+      "ci95": [
+       0.5476,
+       0.5789
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 2199,
+      "n": 3870,
+      "rate": 0.5682,
+      "ci95": [
+       0.5526,
+       0.5837
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 298,
+      "n": 450,
+      "rate": 0.6622,
+      "ci95": [
+       0.6173,
+       0.7044
+      ]
+     },
+     "stress_fp": {
+      "k": 2189,
+      "n": 3870,
+      "rate": 0.5656,
+      "ci95": [
+       0.55,
+       0.5812
+      ]
+     }
+    }
+   },
+   "noWR": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_c_noWR.txt",
+    "model_sha256": "63fc3dc1eb5ff8c4550258158972f8b6d5cdd9a51179d191b6e505bbe2ab1e65",
+    "best_iteration": 996,
+    "columns": [
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "pay_benef_ratio",
+     "pay_files_ratio",
+     "pay_late_excess",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "note_exit_signal",
+     "note_external_offer",
+     "note_price_negotiation",
+     "note_service_failure",
+     "note_complaint",
+     "note_distress",
+     "note_management_change",
+     "note_statement_request",
+     "note_seasonal_explanation",
+     "note_other_bank",
+     "note_type_lender",
+     "note_type_user_removed",
+     "note_type_clearance",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.28847,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 181,
+      "n": 450,
+      "rate": 0.4022,
+      "ci95": [
+       0.3579,
+       0.4482
+      ]
+     },
+     "K1_G_det60": {
+      "k": 226,
+      "n": 450,
+      "rate": 0.5022,
+      "ci95": [
+       0.4562,
+       0.5482
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 2180,
+      "n": 3870,
+      "rate": 0.5633,
+      "ci95": [
+       0.5476,
+       0.5789
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 2199,
+      "n": 3870,
+      "rate": 0.5682,
+      "ci95": [
+       0.5526,
+       0.5837
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 290,
+      "n": 450,
+      "rate": 0.6444,
+      "ci95": [
+       0.5992,
+       0.6873
+      ]
+     },
+     "stress_fp": {
+      "k": 2188,
+      "n": 3870,
+      "rate": 0.5654,
+      "ci95": [
+       0.5497,
+       0.5809
+      ]
+     }
+    }
+   }
+  },
+  "d": {
+   "full": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_d_full.txt",
+    "model_sha256": "c002afb9c557f0461a75fc65bedf386baf8f91bc0b69cd950f113d71c81a6f97",
+    "best_iteration": 1000,
+    "columns": [
+     "payer_lost_n",
+     "payer_lost_share",
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "fac_renewal",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.42412,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 172,
+      "n": 540,
+      "rate": 0.3185,
+      "ci95": [
+       0.2806,
+       0.359
+      ]
+     },
+     "K1_G_det60": {
+      "k": 233,
+      "n": 540,
+      "rate": 0.4315,
+      "ci95": [
+       0.3903,
+       0.4736
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 1432,
+      "n": 3780,
+      "rate": 0.3788,
+      "ci95": [
+       0.3635,
+       0.3944
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 1450,
+      "n": 3780,
+      "rate": 0.3836,
+      "ci95": [
+       0.3682,
+       0.3992
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 293,
+      "n": 540,
+      "rate": 0.5426,
+      "ci95": [
+       0.5004,
+       0.5842
+      ]
+     },
+     "stress_fp": {
+      "k": 1436,
+      "n": 3780,
+      "rate": 0.3799,
+      "ci95": [
+       0.3646,
+       0.3955
+      ]
+     }
+    }
+   },
+   "noWR": {
+    "model_file": "deliverables/program_stage2/frozen/e2_k1g_bank_d_noWR.txt",
+    "model_sha256": "24a7aada103970a4eeef718983b66b52808efed59edc42b8650a6f3082691f62",
+    "best_iteration": 1000,
+    "columns": [
+     "payer_count_ratio",
+     "collections_ratio",
+     "bal_mean_ratio",
+     "bal_min_ratio",
+     "buffer_ratio",
+     "own_out_ratio",
+     "own_out_excess_share",
+     "card_ratio",
+     "fac_early_repay",
+     "logins_ratio",
+     "users_ratio",
+     "failed_ratio",
+     "inflow_ratio",
+     "outflow_ratio",
+     "m_balance_ratio",
+     "headcount_ratio",
+     "payroll_amt_ratio",
+     "m_own_ratio",
+     "inflow_ratio_own",
+     "inflow_ratio_3m",
+     "inflow_slope_6m",
+     "months_below_expected",
+     "inflow_vol_12m",
+     "products_held_change_12m",
+     "ramadan_share_m",
+     "ramadan_share_next",
+     "months_received_12m",
+     "prev_month_late",
+     "prev_month_missing"
+    ],
+    "threshold": 0.46541,
+    "lightgbm_leaves": 7,
+    "development_expectation": {
+     "note": "out-of-fold development, central; OPTIMISTIC; not a prediction of validation results",
+     "S0_det60": {
+      "k": 172,
+      "n": 540,
+      "rate": 0.3185,
+      "ci95": [
+       0.2806,
+       0.359
+      ]
+     },
+     "K1_G_det60": {
+      "k": 207,
+      "n": 540,
+      "rate": 0.3833,
+      "ci95": [
+       0.3433,
+       0.425
+      ]
+     },
+     "S0_stress_fp": {
+      "k": 1432,
+      "n": 3780,
+      "rate": 0.3788,
+      "ci95": [
+       0.3635,
+       0.3944
+      ]
+     },
+     "K1_G_stress_fp": {
+      "k": 1450,
+      "n": 3780,
+      "rate": 0.3836,
+      "ci95": [
+       0.3682,
+       0.3992
+      ]
+     }
+    },
+    "in_sample_drift_diagnostic": {
+     "note": "final model scored on its own development rows at the frozen threshold; diagnostic only, threshold NOT adjusted",
+     "det60": {
+      "k": 247,
+      "n": 540,
+      "rate": 0.4574,
+      "ci95": [
+       0.4158,
+       0.4996
+      ]
+     },
+     "stress_fp": {
+      "k": 1437,
+      "n": 3780,
+      "rate": 0.3802,
+      "ci95": [
+       0.3648,
+       0.3957
+      ]
+     }
+    }
+   }
+  }
+ },
+ "development_results": {
+  "note": "preserved unedited under stage2/dev (not in git); sha256 below; the report is docs/program/03_Stage2_Development_Results.md",
+  "sha256": {
+   "a.json": "0f501cc3712184aedb42bd98dab3a3e4b042f45d9507823587282f1a1600f478",
+   "b.json": "244b952f99e4cb5951a30c1ac842ef24a1eee78005398b5756d329ac756f7b06",
+   "c.json": "003d21681b3f1db171533a13e66143984531f917347e11f62741093718f09e9e",
+   "d.json": "1db528ef9fa981b0344483a35f7d04c633d8b08d7c4b01008d6b5db5fdea0664",
+   "a_vectors.pkl": "0e6336b520edaf96f4e33467a7010f412a7f643bae9fb19024de027081824a16",
+   "b_vectors.pkl": "8bd3f16f507a6b91aedf83a8659fb1bb4420623be7b552320cbb79f6b2595e82",
+   "c_vectors.pkl": "98779ee67d408e80676f054c4f758c7636f39e35b40b055ddb605829f509008b",
+   "d_vectors.pkl": "3adaafbf0c71bf0e67a9bf3e3945b9046ce974288738ff68f572e93b707c8cea"
+  },
+  "selection": "deliverables/program_stage2/development_selection.json"
+ },
+ "code_sha256": {
+  "eval/s2_dev.py": "4932267f79d27c2722626a6a48716273942823dfe48042dcca36b7b2723c32a5",
+  "eval/s2_validate.py": "ded9ee7303a9929d4ee5df115738d00ee7950f710210450952ae72bc5ec36224",
+  "eval/s2_select.py": "52e2179563c7b054f8d501ad1e60c04ea658cf1db4d53277bb94017ea968f01c",
+  "eval/s2_features.py": "0cf7f8eba1be6212e1eda38e80a44acc972e7956422247d5ed88bff06d30035b",
+  "eval/s2_labels.py": "5fdfa1a294328089139f0741576db43152eee16c86fb3e3fe5f9ff52f590cef5",
+  "eval/s2_models.py": "a6808df10cf99593c167a8631025a8224134e7897f7efc76f39beba296eae6d6",
+  "eval/s2_freeze.py": "7bb1e90d994b27901daf89d186c03c254ef6a715710bd08b425efab712c32539",
+  "eval/s2_seeds.py": "af96e7306488b5c532021fac2fd880e766501f7a8fffbdeba9a90aca88219d27",
+  "eval/s2_rank.py": "6359c995d1cd8014e6a3d7fc8256ad92e6557e963c3b9dbedc7decd7f4a07893",
+  "eval/p7_dev.py": "e8401529bb2fa05582ce3796a2503de0585e5a498d37f6d60e82c21af98a2f84",
+  "eval/p7_harness.py": "36498461eb88f90447ddceb56fdcced3cb77c7885d51f13a483163dbc8fafe14",
+  "eval/event_features.py": "11ce3748782819dec10116f3f6c2914b111db9fe0694853fd7bd718741f3b196",
+  "eval/phase4_candidates.py": "f446b1a35075dab922fc6c1f96397e6c91915f3252e2768c9fb5d5a74a3d5954",
+  "eval/early_eval.py": "1b2cfbcb0f98e2004d9d0d33353201283c0d244726616e47e98b03305ec853c4",
+  "eval/benchmark.py": "d6e2aa30e0856730156617ccdd7ccfdacf8b5cae8d814ca80e2c970a0c290a7c",
+  "eval/team_eval.py": "7523b7f56a88a7de72562fc4047fa4fd4367f71fa2819b8ff254e2ccf782f06f",
+  "simgen/generator_v4.py": "a2ef04fcd932b0ff8d404eea8e4323c96dbf37a6e12909012d5c50c96714f039",
+  "simgen/delivery.py": "ecb1a271f2843eaf67e546310423da22e264e5a8ac409ef2265a0542212e1d10",
+  "simgen/run_v4.py": "2b032c7e1d8174e5b70bd183e22b1ff76bb99c8cb0789928777917a11cf26068"
+ },
+ "documents_sha256": {
+  "docs/program/02_Stage2_Protocol.md": "c39ca1d67c6d39abf579153449c826313f4bd557a4f7b7da237b521a98123567",
+  "docs/program/03_Stage2_Development_Results.md": "e94f945b38623fdf922066b424ab9336db87bc436151e1478db41c188ce655dc"
+ }
+}
