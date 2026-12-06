@@ -32,7 +32,7 @@ Today's engine remains the product's detector for E2 until an independent valida
 1. **Approve validation V2 (version 2 of 3) of the frozen V2 candidate, or stop here.** The stopping test did not trigger, so stopping is a choice, not a requirement. Validation V2 needs: the user's explicit approval; a protocol amendment (A3) adding seeds **82007-82009** (82004-82006 are consumed) with the three rules unchanged;
    an approval marker `deliverables/program_stage2/V2_VALIDATION_APPROVED.txt` (generation is refused without it and without the frozen file); the sealed test stays ungenerated unless V2 passes and the user approves it.
 2. **Disk space first.** Generation without delivery files is about 87 MB per dataset (36 datasets, about 3.1 GB) plus first-release copies, S0 caches and feature tables; **free disk is 4.4 GB** and the pagefile holds 46 GB. Free at least 10 GB beforehand (`06_...` lists what occupies the disk). Run only under `eval.guarded_run`, one worker, with `--min-disk-gb 2.5`, and nothing else alongside.
-3. **Time:** about 40 minutes to generate, 3 hours to re-score the engine on the 36 copies (one worker slower), minutes for the V2 validation run itself.
+3. **Time:** about an hour to generate with one worker, 3 hours to re-score the engine on the 36 copies (one worker slower), minutes for the V2 validation run itself.
 4. **Optional, development-only:** generate central-only development seeds (about 1 GB, 12 datasets) as a clean calibration set scored by the refit model, to remove the two limitations of the margin estimate before spending a validation version.
 
 ## 4. Risks stated plainly
