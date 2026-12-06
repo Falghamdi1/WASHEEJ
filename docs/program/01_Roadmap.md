@@ -194,4 +194,8 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   **rule 2 not met**: stress-set share warned rose by +0.296 (A), +0.682 (B), +0.801 (C) and +0.450 (D) points against the 0.5-point allowance. Today's engine is kept for E2;
   the model is not integrated; nothing re-tuned. The sealed test (83005-83008) is **not generated**. Seeds 82004-82006 are consumed. Full suite after the run: 734 tests, 0 failed, 4 skipped.
   E2 is detection after onset, not early prediction. Next steps are the user's decision.
+- **7 Dec 2026, resource investigation (report `06_Resource_Optimization_Report.md`, commit 0bbc2bb):** root cause = high baseline system commit (about 48 GB, about 30 GB unattributed) leaving 11-14 GB headroom under a
+  62 GB commit limit; the full suite alone peaks at 6.3 GB RAM / 8.1 GB commit; parallel jobs exhausted the limit (recorded commit peak 62,761 MB). Pagefile 45.9 GB is an allocation (use 2-2.5 GB). Added `eval/resource_guard.py`,
+  `eval/guarded_run.py`, `eval/s2_v2_data.py`, `eval/s2_v2_run.py`; lean loader output byte-identical, bank scoring 1,084 -> 732 MB. Suite: 740 tests, 0 failed, 4 skipped. V2 out-of-fold scores for banks A-D are cached.
+  Not fixed: baseline commit, disk 99-100% full. Next: V2 transfer experiment and diagnostics (protocol `05_Stage2_E2_V2_Development_Protocol.md`), run sequentially under `eval.guarded_run`.
 
