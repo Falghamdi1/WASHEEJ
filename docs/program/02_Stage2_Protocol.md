@@ -1,7 +1,8 @@
-# Program Stage 2: predictive engine protocol (pre-registration, DRAFT)
+# Program Stage 2: predictive engine protocol (pre-registration, APPROVED)
 
 **SYNTHETIC DATA ONLY.** Written 6 Dec 2026 on branch `post-hackathon`, **before any Stage 2 score**. Nothing has been
-generated, fitted or scored for Stage 2. Status: **DRAFT, awaiting your approval.** Once approved, it is not changed to
+generated, fitted or scored for Stage 2. Status: **APPROVED by the user on 6 Dec 2026 ("Approve as recommended"),
+unchanged from the draft at commit `cfab100`, with decisions S2-0 to S2-4 as recommended (§12).** It is not changed to
 improve a result. A change after approval is recorded as an amendment, with its date and reason, before the affected
 split is scored.
 
