@@ -405,7 +405,7 @@ definitions the approved text left open or described imprecisely. Where A1 and t
     only. If the counts are too thin to decide rule 1, changing the unit (for example bank-month) or k is **your
     decision**, recorded as Amendment A2 before any label is joined to R.
 
-## Amendment A2 (6 Dec 2026, PROPOSED, awaiting the user's decision; no label has touched R)
+## Amendment A2 (6 Dec 2026; APPROVED by the user on 6 Dec 2026, "Approve Amendment A2"; no label had touched R)
 
 **Why.** A1 item 10 required counting eligible R units from S0 flags and `rm_id` only, before any label. Development data,
 S0 re-scored (all 36 copies identical to Phase 7), RM portfolio-months with at least one open case and with more than k:
@@ -437,3 +437,20 @@ Pessimistic and favourable regimes are the same within a few units. Results file
 
 **Alternatives:** (a) bank-month as the unit, all RMs pooled (many units, but not what an RM sees); (b) keep the approved
 rule unchanged and accept that R can probably not be decided on this data.
+
+**Approved terms (the user's words, 6 Dec 2026), which hold where the proposal above differs:**
+- Top 5 per RM is the primary ranking evaluation and determines the ranking result. Top 10 is a secondary descriptive metric
+  only and does not influence pass or fail.
+- The bank-level stability requirement (rule 2 of R) applies to banks A, C and D, each with at least 30 eligible RM-months.
+  Bank B is reported transparently and does not gate the decision.
+- The 3-point improvement requirement is retained.
+- If the 95% interval of the paired difference is wider than 6 points, the result is **"not decisive"**, not a pass.
+- The unit stays the **RM portfolio-month**. Bank-month is not substituted to increase the sample.
+- Eligibility and ranking order are never decided from labels; warning sets and engine behaviour are not changed to improve
+  ranking. Denominators, eligible sample sizes, bank-level results and intervals are reported, and an inconclusive result is
+  never described as evidence of improvement or failure.
+
+**Traceability.** The original approved criteria for R (§8, R rules 1 to 3, and the "more than k open cases" rule of §1.1)
+are left unedited above. A2 supplements them: the ranking decision uses k = 5 only, rule 2 is restricted to banks A, C and D,
+and the "not decisive" class is added. Everything else in §8 is unchanged.
+
