@@ -64,7 +64,7 @@ def paired_bootstrap(a: pd.DataFrame, b: pd.DataFrame, cluster: str, value: str,
     dataset, so every month of a customer stays together). 95% percentile interval."""
     m = a.merge(b, on=UNIT, suffixes=("_a", "_b"))
     m["d"] = m[f"{value}_b"] - m[f"{value}_a"]
-    g = m.groupby(cluster).d.agg(["sum", "count"])
+    g = m.groupby(cluster if cluster in m else f"{cluster}_a").d.agg(["sum", "count"])      # a cluster column shared by both frames is suffixed
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(g), (n, len(g)))
     s, c = g["sum"].to_numpy()[idx].sum(1), g["count"].to_numpy()[idx].sum(1)
