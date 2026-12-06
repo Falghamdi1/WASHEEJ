@@ -367,3 +367,40 @@ candidate failed would be changing the protocol to improve a result.
 | S2-2 | Note features: Amendment D1 forbids "text annotations". Phase 7 (approved) used the bank-delivered note *kinds* known at t, not the generator's annotations | Include them as in Phase 7, with the "without notes" ablation reported; or exclude them entirely |
 | S2-3 | Development data: copy 2.6 GB from `WASHEEJ_HANDOVER` into this folder (gitignored, with a checksum manifest), or read it in place | Copy, so this folder stays independent of the other worktree |
 | S2-4 | The R rule's numbers (at least 3 points at top 5; no bank down more than 1 point) | Approve as written; they cannot change after approval |
+
+## Amendment A1 (6 Dec 2026, recorded before any model was fitted or scored)
+
+Found while building the harness. None of these uses a result, and none changes a decision rule in §8. They fill in
+definitions the approved text left open or described imprecisely. Where A1 and the text above differ, A1 holds.
+
+1. **Existing ratio columns.** `inflow_ratio` and `outflow_ratio` are the Phase 7 definitions (`eval/event_features.py`):
+   the mean of the last 3 months against the median of months t-8 to t-3, **minus the sector median of that month**.
+   §4.1 described them as "against own 12-month median"; that was imprecise. They are already sector-relative, so a
+   separate `inflow_ratio_vs_sector` is not added. **`inflow_ratio_own` replaces it:** the same ratio **without** the
+   sector adjustment, so a model can tell a customer-specific fall from a sector-wide one.
+2. **`inflow_ratio_3m`** is the mean of the last 3 months against the median of months t-14 to t-3 (at least 8 received).
+3. **Coverage columns.** Month t is received by eligibility, so `last_month_late` and `last_month_missing` would be
+   constant. They are replaced by `prev_month_late` and `prev_month_missing` (the month before t). After the
+   first-release rebuild only "received" and "missing" states exist, so `prev_month_late` is constant 0 on these data;
+   it is kept for a bank feed that has late states, and reported as constant.
+4. **`months_below_expected`:** consecutive months, ending at t, in which money in is more than 1 standard deviation below
+   the engine's **primary** monthly expectation (`level6_sector`; `level6` is its secondary, `PRIMARY_METHOD` in
+   `washeej/team/monthly.py`), `z < -1`, computed by the product's `predict_monthly`, read only, on first-release data.
+5. **E2 training label** (§1 did not fix the row label): `y_e2 = 1` for a decliner's assessment months with
+   `onset_at <= A <= onset_at + 60 days`; `0` for every eligible month of healthy and recovery customers. Decliner months
+   before onset (the E1 population) and after the 60 days are not E2 rows. Distress and payroll-split customers are not
+   training rows; distress is scored both ways as in §3. The E2 result itself is still the customer-level "detected
+   within 60 days" count of Phase 7 (`det60`).
+6. **E1 rows** are healthy, recovery and decliner months strictly before onset, as `p7_dev.e1_rows`.
+7. **Bootstrap for R** (§1.1 said "over customers"): the unit of resampling is a whole RM portfolio in a dataset, with all
+   its months, because a customer belongs to exactly one portfolio and its months are not independent. The number of
+   clusters is reported beside every interval.
+8. **Today's order on development data:** the saved cases carry `priority` from `washeej.workflow.priority`, the function
+   the product's case list uses (`priority_sar`). They do not carry the alert identifier, so the last tie-break is
+   `dataset:customer_id` instead of the case id. It matters only for exact ties.
+9. **An open case** exists only in the month its S0 warning fires (a customer warned in consecutive months is one case in
+   each). The "more than k open cases" rule counts these per RM portfolio and month.
+10. **Sample size for R is checked first, without labels.** Once S0 is re-scored, the number of eligible units (RM
+    portfolio-months with more than k open cases) is counted per bank for k = 5 and k = 10, from S0 flags and `rm_id`
+    only. If the counts are too thin to decide rule 1, changing the unit (for example bank-month) or k is **your
+    decision**, recorded as Amendment A2 before any label is joined to R.

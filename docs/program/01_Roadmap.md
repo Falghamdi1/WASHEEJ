@@ -154,3 +154,31 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 - **P6.** Waiting for a yes to the Docker Desktop download.
 - **Environment.** `WASHEEJ_PROGRAM` borrows `WASHEEJ_PLATFORM`'s Python environment. Before installing anything for
   Stages 2-6, give it its own environment so the demo's is not changed.
+
+**6 Dec 2026 (Stage 2)**
+- Protocol `02_Stage2_Protocol.md` approved as drafted (decisions S2-0 to S2-4 as recommended); `CLAUDE.md` records the
+  D1/D-3 extension (S2-0). Amendment A1 (definitions only, before any model) is appended to the protocol.
+- Built, not scored: `eval/s2_seeds.py` (fresh-seed guard and generator runner; the sealed test is refused until
+  `deliverables/stage2/frozen_candidates.json` exists), `eval/s2_features.py` (one feature table), `eval/s2_labels.py`
+  (training-only labels), `eval/s2_rank.py` (case ordering, top-k, paired bootstrap), `eval/s2_s0.py` (S0 re-score and
+  comparison with Phase 7). 14 harness tests pass (`tests/test_s2_harness.py`).
+- Development data (36 v4 datasets and their first-release copies, 2.9 GB) copied to this folder, 1,455 files verified by
+  SHA-256 (`data/processed/synthetic/_s2_dev_copy_manifest.sha256`, gitignored).
+- Engine code hash unchanged by the harness: `c16d776a4916d3e2`.
+- **Protocol §9 acceptance tests, status 6 Dec:**
+
+| # | Test | Status |
+|---|---|---|
+| 1 | S0 reproduces Phase 7 values | **pending**: re-score of the 36 development copies running; expect differences from R1 and rule 8, to be reported per column |
+| 2 | Feature table: no later data, missing never zero, no hidden field, shuffled-label leak test | **partial**: new columns cut-tested, missing months and forbidden names tested; Phase 7 base indicators not cut-tested; shuffled-label test needs the models |
+| 3 | Labels: no E1 row at or after onset, onset only | passed (toy truth) |
+| 4 | Today's order equals the product's `/api/cases` order | **partial**: the sort key and `LEVEL_RANK` match `server.py`; not yet compared with real `/api/cases` output |
+| 5 | Determinism of both models | **pending**: models not written |
+| 6 | Reordering never adds or removes a case | passed |
+| 7 | Thresholds within S0 + 0.5 points on development | **pending** |
+| 8 | Seeds: used seeds refused; freeze tests pass | passed |
+| 9 | Product unchanged: full suite and Phase 8 fingerprints | **pending** (the code hash is unchanged so far) |
+
+- Next, in order: (1) finish the S0 re-score and run `python -m eval.s2_s0 compare`; (2) count eligible R units per bank
+  at k = 5 and 10 from S0 flags and `rm_id`, before any label touches R (Amendment A1 item 10); (3) model code and the
+  development run, with the label table and manifest written to disk under `stage2/`.

@@ -59,6 +59,15 @@ def _same(a: pd.DataFrame, b: pd.DataFrame) -> tuple[bool, int]:
     return not diff.any(), int(diff.sum())
 
 
+def _per_column(a: pd.DataFrame, b: pd.DataFrame) -> dict:
+    """Number of rows (after sorting on the keys) whose value differs, column by column; {} when the shapes differ."""
+    key = [c for c in ("system", "customer_id", "month") if c in a.columns]
+    a, b = a.sort_values(key).reset_index(drop=True), b.sort_values(key).reset_index(drop=True)
+    if list(a.columns) != list(b.columns) or len(a) != len(b):
+        return dict(shape_differs=True, rows_now=len(a), rows_phase7=len(b))
+    return {c: int((~(a[c].eq(b[c]) | (a[c].isna() & b[c].isna()))).sum()) for c in a.columns if (~(a[c].eq(b[c]) | (a[c].isna() & b[c].isna()))).any()}
+
+
 def compare() -> None:
     res = dict(label=config.SYNTHETIC_LABEL, phase7_code_hash=PHASE7_HASH, code_hash=E.code_hash(), datasets={})
     for n in names():
@@ -66,20 +75,23 @@ def compare() -> None:
         new, ref = E._cache_dir(n), _ref_dir(n)
         row = {}
         for part in ("cases", "flags", "fvc"):
-            ok, k = _same(pd.read_parquet(new / f"{part}.parquet"), pd.read_parquet(ref / f"{part}.parquet"))
-            row[part] = dict(identical=ok, rows_differing=k)
+            a_, b_ = pd.read_parquet(new / f"{part}.parquet"), pd.read_parquet(ref / f"{part}.parquet")
+            ok, k = _same(a_, b_)
+            row[part] = dict(identical=ok, rows_differing=k, per_column=_per_column(a_, b_))
         fl_new, fl_ref = (pd.read_parquet(d / "flags.parquet") for d in (new, ref))
         w = lambda f: f[f.system == "WASHEEJ warning"][["customer_id", "month"]].drop_duplicates()
         a, b = w(fl_new), w(fl_ref)
         both = a.merge(b, how="outer", indicator=True)
         row["warning_months"] = dict(now=len(a), phase7=len(b), only_now=int((both._merge == "left_only").sum()),
                                      only_phase7=int((both._merge == "right_only").sum()))
+        row["warning_flag_set_identical"] = row["warning_months"]["only_now"] == 0 == row["warning_months"]["only_phase7"]
         res["datasets"][n] = row
         print(n, {k: v["identical"] for k, v in row.items() if isinstance(v, dict) and "identical" in v}, row["warning_months"], flush=True)
+    res["warning_flag_set_identical_everywhere"] = all(v["warning_flag_set_identical"] for v in res["datasets"].values())
     res["all_identical"] = all(all(v[p]["identical"] for p in ("cases", "flags", "fvc")) for v in res["datasets"].values())
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "s0_reproduction.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
-    print("all identical:", res["all_identical"])
+    print("all identical:", res["all_identical"], "| warning flag sets identical everywhere:", res["warning_flag_set_identical_everywhere"])
 
 
 if __name__ == "__main__":
