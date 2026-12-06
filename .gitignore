@@ -32,3 +32,6 @@ data/platform/
 
 # live simulation lab: per-run evaluation files (regenerated; the matrix summary is in docs/platform/live/)
 data/processed/analysis_results/live_lab/
+
+# Program Stage 2 caches, references and result files (once-only scores are backed up outside git)
+data/processed/analysis_results/stage2/
