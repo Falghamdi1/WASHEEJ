@@ -45,7 +45,7 @@ def test_v2_spec_is_complete_reuses_the_v1_model_files_and_keeps_the_three_rules
             assert s2["banks"][b][v]["threshold"] > s1["banks"][b][v]["threshold"], "V2 is the more conservative operating point"
     for r in ("rule_1", "rule_2", "rule_3"):
         assert s2["pass_fail"][r] == s1["pass_fail"][r], f"{r} must be unchanged"
-    assert "NOT validated" in s2["status"] and "82007" in json.dumps(s2["seeds"]["validation_proposed"])
+    assert "NOT VALIDATED" in s2["status"] and "82007" in json.dumps(s2["seeds"]["validation_proposed"])
     assert not set(s2["seeds"]["validation_proposed"]) & S2.USED2
 
 
