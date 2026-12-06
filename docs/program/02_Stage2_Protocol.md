@@ -368,7 +368,7 @@ candidate failed would be changing the protocol to improve a result.
 | S2-3 | Development data: copy 2.6 GB from `WASHEEJ_HANDOVER` into this folder (gitignored, with a checksum manifest), or read it in place | Copy, so this folder stays independent of the other worktree |
 | S2-4 | The R rule's numbers (at least 3 points at top 5; no bank down more than 1 point) | Approve as written; they cannot change after approval |
 
-## Amendment A1 (6 Dec 2026, recorded before any model was fitted or scored)
+## Amendment A1 (6 Dec 2026, recorded before any model was fitted or scored; APPROVED by the user on 6 Dec 2026, "Approve A1")
 
 Found while building the harness. None of these uses a result, and none changes a decision rule in §8. They fill in
 definitions the approved text left open or described imprecisely. Where A1 and the text above differ, A1 holds.
