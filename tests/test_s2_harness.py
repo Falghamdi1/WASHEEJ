@@ -13,7 +13,11 @@ from washeej import config
 def sealed_test_allowed() -> bool:
     """The sealed test may exist only after a recorded validation pass (and the user's approval, recorded in the roadmap)."""
     r = config.RESULTS / "stage2" / "validation" / "validation_v1.json"
-    return r.exists() and bool(json.loads(r.read_text(encoding="utf-8")).get("decision", {}).get("passes"))
+    if r.exists() and bool(json.loads(r.read_text(encoding="utf-8")).get("decision", {}).get("passes")):
+        return True
+    from eval import s2_v2_sealed as SL     # Amendment A4: V2 recorded pass AND the separate sealed-test approval marker
+    v2 = SL.PASS_RECORD
+    return v2.exists() and bool(json.loads(v2.read_text(encoding="utf-8")).get("decision", {}).get("passes")) and SL.MARKER.exists()
 
 
 def test_used_seeds_are_refused_and_fresh_seeds_are_not_used():

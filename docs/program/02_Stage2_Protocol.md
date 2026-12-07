@@ -532,3 +532,8 @@ If the run **crashes before any metric is printed** (for example a column mismat
 | A4-2 | Schema and column check on one consumed Phase 7 bank E dataset (no metric, nothing stored) | Yes |
 | A4-3 | 60 datasets as approved, or central regime only (20) | 60 |
 | A4-4 | The crash-only clause A4.7 | Yes |
+
+**A4 implementation note (7 Dec 2026, after approval; no rule changed).** Built as `eval/s2_v2_sealed.py` with `tests/test_s2_v2_sealed.py` (11 tests) and a V2-aware `sealed_test_allowed()` in `tests/test_s2_harness.py` (V1 pass, or V2 pass plus the sealed marker).
+Two corrections to the A4.4 wording: (1) the V1 seed guard does **not** refuse seeds 83005 to 83008 (they are its "fresh" test seeds); what the tests assert is that the validation V2 runner can only generate 82007 to 82009, that the sealed runner refuses every other seed, and that no sealed data exist without the marker.
+(2) Following Phase 7 practice, the runner also **fingerprints** the generated datasets (truth, monthly table, coverage) before scoring and refuses to score if they changed; this adds a safeguard and changes no metric. Bank E's code path was checked structurally on the consumed Phase 7 dataset `p6v4_e_central_test1` (53 columns, all model columns present, finite predictions for both variants; no metric printed, nothing stored).
+The development dry run reproduced the validation V2 dry-run counts exactly (banks A to D: 101 to 164, 71 to 120, 181 to 264, 172 to 256 decliners detected), so the sealed runner applies the same evaluation as validation V2.
