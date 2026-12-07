@@ -458,3 +458,18 @@ and the "not decisive" class is added. Everything else in §8 is unchanged.
 **Path note (6 Dec 2026, before the freeze).** The frozen-candidate file and the Stage 2 development summaries live in
 `deliverables/program_stage2/`; `deliverables/stage2/` belongs to the hackathon deliverables. Earlier mentions of
 `deliverables/stage2/frozen_candidates.json` in this document mean `deliverables/program_stage2/frozen_candidates.json`. No criterion changed.
+
+
+## Amendment A3 (7 Dec 2026): validation V2 seeds and approval
+
+**Approval.** The user's message of 7 Dec 2026, quoted verbatim: "Approve validation V2". It follows the V2 development report and the frozen file
+`deliverables/program_stage2/frozen_candidates_v2.json` (candidate `E2-V2:V2-G`, status "FROZEN, NOT VALIDATED").
+
+**Seeds and datasets.** Validation V2 uses the fresh seeds 82007, 82008 and 82009 (never the V1 seeds 82004 to 82006, nor any development seed), generating 36
+datasets `p6v4_{bank}_{regime}_val7`, `_val8`, `_val9` for banks a to d and the three regimes, with `delivery=False`, through the frozen generator `generate_v4`
+unchanged. This is **version 2 of the three allowed validation versions.** The decision uses the central regime, as in V1.
+
+**Unchanged.** The three acceptance rules (pooled detection gain of at least 3 points with the paired 95% interval above 0; stress-set share warned up by at most
+0.5 points in every bank, point estimate; at least half of the gain kept without whole-payer indicators and renewals), the frozen thresholds, the model files, the engine,
+and the rule that `validate` runs once. Nothing is tuned on validation data. The sealed test (seeds 83005 to 83008) stays ungenerated whatever the result; it needs a
+recorded validation pass and a separate approval. E2 is detection after deterioration has begun, not early prediction. An inconclusive or failed result is reported as such.
