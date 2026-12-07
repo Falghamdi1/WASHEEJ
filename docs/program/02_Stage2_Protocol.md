@@ -475,7 +475,7 @@ and the rule that `validate` runs once. Nothing is tuned on validation data. The
 recorded validation pass and a separate approval. E2 is detection after deterioration has begun, not early prediction. An inconclusive or failed result is reported as such.
 
 
-## Amendment A4 (7 Dec 2026): sealed test of E2-V2. **DRAFT, NOT APPROVED. No sealed-test code is written and no sealed-test data exist.**
+## Amendment A4 (7 Dec 2026): sealed test of E2-V2. **APPROVED by the user on 7 Dec 2026 ("Approve A4"), decisions A4-1 to A4-4 as recommended (60 datasets). Approval covers building the runner, tests and dry runs only; generating the sealed data needs a separate explicit go-ahead (A4.5). No sealed-test data exist.**
 
 This amendment records how the sealed test of `E2-V2:V2-G` would run. It adds **no new rule**: the acceptance rules, the central-regime and banks A to D pooling, and the treatment of bank E are those already fixed in sections 6 and 8 of this protocol
 (approved 6 Dec 2026) and in Phase 7. The pre-seal audit (`14_Stage2_E2_V2_PreSeal_Audit.md`, section 8) wrote as if these were still open; they are not, and offering to change them now, after bank C's thin margin is known, would be changing a rule to suit a result.
