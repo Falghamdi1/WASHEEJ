@@ -196,17 +196,20 @@ def rows_for(b: str, r: str, num: int, split: str) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
-def fires(spec: dict, variant: str, b: str, r: str, split: str, nums: tuple) -> pd.DataFrame:
+def fires(spec: dict, variant: str, b: str, r: str, split: str, nums: tuple, sink: list | None = None) -> pd.DataFrame:
     s = spec["banks"][model_bank(b)][variant]
     bst = lgb.Booster(model_file=str(config.ROOT / s["model_file"]))
     out = []
     for i in nums:
         d = rows_for(b, r, i, split)
-        out.append(d.loc[bst.predict(d[s["columns"]]) >= s["threshold"], ["customer_id", "month"]])
+        p = bst.predict(d[s["columns"]])
+        if sink is not None:                                         # preserve the raw scores (output only; the decision never reads them)
+            sink.append(d[["customer_id", "month"]].assign(score=p, bank=b, regime=r, variant=variant, threshold=s["threshold"]))
+        out.append(d.loc[p >= s["threshold"], ["customer_id", "month"]])
     return P4.suppress3(pd.concat(out, ignore_index=True))
 
 
-def evaluate_all(spec: dict, split: str, nums: tuple, banks: tuple) -> tuple[dict, dict]:
+def evaluate_all(spec: dict, split: str, nums: tuple, banks: tuple, sink: list | None = None) -> tuple[dict, dict]:
     """The single evaluation: S0, V2 and V2|noWR per bank and regime (the validation V2 procedure, with the split and seed numbers as parameters)."""
     setup(split, nums)
     res = {b: {"S0": {}, "V2": {}, "V2|noWR": {}} for b in banks}
@@ -217,7 +220,7 @@ def evaluate_all(spec: dict, split: str, nums: tuple, banks: tuple) -> tuple[dic
             m, v = S.evaluate2(s0[r], b, r)
             res[b]["S0"][r], vec[b]["S0"][r] = m, v
             for key, var in (("V2", "full"), ("V2|noWR", "noWR")):
-                own = fires(spec, var, b, r, split, nums)
+                own = fires(spec, var, b, r, split, nums, sink)
                 m, v = S.evaluate2(S.added(s0[r], own), b, r)
                 res[b][key][r], vec[b][key][r] = m, v
         print(b, "central det60", res[b]["S0"]["central"]["det60"]["k"], "->", res[b]["V2"]["central"]["det60"]["k"],
@@ -246,7 +249,10 @@ def decide() -> dict:
         raise SystemExit(f"{RESULT} exists: the sealed test is scored once; never rerun")
     _verify_fingerprint()
     spec = json.loads(FROZEN_V2.read_text(encoding="utf-8"))
-    res_b, vec = evaluate_all(spec, "test", NUMS, BANKS)
+    sink: list = []
+    res_b, vec = evaluate_all(spec, "test", NUMS, BANKS, sink)
+    OUT.mkdir(parents=True, exist_ok=True)
+    pd.concat(sink, ignore_index=True).to_parquet(OUT / "sealed_v2_predictions.parquet", index=False)     # raw V2 scores, kept before the result file
     res = dict(label=config.SYNTHETIC_LABEL, split="sealed test (seeds 83005-83008), E2-V2:V2-G", spec_sha256=FZ.sha_abs(FROZEN_V2), runner_sha256=runner_sha(),
                engine_code_hash=E.code_hash(), question="E2: detection within 60 days AFTER onset; NOT early prediction", banks=res_b,
                decision=decide_all(vec))
@@ -307,9 +313,11 @@ def dry_run() -> None:
     scratch = config.RESULTS / "stage2" / "sealed_v2" / "dry_run"
     spec = json.loads(FROZEN_V2.read_text(encoding="utf-8"))
     V.check_frozen(spec, False)
-    res, vec = evaluate_all(spec, "dev", (1, 2, 3), GATED_BANKS)
+    sink: list = []
+    res, vec = evaluate_all(spec, "dev", (1, 2, 3), GATED_BANKS, sink)
     d = decide_all(vec)
     scratch.mkdir(parents=True, exist_ok=True)
+    pd.concat(sink, ignore_index=True).to_parquet(scratch / "dry_run_predictions.parquet", index=False)
     (scratch / "dry_run_decision.json").write_text(json.dumps(d, indent=1, default=float), encoding="utf-8")
     print("dry-run complete (development data, code check only):", d["rules"])
 
