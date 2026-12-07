@@ -1,0 +1,5 @@
+Sealed test of E2-V2 authorized by the user on 7 Dec 2026. Quote: "The E2-V2 pre-seal audit has been reviewed and explicitly approved. You are now authorized to execute the sealed independent test for E2-V2 using only the previously designated seeds: 83005, 83006, 83007, 83008"
+Runner: eval/s2_v2_sealed.py, SHA-256 (line-ending-normalised): c7bd1a7d60a135d3090e64bca04b6519081ca18932ef9e34db7b3e360b706e7e
+Frozen file: deliverables/program_stage2/frozen_candidates_v2.json, SHA-256 (line-ending-normalised): df47804bbcf2f26926c9c6d5643c7da5ae4fbc176cd35f7656051dff2b7815ab
+Repository commit at authorization: 2e7cb4ddca18ddfc94475229d0433d8dbec6788d (runner commit 2e7cb4d)
+Amendment A4 (approved 7 Dec 2026), decisions A4-1 to A4-4 as recommended (60 datasets). Single shot; no tuning after the result.
