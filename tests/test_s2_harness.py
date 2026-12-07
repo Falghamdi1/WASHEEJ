@@ -30,6 +30,8 @@ def test_every_seed_in_a_local_manifest_is_in_the_used_list():
         seen |= {int(m) for m in re.findall(r'"seed"\s*:\s*(\d+)', f.read_text(encoding="utf-8"))}
     seen = {s for s in seen if s >= 60000}
     allowed = S.USED | (set(S.FRESH["val"]) if FZ.SPEC.exists() else set()) | (set(S.FRESH["test"]) if sealed_test_allowed() else set())
+    from eval import s2_v2_seeds as SD2     # V2 validation seeds exist only with the V2 frozen file AND the recorded user approval (Amendment A3)
+    allowed |= set(SD2.FRESH_V2) if (SD2.FROZEN_V2.exists() and SD2.APPROVAL.exists()) else set()
     assert seen <= allowed, sorted(seen - allowed)
 
 

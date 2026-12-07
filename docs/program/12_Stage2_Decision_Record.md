@@ -42,3 +42,10 @@ V2 can still fail: the margin rests on twelve values; one bank-seed reached +0.4
 ## 5. Unchanged
 
 The engine (`c16d776a4916d3e2`), the demo, `main`, the V1 frozen file and report, and the three acceptance rules. Nothing is pushed.
+
+
+## Update, 7 Dec 2026: validation V2 result (version 2 of 3)
+
+`E2-V2:V2-G` met all three frozen rules on fresh seeds 82007 to 82009 (pooled +7.41 points [6.17, 8.77]; stress-set increase +0.02, +0.23, +0.34 and +0.16 points in banks A to D; +4.94 points without whole-payer indicators and renewals).
+Full report: `13_Stage2_E2_V2_Validation_Results.md`. Caveats: bank C's interval reaches 0.52 points (the rule is a point-estimate rule, met at +0.34); bank B's gain is small (+3.06 points).
+The earlier "possible outcomes" in this record are superseded for E2 only; E1 and R conclusions are unchanged. The sealed test stays ungenerated until you separately approve it. Nothing is integrated or pushed.

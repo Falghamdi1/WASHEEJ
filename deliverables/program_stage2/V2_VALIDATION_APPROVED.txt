@@ -2,3 +2,4 @@ Validation V2 approved by the user on 7 Dec 2026. Quote: "Approve validation V2"
 Frozen file: deliverables/program_stage2/frozen_candidates_v2.json
 SHA-256 of the frozen file: dc96d647e02970ff62b41779359b9e5c6240c1f6dc4b0e4ceb92fd3dc52135ca
 Seeds: 82007, 82008, 82009 (Amendment A3 in docs/program/02_Stage2_Protocol.md). Version 2 of 3.
+Note (7 Dec 2026, after the run): validate records the line-ending-normalised SHA-256 of the same file, df47804bbcf2f269... (prefix); the raw-bytes value above differs only because the Windows working copy uses CRLF.
