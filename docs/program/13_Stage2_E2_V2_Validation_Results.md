@@ -1,7 +1,7 @@
 # Program Stage 2: E2 version 2, independent validation result
 
 **SYNTHETIC DATA ONLY.** 7 Dec 2026, branch `post-hackathon` (local, not pushed). Validation **version 2 of 3** of the frozen candidate `E2-V2:V2-G`
-(`deliverables/program_stage2/frozen_candidates_v2.json`, engine code hash `c16d776a4916d3e2`), on 36 new datasets from fresh seeds 82007 to 82009
+(`deliverables/program_stage2/frozen_candidates_v2.json`, engine code hash `c16d776a4916d3e2`), on 36 new datasets from fresh seeds 82007 to 82009 (**12 distinct customer populations**, one per bank and seed, each in three regime variants that share the same customers; the decision uses the 12 central populations. Details: `14_Stage2_E2_V2_PreSeal_Audit.md`)
 (Amendment A3). Models, thresholds and the three acceptance rules are exactly those frozen before any validation V2 data existed; nothing was fitted, tuned or re-run on these data.
 `validate` ran once to completion (two earlier launches were stopped by the resource guard before computing anything; no result existed). Source: `stage2/validation_v2/validation_v2.json`.
 
@@ -27,13 +27,14 @@ All three frozen rules are met. Superset check: every customer warned by today's
 | D | 183 to 225 (540) | +7.78 [5.56, 10.19] | 1,464 to 1,470 (3,780) | +0.16 [0.05, 0.29] | +4.44 |
 
 - **Bank C's interval reaches 0.52**, above the 0.5-point allowance, although its point estimate (+0.34) meets the frozen rule (which is a point-estimate rule, as in Phase 7 and V1). The result is not "comfortably inside" the allowance for C.
-- **Bank B's gain is small** (+3.06 points, lower interval 1.39) and the same without the removed features; B is the weakest bank for detection.
+- **Bank B's gain is small** (+3.06 points, lower interval 1.39); B is the weakest bank for detection and supplies 9% of the pooled gain from 22% of the decliners.
+- **Bank B note on rule 3:** bank B's feature set has no whole-payer or renewal columns, so its full and ablated models are identical and its "gain without whole-payer indicators and renewals" (+3.06) equals its full gain by construction. Rule 3 is therefore carried by banks A, C and D (+8.52, +4.89 and +4.44 points); bank B adds nothing to it, for or against.
 - Regime check (not part of the decision): the same pattern holds in the pessimistic and favourable regimes (stress-set increase at most 13 customers in any bank; gains positive in every bank and regime).
 
 ## What changed from V1 (for context, not a comparison of tuned results)
 
 V1 (+10.99 points) failed rule 2 (+0.296, +0.682, +0.801, +0.450 points). V2 uses V1's models at a more conservative threshold chosen on development data only (`beta` 0.10 by the pre-registered margin rule).
-V2 gives up part of the gain (+7.41 against +10.99) and, on new customers, the false-positive increase stayed inside the allowance in every bank. This is one validation draw of 12 bank by seed cells, the same limitation recorded before the run (the margin rested on 12 development values).
+V2 gives up part of the gain (+7.41 against +10.99) and, on new customers, the false-positive increase stayed inside the allowance in every bank. This is one validation draw of 12 bank by seed cells (the three calendar windows are the same as V1's), the same limitation recorded before the run (the margin rested on 12 development values).
 
 ## Baselines (computed after the decision; not part of it)
 
