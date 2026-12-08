@@ -49,3 +49,15 @@ The engine (`c16d776a4916d3e2`), the demo, `main`, the V1 frozen file and report
 `E2-V2:V2-G` met all three frozen rules on fresh seeds 82007 to 82009 (pooled +7.41 points [6.17, 8.77]; stress-set increase +0.02, +0.23, +0.34 and +0.16 points in banks A to D; +4.94 points without whole-payer indicators and renewals).
 Full report: `13_Stage2_E2_V2_Validation_Results.md`. Caveats: bank C's interval reaches 0.52 points (the rule is a point-estimate rule, met at +0.34); bank B's gain is small (+3.06 points).
 The earlier "possible outcomes" in this record are superseded for E2 only; E1 and R conclusions are unchanged. The sealed test stays ungenerated until you separately approve it. Nothing is integrated or pushed.
+
+## Final Stage 2 decision, 8 Dec 2026 (after the sealed test)
+
+SYNTHETIC DATA ONLY. This supersedes section 2's E2 paragraph and section 3; the history above is left as written. Full result: `15_Stage2_E2_V2_Sealed_Test_Results.md`.
+
+| Question | Decision | Evidence |
+|---|---|---|
+| **E1**, early warning before deterioration starts | **Not demonstrated.** No candidate; no early-prediction claim | Development gains 0.0 to +0.25 points; not validated; no sealed test. On the sealed data V2's early measure is 177 against the engine's 176 |
+| **E2**, detection within 60 days after onset | **`E2-V2:V2-G` passed the sealed test** (all three frozen rules): +8.38 points [7.27, 9.58]. Not integrated; today's engine stays in the product | V1 failed validation (rule 2); V2 passed validation V2 and the sealed test. Risk: bank C meets the false-positive rule by 4 customers, upper bound 0.58 to 0.62 against 0.5 |
+| **R**, ordering open cases for relationship managers | **Not demonstrated.** Below the 3-point bar; no claim | Development only (+2.3 to +2.7 points at top 5); not validated; no sealed test |
+
+Open for the user, none started: whether to ask for an integration proposal for E2 (A4.8 terms), or to stop Stage 2 here. Any use beyond that needs real-data evidence that does not exist. Nothing is pushed.
