@@ -102,7 +102,8 @@ Authorization: the user's sealed-test authorization of 7 Dec 2026, recorded in `
 - `git diff 1da11e0..HEAD` before this report: only `docs/program/01_Roadmap.md`; working tree clean at each check.
 - Environment: Python 3.11.9, lightgbm 4.7.0, pandas 3.1.1, numpy 2.4.6, scikit-learn 1.9.1, scipy 1.17.1, pyarrow 26.0.1, psutil 7.2.2, Windows 10.0.26300, 16 GB RAM.
 - After the run, the harness and sealed-gate tests passed with the sealed data present (32 passed, 1 skipped). The full suite was not rerun (last full run: 755, 0 failed, before generation).
-- A read-only rebuild from the stored vectors reproduced every det60 and stress-set count (all banks, regimes and variants), with no mismatch.
+- Internal consistency check: re-counting the same run's stored vectors gave the same det60 and stress-set counts as its JSON (all banks, regimes and variants). This is not an independent rescoring.
+- Thresholds in the stored raw scores equal the frozen ones (full: A 0.497, B 0.431, C 0.553, D 0.608; without whole-payer and renewals: A 0.492, B 0.431, C 0.591, D 0.691); bank E used bank A's 0.497 and 0.492.
 - Raw outputs are in `data/processed/analysis_results/stage2/sealed_v2/` (gitignored, local only), with copies of logs and results in `evidence/` (not the predictions or vectors). SHA-256:
 
 | File | SHA-256 |
