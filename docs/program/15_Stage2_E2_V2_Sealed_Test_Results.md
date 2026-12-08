@@ -101,6 +101,7 @@ Authorization: the user's sealed-test authorization of 7 Dec 2026, recorded in `
 - Frozen spec SHA-256 (LF) `df47804bbcf2f26926c9c6d5643c7da5ae4fbc176cd35f7656051dff2b7815ab`; runner `c7bd1a7d60a135d3090e64bca04b6519081ca18932ef9e34db7b3e360b706e7e` (both equal to the marker's); engine code hash `c16d776a4916d3e2`.
 - `git diff 1da11e0..HEAD` before this report: only `docs/program/01_Roadmap.md`; working tree clean at each check.
 - Environment: Python 3.11.9, lightgbm 4.7.0, pandas 3.1.1, numpy 2.4.6, scikit-learn 1.9.1, scipy 1.17.1, pyarrow 26.0.1, psutil 7.2.2, Windows 10.0.26300, 16 GB RAM.
+- After the run, the harness and sealed-gate tests passed with the sealed data present (32 passed, 1 skipped). The full suite was not rerun (last full run: 755, 0 failed, before generation).
 - A read-only rebuild from the stored vectors reproduced every det60 and stress-set count (all banks, regimes and variants), with no mismatch.
 - Raw outputs are in `data/processed/analysis_results/stage2/sealed_v2/` (gitignored, local only), with copies of logs and results in `evidence/` (not the predictions or vectors). SHA-256:
 
