@@ -67,12 +67,23 @@ image holds no browser, so the PDF download answers 503 (use the page's Print in
 - A new migration: `alembic` autogenerate against the models in `washeej/ops/models.py`, then read the file before
   committing it.
 
-## Backup and recovery (guidance; nothing here is automated or tested)
+## Backup and recovery (backup and restore tested 13 Dec 2026; nothing is scheduled)
 
-- Back up with `pg_dump -Fc` run by the owner role, to a location outside the database host. With Compose:
-  `docker compose exec db pg_dump -U washeej_owner -Fc washeej > washeej.dump`.
-- Restore into an empty database with `pg_restore`, then run `python -m washeej.ops.setup` to restore the application
-  role and its rights (roles are not inside a database dump).
+With the Compose stack up, from the repository root:
+```powershell
+python deploy/backup_restore_check.py
+```
+It backs up with `pg_dump -Fc` as the owner role, writes the file inside the database container and copies it out with
+`docker compose cp` to `deploy/backups/` (ignored by git), and records its sha256. It then restores that file into a new,
+empty database on the same server (`pg_restore --single-transaction --exit-on-error`) and passes only if every table has
+the same row count and the same hash of all its rows as the live database; the restored copy is then dropped. Tested on
+the Compose stack (program Stage 3 slice g): 25 tables, 3,699 rows, all identical; backup 187 KB.
+
+- Do not back up with `docker compose exec db pg_dump ... > washeej.dump` in Windows PowerShell 5.1: its `>` re-encodes
+  the output and corrupts the binary file. Use `pg_dump -f` inside the container and `docker compose cp`, as the check does.
+- Copy backups to a location outside the database host.
+- **Not tested:** restoring onto a new server. Roles are not inside a database dump: there, create the database, restore,
+  then run `python -m washeej.ops.setup` to recreate `washeej_app` and its rights.
 - Test a restore before relying on a backup. Keep the audit log for as long as policy requires; nothing here trims it.
 - Cases refer to the replayed dataset by name and alert number. Restoring the database without the same data and code
   can leave cases the engine no longer raises; they are hidden, not deleted.
