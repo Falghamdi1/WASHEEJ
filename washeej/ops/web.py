@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from washeej.api.paging import Limit, Offset, one_of, page
 from washeej.ops import audit, db, policy, service
+from washeej.ops.decision_store import DbDecisionLog
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
 from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
                                 Detection, Grant, Notification, User, now)
@@ -377,6 +378,10 @@ def enable(app: FastAPI, sim, url: str) -> Platform:
     auth = app.state.auth
     app.state.platform = plat
     app.state.auth_before_platform = (auth.enabled, auth.demo, auth.lookup, auth.on_login, auth.perspective)
+    # RM decisions go to the database, so they survive a restart (Stage 3); off again, the file log comes back
+    app.state.decisions_before_platform = sim.decisions
+    sim.decision_log = lambda dataset: DbDecisionLog(plat.Session, dataset)
+    sim.decisions = sim.decision_log(sim.engine.dataset)
 
     def lookup(email: str) -> dict | None:
         with plat.Session() as s:
@@ -408,5 +413,8 @@ def enable(app: FastAPI, sim, url: str) -> Platform:
 def disable(app: FastAPI) -> None:
     auth = app.state.auth
     auth.enabled, auth.demo, auth.lookup, auth.on_login, auth.perspective = app.state.auth_before_platform
+    sim = app.state.platform.sim
+    sim.__dict__.pop("decision_log", None)               # back to the class's file log
+    sim.decisions = app.state.decisions_before_platform
     app.state.platform.engine.dispose()
     app.state.platform = None

@@ -81,7 +81,11 @@ class Simulation:
         if dataset not in self.available():
             raise HTTPException(404, f"dataset {dataset} not loaded")
         self.engine = Engine(dataset, snapshot_day=snapshot_day, start=start, end=end)
-        self.decisions = DecisionLog(config.SYNTH / "live_runs" / f"{dataset}_decisions.jsonl")
+        self.decisions = self.decision_log(dataset)
+
+    def decision_log(self, dataset: str):
+        """The JSONL file; platform mode replaces this with the database log (washeej/ops/web.py enable)."""
+        return DecisionLog(config.SYNTH / "live_runs" / f"{dataset}_decisions.jsonl")
 
     def _run(self) -> None:
         e = self.engine

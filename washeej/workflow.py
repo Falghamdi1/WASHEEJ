@@ -169,14 +169,22 @@ class DecisionLog:
         d = Decision(alert_id=report.alert_id, customer_id=report.customer_id, rm_id=rm_id, decision=decision, reason=reason,
                      note=note[:500], final_action_id=action, report_verdict=report.verdict, report_sha256=report_hash(report),
                      generated_by=report.generated_by)
-        with self.path.open("a", encoding="utf-8") as f:
-            f.write(d.model_dump_json() + "\n")
+        self._append(d.model_dump_json())
         return d
 
+    # Where the lines live. Platform mode keeps them in the database instead (washeej/ops/decision_store.py).
+    def _append(self, line: str) -> None:
+        with self.path.open("a", encoding="utf-8") as f:
+            f.write(line + "\n")
+
+    def _lines(self) -> list[str]:
+        return self.path.read_text(encoding="utf-8").splitlines() if self.path.exists() else []
+
     def all(self) -> pd.DataFrame:
-        if not self.path.exists():
+        lines = [x for x in self._lines() if x.strip()]
+        if not lines:
             return pd.DataFrame(columns=list(Decision.model_fields))
-        return pd.DataFrame([json.loads(x) for x in self.path.read_text(encoding="utf-8").splitlines() if x.strip()])
+        return pd.DataFrame([json.loads(x) for x in lines])
 
     def latest(self) -> pd.DataFrame:
         df = self.all()
