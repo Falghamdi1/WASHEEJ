@@ -129,6 +129,17 @@ def test_an_unfinished_last_line_waits_and_blank_lines_keep_numbering(url, tmp_p
     assert [x["alert_ref"] for x in _rows(url)] == ["A1", "A2", "A3"]
 
 
+def test_a_blank_line_filled_in_later_is_refused(url, tmp_path):  # noqa: F811
+    db.upgrade(url)
+    p = tmp_path / "d.jsonl"
+    p.write_bytes((_line("A1") + "\r\n\r\n" + _line("A3") + "\r\n").encode("utf-8"))
+    assert _import(url, p).added == 2
+    p.write_bytes((_line("A1") + "\r\n" + _line("A2") + "\r\n" + _line("A3") + "\r\n").encode("utf-8"))
+    with pytest.raises(ValueError, match="line 2"):
+        _import(url, p)
+    assert [x["alert_ref"] for x in _rows(url)] == ["A1", "A3"]
+
+
 @pytest.mark.parametrize("tamper", ["edit_line", "shorten"])
 def test_a_changed_or_shortened_file_is_refused_and_nothing_is_written(url, log, tamper):  # noqa: F811
     db.upgrade(url)

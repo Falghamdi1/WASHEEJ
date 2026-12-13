@@ -35,13 +35,16 @@ class ImportResult:
     pending: int            # unfinished last line, left for the next run
 
 
-def _lines(data: bytes) -> tuple[list[tuple[int, str]], int]:
+def _lines(data: bytes, dataset: str) -> tuple[list[tuple[int, str]], int]:
     """Complete non-blank lines as (line number, text without line ending), and 1 if the last line is unfinished."""
     parts = data.split(b"\n")
     tail = parts.pop()                                         # text after the last newline: empty or unfinished
     out = []
     for no, part in enumerate(parts, start=1):
-        text = part.removesuffix(b"\r").decode("utf-8")
+        try:
+            text = part.removesuffix(b"\r").decode("utf-8")
+        except UnicodeDecodeError:
+            raise ValueError(f"{dataset}: line {no} is not UTF-8 text; nothing imported") from None
         if text.strip():
             out.append((no, text))
     return out, int(bool(tail.strip()))
@@ -50,7 +53,7 @@ def _lines(data: bytes) -> tuple[list[tuple[int, str]], int]:
 def import_file(s: Session, path: Path, dataset: str) -> ImportResult:
     data = Path(path).read_bytes()                             # read only
     source = hashlib.sha256(data).hexdigest()
-    lines, pending = _lines(data)
+    lines, pending = _lines(data, dataset)
     by_no = dict(lines)
     stored = s.execute(select(DecisionRecord.line_no, DecisionRecord.line_sha256).where(DecisionRecord.dataset == dataset)
                        .order_by(DecisionRecord.line_no)).all()
@@ -60,19 +63,26 @@ def import_file(s: Session, path: Path, dataset: str) -> ImportResult:
         if hashlib.sha256(by_no[no].encode("utf-8")).hexdigest() != sha:
             raise ValueError(f"{dataset}: line {no} changed since it was imported; nothing imported")
     last = stored[-1][0] if stored else 0
+    known = {no for no, _ in stored}
+    for no, _ in lines:                                        # a line that was blank when imported and is now filled
+        if no <= last and no not in known:
+            raise ValueError(f"{dataset}: line {no} appeared among lines already imported; nothing imported")
     rows = []
     for no, text in lines:
         if no <= last:
             continue
         try:
             d = Decision.model_validate_json(text)
+            decided_at = datetime.fromisoformat(d.decided_at)
         except ValidationError as err:
             raise ValueError(f"{dataset}: line {no} is not a valid decision ({err.error_count()} errors); nothing imported") from None
+        except ValueError:
+            raise ValueError(f"{dataset}: line {no} has an unreadable decided_at; nothing imported") from None
         rows.append(DecisionRecord(dataset=dataset, line_no=no, line_sha256=hashlib.sha256(text.encode("utf-8")).hexdigest(), raw=text,
                                    alert_ref=d.alert_id, customer_ref=d.customer_id, rm_ref=d.rm_id, decision=d.decision,
                                    reason=d.reason, note=d.note, final_action_id=d.final_action_id,
                                    report_verdict=d.report_verdict.value, report_sha256=d.report_sha256,
-                                   generated_by=d.generated_by, decided_at=datetime.fromisoformat(d.decided_at),
+                                   generated_by=d.generated_by, decided_at=decided_at,
                                    synthetic_data=d.synthetic_data))
     s.add_all(rows)
     result = ImportResult(source_sha256=source, read=len(lines), added=len(rows), skipped=len(lines) - len(rows), pending=pending)
