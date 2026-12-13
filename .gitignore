@@ -36,3 +36,4 @@ data/processed/analysis_results/live_lab/
 # Program Stage 2 caches, references and result files (once-only scores are backed up outside git)
 data/processed/analysis_results/stage2/
 deploy/.smoke_state.json
+deploy/backups/
