@@ -24,7 +24,12 @@ GENERATORS = ("template", "llm")
 SCORE_KINDS = ("anomaly_score", "rank", "evidence_balance")        # none of them is a probability (no probability on screen)
 # History: the application role may add rows but never change or delete them (roles.sql; migration 0003 for upgrades)
 HISTORY_TABLES = ("audit_log", "case_events", "evidence_items", "investigations", "alternative_explanations", "recommendations",
-                  "risk_assessments", "model_versions", "prediction_logs")
+                  "risk_assessments", "model_versions", "prediction_logs", "decisions")
+# RM decisions (washeej/workflow.py REASONS, Decision); slice d, migration 0004
+DECISIONS = ("approve", "edit", "dismiss")
+DECISION_REASONS = ("evidence_convincing", "matches_rm_knowledge", "action_adjusted", "wording_adjusted",
+                    "known_seasonal_or_one_off", "customer_already_contacted", "evidence_wrong_or_stale",
+                    "business_reason_known", "not_material", "other")
 
 
 def now() -> datetime:
@@ -316,3 +321,29 @@ class PredictionLog(Row, Base):
     flagged: Mapped[bool] = mapped_column(Boolean)
     input_sha256: Mapped[str] = mapped_column(String(64))
     __table_args__ = (UniqueConstraint("model_version_id", "customer_id", "as_of"),)
+
+
+# ------------------------------------------------------------------------------------------------ Stage 3 slice d (0004)
+class DecisionRecord(Row, Base):
+    """An RM decision imported from the JSONL decision log, one row per line (washeej/ops/decisions_import.py).
+    History: rows are added, never changed. No foreign key: a logged alert need not be a stored case."""
+    __tablename__ = "decisions"
+    dataset: Mapped[str] = mapped_column(String(60))
+    line_no: Mapped[int] = mapped_column(Integer)                   # physical line in the source file, from 1
+    line_sha256: Mapped[str] = mapped_column(String(64))            # of the line without its line ending
+    raw: Mapped[str] = mapped_column(Text)                          # the line exactly as written
+    alert_ref: Mapped[str] = mapped_column(String(40))
+    customer_ref: Mapped[str] = mapped_column(String(40))
+    rm_ref: Mapped[str] = mapped_column(String(254))
+    decision: Mapped[str] = mapped_column(String(10))
+    reason: Mapped[str] = mapped_column(String(40))
+    note: Mapped[str] = mapped_column(Text, default="")
+    final_action_id: Mapped[str] = mapped_column(String(60))
+    report_verdict: Mapped[str] = mapped_column(String(20))
+    report_sha256: Mapped[str] = mapped_column(String(64))
+    generated_by: Mapped[str] = mapped_column(String(10))
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    synthetic_data: Mapped[bool] = mapped_column(Boolean, default=True)
+    __table_args__ = (UniqueConstraint("dataset", "line_no"), Index("ix_decisions_dataset_alert", "dataset", "alert_ref"),
+                      _one_of("decision", DECISIONS), _one_of("reason", DECISION_REASONS),
+                      _one_of("report_verdict", VERDICTS), _one_of("generated_by", GENERATORS))
