@@ -1,0 +1,2139 @@
+{
+ "last": "/{path:path}",
+ "openapi_paths": {
+  "/api/auth/demo": {
+   "post": {
+    "operationId": "demo_login_api_auth_demo_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Demo Login"
+   }
+  },
+  "/api/auth/demo/as": {
+   "post": {
+    "operationId": "demo_perspective_api_auth_demo_as_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Demo Perspective"
+   }
+  },
+  "/api/auth/login": {
+   "post": {
+    "operationId": "login_api_auth_login_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Login"
+   }
+  },
+  "/api/auth/logout": {
+   "post": {
+    "operationId": "logout_api_auth_logout_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Logout"
+   }
+  },
+  "/api/auth/me": {
+   "get": {
+    "operationId": "me_api_auth_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Me"
+   }
+  },
+  "/api/cases": {
+   "get": {
+    "operationId": "cases_api_cases_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "concern",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Concern"
+      }
+     },
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "rm",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Rm"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sector",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sector"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cases"
+   }
+  },
+  "/api/cases/{case_id}": {
+   "get": {
+    "operationId": "case_detail_api_cases__case_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "case_id",
+      "required": true,
+      "schema": {
+       "title": "Case Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Case Detail"
+   }
+  },
+  "/api/cases/{case_id}/decision": {
+   "post": {
+    "operationId": "decide_api_cases__case_id__decision_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "case_id",
+      "required": true,
+      "schema": {
+       "title": "Case Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decide"
+   }
+  },
+  "/api/cases/{case_id}/local_report": {
+   "post": {
+    "description": "Run the local open-weight model (qwen3:8b via Ollama) on this case. Falls back to the template if unavailable.",
+    "operationId": "local_report_api_cases__case_id__local_report_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "case_id",
+      "required": true,
+      "schema": {
+       "title": "Case Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "default": {},
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Local Report"
+   }
+  },
+  "/api/cases/{case_id}/report": {
+   "get": {
+    "description": "Everything the printable RM report shows, limited to data up to the case's cut-off. SYNTHETIC.",
+    "operationId": "case_report_api_cases__case_id__report_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "case_id",
+      "required": true,
+      "schema": {
+       "title": "Case Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Case Report"
+   }
+  },
+  "/api/cases/{case_id}/report.pdf": {
+   "get": {
+    "description": "The same report as a PDF, printed by the Edge/Chrome already on this machine (headless, 127.0.0.1 only).",
+    "operationId": "case_report_pdf_api_cases__case_id__report_pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "case_id",
+      "required": true,
+      "schema": {
+       "title": "Case Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Case Report Pdf"
+   }
+  },
+  "/api/customers": {
+   "get": {
+    "operationId": "customers_api_customers_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sector",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Sector"
+      }
+     },
+     {
+      "in": "query",
+      "name": "rm",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Rm"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Customers"
+   }
+  },
+  "/api/customers/{cid}": {
+   "get": {
+    "operationId": "customer_detail_api_customers__cid__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cid",
+      "required": true,
+      "schema": {
+       "title": "Cid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Customer Detail"
+   }
+  },
+  "/api/evaluation": {
+   "get": {
+    "operationId": "evaluation_api_evaluation_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Evaluation"
+   }
+  },
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Health"
+   }
+  },
+  "/api/lab": {
+   "get": {
+    "description": "Expected scenario vs what WASHEEJ concluded, per customer. EVALUATION ONLY: computed in eval/lab.py\nafter a full engine run; the answer key never reaches the engine.",
+    "operationId": "lab_api_lab_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "dataset",
+      "required": false,
+      "schema": {
+       "default": "team_gen_dev",
+       "title": "Dataset",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "scenario",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Scenario"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Lab"
+   }
+  },
+  "/api/live/control": {
+   "post": {
+    "operationId": "control_api_live_control_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Control"
+   }
+  },
+  "/api/live/customers": {
+   "get": {
+    "operationId": "customers_api_live_customers_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Q",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Customers"
+   }
+  },
+  "/api/live/customers/{cid}": {
+   "get": {
+    "operationId": "customer_api_live_customers__cid__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "cid",
+      "required": true,
+      "schema": {
+       "title": "Cid",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Customer"
+   }
+  },
+  "/api/live/datasets": {
+   "get": {
+    "operationId": "datasets_api_live_datasets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Datasets"
+   }
+  },
+  "/api/live/datasets/{name}/check": {
+   "get": {
+    "operationId": "check_api_live_datasets__name__check_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "name",
+      "required": true,
+      "schema": {
+       "title": "Name",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Check"
+   }
+  },
+  "/api/live/evaluation": {
+   "get": {
+    "description": "Detected outcomes against the dataset's answer key: only after the replay has finished.",
+    "operationId": "evaluation_api_live_evaluation_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Evaluation"
+   }
+  },
+  "/api/live/import": {
+   "post": {
+    "description": "A dataset as CSV text: {\"name\": \"...\", \"files\": {\"customers\": \"...\", \"monthly\": \"...\", ...}}. Checked before anything is\nwritten; written only as a new folder imported_<name>/public; never an answer key.",
+    "operationId": "import_dataset_api_live_import_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Import Dataset"
+   }
+  },
+  "/api/live/state": {
+   "get": {
+    "operationId": "state_api_live_state_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "State"
+   }
+  },
+  "/api/live/stream": {
+   "get": {
+    "operationId": "stream_api_live_stream_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "after",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "title": "After",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Stream"
+   }
+  },
+  "/api/meta": {
+   "get": {
+    "operationId": "meta_api_meta_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Meta"
+   }
+  },
+  "/api/ops/actions/{action_id}": {
+   "post": {
+    "operationId": "change_action_api_ops_actions__action_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "action_id",
+      "required": true,
+      "schema": {
+       "title": "Action Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Change Action"
+   }
+  },
+  "/api/ops/admin/audit": {
+   "get": {
+    "operationId": "audit_log_api_ops_admin_audit_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 200,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Audit Log"
+   }
+  },
+  "/api/ops/admin/grants/{grant_id}": {
+   "delete": {
+    "operationId": "remove_grant_api_ops_admin_grants__grant_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "grant_id",
+      "required": true,
+      "schema": {
+       "title": "Grant Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Remove Grant"
+   }
+  },
+  "/api/ops/admin/users": {
+   "get": {
+    "operationId": "users_api_ops_admin_users_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Users"
+   },
+   "post": {
+    "operationId": "create_user_api_ops_admin_users_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create User"
+   }
+  },
+  "/api/ops/admin/users/{user_id}": {
+   "post": {
+    "operationId": "update_user_api_ops_admin_users__user_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "title": "User Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update User"
+   }
+  },
+  "/api/ops/admin/users/{user_id}/grants": {
+   "post": {
+    "operationId": "add_grant_api_ops_admin_users__user_id__grants_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "user_id",
+      "required": true,
+      "schema": {
+       "title": "User Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Grant"
+   }
+  },
+  "/api/ops/cases/{alert_ref}": {
+   "get": {
+    "operationId": "case_workflow_api_ops_cases__alert_ref__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "alert_ref",
+      "required": true,
+      "schema": {
+       "title": "Alert Ref",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Case Workflow"
+   }
+  },
+  "/api/ops/cases/{alert_ref}/actions": {
+   "post": {
+    "operationId": "new_action_api_ops_cases__alert_ref__actions_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "alert_ref",
+      "required": true,
+      "schema": {
+       "title": "Alert Ref",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "New Action"
+   }
+  },
+  "/api/ops/cases/{alert_ref}/{step}": {
+   "post": {
+    "operationId": "case_step_api_ops_cases__alert_ref___step__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "alert_ref",
+      "required": true,
+      "schema": {
+       "title": "Alert Ref",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "step",
+      "required": true,
+      "schema": {
+       "title": "Step",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "default": {},
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Case Step"
+   }
+  },
+  "/api/ops/customers/{ref}/contacts": {
+   "get": {
+    "operationId": "contacts_api_ops_customers__ref__contacts_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "ref",
+      "required": true,
+      "schema": {
+       "title": "Ref",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Contacts"
+   }
+  },
+  "/api/ops/me": {
+   "get": {
+    "operationId": "me_api_ops_me_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Me"
+   }
+  },
+  "/api/ops/notifications": {
+   "get": {
+    "operationId": "notifications_api_ops_notifications_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Notifications"
+   }
+  },
+  "/api/ops/notifications/{notification_id}/read": {
+   "post": {
+    "operationId": "read_notification_api_ops_notifications__notification_id__read_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "title": "Notification Id",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Read Notification"
+   }
+  },
+  "/api/ops/queue": {
+   "get": {
+    "description": "The stored cases this user may open and that the replay has reached.",
+    "operationId": "queue_api_ops_queue_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Queue"
+   }
+  },
+  "/api/ops/team": {
+   "get": {
+    "description": "Counts of cases and outcomes within the viewer's scope (a supervisor's teams, an analyst's sectors).",
+    "operationId": "team_api_ops_team_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Team"
+   }
+  },
+  "/api/overview": {
+   "get": {
+    "operationId": "overview_api_overview_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Overview"
+   }
+  },
+  "/api/ready": {
+   "get": {
+    "operationId": "ready_api_ready_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Ready"
+   }
+  },
+  "/api/runtime": {
+   "get": {
+    "description": "What runs where: model, its fingerprint, the endpoint, and the egress guard's blocked-connection count.",
+    "operationId": "runtime_info_api_runtime_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Runtime Info"
+   }
+  },
+  "/api/scenarios": {
+   "get": {
+    "description": "Demonstration stories picked by rule from the current cases this viewer may see. SYNTHETIC DATA.",
+    "operationId": "demo_scenarios_api_scenarios_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Demo Scenarios"
+   }
+  },
+  "/api/sim/control": {
+   "post": {
+    "operationId": "control_api_sim_control_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "additionalProperties": true,
+        "title": "Body",
+        "type": "object"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Control"
+   }
+  },
+  "/api/state": {
+   "get": {
+    "operationId": "state_api_state_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "State"
+   }
+  },
+  "/api/stream": {
+   "get": {
+    "description": "Server-Sent Events: every engine event in order (replayed from `after` or Last-Event-ID), then live.\nA `state` message is sent about once a second for the counters.",
+    "operationId": "stream_api_stream_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "after",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "title": "After",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Stream"
+   }
+  },
+  "/api/timeline/days": {
+   "get": {
+    "operationId": "timeline_days_api_timeline_days_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Timeline Days"
+   }
+  },
+  "/api/timeline/{day}": {
+   "get": {
+    "operationId": "timeline_day_api_timeline__day__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "day",
+      "required": true,
+      "schema": {
+       "title": "Day",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Timeline Day"
+   }
+  },
+  "/{path}": {
+   "get": {
+    "operationId": "spa__path__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "path",
+      "required": true,
+      "schema": {
+       "title": "Path",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Spa"
+   }
+  }
+ },
+ "routes": [
+  [
+   "/api/auth/demo",
+   [
+    "POST"
+   ],
+   "demo_login"
+  ],
+  [
+   "/api/auth/demo/as",
+   [
+    "POST"
+   ],
+   "demo_perspective"
+  ],
+  [
+   "/api/auth/login",
+   [
+    "POST"
+   ],
+   "login"
+  ],
+  [
+   "/api/auth/logout",
+   [
+    "POST"
+   ],
+   "logout"
+  ],
+  [
+   "/api/auth/me",
+   [
+    "GET"
+   ],
+   "me"
+  ],
+  [
+   "/api/cases",
+   [
+    "GET"
+   ],
+   "cases"
+  ],
+  [
+   "/api/cases/{case_id}",
+   [
+    "GET"
+   ],
+   "case_detail"
+  ],
+  [
+   "/api/cases/{case_id}/decision",
+   [
+    "POST"
+   ],
+   "decide"
+  ],
+  [
+   "/api/cases/{case_id}/local_report",
+   [
+    "POST"
+   ],
+   "local_report"
+  ],
+  [
+   "/api/cases/{case_id}/report",
+   [
+    "GET"
+   ],
+   "case_report"
+  ],
+  [
+   "/api/cases/{case_id}/report.pdf",
+   [
+    "GET"
+   ],
+   "case_report_pdf"
+  ],
+  [
+   "/api/customers",
+   [
+    "GET"
+   ],
+   "customers"
+  ],
+  [
+   "/api/customers/{cid}",
+   [
+    "GET"
+   ],
+   "customer_detail"
+  ],
+  [
+   "/api/evaluation",
+   [
+    "GET"
+   ],
+   "evaluation"
+  ],
+  [
+   "/api/health",
+   [
+    "GET"
+   ],
+   "health"
+  ],
+  [
+   "/api/lab",
+   [
+    "GET"
+   ],
+   "lab"
+  ],
+  [
+   "/api/live/control",
+   [
+    "POST"
+   ],
+   "control"
+  ],
+  [
+   "/api/live/customers",
+   [
+    "GET"
+   ],
+   "customers"
+  ],
+  [
+   "/api/live/customers/{cid}",
+   [
+    "GET"
+   ],
+   "customer"
+  ],
+  [
+   "/api/live/datasets",
+   [
+    "GET"
+   ],
+   "datasets"
+  ],
+  [
+   "/api/live/datasets/{name}/check",
+   [
+    "GET"
+   ],
+   "check"
+  ],
+  [
+   "/api/live/evaluation",
+   [
+    "GET"
+   ],
+   "evaluation"
+  ],
+  [
+   "/api/live/import",
+   [
+    "POST"
+   ],
+   "import_dataset"
+  ],
+  [
+   "/api/live/state",
+   [
+    "GET"
+   ],
+   "state"
+  ],
+  [
+   "/api/live/stream",
+   [
+    "GET"
+   ],
+   "stream"
+  ],
+  [
+   "/api/meta",
+   [
+    "GET"
+   ],
+   "meta"
+  ],
+  [
+   "/api/ops/actions/{action_id}",
+   [
+    "POST"
+   ],
+   "change_action"
+  ],
+  [
+   "/api/ops/admin/audit",
+   [
+    "GET"
+   ],
+   "audit_log"
+  ],
+  [
+   "/api/ops/admin/grants/{grant_id}",
+   [
+    "DELETE"
+   ],
+   "remove_grant"
+  ],
+  [
+   "/api/ops/admin/users",
+   [
+    "GET"
+   ],
+   "users"
+  ],
+  [
+   "/api/ops/admin/users",
+   [
+    "POST"
+   ],
+   "create_user"
+  ],
+  [
+   "/api/ops/admin/users/{user_id}",
+   [
+    "POST"
+   ],
+   "update_user"
+  ],
+  [
+   "/api/ops/admin/users/{user_id}/grants",
+   [
+    "POST"
+   ],
+   "add_grant"
+  ],
+  [
+   "/api/ops/cases/{alert_ref}",
+   [
+    "GET"
+   ],
+   "case_workflow"
+  ],
+  [
+   "/api/ops/cases/{alert_ref}/actions",
+   [
+    "POST"
+   ],
+   "new_action"
+  ],
+  [
+   "/api/ops/cases/{alert_ref}/{step}",
+   [
+    "POST"
+   ],
+   "case_step"
+  ],
+  [
+   "/api/ops/customers/{ref}/contacts",
+   [
+    "GET"
+   ],
+   "contacts"
+  ],
+  [
+   "/api/ops/me",
+   [
+    "GET"
+   ],
+   "me"
+  ],
+  [
+   "/api/ops/notifications",
+   [
+    "GET"
+   ],
+   "notifications"
+  ],
+  [
+   "/api/ops/notifications/{notification_id}/read",
+   [
+    "POST"
+   ],
+   "read_notification"
+  ],
+  [
+   "/api/ops/queue",
+   [
+    "GET"
+   ],
+   "queue"
+  ],
+  [
+   "/api/ops/team",
+   [
+    "GET"
+   ],
+   "team"
+  ],
+  [
+   "/api/overview",
+   [
+    "GET"
+   ],
+   "overview"
+  ],
+  [
+   "/api/ready",
+   [
+    "GET"
+   ],
+   "ready"
+  ],
+  [
+   "/api/runtime",
+   [
+    "GET"
+   ],
+   "runtime_info"
+  ],
+  [
+   "/api/scenarios",
+   [
+    "GET"
+   ],
+   "demo_scenarios"
+  ],
+  [
+   "/api/sim/control",
+   [
+    "POST"
+   ],
+   "control"
+  ],
+  [
+   "/api/state",
+   [
+    "GET"
+   ],
+   "state"
+  ],
+  [
+   "/api/stream",
+   [
+    "GET"
+   ],
+   "stream"
+  ],
+  [
+   "/api/timeline/days",
+   [
+    "GET"
+   ],
+   "timeline_days"
+  ],
+  [
+   "/api/timeline/{day}",
+   [
+    "GET"
+   ],
+   "timeline_day"
+  ],
+  [
+   "/assets",
+   [],
+   "Mount"
+  ],
+  [
+   "/docs",
+   [
+    "GET",
+    "HEAD"
+   ],
+   "swagger_ui_html"
+  ],
+  [
+   "/docs/oauth2-redirect",
+   [
+    "GET",
+    "HEAD"
+   ],
+   "swagger_ui_redirect"
+  ],
+  [
+   "/openapi.json",
+   [
+    "GET",
+    "HEAD"
+   ],
+   "openapi"
+  ],
+  [
+   "/redoc",
+   [
+    "GET",
+    "HEAD"
+   ],
+   "redoc_html"
+  ],
+  [
+   "/{path:path}",
+   [
+    "GET"
+   ],
+   "spa"
+  ]
+ ]
+}

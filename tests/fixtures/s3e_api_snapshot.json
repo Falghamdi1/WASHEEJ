@@ -1,0 +1,198 @@
+{
+ "demo GET /api/cases": {
+  "sha256": "eeb85295e4d5c476e8ddb14ad6eaede6f175f22d18c06de4e8398b274b554f7b",
+  "status": 200
+ },
+ "demo GET /api/cases/ALM-00001": {
+  "sha256": "4b49cdf4ec66745c704722f167717383bf1bcafef16dd7aa327416b0263e859c",
+  "status": 200
+ },
+ "demo GET /api/cases/ALM-00001/report": {
+  "sha256": "57810a4dca8d5b70929c4f885d9b9d9f2bc2e1cce06e972d8152aa44d0829935",
+  "status": 200
+ },
+ "demo GET /api/cases/ALM-NOT-THERE": {
+  "sha256": "83a8bc8356c559e94de2dd06ec7660cc2fdadb8c8312841d38ce6e5264beee2e",
+  "status": 404
+ },
+ "demo GET /api/cases?concern=early_warning,high_priority": {
+  "sha256": "3f836ec8fa34b96eac8de9fd15fefe2ad081a18f8d16a6ed36552d66c71b6e40",
+  "status": 200
+ },
+ "demo GET /api/cases?q=CL-00037": {
+  "sha256": "0e80c26d1d1e1d1aaf532dab6b4e2a1af8c5562e9f3b140d3f268430828e9f2e",
+  "status": 200
+ },
+ "demo GET /api/cases?status=open": {
+  "sha256": "3081a7bb3b2a9208c7dc84bed644cbd3be05da3e91da2a8f440f92cb007bbdae",
+  "status": 200
+ },
+ "demo GET /api/customers": {
+  "sha256": "48c4bdb050fc68a47067ff581e616cc8caa8b12ca72cae5c1421d498d675c0ce",
+  "status": 200
+ },
+ "demo GET /api/customers/CL-00037": {
+  "sha256": "0bbf20e25277a9dc8d9928a4592524e836379a1e38bad2849c99d46199ed1c35",
+  "status": 200
+ },
+ "demo GET /api/customers?q=CL-00037": {
+  "sha256": "860315365d101388e7b0480d84b5deba4d48ce407f57bd9afb76dee24a638768",
+  "status": 200
+ },
+ "demo GET /api/evaluation": {
+  "sha256": "28c6e7cfe51becfd2bf4b1f02c525828f914d26abe0296726fddbbccff9cad24",
+  "status": 200
+ },
+ "demo GET /api/health": {
+  "sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+  "status": 200
+ },
+ "demo GET /api/meta": {
+  "sha256": "7bf648d595d38358b71cd3e286a6763a16f6298a2451897b1c66d74597450c68",
+  "status": 200
+ },
+ "demo GET /api/overview": {
+  "sha256": "a8eb0c3d007e9464f4fbdc88416023731bd86763861cfda85ee5879d8d69fb22",
+  "status": 200
+ },
+ "demo GET /api/ready": {
+  "sha256": "b058993ea4983203052ae4c7b1302423d1df8e1740412c60fd6d442cf6281790",
+  "status": 200
+ },
+ "demo GET /api/scenarios": {
+  "sha256": "207b2a01bbe8ffd18d0dd5b52451eac96bba4b39e455c8a76f05d5cfb8ce34b2",
+  "status": 200
+ },
+ "demo GET /api/state": {
+  "sha256": "c69e91a64602e6a4fbd19696323c9a2c13fbd9c5795903a50015269f0daff812",
+  "status": 200
+ },
+ "demo GET /api/timeline/2025-06-02": {
+  "sha256": "b6c68f152bdaa940cd636f7a780e20086c484692fac9f551f9a4c1791667dc8f",
+  "status": 200
+ },
+ "demo GET /api/timeline/days": {
+  "sha256": "547e01de393ecc52ddb8e623dc877deb37dbe20f16b884459dfc8673145d0c06",
+  "status": 200
+ },
+ "reviewer GET /api/cases": {
+  "sha256": "a8b56221d538bc3dccf014b2f4021e06b699c06277977a7c03273e374296b70a",
+  "status": 200
+ },
+ "reviewer GET /api/cases/ALM-00020": {
+  "sha256": "17c851876d15291e61a04a0e56782004e209959aa1a167d1c4b4e76b8e1246a6",
+  "status": 200
+ },
+ "reviewer GET /api/customers": {
+  "sha256": "7536d5929db0a8add85f706025a914da90747fc56077b9a4dda5223dfa556564",
+  "status": 200
+ },
+ "reviewer GET /api/customers/CL-00003": {
+  "sha256": "3220af6a5b5120109ee484e7918358fb68a340696f629a24c6ff174bbec2ddfa",
+  "status": 200
+ },
+ "reviewer GET /api/evaluation": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "reviewer GET /api/lab": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "reviewer GET /api/ops/admin/audit": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "reviewer GET /api/ops/cases/ALM-00020": {
+  "sha256": "ee0f036629a6b9f3790176a63ecc96c4f12d86b7b5e5366ab0de98817404a67e",
+  "status": 200
+ },
+ "reviewer GET /api/ops/me": {
+  "sha256": "013c53a75debe6756fa2e89b0d61d7a48450b5cd32b7357994dae87bc119e677",
+  "status": 200
+ },
+ "reviewer GET /api/ops/notifications": {
+  "sha256": "17e6ce024e26d07f11f84043c6b305e46965d7527c01372d431033e9a3cc5cff",
+  "status": 200
+ },
+ "reviewer GET /api/ops/queue": {
+  "sha256": "8dcbf91a1c5a4925398cc0deaf475d2bb68b6fd7f866bacc499315c9decf9686",
+  "status": 200
+ },
+ "reviewer GET /api/ops/team": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "reviewer GET /api/overview": {
+  "sha256": "7e3a542c5d4692f1ee800d75a1dcef2d750e9434c9b8840ded96ff25cdb615b9",
+  "status": 200
+ },
+ "reviewer GET /api/state": {
+  "sha256": "092fdbb78df1e4e99ff9ad655649a5ffee0f5752dea7126218a5582311ce2a56",
+  "status": 200
+ },
+ "reviewer GET /api/timeline/days": {
+  "sha256": "2937215d0702a238ebb7b66f281e0f5a675cdf2dc7dc1b2fd1b55f15a50b7019",
+  "status": 200
+ },
+ "rm GET /api/cases": {
+  "sha256": "2113f503731061bfce457f855047ca04dfc11b2160586cf3592a27d0c2cfbd9a",
+  "status": 200
+ },
+ "rm GET /api/cases/ALM-00009": {
+  "sha256": "d5dc2ecd58f5decacbd3020f3174f0c8c0999c76451343102c030cb7529a7bb8",
+  "status": 200
+ },
+ "rm GET /api/customers": {
+  "sha256": "5e29bb2102d33f1f47a133716be46bfc802a86f75e3698aee1b263856c1500c5",
+  "status": 200
+ },
+ "rm GET /api/customers/CL-00008": {
+  "sha256": "b1ee583d14976a227709d8c0e253e948fa1bdc8196691b35582676f1d5fd6eed",
+  "status": 200
+ },
+ "rm GET /api/evaluation": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "rm GET /api/lab": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "rm GET /api/ops/admin/audit": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "rm GET /api/ops/cases/ALM-00009": {
+  "sha256": "84a649207f70d91cdfbc2c179b64f8c3ff0b398364045a705d3cced46f2f7d83",
+  "status": 200
+ },
+ "rm GET /api/ops/me": {
+  "sha256": "ce6d74002dc0518f8419a2cc48d8c41fe4012644956b2ac28c5536c3e9d21fdb",
+  "status": 200
+ },
+ "rm GET /api/ops/notifications": {
+  "sha256": "5c5d683f081994182d0cf25df38d7142b611c6abc7eb5397ab7474149a66ee15",
+  "status": 200
+ },
+ "rm GET /api/ops/queue": {
+  "sha256": "1499d9c3f618a0f37567bfe3e0cec813c47210095d1f2c01d00c5c166a1127a5",
+  "status": 200
+ },
+ "rm GET /api/ops/team": {
+  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "status": 403
+ },
+ "rm GET /api/overview": {
+  "sha256": "b7bfd41d3eaa11cb6ac03e6d41e21f6dc82bb9b1e991ba9949fb1d531804512a",
+  "status": 200
+ },
+ "rm GET /api/state": {
+  "sha256": "b784e497765677eecd80ed5ff1f9012f5c0411b4cc346cca6f11fae85464bcc1",
+  "status": 200
+ },
+ "rm GET /api/timeline/days": {
+  "sha256": "8416cb0224c62b077d2a2a163df45e8f01ee7b297debd71bb4f4c67a9d4ec6d4",
+  "status": 200
+ }
+}
