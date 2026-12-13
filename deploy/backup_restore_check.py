@@ -47,6 +47,17 @@ def fingerprint(db: str) -> dict[str, tuple[int, str]]:
     return out
 
 
+def privileges(db: str) -> dict[str, str]:
+    """What the application role may do on each table (S I U D), so a restore that loses the REVOKEs fails."""
+    sql = ("SELECT tablename || ':' || concat_ws('', "
+           "CASE WHEN has_table_privilege('washeej_app', 'public.' || tablename, 'SELECT') THEN 'S' END, "
+           "CASE WHEN has_table_privilege('washeej_app', 'public.' || tablename, 'INSERT') THEN 'I' END, "
+           "CASE WHEN has_table_privilege('washeej_app', 'public.' || tablename, 'UPDATE') THEN 'U' END, "
+           "CASE WHEN has_table_privilege('washeej_app', 'public.' || tablename, 'DELETE') THEN 'D' END) "
+           "FROM pg_tables WHERE schemaname = 'public' ORDER BY 1")
+    return dict(line.split(":", 1) for line in psql(db, sql).split() if line)
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="deploy/backups")
@@ -75,16 +86,20 @@ def main(argv: list[str]) -> int:
         run("exec", "-T", "db", "pg_restore", "-U", OWNER, "-d", CHECK_DB, "--single-transaction", "--exit-on-error", INNER)
         run("exec", "-T", "db", "rm", "-f", INNER)
         restored = fingerprint(CHECK_DB)
+        restored_rights = privileges(CHECK_DB)
     finally:
         if not a.keep:
             psql("postgres", f"DROP DATABASE IF EXISTS {CHECK_DB}")
 
-    ok = restored == before
+    live_rights = privileges(DB)
+    ok = restored == before and restored_rights == live_rights
     for t in sorted(before.keys() | restored.keys()):
         b, r = before.get(t), restored.get(t)
-        print(f"{'same' if b == r else 'DIFFERENT':9} {t:28} live {b[0] if b else '-':>6}  restored {r[0] if r else '-':>6}")
-    print(f"{'PASS' if ok else 'FAIL'}: {len(restored)} tables restored, row counts and hashes "
-          f"{'identical' if ok else 'differ'}; backup sha256 {sha}")
+        same = b == r and live_rights.get(t) == restored_rights.get(t)
+        print(f"{'same' if same else 'DIFFERENT':9} {t:28} live {b[0] if b else '-':>6}  restored {r[0] if r else '-':>6}"
+              f"  app rights live {live_rights.get(t, '-'):4} restored {restored_rights.get(t, '-')}")
+    print(f"{'PASS' if ok else 'FAIL'}: {len(restored)} tables restored, row counts, row hashes and application-role "
+          f"rights {'identical' if ok else 'differ'}; backup sha256 {sha}")
     return 0 if ok else 1
 
 
