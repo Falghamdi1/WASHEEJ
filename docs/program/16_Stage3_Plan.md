@@ -24,7 +24,7 @@ the sealed test is done. E2 integration is Stage 7 work and needs its own reques
 | e | **Pagination and filters, then routers by domain**. **Done 13 Dec**: opt-in paging, checked filters, `core.py` plus six routers; 49 answers and the route table identical | responses before and after the split identical (snapshot test); limit and offset bounded | a, b |
 | f | **Docker** | `docker compose up` on a clean clone with documented commands passes a smoke test (sign-in, case list, health); data survive `down`/`up` | Docker installed |
 | g | **Backup and restore** | `pg_dump` then restore into an empty database gives the same row counts and hashes | f |
-| h | **Suite on PostgreSQL** | the database tests pass on PostgreSQL as well as SQLite | c |
+| h | **Suite on PostgreSQL**. **Done 13 Dec**: `WASHEEJ_TEST_DB=postgresql`; 141 platform and 44 database tests pass on PostgreSQL 16 | the database tests pass on PostgreSQL as well as SQLite | c |
 
 ## Rules kept
 Engine, detector, diagnosis, gate and agent unchanged; nothing removed; no probability on screen; human decides; the

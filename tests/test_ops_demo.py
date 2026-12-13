@@ -4,7 +4,7 @@ Off by default; this machine only; the session is that account's ordinary sessio
 """
 import pytest
 
-from tests.ops_fixtures import engine_state, needs_data, seeded, sqlite_url
+from tests.ops_fixtures import engine_state, needs_data, seeded, platform_url
 
 pytest.importorskip("sqlalchemy")
 
@@ -19,7 +19,7 @@ def world(tmp_path_factory):
     from washeej.api import server
     from washeej.ops import web
     from washeej.workflow import DecisionLog
-    url = sqlite_url(tmp_path_factory.mktemp("ops_demo"))
+    url = platform_url(tmp_path_factory.mktemp("ops_demo"))
     engine, _ = seeded(url)
     engine.dispose()
     saved = server.SIM.engine, server.SIM.decisions

@@ -7,7 +7,7 @@ whole list with no gap or repeat. Unknown filter values are refused (400), not a
 """
 import pytest
 
-from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, sqlite_url
+from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, platform_url
 
 pytest.importorskip("sqlalchemy")
 pytestmark = needs_data
@@ -37,7 +37,7 @@ def platform(app, tmp_path_factory):
     from fastapi.testclient import TestClient
     from washeej.ops import service, web
     server = app["server"]
-    url = sqlite_url(tmp_path_factory.mktemp("s3e_db"))
+    url = platform_url(tmp_path_factory.mktemp("s3e_db"))
     engine, _ = seeded(url)
     engine.dispose()
     plat = web.enable(server.app, server.SIM, url)

@@ -7,7 +7,7 @@ The database accepts the role from migration 0002 on; downgrading restores the f
 import pytest
 import sqlalchemy as sa
 
-from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, sqlite_url
+from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, platform_url
 from tests.test_ops_db import postgres, url  # noqa: F401  (fixtures: SQLite and PostgreSQL 16 through pgserver)
 
 pytest.importorskip("sqlalchemy")
@@ -58,7 +58,7 @@ def platform(tmp_path_factory):
     from washeej.workflow import DecisionLog
     if not __import__("tests.ops_fixtures", fromlist=["HAS_DATA"]).HAS_DATA:
         pytest.skip("team_v1 not loaded")
-    url_ = sqlite_url(tmp_path_factory.mktemp("s3_reviewer"))
+    url_ = platform_url(tmp_path_factory.mktemp("s3_reviewer"))
     engine, _ = seeded(url_)
     engine.dispose()
     saved = server.SIM.engine, server.SIM.decisions

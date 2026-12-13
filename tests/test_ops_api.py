@@ -5,7 +5,7 @@ import json
 
 import pytest
 
-from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, sqlite_url
+from tests.ops_fixtures import PASSWORD, engine_state, needs_data, seeded, platform_url
 
 pytest.importorskip("sqlalchemy")
 
@@ -21,7 +21,7 @@ def platform(tmp_path_factory):
     from washeej.api import server
     from washeej.ops import db, web
     from washeej.workflow import DecisionLog
-    url = sqlite_url(tmp_path_factory.mktemp("ops_api"))
+    url = platform_url(tmp_path_factory.mktemp("ops_api"))
     engine, Session = seeded(url)
     engine.dispose()
     saved = server.SIM.engine, server.SIM.decisions

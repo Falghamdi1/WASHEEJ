@@ -69,7 +69,7 @@ def _demo_requests(engine) -> list[str]:
 def capture() -> dict:
     """{label: {status, sha256, body}} for demo mode, then platform mode as an RM and as a reviewer."""
     from fastapi.testclient import TestClient
-    from tests.ops_fixtures import PASSWORD, seeded, sqlite_url
+    from tests.ops_fixtures import PASSWORD, seeded, platform_url
     from washeej.ops import service, web
     out = {}
     with tempfile.TemporaryDirectory() as d, _fixed_state(Path(d)) as (server, engine):
@@ -78,7 +78,7 @@ def capture() -> dict:
         demo = TestClient(server.app, base_url="http://testserver")
         for path in _demo_requests(engine):
             out[f"demo GET {path}"] = _entry(demo.get(path))
-        url = sqlite_url(Path(d))
+        url = platform_url(Path(d))
         db_engine, _ = seeded(url)
         db_engine.dispose()
         plat = web.enable(server.app, server.SIM, url)

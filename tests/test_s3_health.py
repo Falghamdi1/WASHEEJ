@@ -9,7 +9,7 @@ import logging
 
 import pytest
 
-from tests.ops_fixtures import PASSWORD, seeded, sqlite_url
+from tests.ops_fixtures import PASSWORD, seeded, platform_url
 
 pytest.importorskip("sqlalchemy")
 
@@ -29,7 +29,7 @@ def platform(tmp_path_factory):
     from fastapi.testclient import TestClient
     from washeej.api import server
     from washeej.ops import web
-    url = sqlite_url(tmp_path_factory.mktemp("s3_health"))
+    url = platform_url(tmp_path_factory.mktemp("s3_health"))
     engine, _ = seeded(url)
     engine.dispose()
     plat = web.enable(server.app, server.SIM, url)

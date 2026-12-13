@@ -80,8 +80,10 @@ def test_contacts_are_obviously_synthetic(url):
 
 
 def test_seed_refuses_a_short_password(tmp_path):
-    engine = db.make_engine(sqlite_url(tmp_path))
-    db.upgrade(sqlite_url(tmp_path))
+    from tests.ops_fixtures import platform_url
+    url_ = platform_url(tmp_path)
+    engine = db.make_engine(url_)
+    db.upgrade(url_)
     with db.sessions(engine)() as s, pytest.raises(ValueError):
         seed.seed(s, "team_v1", "short")
     engine.dispose()

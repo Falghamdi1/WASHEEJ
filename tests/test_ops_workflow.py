@@ -1,7 +1,7 @@
 """Case to action: who may move a case where, notifications, and the audit trail. SYNTHETIC DATA."""
 import pytest
 
-from tests.ops_fixtures import engine_state, needs_data, seeded, sqlite_url
+from tests.ops_fixtures import engine_state, needs_data, seeded, platform_url
 
 pytest.importorskip("sqlalchemy")
 
@@ -13,7 +13,7 @@ pytestmark = needs_data
 
 @pytest.fixture
 def world(tmp_path):
-    engine, Session = seeded(sqlite_url(tmp_path))
+    engine, Session = seeded(platform_url(tmp_path))
     s = Session()
     service.sync_cases(s, engine_state())
     s.commit()
@@ -167,7 +167,7 @@ def test_requests_arriving_together_store_each_case_once(tmp_path):
     from types import SimpleNamespace
 
     from washeej.ops.web import Platform
-    url = sqlite_url(tmp_path)
+    url = platform_url(tmp_path)
     engine, Session = seeded(url)
     engine.dispose()
     plat = Platform(url, SimpleNamespace(engine=engine_state()))
