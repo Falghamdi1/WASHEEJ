@@ -82,7 +82,9 @@ def _chain(url_) -> dict:
 def test_history_tables_are_named_and_include_every_new_table():
     assert NEW <= set(Base.metadata.tables)
     assert NEW <= set(HISTORY_TABLES)
-    assert {"audit_log", "case_events"} <= set(HISTORY_TABLES)
+    assert {"audit_log", "case_events", "evidence_items"} <= set(HISTORY_TABLES)
+    revoke = next(x for x in ROLES_SQL.read_text(encoding="utf-8").splitlines() if x.startswith("REVOKE UPDATE, DELETE"))
+    assert all(t in revoke for t in HISTORY_TABLES)          # roles.sql and the model list agree
     assert "evidence" not in Base.metadata.tables              # evidence stays in evidence_items
 
 
@@ -153,10 +155,12 @@ def test_the_database_enforces_closed_lists_and_human_review(url):  # noqa: F811
 
 # ------------------------------------------------------------------------------------------------ history (PostgreSQL)
 def _roles_sql_before_0003() -> str:
-    """The role script as it was at the Stage 2 tag, before the new tables existed."""
-    import subprocess
-    return subprocess.run(["git", "show", "stage2-final:washeej/ops/roles.sql"], capture_output=True, text=True, check=True,
-                          cwd=ROLES_SQL.parents[2]).stdout
+    """The role script as it was before 0003 (Stage 2 tag): only audit_log and case_events were protected."""
+    lines = ROLES_SQL.read_text(encoding="utf-8").splitlines()
+    out = ["REVOKE UPDATE, DELETE ON audit_log, case_events FROM washeej_app;" if x.startswith("REVOKE UPDATE, DELETE") else x
+           for x in lines]
+    assert out != lines
+    return "\n".join(out)
 
 
 def _provision_roles(owner_url: str, script: str | None = None) -> str:
@@ -181,7 +185,10 @@ def _assert_history_is_protected(owner_url: str, app_url: str) -> None:
         c.execute(sa.text(f"insert into prediction_logs (model_version_id, customer_id, as_of, output, threshold, flagged, "
                           f"input_sha256, created_at) values (:m, :c, :a, 0.3, 0.497, false, :h, {NOW})"),
                   dict(m=ids["model"], c=ids["customer"], a=date(2026, 2, 28), h="7" * 64))
-    for table in sorted(NEW):
+    _exec(owner_url, "insert into evidence_items (detection_id, evidence_ref, tool, hypothesis, direction, strength, \"values\", "
+                     f"text, available, created_at) values (:d, 'E1', 't', 'seasonal', 'for', 0.5, '{{}}', 'x', true, {NOW})",
+          d=ids["detection"])
+    for table in sorted(NEW | {"evidence_items"}):
         for forbidden in (f"UPDATE {table} SET created_at = created_at", f"DELETE FROM {table}"):
             with pytest.raises(sa.exc.ProgrammingError), app.begin() as c:
                 c.exec_driver_sql(forbidden)

@@ -23,7 +23,7 @@ EVIDENCE_LABELS = ("Strong evidence", "Moderate evidence", "Weak evidence", "Rul
 GENERATORS = ("template", "llm")
 SCORE_KINDS = ("anomaly_score", "rank", "evidence_balance")        # none of them is a probability (no probability on screen)
 # History: the application role may add rows but never change or delete them (roles.sql; migration 0003 for upgrades)
-HISTORY_TABLES = ("audit_log", "case_events", "investigations", "alternative_explanations", "recommendations",
+HISTORY_TABLES = ("audit_log", "case_events", "evidence_items", "investigations", "alternative_explanations", "recommendations",
                   "risk_assessments", "model_versions", "prediction_logs")
 
 

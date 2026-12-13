@@ -1,5 +1,6 @@
 """Stage 3 slice c: investigations, alternative explanations, recommendations, risk assessments, model versions,
-prediction logs. All six are history: the application role may add rows, never change or delete them.
+prediction logs. All six, and the existing evidence_items, are history: the application role may add rows, never
+change or delete them.
 
 Revision ID: 0003
 Revises: 0002
@@ -12,18 +13,21 @@ down_revision = '0002'
 branch_labels = None
 depends_on = None
 
-HISTORY = ('investigations', 'alternative_explanations', 'recommendations', 'risk_assessments', 'model_versions',
-           'prediction_logs')
+HISTORY = ('evidence_items', 'investigations', 'alternative_explanations', 'recommendations', 'risk_assessments',
+           'model_versions', 'prediction_logs')
+
+
+def _app_role_exists() -> bool:
+    bind = op.get_bind()
+    return bind.dialect.name == 'postgresql' and bool(
+        bind.execute(sa.text("SELECT 1 FROM pg_roles WHERE rolname = 'washeej_app'")).scalar())
 
 
 def _protect_history() -> None:
     """roles.sql gives washeej_app full rights on tables created later (default privileges). On a database provisioned
-    before this revision, take the rewrite rights on the new history tables away here; roles.sql does the same on a
-    fresh database."""
-    bind = op.get_bind()
-    if bind.dialect.name != 'postgresql':
-        return
-    if bind.execute(sa.text("SELECT 1 FROM pg_roles WHERE rolname = 'washeej_app'")).scalar():
+    before this revision, take the rewrite rights on the history tables away here; roles.sql does the same on a fresh
+    database."""
+    if _app_role_exists():
         op.execute(f"REVOKE UPDATE, DELETE ON {', '.join(HISTORY)} FROM washeej_app")
 
 
@@ -145,6 +149,8 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    if _app_role_exists():                                   # the rights evidence_items had before 0003
+        op.execute("GRANT UPDATE, DELETE ON evidence_items TO washeej_app")
     op.drop_table('recommendations')
     with op.batch_alter_table('alternative_explanations', schema=None) as batch_op:
         batch_op.drop_index(batch_op.f('ix_alternative_explanations_investigation_id'))
