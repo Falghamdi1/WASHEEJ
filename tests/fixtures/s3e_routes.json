@@ -208,6 +208,45 @@
        ],
        "title": "Q"
       }
+     },
+     {
+      "description": "page size, 1 to 500; omit for the whole list",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 500,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "page size, 1 to 500; omit for the whole list",
+       "title": "Limit"
+      }
+     },
+     {
+      "description": "rows to skip; omit for the whole list",
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "rows to skip; omit for the whole list",
+       "title": "Offset"
+      }
      }
     ],
     "responses": {
@@ -505,6 +544,45 @@
         }
        ],
        "title": "Rm"
+      }
+     },
+     {
+      "description": "page size, 1 to 500; omit for the whole list",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 500,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "page size, 1 to 500; omit for the whole list",
+       "title": "Limit"
+      }
+     },
+     {
+      "description": "rows to skip; omit for the whole list",
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "rows to skip; omit for the whole list",
+       "title": "Offset"
       }
      }
     ],
@@ -976,6 +1054,7 @@
   },
   "/api/ops/admin/audit": {
    "get": {
+    "description": "Newest first. `limit` is clamped to 1..1000 (as before); `offset`, `event` and `object_type` added in slice e.",
     "operationId": "audit_log_api_ops_admin_audit_get",
     "parameters": [
      {
@@ -986,6 +1065,49 @@
        "default": 200,
        "title": "Limit",
        "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "event",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Event"
+      }
+     },
+     {
+      "in": "query",
+      "name": "object_type",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Object Type"
       }
      }
     ],
@@ -1451,8 +1573,81 @@
   },
   "/api/ops/queue": {
    "get": {
-    "description": "The stored cases this user may open and that the replay has reached.",
+    "description": "The stored cases this user may open and that the replay has reached. Optional filters and paging (slice e).",
     "operationId": "queue_api_ops_queue_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "concern",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Concern"
+      }
+     },
+     {
+      "description": "page size, 1 to 500; omit for the whole list",
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 500,
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "page size, 1 to 500; omit for the whole list",
+       "title": "Limit"
+      }
+     },
+     {
+      "description": "rows to skip; omit for the whole list",
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "description": "rows to skip; omit for the whole list",
+       "title": "Offset"
+      }
+     }
+    ],
     "responses": {
      "200": {
       "content": {
@@ -1461,6 +1656,16 @@
        }
       },
       "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
      }
     },
     "summary": "Queue"

@@ -26,6 +26,7 @@ from fastapi.staticfiles import StaticFiles
 
 from washeej import config, i18n
 from washeej.agent import investigate
+from washeej.api.paging import Limit, Offset, page
 from washeej.api.story import lead_state, scenarios, story_block
 from washeej.context import PRIMARY, SECONDARY
 from washeej.live.engine import SIM_LABEL, Engine
@@ -334,7 +335,7 @@ def overview(view: Viewer = Depends(viewer)):
 # ---------------------------------------------------------------------------------------------- cases
 @app.get("/api/cases")
 def cases(concern: str | None = None, status: str | None = None, rm: str | None = None, sector: str | None = None, q: str | None = None,
-          view: Viewer = Depends(viewer)):
+          limit: int | None = Limit, offset: int | None = Offset, view: Viewer = Depends(viewer)):
     rows = _visible_rows(view)
     decided = _decided()
     for r in rows:
@@ -352,7 +353,7 @@ def cases(concern: str | None = None, status: str | None = None, rm: str | None 
         ql = q.lower()
         rows = [r for r in rows if ql in r["customer_id"].lower() or ql in str(r["company_name"]) or ql in r["case_id"].lower()]
     rows.sort(key=lambda r: (-LEVEL_RANK.get(r["concern"], 0), -(r["priority_sar"] or 0), r["case_id"]))
-    return ok(dict(today=str(SIM.engine.today.date()), cases=rows))
+    return ok(page(dict(today=str(SIM.engine.today.date()), cases=rows), "cases", limit, offset))
 
 
 def _series(ctx, cid: str, measure: str, upto) -> list[dict]:
@@ -481,11 +482,12 @@ def case_report_pdf(case_id: str, request: Request, lang: str = "en", view: View
 
 # ---------------------------------------------------------------------------------------------- customers
 @app.get("/api/customers")
-def customers(q: str | None = None, sector: str | None = None, rm: str | None = None, view: Viewer = Depends(viewer)):
+def customers(q: str | None = None, sector: str | None = None, rm: str | None = None, limit: int | None = Limit,
+              offset: int | None = Offset, view: Viewer = Depends(viewer)):
     e = SIM.engine
     ctx = e.ctx
     if ctx is None:
-        return ok(dict(customers=[]))
+        return ok(page(dict(customers=[]), "customers", limit, offset))
     rows = pd.DataFrame(_visible_rows(view))
     latest = rows.sort_values("data_month").groupby("customer_id").tail(1).set_index("customer_id") if len(rows) else pd.DataFrame()
     n_open = rows[rows.status == "open"].groupby("customer_id").size() if len(rows) else pd.Series(dtype=int)
@@ -501,7 +503,7 @@ def customers(q: str | None = None, sector: str | None = None, rm: str | None = 
                         latest_concern=None if lt is None else lt.concern, latest_case=None if lt is None else lt.case_id,
                         open_cases=int(n_open.get(r.customer_id, 0))))
     out.sort(key=lambda r: (-LEVEL_RANK.get(r["latest_concern"] or "normal", 0), r["customer_id"]))
-    return ok(dict(customers=out))
+    return ok(page(dict(customers=out), "customers", limit, offset))
 
 
 @app.get("/api/customers/{cid}")

@@ -5,15 +5,17 @@ import os
 import threading
 from datetime import date
 
-from fastapi import APIRouter, Body, Depends, FastAPI, HTTPException, Request
+from fastapi import APIRouter, Body, Depends, FastAPI, HTTPException, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from washeej.api.paging import Limit, Offset, one_of, page
 from washeej.ops import audit, db, policy, service
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
-from washeej.ops.models import (ACTION_TYPES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer, Detection,
-                                Grant, Notification, User, now)
+from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
+                                Detection, Grant, Notification, User, now)
 from washeej.ops.seed import DOMAIN
+from washeej.team.concern import LEVELS
 
 # demo perspective (the role it shows) -> the seeded demonstration account behind it
 DEMO_ACCOUNTS = {"rm": "rm008", "junior": "junior.food", "supervisor": "supervisor", "analyst": "analyst", "admin": "admin"}
@@ -124,9 +126,11 @@ def me(request: Request, view: Viewer = Depends(signed_in)):
 
 
 @router.get("/queue")
-def queue(request: Request, view: Viewer = Depends(signed_in)):
-    """The stored cases this user may open and that the replay has reached."""
+def queue(request: Request, status: str | None = None, concern: str | None = None, limit: int | None = Limit,
+          offset: int | None = Offset, view: Viewer = Depends(signed_in)):
+    """The stored cases this user may open and that the replay has reached. Optional filters and paging (slice e)."""
     engine = request.app.state.platform.sim.engine
+    statuses, concerns = one_of("status", status, CASE_STATUSES), one_of("concern", concern, LEVELS)
 
     def run(s: Session):
         rows = s.execute(select(Case, Detection, Customer).join(Detection, Case.detection_id == Detection.id)
@@ -143,7 +147,8 @@ def queue(request: Request, view: Viewer = Depends(signed_in)):
                     data_month=d.data_month.isoformat()) for c, d, cu in rows if d.alert_ref in engine.cases]
         out.sort(key=lambda r: (r["status"] == "closed", not (r["next"] and r["next"]["mine"]), not r["mine"],
                                 r["concern"] != "high_priority", r["case_id"]))
-        return dict(cases=out)
+        out = [r for r in out if (statuses is None or r["status"] in statuses) and (concerns is None or r["concern"] in concerns)]
+        return page(dict(cases=out), "cases", limit, offset)
     return _wrap(run)(request)
 
 
@@ -342,11 +347,18 @@ def remove_grant(grant_id: int, request: Request, view: Viewer = Depends(admin_o
 
 
 @router.get("/admin/audit")
-def audit_log(request: Request, limit: int = 200, view: Viewer = Depends(signed_in)):
+def audit_log(request: Request, limit: int = 200, offset: int = Query(0, ge=0), event: str | None = None,
+              object_type: str | None = None, view: Viewer = Depends(signed_in)):
+    """Newest first. `limit` is clamped to 1..1000 (as before); `offset`, `event` and `object_type` added in slice e."""
     view.require(request, "read_audit")
 
     def run(s: Session):
-        rows = list(s.scalars(select(AuditEntry).order_by(AuditEntry.id.desc()).limit(max(1, min(limit, 1000)))))
+        q = select(AuditEntry)
+        if event:
+            q = q.where(AuditEntry.event == event)
+        if object_type:
+            q = q.where(AuditEntry.object_type == object_type)
+        rows = list(s.scalars(q.order_by(AuditEntry.id.desc()).offset(offset).limit(max(1, min(limit, 1000)))))
         names = _names(s, [a.actor_id for a in rows])
         return dict(entries=[dict(at=a.created_at.isoformat(), by=names.get(a.actor_id), event=a.event, object=a.object_type,
                                   ref=a.object_ref, outcome=a.outcome, detail=a.detail) for a in rows])
