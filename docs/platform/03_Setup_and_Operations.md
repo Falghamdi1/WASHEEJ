@@ -77,7 +77,9 @@ It backs up with `pg_dump -Fc` as the owner role, writes the file inside the dat
 `docker compose cp` to `deploy/backups/` (ignored by git), and records its sha256. It then restores that file into a new,
 empty database on the same server (`pg_restore --single-transaction --exit-on-error`) and passes only if every table has
 the same row count and the same hash of all its rows as the live database; the restored copy is then dropped. Tested on
-the Compose stack (program Stage 3 slice g): 25 tables, 3,699 rows, all identical; backup 187 KB.
+the Compose stack (program Stage 3 slice g): 25 tables, 3,699 rows, all identical; backup 187 KB. It also compares what
+`washeej_app` may do on each table: the history tables stayed insert-only after the restore. Ten tables were empty
+(for example `investigations`, `decisions`, `recommendations`), so for those only the structure and rights were checked.
 
 - Do not back up with `docker compose exec db pg_dump ... > washeej.dump` in Windows PowerShell 5.1: its `>` re-encodes
   the output and corrupts the binary file. Use `pg_dump -f` inside the container and `docker compose cp`, as the check does.

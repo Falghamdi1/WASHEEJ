@@ -3,6 +3,9 @@
 Written 29 Nov 2026 from branch `platform-evolution` (off `washeej-next-phases`, adde39d). **All data are SYNTHETIC.**
 `[V]` = read in the code or run today. `[R]` = taken from a committed report, not re-run.
 
+> Note, 13 Dec 2026: written before Docker was installed. Docker has since been installed and the Compose stack built, run and
+> backed up and restored (program Stage 3 slices f and g; `03_Setup_and_Operations.md`).
+
 ## 1. What runs
 
 | Layer | What it is | Where |

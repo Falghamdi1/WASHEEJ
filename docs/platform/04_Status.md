@@ -69,8 +69,11 @@ and analyst screens, the phone layout of overview, customers and administrator p
 - Browser, platform mode off: the guided tour (7 slides), the case page in Arabic, `?tab=` links, no console errors.
 - The files the Docker image would copy were rehearsed outside Docker (build data, set up, sign in).
 
-**Not tested:** the Dockerfile and Compose themselves; PostgreSQL behind the running application (the browser run used
-SQLite); more than one process; load; any browser but the built-in one; the supervisor and analyst screens by eye.
+**Since tested (13 Dec 2026, program Stage 3):** the Dockerfile and Compose, built and run from a clean clone, with
+PostgreSQL 16 behind the running application (smoke test, data kept across `down` and `up`); backup and restore into a
+new database (rows and application-role rights identical). See `03_Setup_and_Operations.md`.
+
+**Not tested:** restoring onto a new server; more than one process; load; any browser but the built-in one; the supervisor and analyst screens by eye.
 
 ## 5. Not done
 

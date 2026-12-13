@@ -2,6 +2,9 @@
 
 29 Nov 2026. A proposal: nothing here is built until the matching tests exist. **All data are SYNTHETIC.**
 
+> Note, 13 Dec 2026: written before Docker was installed. Docker has since been installed and the Compose stack built, run and
+> backed up and restored (program Stage 3 slices f and g; `03_Setup_and_Operations.md`).
+
 ## 1. Shape
 
 ```
