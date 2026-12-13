@@ -290,9 +290,10 @@ def test_frozen_file_names_everything_the_user_required():
 
 @frozen
 def test_frozen_models_code_and_engine_are_unchanged():
-    from eval import s2_validate as V
+    # since 13 Dec 2026 (Stage 3): checked at the tagged final Stage 2 commit, see tests/stage2_freeze_at_tag.py
+    from tests.stage2_freeze_at_tag import check_frozen_at_tag
     s = json.loads(FZ.SPEC.read_text(encoding="utf-8"))
-    V.check_frozen(s, strict=True)
+    check_frozen_at_tag(s)
 
 
 @frozen

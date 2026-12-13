@@ -51,5 +51,6 @@ def test_v2_spec_is_complete_reuses_the_v1_model_files_and_keeps_the_three_rules
 
 @needs
 def test_v2_frozen_files_models_and_engine_are_unchanged():
-    from eval import s2_v2_validate as V
-    V.check_frozen(json.loads(F2.SPEC2.read_text(encoding="utf-8")), strict=True)
+    # since 13 Dec 2026 (Stage 3): checked at the tagged final Stage 2 commit, see tests/stage2_freeze_at_tag.py
+    from tests.stage2_freeze_at_tag import check_frozen_at_tag
+    check_frozen_at_tag(json.loads(F2.SPEC2.read_text(encoding="utf-8")))
