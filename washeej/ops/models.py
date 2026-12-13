@@ -13,6 +13,18 @@ CASE_STATUSES = ("new", "in_review", "escalated", "rm_review", "action_open", "m
 ACTION_TYPES = ("contact_customer", "relationship_review", "request_information", "refer_department", "escalate_supervisor",
                 "continue_monitoring", "close_with_explanation")
 ACTION_STATUSES = ("planned", "in_progress", "done", "cancelled")
+# Stage 3 slice c (migration 0003); the closed lists copy washeej/schemas.py
+VERDICTS = ("seasonal", "contraction", "deterioration", "inconclusive")
+HYPOTHESES = ("seasonal", "contraction", "deterioration")
+CONFIDENCES = ("high", "medium", "low", "n/a")
+SCOPES = ("single_product", "multi_product", "relationship_wide", "n/a")
+PERSISTENCES = ("one_off", "temporary", "persistent", "unknown")
+EVIDENCE_LABELS = ("Strong evidence", "Moderate evidence", "Weak evidence", "Ruled out")
+GENERATORS = ("template", "llm")
+SCORE_KINDS = ("anomaly_score", "rank", "evidence_balance")        # none of them is a probability (no probability on screen)
+# History: the application role may add rows but never change or delete them (roles.sql; migration 0003 for upgrades)
+HISTORY_TABLES = ("audit_log", "case_events", "investigations", "alternative_explanations", "recommendations",
+                  "risk_assessments", "model_versions", "prediction_logs")
 
 
 def now() -> datetime:
@@ -214,3 +226,93 @@ class AuditEntry(Row, Base):
     outcome: Mapped[str] = mapped_column(String(10), default="ok")
     detail: Mapped[str] = mapped_column(Text, default="")
     __table_args__ = (Index("ix_audit_log_object", "object_type", "object_ref", "created_at"),)
+
+
+# ------------------------------------------------------------------------------------------------ Stage 3 slice c (0003)
+# History tables (HISTORY_TABLES): rows are added, never changed. Nothing writes them yet; storing the engine's runs here
+# is a later step. Evidence stays in evidence_items.
+class ModelVersion(Row, Base):
+    """A frozen model's identity, the same fields as a Stage 2 freeze spec. No simulator parameters."""
+    __tablename__ = "model_versions"
+    name: Mapped[str] = mapped_column(String(60))
+    version: Mapped[str] = mapped_column(String(40))
+    engine_code_hash: Mapped[str] = mapped_column(String(16))
+    spec_sha256: Mapped[str] = mapped_column(String(64))
+    file_sha256: Mapped[dict] = mapped_column(JSON)                  # file name -> sha256
+    git_ref: Mapped[str] = mapped_column(String(60))
+    training_cutoff: Mapped[date | None] = mapped_column(Date)
+    synthetic_only: Mapped[bool] = mapped_column(Boolean, default=True)
+    note: Mapped[str] = mapped_column(Text, default="")
+    __table_args__ = (UniqueConstraint("name", "version"),)
+
+
+class Investigation(Row, Base):
+    """One run of the investigation on a detection; a rerun is a new row (run_no)."""
+    __tablename__ = "investigations"
+    detection_id: Mapped[int] = mapped_column(ForeignKey("detections.id"), index=True)
+    run_no: Mapped[int] = mapped_column(Integer)
+    verdict: Mapped[str] = mapped_column(String(20))
+    confidence: Mapped[str] = mapped_column(String(10))
+    scope: Mapped[str] = mapped_column(String(20))
+    persistence: Mapped[str] = mapped_column(String(20))
+    margin: Mapped[float] = mapped_column(Float)
+    rule: Mapped[str] = mapped_column(Text)
+    generated_by: Mapped[str] = mapped_column(String(10))
+    gate_passed: Mapped[bool] = mapped_column(Boolean)
+    downgraded: Mapped[bool] = mapped_column(Boolean)
+    report_sha256: Mapped[str] = mapped_column(String(64))
+    report: Mapped[dict] = mapped_column(JSON)
+    engine_code_hash: Mapped[str] = mapped_column(String(16))
+    synthetic_data: Mapped[bool] = mapped_column(Boolean, default=True)
+    __table_args__ = (UniqueConstraint("detection_id", "run_no"), _one_of("verdict", VERDICTS), _one_of("confidence", CONFIDENCES),
+                      _one_of("scope", SCOPES), _one_of("persistence", PERSISTENCES), _one_of("generated_by", GENERATORS))
+
+
+class AlternativeExplanation(Row, Base):
+    """The score of each hypothesis: an evidence balance from 0 to 1, NOT a calibrated probability."""
+    __tablename__ = "alternative_explanations"
+    investigation_id: Mapped[int] = mapped_column(ForeignKey("investigations.id"), index=True)
+    hypothesis: Mapped[str] = mapped_column(String(20))
+    support: Mapped[float] = mapped_column(Float)
+    against: Mapped[float] = mapped_column(Float)
+    score: Mapped[float] = mapped_column(Float)
+    label: Mapped[str] = mapped_column(String(20))
+    __table_args__ = (UniqueConstraint("investigation_id", "hypothesis"), _one_of("hypothesis", HYPOTHESES),
+                      _one_of("label", EVIDENCE_LABELS), CheckConstraint("score >= 0 AND score <= 1", name="score"))
+
+
+class Recommendation(Row, Base):
+    """The playbook action proposed by an investigation. A person always decides (human_review_required)."""
+    __tablename__ = "recommendations"
+    investigation_id: Mapped[int] = mapped_column(ForeignKey("investigations.id"), unique=True)
+    action_id: Mapped[str] = mapped_column(String(60))
+    title: Mapped[str] = mapped_column(String(200))
+    next_investigation: Mapped[str] = mapped_column(Text, default="")
+    human_review_required: Mapped[bool] = mapped_column(Boolean, default=True)
+    __table_args__ = (CheckConstraint("human_review_required", name="human_review"),)
+
+
+class RiskAssessment(Row, Base):
+    """A score for a customer at a date. Never a probability (SCORE_KINDS)."""
+    __tablename__ = "risk_assessments"
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"))
+    as_of: Mapped[date] = mapped_column(Date)
+    model_version_id: Mapped[int | None] = mapped_column(ForeignKey("model_versions.id"))
+    score_kind: Mapped[str] = mapped_column(String(20))
+    score: Mapped[float] = mapped_column(Float)
+    tier: Mapped[str | None] = mapped_column(String(10))
+    label: Mapped[str] = mapped_column(String(40), default="")
+    __table_args__ = (_one_of("score_kind", SCORE_KINDS), Index("ix_risk_assessments_customer_as_of", "customer_id", "as_of"))
+
+
+class PredictionLog(Row, Base):
+    """What a model output for a customer at a date. No outcome here: outcomes stay in eval/ and are joined after."""
+    __tablename__ = "prediction_logs"
+    model_version_id: Mapped[int] = mapped_column(ForeignKey("model_versions.id"))
+    customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), index=True)
+    as_of: Mapped[date] = mapped_column(Date)
+    output: Mapped[float] = mapped_column(Float)
+    threshold: Mapped[float] = mapped_column(Float)
+    flagged: Mapped[bool] = mapped_column(Boolean)
+    input_sha256: Mapped[str] = mapped_column(String(64))
+    __table_args__ = (UniqueConstraint("model_version_id", "customer_id", "as_of"),)
