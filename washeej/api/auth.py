@@ -38,6 +38,7 @@ SESSION_SECONDS = 8 * 3600
 DEMO_SECONDS = 4 * 3600
 LOOPBACK = ("127.0.0.1", "::1")
 PERSPECTIVES = ("rm", "junior", "supervisor", "analyst", "admin")
+PUBLIC_PATHS = frozenset({"/api/health", "/api/ready"})   # health and readiness: no sign-in, no data (washeej/api/health.py)
 MAX_FAILURES, WINDOW = 5, 300
 _SCRYPT = dict(n=2 ** 14, r=8, p=1, dklen=32)
 _DUMMY = None
@@ -223,7 +224,8 @@ def install(app: FastAPI, enabled: bool | None = None, demo: bool | None = None,
     async def guard(request: Request, call_next):
         if a.enabled:
             path = request.url.path
-            protected = (path.startswith("/api/") and not path.startswith("/api/auth/")) or re.match(r"^/cases/[^/]+/report", path)
+            protected = ((path.startswith("/api/") and not path.startswith("/api/auth/") and path not in PUBLIC_PATHS)
+                         or re.match(r"^/cases/[^/]+/report", path))
             if protected and not a.session(request) and not a.print_link(request):
                 return JSONResponse({"error": "unauthenticated"}, status_code=401)
             if request.method in ("POST", "PUT", "PATCH", "DELETE") and path.startswith("/api/"):

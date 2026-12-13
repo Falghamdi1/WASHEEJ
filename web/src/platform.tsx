@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { post } from './api'
 
 export type Me = { name: string; email: string; role: Role; customers: string[]; can: string[] }
-export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior'
+export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior' | 'reviewer'
 export type Action = { id: number; type: string; status: string; owner: string | null; due_on: string | null; notes: string; outcome: string; created_at: string; completed_at: string | null }
 export type Next = { step: string; action: string | null; who: string | null; mine: boolean }
 export type Workflow = {
@@ -44,6 +44,7 @@ const pick = (map: Record<string, Pair>, key: string, ar: boolean) => (map[key] 
 const ROLE: Record<string, Pair> = {
   admin: ['System administrator', 'مدير النظام'], rm: ['Relationship manager', 'مدير علاقة'], supervisor: ['Team supervisor', 'مشرف الفريق'],
   analyst: ['Banking analyst', 'محلل مصرفي'], junior: ['Junior team member', 'عضو فريق مبتدئ'],
+  reviewer: ['Reviewer (read only)', 'مراجع (اطلاع فقط)'],
 }
 const STATUS: Record<string, Pair> = {
   new: ['New', 'جديدة'], in_review: ['In review', 'قيد المراجعة'], escalated: ['Escalated to the manager', 'مصعّدة إلى المدير'],

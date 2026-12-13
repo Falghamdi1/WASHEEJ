@@ -7,7 +7,7 @@ from sqlalchemy import (JSON, Boolean, CheckConstraint, Date, DateTime, Float, F
                         UniqueConstraint)
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
-ROLES = ("admin", "rm", "supervisor", "analyst", "junior")
+ROLES = ("admin", "rm", "supervisor", "analyst", "junior", "reviewer")      # reviewer: read-only (Stage 3, P8; migration 0002)
 GRANT_KINDS = ("portfolio", "sector", "customer")
 CASE_STATUSES = ("new", "in_review", "escalated", "rm_review", "action_open", "monitoring", "with_supervisor", "closed")
 ACTION_TYPES = ("contact_customer", "relationship_review", "request_information", "refer_department", "escalate_supervisor",

@@ -2,7 +2,7 @@
 
 A user sees the customers covered by their grants (a portfolio, a sector, named customers). A supervisor also sees what
 their team members see. A junior sees only cases assigned to them, within their grants. The administrator manages
-users and sees no customer data. No grant, no customers.
+users and sees no customer data. A reviewer (Stage 3) sees what its grants cover and changes nothing. No grant, no customers.
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 from washeej.ops.models import Case, Customer, Detection, Grant, Sector, Team, TeamMember, User
 
 CAPABILITIES: dict[str, frozenset[str]] = {k: frozenset(v) for k, v in {
-    "view_customers": {"rm", "supervisor", "analyst", "junior"},
+    "view_customers": {"rm", "supervisor", "analyst", "junior", "reviewer"},   # reviewer: this and nothing else (read-only)
     "contacts_basic": {"rm", "supervisor", "junior"},          # name, position, department
     "contacts_full": {"rm", "supervisor"},                     # adds email and phone
     "escalate": {"rm", "supervisor", "junior"},
