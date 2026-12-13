@@ -111,12 +111,25 @@ def main(argv: list[str]) -> int:
             status, _ = admin.call("POST", "/api/ops/admin/users", {"email": MARKER, "name": "Smoke test marker (synthetic)",
                                                                      "role": "reviewer", "password": env["WASHEEJ_SEED_PASSWORD"]})
             expect(status == 200, "marker account written", status)
-        STATE.write_text(json.dumps({"queued": queued}), encoding="utf-8")
+        rm = Client(a.base)
+        rm.login(RM, env["WASHEEJ_SEED_PASSWORD"])
+        case = rm.call("GET", "/api/cases")[1]["cases"][0]["case_id"]
+        status, d = rm.call("POST", f"/api/cases/{case}/decision", {"decision": "approve", "reason": "evidence_convincing",
+                                                                     "note": "smoke test (synthetic)"})
+        expect(status == 200, f"RM decision recorded on {case}", d)
+        STATE.write_text(json.dumps({"queued": queued, "case": case, "decided_at": d["decided_at"]}), encoding="utf-8")
     elif a.mode == "persist":
         _, emails = admin_users(a.base, env)
         expect(MARKER in emails, "marker account survived down and up")
-        before = json.loads(STATE.read_text(encoding="utf-8"))["queued"]
+        state = json.loads(STATE.read_text(encoding="utf-8"))
+        before = state["queued"]
         expect(queued == before, f"stored cases survived down and up ({queued})", f"before {before}, now {queued}")
+        rm = Client(a.base)
+        rm.login(RM, env["WASHEEJ_SEED_PASSWORD"])
+        status, detail = rm.call("GET", f"/api/cases/{state['case']}")
+        kept = [x for x in detail.get("decisions", []) if x.get("decided_at") == state["decided_at"]] if status == 200 else []
+        expect(len(kept) == 1 and kept[0]["decision"] == "approve" and kept[0]["rm_id"] == RM,
+               f"RM decision on {state['case']} survived down and up", status)
     print("SMOKE TEST PASSED")
     return 0
 
