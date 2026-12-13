@@ -65,7 +65,10 @@ def test_gate_refuses_without_the_frozen_file(tmp_path, monkeypatch):
 def test_every_data_command_passes_the_gate_first(tmp_path, monkeypatch):
     monkeypatch.setattr(SL, "MARKER", tmp_path / "none.txt")
     for fn in (SL.generate, SL.copies, SL.fingerprint, SL.score, SL.decide, SL.baselines):
-        with pytest.raises(SystemExit):
+        # 13 Dec 2026 (user decision): after Stage 3 edits under washeej/, the gate's
+        # check_frozen stops first with AssertionError ("engine code changed since the
+        # freeze"). Either refusal is accepted; what matters is that nothing runs.
+        with pytest.raises((SystemExit, AssertionError)):
             fn()
 
 
