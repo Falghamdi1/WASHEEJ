@@ -26,17 +26,39 @@ Open `http://127.0.0.1:8611`. This uses a SQLite file under `data/platform/`. Se
 Demonstration accounts, all with the password you set: `admin@`, `supervisor@`, `analyst@`, `junior.food@`,
 `junior.logistics@`, `rm001@` to `rm008@`, each `washeej.example`.
 
-## Docker (written, never run)
+## Docker (built and run from a clean clone, 13 Dec 2026)
 
-`Dockerfile` and `compose.yaml` were written on a machine without Docker, so **neither has been built or started.**
-The database setup step they call (`python -m washeej.ops.setup`) is tested against a local PostgreSQL 16.
+Tested on Windows 11 with Docker Desktop 29.10.1 (WSL 2), from a fresh `git clone` of the `post-hackathon` branch
+(commit 153c188): build 143 s, images 1.5 GB plus 2.1 GB build cache. The build fetches `node:22-slim`,
+`python:3.11-slim`, the npm packages of `web/` and the Python packages of `pyproject.toml`; `postgres:16` is fetched
+on first start. Program Stage 3 slice f.
 
-Fill in `.env` from `deploy/env.example`, then:
+1. Copy `deploy/env.example` to `.env` and fill in every value (letters and digits only in the database passwords).
+2. Build and start:
 ```powershell
-docker compose up --build
+docker compose build
 ```
-The application is published on `127.0.0.1:8600` only; the database is not published. The local model (Ollama) is not
-in the containers: reports use the fixed template.
+```powershell
+docker compose up -d
+```
+3. Smoke test (health, readiness with the database, refusal without sign-in, case list, work queue, paging):
+```powershell
+python deploy/smoke_test.py check
+```
+4. Stop without losing data, and start again (the database lives in the named volume `washeej-db`):
+```powershell
+docker compose down
+```
+```powershell
+docker compose up -d
+```
+`python deploy/smoke_test.py write` before `down` and `python deploy/smoke_test.py persist` after `up` check that an
+account and the stored cases survive; both passed. `docker compose down -v` deletes the volume and all data.
+
+The `setup` service runs once per `up` as the owner role (migrations, the application role, demo data; safe to rerun)
+and the application then connects as `washeej_app`. The application is published on `127.0.0.1:8600` only; the
+database is not published. The local model (Ollama) is not in the containers: reports use the fixed template, and the
+image holds no browser, so the PDF download answers 503 (use the page's Print instead).
 
 ## Database
 

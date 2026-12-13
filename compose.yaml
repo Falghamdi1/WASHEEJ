@@ -1,4 +1,4 @@
-# WASHEEJ platform, SYNTHETIC demo. WRITTEN, NOT YET RUN. Settings and passwords come from .env (see deploy/env.example).
+# WASHEEJ platform, SYNTHETIC demo. Built and run on 13 Dec 2026; smoke test and down/up passed. Settings and passwords come from .env (see deploy/env.example).
 services:
   db:
     image: postgres:16

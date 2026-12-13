@@ -1,4 +1,4 @@
-# WASHEEJ platform, SYNTHETIC demo. WRITTEN, NOT YET BUILT OR RUN (Docker was not installed on the authoring machine).
+# WASHEEJ platform, SYNTHETIC demo. Built and run from a clean clone on 13 Dec 2026 (Docker 29.10.1); smoke test passed (docs/platform/03_Setup_and_Operations.md).
 FROM node:22-slim AS web
 WORKDIR /web
 COPY web/package.json web/package-lock.json ./
