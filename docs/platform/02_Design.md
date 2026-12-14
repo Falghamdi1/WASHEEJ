@@ -76,7 +76,7 @@ cases assigned to them, within their grants.
 
 - **The administrator sees no customer records** (least privilege). The audit log they read does contain customer
   identifiers. Say so if an administrator should see customers.
-- Approve, edit and dismiss decisions are **not** in the database: they stay in the existing append-only JSONL log.
+- Approve, edit and dismiss decisions are **not** in the database: they stay in the existing append-only JSONL log. (Update 14 Dec 2026: with platform mode on, decisions are now written to the `decisions` table, d873017; the JSONL log is used only with platform mode off.)
 - Enforced in one policy module and applied as a filter in the queries, not in the browser. Every existing route that
   returns customer data goes through it: cases, case detail, decision and local-report posts, customers, overview,
   timeline, the event stream, the printable report and its PDF.

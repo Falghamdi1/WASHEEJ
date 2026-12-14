@@ -23,7 +23,7 @@ Written 29 Nov 2026 from branch `platform-evolution` (off `washeej-next-phases`,
 
 - No database. No containers.
 - Cases, alerts and investigations live in the engine and are rebuilt on every replay.
-- Relationship manager decisions (approve, edit, dismiss) go to an append-only JSONL file per dataset.
+- Relationship manager decisions (approve, edit, dismiss) go to an append-only JSONL file per dataset. (Update 14 Dec 2026: with platform mode on, decisions are now written to the `decisions` table, d873017; the JSONL log is used only with platform mode off.)
 - Users go to a JSON file with scrypt password hashes.
 
 ## 3. Sign-in and access [V]

@@ -35,7 +35,7 @@ Engine, detector, tools, diagnosis, gate and agent: **unchanged**. The classic i
 look, with two shared changes from the refinement: the browser-tab icon is now the logo mark, and the printable report
 (one page for both interfaces) shows the logo in its header.
 **The default interface's case page is the new one with platform mode off as well.** Approve, edit and dismiss
-decisions stay in the JSONL log; they are not in the database. The scenario lab is refused in platform mode.
+decisions stay in the JSONL log; they are not in the database. (Update 14 Dec 2026: with platform mode on, decisions are now written to the `decisions` table, d873017; the JSONL log is used only with platform mode off.) The scenario lab is refused in platform mode.
 
 ## Live simulation lab (29 Nov, branch `live-simulation`)
 
