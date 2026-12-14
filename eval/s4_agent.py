@@ -260,8 +260,11 @@ def main_sample(args) -> None:
             for lang in ("en", "ar"):
                 if (pid, lang) in done:
                     continue
+                t1 = time.time()
                 inv = investigate(ctx, by_id[pid], mode="local", language=lang)
-                row = dict(case=pid, language=lang, mode=inv.mode, model=inv.model, verdict=inv.diagnosis.verdict.value,
+                if inv.mode != "local" or inv.llm_error:      # model down: stop rather than save template reports as drafts
+                    raise SystemExit(f"stopped: {pid} {lang} ran as {inv.mode} ({inv.llm_error})")
+                row = dict(wall_seconds=round(time.time() - t1, 2),case=pid, language=lang, mode=inv.mode, model=inv.model, verdict=inv.diagnosis.verdict.value,
                            tools_called=inv.tools_called, invalid_tool_calls=inv.invalid_tool_calls,
                            tool_selection_fallback=inv.tool_selection_fallback, attempts=inv.attempts, json_valid=inv.json_valid,
                            first_attempt_failures=inv.first_attempt_failures, gate_passed=inv.gate.passed,
