@@ -141,6 +141,7 @@ def audit_one(base, sample, full_run, source: str, mode: str) -> dict:
     examples: dict[str, str] = {}
     moves, failures, changed_tools = Counter(), Counter(), Counter()
     cases = gate_failed = 0
+    verdicts = {}
     ctx = None
     for month, alerts in sample.items():
         if mode == "stopped" or ctx is None:
@@ -152,6 +153,7 @@ def audit_one(base, sample, full_run, source: str, mode: str) -> dict:
                 ctx.preds = base.preds
         for a in alerts:
             full, cut = full_run[a.alert_id], investigate(ctx, a)
+            verdicts[a.alert_id] = cut["verdict"]
             cases += 1
             gate_failed += not cut["gate"]
             for k in ("verdict", "scope", "concern"):
@@ -173,7 +175,7 @@ def audit_one(base, sample, full_run, source: str, mode: str) -> dict:
                     examples.setdefault(f"{tool}|{kind}", texts[0] if texts else "(no item at all)")
     res = dict(source=source, mode=mode, cases=cases, tools={t: dict(c) for t, c in sorted(classes.items())}, examples=examples,
                moves=dict(moves.most_common()), tools_changed_on_cases_with_a_new_verdict=dict(changed_tools.most_common()),
-               gate_failed=int(gate_failed), failures=dict(failures))
+               gate_failed=int(gate_failed), failures=dict(failures), verdicts=verdicts)
     if mode == "stopped" and source in ("payroll", "pos", "loan_balances", "arrears"):
         res["new_product_stop_signals_at_last_month"] = new_product_stops(base, source, max(sample))
     return res
@@ -201,8 +203,10 @@ def main() -> None:
     variants = [(s, m) for s in SOURCES for m in ("never", "stopped") if not (m == "stopped" and s in NO_STOPPED)]
     results = []
     switch = os.environ.get("WASHEEJ_AGENT_P8")                   # run with the switch set to audit the fixes
-    out = P.OUT / ("p8b_audit.json" if switch is None else f"p8b_audit_{switch}.json")
-    head = dict(label=config.SYNTHETIC_LABEL, switch=os.environ.get("WASHEEJ_AGENT_P8"), dataset=DATASET, months=[str(m.date()) for m in sample],
+    s4 = os.environ.get("WASHEEJ_AGENT_S4")                       # Program Stage 4 Part M
+    out = P.OUT / ("p8b_audit.json" if switch is None and not s4 else
+                   f"p8b_audit_{switch}.json" if not s4 else f"p8b_audit_S4{s4}{'_P8' + switch if switch else ''}.json")
+    head = dict(label=config.SYNTHETIC_LABEL, switch=os.environ.get("WASHEEJ_AGENT_P8"), switch_s4=s4, dataset=DATASET, months=[str(m.date()) for m in sample],
                 cases=len(full), verdicts=dict(Counter(r["verdict"] for r in full.values())), control="identical")
     if args.sources:
         variants = [v for v in variants if v[0] in args.sources]

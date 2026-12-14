@@ -71,7 +71,16 @@ def _pred_change(ctx, cid, meas, months, method):
 # Program Phase 8b (deliverables/data_intelligence/30_Phase8b_Build.md), off by default. A NaN in a received month means
 # the source did not arrive (complete data has none); it is marked, never read as zero.
 def _gaps_on() -> bool:
-    return os.environ.get("WASHEEJ_AGENT_P8") == "D"          # read on every call
+    return os.environ.get("WASHEEJ_AGENT_P8") == "D" or s4.on("M")    # read on every call; Stage 4 Part M = F2 to F6
+
+
+def _f1_on() -> bool:
+    return os.environ.get("WASHEEJ_AGENT_P8") == "D"          # F1 stays with the Phase 8 switch (not in Part M)
+
+
+def _lost_m(m: pd.DataFrame, cols, months) -> bool:
+    """Stage 4 Part M only: a feed column with a month not received (NaN) among the months the tool reads."""
+    return s4.on("M") and bool(m[m.month.isin(months)][list(cols)].isna().any().any())
 
 
 def _lost(m: pd.DataFrame, col: str, months) -> bool:
@@ -90,8 +99,9 @@ def _no_interaction_feed(ctx, as_of) -> bool:
     return not bool(((d <= a) & (d > a - pd.Timedelta(days=120))).any())
 
 
-def _missing(ev, hypothesis: str, text: str) -> None:
-    ev.add(hypothesis, "neutral", 0, {}, text, available=False)
+def _missing(ev, hypothesis: str, text: str, kind: str | None = None) -> None:
+    """`kind`: the check whose feed did not arrive, marked only under Stage 4 Part M (washeej/missing_source.py)."""
+    ev.add(hypothesis, "neutral", 0, {"missing_source": kind} if kind and s4.on("M") else {}, text, available=False)
 
 
 def _gap_text(name: str) -> str:
@@ -111,14 +121,14 @@ def baseline_calendar_check(ctx, alert: Alert) -> list[EvidenceItem]:
     _, _, ch_lvl = _pred_change(ctx, cid, meas, w, SECONDARY)
     events = ", ".join(alert.calendar_overlap) or "none"
     if _window_gap(ctx.preds[PRIMARY], cid, meas, w):
-        _missing(ev, "seasonal", _gap_text(name))
+        _missing(ev, "seasonal", _gap_text(name), "baseline_calendar_check")
         return ev.items
     if ch_sec is None or ch_lvl is None:
         ev.add("seasonal", "neutral", 0, {"history_months": alert.history_weeks},
                f"No expected range for {name.lower()} yet (short history).", available=False)
         return ev.items
     m = ctx.upto(cid, end)
-    if meas == "card_sales" and _gaps_on():           # F1: not a column of the monthly table; built as long_panel builds it
+    if meas == "card_sales" and _f1_on():             # F1: not a column of the monthly table; built as long_panel builds it
         m = m.assign(card_sales=m.pos_volume + m.ecom_volume)
     a_w, a_ly = _avg(m, meas, w), _avg(m, meas, ly)
     yoy = _chg(a_w, a_ly)
@@ -156,7 +166,7 @@ def sector_compare(ctx, alert: Alert) -> list[EvidenceItem]:
     peers = ctx.customers[(ctx.customers.sector == sector) & (ctx.customers.customer_id != cid)].customer_id
     p = ctx.preds[SECONDARY]
     if _window_gap(p, cid, meas, w):
-        _missing(ev, "seasonal", _gap_text(MEAS_NAME[meas]))
+        _missing(ev, "seasonal", _gap_text(MEAS_NAME[meas]), "sector_compare")
         return ev.items
     s = p[p.customer_id.isin(peers) & (p.measure == meas) & p.week_start.isin(w)]
     if _gaps_on():                                    # a peer with a month not received leaves the median
@@ -188,6 +198,10 @@ def inflow_outflow_compare(ctx, alert: Alert) -> list[EvidenceItem]:
     cid = alert.customer_id
     end, w, base, _ = _months(alert)
     m = ctx.upto(cid, end).assign(operating_out=lambda d: (d.outflow_amount - d.own_transfer_out_other_banks).clip(lower=0))
+    if _lost_m(m, ("inflow_amount", "outflow_amount", "own_transfer_out_other_banks"), list(w) + list(base)):
+        _missing(ev, "contraction", "Money out was not received for part or all of the period behind this alert, so money in "
+                                    "cannot be compared with payments.", "inflow_outflow_compare")
+        return ev.items
     ch_in, ch_out = _chg(_avg(m, "inflow_amount", w), _avg(m, "inflow_amount", base)), _chg(_avg(m, "operating_out", w), _avg(m, "operating_out", base))
     if ch_in is None or ch_out is None:
         ev.add("contraction", "neutral", 0, {}, "Money-in versus money-out comparison unavailable (short history).", available=False)
@@ -220,6 +234,10 @@ def transfer_destination_check(ctx, alert: Alert) -> list[EvidenceItem]:
     end, w, base, _ = _months(alert)
     m = ctx.upto(cid, end)
     long_base = pd.date_range(end - pd.DateOffset(months=14), end - pd.DateOffset(months=3), freq="MS")
+    if _lost_m(m, ("own_transfer_out_other_banks",), list(w) + list(long_base)):
+        _missing(ev, "deterioration", "Transfers to the customer's own accounts at other banks were not received, so a move of "
+                                      "money cannot be checked.", "transfer_destination_check")
+        return ev.items
     a_w, a_b, inflow_b = _avg(m, "own_transfer_out_other_banks", w), _avg(m, "own_transfer_out_other_banks", long_base), _avg(m, "inflow_amount", long_base)
     if a_w is None or a_b is None or not inflow_b:
         ev.add("deterioration", "neutral", 0, {}, "No baseline to compare transfers to the customer's own accounts at other banks.", available=False)
@@ -250,11 +268,11 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
     no_arrears_feed = _lost(m, "dpd_days", w)
     if no_arrears_feed:
         _missing(ev, "deterioration", "Days past due were not received, so a payroll fall or an early repayment cannot be told "
-                                      "apart from arrears.")
+                                      "apart from arrears.", "usage:arrears")
     # payroll headcount
     pe_w, pe_b = _avg(m, "payroll_employees", w[-1:]), _avg(m, "payroll_employees", base)
     if _lost(m, "payroll_employees", w[-1:]) or (pe_b is None and _lost(m, "payroll_employees", base)):
-        _missing(ev, "deterioration", "Payroll headcount through this bank was not received.")
+        _missing(ev, "deterioration", "Payroll headcount through this bank was not received.", "usage:payroll")
     if pe_b and pe_b >= 3 and pe_w is not None:
         ch = _chg(pe_w, pe_b)
         v = {"payroll_employees_now": int(round(pe_w)), "payroll_employees_usual": int(round(pe_b)),
@@ -272,7 +290,7 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
                        f"Payroll through this bank now covers {int(round(pe_w))} employees against a usual {int(round(pe_b))} "
                        f"({_r(ch)}%){recorded}")
                 if no_headcount:
-                    _missing(ev, "deterioration", "The company's recorded headcount was not received.")
+                    _missing(ev, "deterioration", "The company's recorded headcount was not received.", "usage:other")
                 ev.add("contraction", "against", 0.25, v, "A shrinking business usually still pays its remaining staff here; "
                        "payroll leaving faster than the business points elsewhere.")
             else:
@@ -286,9 +304,9 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
         card_c = _chg((_avg(m, "pos_volume", w) or 0) + (eco_w or 0), (_avg(m, "pos_volume", base) or 0) + (eco_b or 0))
         term_w, term_b = _avg(m, "active_pos_terminals", w[-1:]), _avg(m, "active_pos_terminals", base)
         if pos_c is None and _lost(m, "pos_volume", w):
-            _missing(ev, "deterioration", "POS sales were not received.")
+            _missing(ev, "deterioration", "POS sales were not received.", "usage:pos")
         if pos_c is not None and pos_c <= -25 and _lost(m, "ecom_volume", w):
-            _missing(ev, "deterioration", "E-commerce sales were not received, so a move of sales between channels cannot be ruled out.")
+            _missing(ev, "deterioration", "E-commerce sales were not received, so a move of sales between channels cannot be ruled out.", "usage:pos")
         elif pos_c is not None and pos_c <= -25:
             v = {"pos_change_pct": _r(pos_c), "ecom_change_pct": _r(_chg(eco_w, eco_b)), "card_sales_total_change_pct": _r(card_c),
                  "active_terminals_now": None if term_w is None else int(round(term_w)),
@@ -310,7 +328,7 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
     renewed = len(ren) > 0
     no_notes = _no_interaction_feed(ctx, alert.as_of)
     if no_notes:
-        _missing(ev, "deterioration", "Customer interactions were not received, so a facility renewal cannot be ruled out.")
+        _missing(ev, "deterioration", "Customer interactions were not received, so a facility renewal cannot be ruled out.", "usage:renewal_notes")
     if renewed:
         ev.add("deterioration", "against", 0.5, {"renewal_notes": int(len(ren)), "note_ids": ", ".join(ren.event_id.head(3))},
                f"{len(ren)} recent note(s) record that a facility was renewed or extended ({', '.join(ren.event_id.head(3))}): "
@@ -318,7 +336,7 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
     # financing: full early repayment with no arrears
     lo_w, lo_b = _avg(m, "loan_outstanding", w[-1:]), _avg(m, "loan_outstanding", base)
     if _lost(m, "loan_outstanding", w[-1:]):
-        _missing(ev, "deterioration", "Loan balances were not received, so an early repayment cannot be checked.")
+        _missing(ev, "deterioration", "Loan balances were not received, so an early repayment cannot be checked.", "usage:other")
     if (not renewed and not no_notes and not no_arrears_feed and lo_b and lo_b > 0 and lo_w is not None and lo_w <= 0.2 * lo_b
             and (_avg(m, "dpd_days", w) or 0) == 0):
         ev.add("deterioration", "for", 0.5, {"financing_outstanding_now_sar": _r(lo_w, 0), "financing_outstanding_usual_sar": _r(lo_b, 0)},
@@ -326,7 +344,7 @@ def product_usage_check(ctx, alert: Alert) -> list[EvidenceItem]:
                "an early full repayment, which can mean refinancing elsewhere.")
     # product closures in the last 6 months (reason is not visible to WASHEEJ)
     if _gaps_on() and len(ctx.products) == 0:
-        _missing(ev, "deterioration", "The product register was not received, so product closures cannot be checked.")
+        _missing(ev, "deterioration", "The product register was not received, so product closures cannot be checked.", "usage:other")
     pr = ctx.products[(ctx.products.customer_id == cid) & ctx.products.close_date.notna()]
     rec = pr[(pr.close_date <= end + pd.offsets.MonthEnd(0)) & (pr.close_date > end - pd.DateOffset(months=6))]
     rec = rec[rec.product_code.isin(["PAYROLL", "POS", "ECOM", "WCF", "CARD", "BULK_PAY", "ASSET_FIN"])]
@@ -351,7 +369,7 @@ def distress_check(ctx, alert: Alert) -> list[EvidenceItem]:
     dpd = m[m.month.isin(w)].dpd_days.max()
     u_w, u_b = _avg(m, "utilization", w), _avg(m, "utilization", base)
     if _lost(m, "dpd_days", w) and not dpd >= 30:     # arrears already seen are still reported
-        _missing(ev, "contraction", "Days past due were not received, so financial strain cannot be judged.")
+        _missing(ev, "contraction", "Days past due were not received, so financial strain cannot be judged.", "distress:arrears")
         return ev.items
     if pd.isna(dpd):
         return ev.items
@@ -359,7 +377,7 @@ def distress_check(ctx, alert: Alert) -> list[EvidenceItem]:
     no_use = _lost(m, "utilization", w)
     if no_use:
         v = {"max_days_past_due": int(dpd)}
-        _missing(ev, "contraction", "Credit limit use was not received.")
+        _missing(ev, "contraction", "Credit limit use was not received.", "distress:credit_use")
     if dpd >= 30:
         s = _clip(0.3 + dpd / 180, 0, 0.8)
         strain = (f"Repayments are up to {int(dpd)} days past due: signs of financial strain." if no_use else
@@ -387,7 +405,7 @@ def engagement_check(ctx, alert: Alert) -> list[EvidenceItem]:
     lg, us = _chg(_avg(m, "digital_logins", w), _avg(m, "digital_logins", base)), _chg(_avg(m, "active_users", w[-1:]), _avg(m, "active_users", base))
     if lg is None:
         if _lost(m, "digital_logins", w):
-            _missing(ev, "deterioration", "Digital activity was not received, so engagement cannot be judged.")
+            _missing(ev, "deterioration", "Digital activity was not received, so engagement cannot be judged.", "engagement_check")
         return ev.items
     v = {"digital_logins_change_pct": _r(lg), "active_users_change_pct": _r(us)}
     users_b = _avg(m, "active_users", base)
@@ -411,7 +429,7 @@ def interactions_check(ctx, alert: Alert) -> list[EvidenceItem]:
     end = pd.Timestamp(alert.as_of)
     e = ctx.events_upto(cid, end, days=120)
     if _no_interaction_feed(ctx, end):
-        _missing(ev, "none", "No customer interactions were received for this period, so complaints, requests and offers cannot be checked.")
+        _missing(ev, "none", "No customer interactions were received for this period, so complaints, requests and offers cannot be checked.", "interactions_check")
         return ev.items
     if e.empty:
         ev.add("none", "neutral", 0, {"interactions_last_120_days": 0, "window_days": 120}, "No recorded interactions in the last 120 days.")
@@ -465,6 +483,10 @@ def service_quality_check(ctx, alert: Alert) -> list[EvidenceItem]:
     end, w, base, _ = _months(alert)
     m = ctx.upto(cid, end)
     long_base = pd.date_range(end - pd.DateOffset(months=14), end - pd.DateOffset(months=3), freq="MS")
+    if _lost_m(m, ("failed_txn_count",), list(w) + list(long_base)):
+        _missing(ev, "deterioration", "Failed transactions were not received, so service problems cannot be judged.",
+                 "service:failed_txns")
+        return ev.items
     f_w, f_b = _avg(m, "failed_txn_count", w), _avg(m, "failed_txn_count", long_base)
     e = ctx.events_upto(cid, end + pd.offsets.MonthEnd(0), days=120)
     svc = e[e.intent.isin(["service_failure", "complaint"])] if len(e) else e
@@ -481,7 +503,7 @@ def service_quality_check(ctx, alert: Alert) -> list[EvidenceItem]:
     if _no_interaction_feed(ctx, end + pd.offsets.MonthEnd(0)):
         v = {k: v[k] for k in ("failed_txn_monthly_avg", "failed_txn_usual_monthly_avg", "failed_txn_ratio")}
         complaints = ""
-        _missing(ev, "deterioration", "Service complaints were not received.")
+        _missing(ev, "deterioration", "Service complaints were not received.", "service:complaints")
     if ratio >= 2.5 and f_w >= 3:
         s_ = _clip((min(ratio, 6) - 1.5) / 4) * 0.6 + (0.1 if unresolved else 0)
         ev.add("deterioration", "for", s_, v, f"Failed transactions average {_r(f_w)} a month, {_r(min(ratio, 99.0), 2)} times the usual "
@@ -499,7 +521,7 @@ def persistence_check(ctx, alert: Alert) -> list[EvidenceItem]:
     end, w, *_ = _months(alert)
     p = ctx.preds[PRIMARY]
     if _window_gap(p, alert.customer_id, meas, [end]):
-        _missing(ev, "none", f"{MEAS_NAME[meas]} was not received for the latest month, so persistence cannot be judged.")
+        _missing(ev, "none", f"{MEAS_NAME[meas]} was not received for the latest month, so persistence cannot be judged.", "persistence_check")
         return ev.items
     s = p[(p.customer_id == alert.customer_id) & (p.measure == meas) & (p.week_start <= end)].dropna(subset=["z"]).sort_values("week_start")
     if len(s) < 3:

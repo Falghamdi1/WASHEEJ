@@ -237,6 +237,15 @@ PHRASES: dict[str, str] = {
     "Customer interactions were not received, so a facility renewal cannot be ruled out.":
         "لم تصل تفاعلات العملاء، لذا لا يمكن استبعاد تجديد التسهيل.",
     "Service complaints were not received.": "لم تصل شكاوى الخدمة.",
+    # Stage 4 Part M (washeej/missing_source.py, washeej/team/tools.py; used only with WASHEEJ_AGENT_S4 containing M)
+    "Money out was not received for part or all of the period behind this alert, so money in cannot be compared with payments.":
+        "لم تصل بيانات الأموال الصادرة لجزء من الفترة خلف هذا التنبيه أو كلها، لذا لا يمكن مقارنة الأموال الواردة بالمدفوعات.",
+    "Transfers to the customer's own accounts at other banks were not received, so a move of money cannot be checked.":
+        "لم تصل بيانات التحويلات إلى حسابات العميل في بنوك أخرى، لذا لا يمكن التحقق من انتقال الأموال.",
+    "Failed transactions were not received, so service problems cannot be judged.":
+        "لم تصل بيانات العمليات المرفوضة، لذا لا يمكن تقييم مشكلات الخدمة.",
+    "A source that did not arrive could have counted against this verdict, so no verdict is given.":
+        "مصدر بيانات لم يصل كان يمكن أن يُحتسب ضد هذا الحكم، لذا لا يُعطى حكم.",
     # the ten questions: fixed answers
     "No product family shows a move away from the bank.": "لا تُظهر أي عائلة منتجات انتقالاً عن البنك.",
     "No expected range available yet (short history).": "لا يتوفر نطاق متوقع بعد (تاريخ قصير).",

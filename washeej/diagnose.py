@@ -82,10 +82,24 @@ def diagnose(alert: Alert, evidence: list[EvidenceItem], cfg: DiagnoseConfig = D
         confidence = "high" if (margin >= 0.4 and top.score >= 0.6) else "medium"
     else:
         verdict, confidence = Verdict.INCONCLUSIVE, "n/a"
+    withheld = False
+    if s4.on("M") and verdict != Verdict.INCONCLUSIVE:      # Stage 4 Part M, rule C: a missing source cannot create a verdict
+        from washeej.missing_source import bound
+        b = bound(evidence, verdict.value)
+        if b > 0:
+            alt = sorted(((s.name, round(min(max((sum(e.strength for e in evidence if e.hypothesis == s.name and e.direction == "for" and e.available)
+                                                    - sum(e.strength for e in evidence if e.hypothesis == s.name and e.direction == "against" and e.available)
+                                                    - (b if s.name == verdict.value else 0)) / cfg.scale, 0.0), 1.0), 2)) for s in scores),
+                         key=lambda x: x[1], reverse=True)
+            if not (alt[0][0] == verdict.value and alt[0][1] >= tau and round(alt[0][1] - alt[1][1], 2) >= delta):
+                verdict, confidence, withheld = Verdict.INCONCLUSIVE, "n/a", True
     missing = list(dict.fromkeys([e.text for e in evidence if not e.available] + STANDARD_UNKNOWNS))   # one line per gap
     if s4.on("E"):          # Stage 4 Part E: a tool error is not missing data; unreliable items named (scores unchanged)
         from washeej.evidence_types import missing_lines
         missing = list(dict.fromkeys(missing_lines(evidence) + STANDARD_UNKNOWNS))
+    if withheld:
+        from washeej.missing_source import WITHHELD_LINE
+        missing.insert(0, WITHHELD_LINE)
     if verdict == Verdict.CONTRACTION:
         missing.append("Recent financial statements or management accounts")
     scope = "n/a" if verdict in (Verdict.SEASONAL, Verdict.INCONCLUSIVE) else _scope(alert, evidence)
