@@ -19,6 +19,7 @@ from pathlib import Path
 
 RM, ADMIN = "rm008@washeej.example", "admin@washeej.example"
 MARKER = "smoke.persist@washeej.example"
+ACTION_NOTE = "smoke test action (synthetic)"
 STATE = Path(__file__).with_name(".smoke_state.json")      # case count seen before down/up (ignored by git)
 
 
@@ -117,7 +118,14 @@ def main(argv: list[str]) -> int:
         status, d = rm.call("POST", f"/api/cases/{case}/decision", {"decision": "approve", "reason": "evidence_convincing",
                                                                      "note": "smoke test (synthetic)"})
         expect(status == 200, f"RM decision recorded on {case}", d)
-        STATE.write_text(json.dumps({"queued": queued, "case": case, "decided_at": d["decided_at"]}), encoding="utf-8")
+        on = next((r["case_id"] for r in rm.call("GET", "/api/ops/queue")[1]["cases"]
+                   if "add_action" in rm.call("GET", f"/api/ops/cases/{r['case_id']}")[1].get("allowed", [])), None)
+        expect(on is not None, "a stored case where the RM may add an action", "none in rm_review, action_open or monitoring")
+        status, w = rm.call("POST", f"/api/ops/cases/{on}/actions", {"type": "request_information", "notes": ACTION_NOTE})
+        expect(status == 200 and any(x["notes"] == ACTION_NOTE for x in w.get("actions", [])), f"action recorded on {on}", w)
+        action_id = max(x["id"] for x in w["actions"] if x["notes"] == ACTION_NOTE)
+        STATE.write_text(json.dumps({"queued": queued, "case": case, "decided_at": d["decided_at"],
+                                     "action_case": on, "action_id": action_id}), encoding="utf-8")
     elif a.mode == "persist":
         _, emails = admin_users(a.base, env)
         expect(MARKER in emails, "marker account survived down and up")
@@ -130,6 +138,10 @@ def main(argv: list[str]) -> int:
         kept = [x for x in detail.get("decisions", []) if x.get("decided_at") == state["decided_at"]] if status == 200 else []
         expect(len(kept) == 1 and kept[0]["decision"] == "approve" and kept[0]["rm_id"] == RM,
                f"RM decision on {state['case']} survived down and up", status)
+        status, w = rm.call("GET", f"/api/ops/cases/{state['action_case']}")
+        kept = [x for x in w.get("actions", []) if x.get("id") == state["action_id"]] if status == 200 else []
+        expect(len(kept) == 1 and kept[0]["type"] == "request_information" and kept[0]["notes"] == ACTION_NOTE,
+               f"action {state['action_id']} on {state['action_case']} survived down and up", status)
     print("SMOKE TEST PASSED")
     return 0
 
