@@ -1,7 +1,7 @@
 # Program Stage 4 protocol: investigation intelligence
 
 **All data are SYNTHETIC.** Nothing here measures a bank, STC Bank or a real customer. Written 14 Dec 2026 on
-`post-hackathon` at 147cf2d. **Status: awaiting the user's approval.** No harness, test or product code has been written
+`post-hackathon` at 147cf2d. **Approved by the user on 14 Dec 2026 ("Approve"), including D1-D6 as recommended, the pass rules and limits of section 6, before any Stage 4 code was written or case scored.** No harness, test or product code has been written
 for Stage 4, and no case has been scored for it. Once approved, the pass rules and limits in section 6 do not change.
 A change after approval is an amendment, recorded with its date, before any held-out data exist.
 
