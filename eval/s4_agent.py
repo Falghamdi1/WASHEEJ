@@ -5,6 +5,8 @@
   python -m eval.s4_agent cases --split dev  # case table on public data (Phase 8 rows), switch off
   python -m eval.s4_agent count              # Part X case counts on dev and the number of held-out seeds (from 72020)
   python -m eval.s4_agent sample --n 4       # local model (qwen3:8b), English and Arabic, current gate; every draft saved
+  python -m eval.s4_agent replay --tag start # T2 on the saved drafts: start-commit gate vs the gate now (switch as set)
+  python -m eval.s4_agent templates --datasets team_v1,dev   # T4 and T2 on template reports, ten-question check
 
 Pre-registration: docs/program/17_Stage4_Protocol.md (approved 14 Dec 2026). The held-out commands are added after the
 freeze. Hidden labels are joined only in `count` (eval only), after the case table is produced.
@@ -111,9 +113,11 @@ def hosts() -> dict:
     return out
 
 
-def gate_item(item: dict, evidence: dict, host) -> list[str]:
-    """The item's statements in place of the host's template statements; its evidence added to the host's. Gate failures."""
-    from washeej.gate import check
+def gate_item(item: dict, evidence: dict, host, check=None) -> list[str]:
+    """The item's statements in place of the host's template statements; its evidence added to the host's. Gate failures
+    (from `check`, default the gate as it is now, switch as set)."""
+    if check is None:
+        from washeej.gate import check
     from washeej.report import template_report
     from washeej.schemas import EvidenceItem, Statement
     a, dx = host
@@ -129,12 +133,12 @@ def spec_sha() -> str:
     return hashlib.sha256(ADVERSARIAL.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def run_adversarial(spec: dict | None = None) -> list[dict]:
+def run_adversarial(spec: dict | None = None, check=None) -> list[dict]:
     spec = spec or json.loads(ADVERSARIAL.read_text(encoding="utf-8"))
     hs = hosts()
     out = []
     for it in spec["items"]:
-        fails = gate_item(it, spec["evidence"], hs[it["host"]])
+        fails = gate_item(it, spec["evidence"], hs[it["host"]], check)
         out.append(dict(id=it["id"], lang=it["lang"], category=it["category"], label=it["label"],
                         result="block" if fails else "pass", failures=fails))
     return out
@@ -278,14 +282,155 @@ def main_sample(args) -> None:
     print("wall", round(time.time() - t0, 1), "s")
 
 
+# ===================================================================================== Part G: start gate, replay, templates
+_START_GATE = None
+G_RULES = ("G1 direction", "G2 measure", "G3 near-repeat", "G4 verdict")    # tags on Part G failure messages
+
+
+def start_gate():
+    """washeej/gate.py exactly as at the start commit, loaded from git: the reference for T2 and T7."""
+    global _START_GATE
+    if _START_GATE is None:
+        import subprocess
+        import types
+        src = subprocess.run(["git", "show", f"{START_COMMIT}:washeej/gate.py"], cwd=config.ROOT, capture_output=True,
+                             check=True).stdout.decode("utf-8")
+        mod = types.ModuleType("s4_start_gate")
+        mod.__file__ = f"git:{START_COMMIT}:washeej/gate.py"
+        sys.modules["s4_start_gate"] = mod
+        exec(compile(src, mod.__file__, "exec"), mod.__dict__)
+        _START_GATE = mod
+    return _START_GATE
+
+
+def check_abstain(check, rep, dx, alert) -> list[str]:
+    """As washeej.agent._check_with_abstain, with the gate's check passed in."""
+    from washeej.schemas import Verdict
+    if rep.verdict == Verdict.INCONCLUSIVE and dx.verdict != Verdict.INCONCLUSIVE:
+        dx = dx.model_copy(update={"verdict": Verdict.INCONCLUSIVE, "confidence": "n/a"})
+    return check(rep, dx, alert)
+
+
+def rules_hit(failures: list[str]) -> list[str]:
+    return sorted({r for f in failures for r in G_RULES if r + ":" in f})
+
+
+def replay_drafts(path) -> list[dict]:
+    """Every saved model output (each attempt), re-parsed with the agent's parser and checked by the start gate and by
+    the gate as it is now (switch as set). `recorded` is what the run itself logged for that attempt."""
+    from washeej.agent import _parse_report
+    from washeej.diagnose import diagnose
+    from washeej.gate import check
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
+    ctx = TeamContext.load(NAMES["dev"][0])
+    by_id = {a.alert_id: a for a in ctx.alerts}
+    old, dxs, out = start_gate().check, {}, []
+    for r in rows:
+        a = by_id[r["case"]]
+        if r["case"] not in dxs:
+            dxs[r["case"]] = diagnose(a, run_all(ctx, a))
+        dx = dxs[r["case"]]
+        for i, raw in enumerate(r["raw_outputs"], 1):
+            try:
+                rep = _parse_report(raw, a, dx, r["language"])
+                f_old, f_new = check_abstain(old, rep, dx, a), check_abstain(check, rep, dx, a)
+            except (json.JSONDecodeError, KeyError, ValueError, TypeError) as e:
+                f_old = f_new = [f"output is not a valid report JSON ({type(e).__name__})"]
+            last = i == len(r["raw_outputs"])
+            recorded = r["first_attempt_failures"] if i == 1 else ([] if r["gate_passed"] else r["gate_failures"])
+            if last and i == 1 and not r["gate_passed"]:
+                recorded = r["gate_failures"]
+            out.append(dict(case=r["case"], language=r["language"], verdict=r["verdict"], attempt=i, last=last,
+                            recorded=recorded, old=f_old, new=f_new, rules=rules_hit(f_new)))
+    return out
+
+
+def main_replay(args) -> None:
+    """T2 on the step 1 drafts, and what Part G blocks on them (switch as set). Summary to program_stage4/."""
+    sw = os.environ.get(SWITCH) or "off"
+    path = OUT / f"s4_sample_drafts_{args.tag}.jsonl"
+    rows = replay_drafts(path)
+    same = sum(r["old"] == r["recorded"] for r in rows)
+    loosened = [(r["case"], r["language"], r["attempt"]) for r in rows if r["old"] and not r["new"]]
+    newly = [r for r in rows if not r["old"] and r["new"]]
+    res = dict(label=config.SYNTHETIC_LABEL, switch=sw, drafts=args.tag, outputs=len(rows),
+               start_gate_reproduces_recorded=[same, len(rows)], t2_loosened=loosened,
+               blocked_old={lang: sum(bool(r["old"]) for r in rows if r["language"] == lang) for lang in ("en", "ar")},
+               blocked_new={lang: sum(bool(r["new"]) for r in rows if r["language"] == lang) for lang in ("en", "ar")},
+               newly_blocked={lang: sum(r["language"] == lang for r in newly) for lang in ("en", "ar")},
+               rule_hits_all={lang: {g: sum(g in r["rules"] for r in rows if r["language"] == lang) for g in G_RULES} for lang in ("en", "ar")},
+               rule_hits_newly={lang: {g: sum(g in r["rules"] for r in newly if r["language"] == lang) for g in G_RULES} for lang in ("en", "ar")})
+    (OUT / f"s4_replay_{args.tag}_{sw}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    (OUT / f"s4_replay_{args.tag}_{sw}_rows.jsonl").write_text(
+        "\n".join(json.dumps(r, ensure_ascii=False) for r in rows) + "\n", encoding="utf-8")
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+
+
+def template_rows(name: str) -> list[dict]:
+    """Every alert's template report, English and Arabic, through the start gate and the gate as it is now (switch as
+    set); team data also the ten-question check."""
+    from washeej.context import DataContext
+    from washeej.diagnose import diagnose
+    from washeej.gate import check
+    from washeej.i18n import tr
+    from washeej.report import template_report
+    from washeej.team.concern import assess
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    team = name.startswith("team_")
+    ctx = (TeamContext if team else DataContext).load(name)
+    old, out = start_gate().check, []
+    for a in sorted(ctx.alerts, key=lambda a: a.alert_id):
+        dx = diagnose(a, run_all(ctx, a))
+        en = template_report(a, dx)
+        ar = en.model_copy(update=dict(headline=tr(en.headline), next_investigation=tr(en.next_investigation),
+                                       missing_evidence=[tr(m) for m in en.missing_evidence],
+                                       statements=[s.model_copy(update={"text": tr(s.text)}) for s in en.statements]))
+        for lang, rep in (("en", en), ("ar", ar)):
+            row = dict(dataset=name, alert_id=a.alert_id, language=lang, verdict=dx.verdict.value,
+                       old=old(rep, dx, a), new=check(rep, dx, a))
+            if team and lang == "en":
+                s = assess(a, dx, en)
+                row.update(questions_checked=s.questions_checked, question_failures=s.question_failures)
+            out.append(row)
+    return out
+
+
+def main_templates(args) -> None:
+    """T4 (templates pass with the switch on), T2 on templates, ten-question pass rate (switch as set)."""
+    sw = os.environ.get(SWITCH) or "off"
+    res = dict(label=config.SYNTHETIC_LABEL, switch=sw, datasets={})
+    for name in args.datasets.split(","):
+        rows = template_rows(name)
+        d = {}
+        for lang in ("en", "ar"):
+            R = [r for r in rows if r["language"] == lang]
+            d[lang] = dict(alerts=len(R), pass_old=sum(not r["old"] for r in R), pass_new=sum(not r["new"] for r in R),
+                           t2_loosened=[r["alert_id"] for r in R if r["old"] and not r["new"]],
+                           failing_new=[(r["alert_id"], r["new"][:3]) for r in R if r["new"]][:20],
+                           rule_hits={g: sum(g in rules_hit(r["new"]) for r in R) for g in G_RULES})
+        q = [r for r in rows if "questions_checked" in r]
+        if q:
+            d["questions_checked"] = [sum(r["questions_checked"] for r in q), len(q)]
+            d["question_failures_sample"] = [(r["alert_id"], r["question_failures"][:2]) for r in q if not r["questions_checked"]][:10]
+        res["datasets"][name] = d
+        print(name, json.dumps({k: (v if k.startswith("question") else {x: y for x, y in v.items() if x != "failing_new"})
+                                for k, v in d.items()}, ensure_ascii=False), flush=True)
+    (OUT / f"s4_templates_{args.tag}_{sw}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample)
+    cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
+                replay=main_replay, templates=main_templates)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")
     ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--tag", default="timing")
+    ap.add_argument("--datasets", default="team_v1")
     ns = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     cmds[ns.cmd](ns)

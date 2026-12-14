@@ -47,11 +47,35 @@ def test_t2_nothing_the_start_gate_blocked_is_let_through(switch, monkeypatch):
     assert [i for i, r in start.items() if r == "block" and now[i] != "block"] == []
 
 
-@pytest.mark.skip(reason="Part G is not built yet (protocol step 2); this test must pass before Part G can be adopted")
+@pytest.mark.xfail(strict=True, reason="Part G not built yet (protocol step 2); the build commit removes this mark")
 def test_t3_part_g_blocks_and_passes_as_labelled(monkeypatch):
     monkeypatch.setenv(S.SWITCH, "G")
     wrong = [(r["id"], r["label"], r["result"]) for r in S.run_adversarial() if r["result"] != r["label"]]
     assert wrong == []
+
+
+# ------------------------------------------------------------------ T7: switch off, the gate behaves as at the start commit
+def test_t7_switch_off_gate_gives_the_start_gate_failures(monkeypatch):
+    """Replaces the Phase 8 blob-hash pin (tests/test_p8_agent.py), which any edit to gate.py breaks: the start-commit
+    gate is loaded from git and must give the same failure list, item by item, with the switch off."""
+    monkeypatch.delenv(S.SWITCH, raising=False)
+    old = S.start_gate()
+    assert old.__file__ == f"git:{S.START_COMMIT}:washeej/gate.py"
+    now = {r["id"]: r["failures"] for r in S.run_adversarial()}
+    then = {r["id"]: r["failures"] for r in S.run_adversarial(check=old.check)}
+    assert now == then
+    for name in ("team_v1",):
+        rows = S.template_rows(name)
+        assert [(r["alert_id"], r["language"]) for r in rows if r["old"] != r["new"]] == []
+
+
+# ------------------------------------------------------------------ T2 and T4 on template reports, Part G on
+@pytest.mark.parametrize("switch", ["G", "GEMX"])
+def test_t2_t4_templates_pass_and_nothing_is_loosened(switch, monkeypatch):
+    monkeypatch.setenv(S.SWITCH, switch)
+    rows = S.template_rows("team_v1")
+    assert [(r["alert_id"], r["language"]) for r in rows if r["old"] and not r["new"]] == []          # T2
+    assert [(r["alert_id"], r["language"], r["new"][:2]) for r in rows if r["new"]] == []              # T4
 
 
 # ------------------------------------------------------------------ seeds, Part X map, sample
