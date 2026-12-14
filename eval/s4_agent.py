@@ -421,10 +421,73 @@ def main_templates(args) -> None:
     (OUT / f"s4_templates_{args.tag}_{sw}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+# ===================================================================================== Part E: independent type check
+# Keys that come from the interactions or the product register, not the monthly table (eval's own list; section 6 E).
+E_NOT_MONTHLY = frozenset({"interactions_last_120_days", "messages_external_offer_or_exit", "pricing_requests", "service_complaints",
+                           "management_changes", "distress_messages", "seasonal_explanations", "positive_interactions",
+                           "renewal_notes", "service_complaints_120d", "closed_products", "products_held", "recorded_employees"})
+
+
+def expected_types(ctx, alert, items) -> list[str]:
+    """The type each item should have, from the public tables: whether its tool raises (called here directly), whether
+    a month the alert reads (window and baseline) is not received in public/data_coverage, and whether the item reads the
+    monthly table. "Missing" and the direction are the tool's own result for that item."""
+    raised = set()
+    for name, fn in ctx.tools.items():
+        try:
+            fn(ctx, alert)
+        except Exception:
+            raised.add(name)
+    end = pd.Period(str(alert.as_of)[:7], "M")
+    months = {(end - k).to_timestamp() for k in range(0, 9)}           # window (3 months) and baseline (6 months before it)
+    cov = getattr(ctx, "coverage", None)
+    flagged = cov is not None and bool(((cov.customer_id == alert.customer_id) & cov.month.isin(months)
+                                        & (cov.status != "received")).any())
+    out = []
+    for e in items:
+        numeric = {k for k, v in e.values.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
+        monthly = e.tool not in ("data_coverage_check", "interactions_check") and not (numeric and numeric <= E_NOT_MONTHLY)
+        if e.tool in raised:
+            out.append("unavailable: tool error")
+        elif not e.available:
+            out.append("missing")
+        elif flagged and monthly:
+            out.append("unreliable")
+        else:
+            out.append({"for": "supporting", "against": "contradicting", "neutral": "neutral"}[e.direction])
+    return out
+
+
+def main_types(args) -> None:
+    """Part E pass rule on one dataset: product type == independent type on every item (switch as set)."""
+    from washeej.diagnose import diagnose
+    from washeej.evidence_types import types_for
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    sw = os.environ.get(SWITCH) or "off"
+    res = dict(label=config.SYNTHETIC_LABEL, switch=sw, datasets={})
+    for name in args.datasets.split(","):
+        ctx = TeamContext.load(name)
+        counts, wrong, alerts_with = {}, [], dict(unreliable=0, tool_error=0)
+        for a in sorted(ctx.alerts, key=lambda a: a.alert_id):
+            items = diagnose(a, run_all(ctx, a)).evidence
+            got, exp = types_for(items), expected_types(ctx, a, items)
+            for e, g, x in zip(items, got, exp):
+                counts[g] = counts.get(g, 0) + 1
+                if g != x:
+                    wrong.append((a.alert_id, e.evidence_id, g, x))
+            alerts_with["unreliable"] += "unreliable" in got
+            alerts_with["tool_error"] += "unavailable: tool error" in got
+        res["datasets"][name] = dict(alerts=len(ctx.alerts), items_by_type=counts, mismatches=len(wrong), first_mismatches=wrong[:20],
+                                     alerts_with=alerts_with)
+        print(name, json.dumps(res["datasets"][name], ensure_ascii=False), flush=True)
+    (OUT / f"s4_types_{args.tag}_{sw}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
-                replay=main_replay, templates=main_templates)
+                replay=main_replay, templates=main_templates, types=main_types)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")
