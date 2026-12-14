@@ -11,12 +11,15 @@ Checks
     mentions another bank must cite transfer-destination evidence
  7. report belongs to the alert's customer
  8. no statement is repeated
+With WASHEEJ_AGENT_S4 containing G (Program Stage 4 Part G, off by default) the stricter rules in washeej/gate_s4.py are
+added; they only add failures, and with the switch off the result is exactly the start-commit gate's.
 On failure the report is replaced by an INCONCLUSIVE report that lists the gate failure.
 """
 from __future__ import annotations
 
 import re
 
+from washeej import s4
 from washeej.diagnose import DiagnoseConfig
 from washeej.playbook import actions_for
 from washeej.schemas import Alert, Diagnosis, GateResult, Report, Statement, Verdict
@@ -93,7 +96,8 @@ def _direction_conflicts(text: str, nums: list[float]) -> list[float]:
 def _check_text(text: str, evs, label: str, failures: list[str], alert_dates: frozenset = frozenset()) -> None:
     text = normalise_digits(text)
     nums, strs = _values(evs)
-    for x in _direction_conflicts(text, nums):
+    conflicts = _direction_conflicts(text, nums)
+    for x in conflicts:
         failures.append(f"{label}: {x:g}% is stated in the opposite direction to the cited evidence")
     for d in _DATE.findall(text):
         if d not in alert_dates and not any(d in s for s in strs):
@@ -108,6 +112,9 @@ def _check_text(text: str, evs, label: str, failures: list[str], alert_dates: fr
     for f in _FORBIDDEN:
         if f in low:
             failures.append(f"{label}: forbidden claim '{f}'")
+    if s4.on("G"):                                     # Stage 4 Part G: G1 direction, G2 measure (adds failures only)
+        from washeej import gate_s4
+        failures.extend(f"{label}: {m}" for m in gate_s4.text_failures(text, evs, conflicts))
 
 
 def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = DiagnoseConfig()) -> list[str]:
@@ -139,6 +146,9 @@ def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = Dia
             failures.append(f"statement {i}: mentions another bank without transfer-destination evidence")
     for i, t in enumerate([report.next_investigation] + list(report.missing_evidence)):
         _check_text(t, list(ev.values()), f"free text {i}", failures, ad)
+    if s4.on("G"):                                     # Stage 4 Part G: G3 near-repeat, G4 verdict (adds failures only)
+        from washeej import gate_s4
+        failures.extend(gate_s4.report_failures(report))
     # verdict consistency
     if report.verdict != dx.verdict:
         failures.append(f"verdict {report.verdict.value} differs from the deterministic diagnosis ({dx.verdict.value})")

@@ -47,7 +47,6 @@ def test_t2_nothing_the_start_gate_blocked_is_let_through(switch, monkeypatch):
     assert [i for i, r in start.items() if r == "block" and now[i] != "block"] == []
 
 
-@pytest.mark.xfail(strict=True, reason="Part G not built yet (protocol step 2); the build commit removes this mark")
 def test_t3_part_g_blocks_and_passes_as_labelled(monkeypatch):
     monkeypatch.setenv(S.SWITCH, "G")
     wrong = [(r["id"], r["label"], r["result"]) for r in S.run_adversarial() if r["result"] != r["label"]]
@@ -76,6 +75,62 @@ def test_t2_t4_templates_pass_and_nothing_is_loosened(switch, monkeypatch):
     rows = S.template_rows("team_v1")
     assert [(r["alert_id"], r["language"]) for r in rows if r["old"] and not r["new"]] == []          # T2
     assert [(r["alert_id"], r["language"], r["new"][:2]) for r in rows if r["new"]] == []              # T4
+
+
+# ------------------------------------------------------------------ Part G units (switch, abstain, wording)
+def test_switch_reads_only_the_named_parts(monkeypatch):
+    from washeej import s4
+    for v, g in ((None, False), ("", False), ("G", True), ("gemx", True), ("EM", False), ("none", False), ("off", False)):
+        if v is None:
+            monkeypatch.delenv(S.SWITCH, raising=False)
+        else:
+            monkeypatch.setenv(S.SWITCH, v)
+        assert s4.on("G") is g, v
+
+
+def _ev(**values):
+    from washeej.schemas import EvidenceItem
+    return EvidenceItem(evidence_id="X-1", tool="t", hypothesis="deterioration", direction="for", strength=0.5, values=values, text="")
+
+
+def test_part_g_abstains_where_it_cannot_tell():
+    from washeej.gate_s4 import text_failures
+    lvl = [_ev(change_vs_own_level_pct=-38.0)]                  # no fixed measure: G2 does not judge
+    assert text_failures("Payroll fell 38%.", lvl) == []
+    pay = [_ev(payroll_headcount_change_pct=-60.0)]
+    assert text_failures("It fell 60%.", pay) == []               # no measure named: G2 does not judge
+    assert text_failures("Payroll did not rise; it fell 60%.", pay) == []
+    assert text_failures("Payroll has not risen by 60%.", pay) == []   # negated direction: no claim read
+    assert [f[:13] for f in text_failures("Payroll rose 60%.", pay)] == ["G1 direction:"]
+    # dev revision (weekly dev templates, 14 Dec): a direction word after the number counts only right after it
+    two = [_ev(pos_change_pct=-34.6, transfer_collections_change_pct=5.0)]
+    assert text_failures("POS settlements are -34.6% against expected while transfer collections are 5.0%: the decline is "
+                         "concentrated in card acquiring.", two) == []
+    assert [f[:13] for f in text_failures("Payroll showed a 60% rise.", pay)] == ["G1 direction:"]
+    # dev revision (step 1 drafts, 14 Dec): the measure after the number, the nearest measure, unknown measures
+    flows = [_ev(money_in_change_pct=-38.7, operating_payments_change_pct=-33.0)]
+    assert text_failures("التحوّل في المدفوعات والدخل يشير إلى تقلّص، مع انخفاض بنسبة -38.7% في الدخل و-33.0% في المدفوعات.", flows) == []
+    assert text_failures("Money in fell 38.7% and operating payments fell 33.0%.", flows) == []
+    assert [f[:11] for f in text_failures("Payments fell 38.7%.", flows)] == ["G2 measure:"]
+    assert text_failures("Payments changed, but the cash flow fell 38.7%.", flows) == []
+    assert text_failures("العميل لم يُظهر أي تحسن في التوازن المالي.", flows) == []
+    rec = [_ev(money_in_change_pct=12.0, operating_payments_change_pct=-6.7)]
+    assert text_failures("الانخفاض في المدفوعات لا يشمل تغييرًا في التدفق النقدي العام، حيث تبقى المدفوعات المستلمة مستقرة "
+                         "بنسبة 12.0%.", rec) == []
+    assert text_failures("Payroll payments and money in fell 38.7%.", flows) == []
+    assert text_failures("Money in and operating payments have both decreased by -38.7% and -33.0%, respectively.", flows) == []
+    card = [_ev(card_sales_total_change_pct=-38.3)]
+    assert text_failures("تراجعت مبيعات بطاقة الائتمان بنسبة -38.3%.", card) == []
+    assert [f[:11] for f in text_failures("Payments, unlike the rest, fell 38.7%.", flows)] == ["G2 measure:"]
+
+
+def test_arabic_template_wording_changes_only_with_the_switch(monkeypatch):
+    from washeej.i18n import tr
+    en = "The reason behind the change (pricing, service, a competing offer, or business conditions)"
+    monkeypatch.delenv(S.SWITCH, raising=False)
+    assert "منافس" in tr(en)
+    monkeypatch.setenv(S.SWITCH, "G")
+    assert "منافس" not in tr(en) and "عرض بديل" in tr(en)
 
 
 # ------------------------------------------------------------------ seeds, Part X map, sample
