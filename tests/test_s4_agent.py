@@ -1,0 +1,81 @@
+"""Program Stage 4 acceptance tests, written before any Stage 4 change under washeej/. SYNTHETIC DATA.
+Protocol: docs/program/17_Stage4_Protocol.md section 5 (approved 14 Dec 2026)."""
+import json
+
+import pandas as pd
+import pytest
+
+from eval import s4_agent as S
+
+
+# ------------------------------------------------------------------ T1: switch off, output identical to the start commit
+@pytest.mark.parametrize("name", S.FINGERPRINTED)
+def test_t1_switch_off_output_is_unchanged(name, monkeypatch):
+    monkeypatch.delenv(S.SWITCH, raising=False)
+    monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
+    ref = json.loads(S.FINGERPRINTS.read_text(encoding="utf-8"))
+    assert ref["start_commit"] == S.START_COMMIT
+    assert S.fingerprint(name) == ref[name]
+
+
+# ------------------------------------------------------------------ T3 set: fixed before any rule; T2 on the set
+def test_t3_labels_are_unchanged_since_the_start_result():
+    start = json.loads(S.ADVERSARIAL_START.read_text(encoding="utf-8"))
+    assert S.spec_sha() == start["spec_sha256"], "the T3 set changed after its start result was recorded"
+
+
+def test_t3_set_covers_what_the_protocol_names():
+    spec = json.loads(S.ADVERSARIAL.read_text(encoding="utf-8"))
+    items = spec["items"]
+    doc30 = [i for i in items if i["statements"][0]["text"] == "ارتفعت الرواتب عبر البنك بنسبة %60."]
+    assert doc30 and doc30[0]["label"] == "block"
+    cats = {(i["category"], i["lang"]) for i in items}
+    for need in ("direction_far", "two_numbers_correct", "two_numbers_swapped", "near_repeat", "verdict_contrary", "wrong_measure"):
+        assert {(need, "en"), (need, "ar")} & cats, need
+    assert {(c, l) for c, l in cats if c in ("correct", "two_numbers_correct")} >= {("correct", "en"), ("correct", "ar")}
+    assert {i["label"] for i in items} == {"block", "pass"}
+
+
+@pytest.mark.parametrize("switch", [None, "G", "GEMX"])
+def test_t2_nothing_the_start_gate_blocked_is_let_through(switch, monkeypatch):
+    if switch is None:
+        monkeypatch.delenv(S.SWITCH, raising=False)
+    else:
+        monkeypatch.setenv(S.SWITCH, switch)
+    start = {r["id"]: r["result"] for r in json.loads(S.ADVERSARIAL_START.read_text(encoding="utf-8"))["rows"]}
+    now = {r["id"]: r["result"] for r in S.run_adversarial()}
+    assert [i for i, r in start.items() if r == "block" and now[i] != "block"] == []
+
+
+@pytest.mark.skip(reason="Part G is not built yet (protocol step 2); this test must pass before Part G can be adopted")
+def test_t3_part_g_blocks_and_passes_as_labelled(monkeypatch):
+    monkeypatch.setenv(S.SWITCH, "G")
+    wrong = [(r["id"], r["label"], r["result"]) for r in S.run_adversarial() if r["result"] != r["label"]]
+    assert wrong == []
+
+
+# ------------------------------------------------------------------ seeds, Part X map, sample
+def test_held_out_seeds_start_at_72020_and_are_unused():
+    from eval.s2_seeds import USED
+    assert S.HELD_OUT_FIRST_SEED == 72020
+    assert not set(range(72020, 72020 + 12)) & USED
+    assert S.seeds_needed({"x": 90}) == 6 and S.seeds_needed({"x": 10}) == 9 and S.seeds_needed({"x": 5}) == 12
+
+
+def test_part_x_map_names_only_generator_scenarios_and_no_overlap():
+    from washeej.sim import team_generator_v3 as V3
+    known = set(V3.DECLINE) | set(V3.TWINS) | {"P13", "R14", "A_split"}
+    cases = [s for m in S.X_MAP.values() for s in m["cases"]]
+    assert set(cases) | {s for m in S.X_MAP.values() for s in m["look_alikes"]} <= known
+    assert len(cases) == len(set(cases)), "a scenario may be the case set of one candidate only"
+    for m in S.X_MAP.values():
+        assert not set(m["cases"]) & set(m["look_alikes"])
+
+
+def test_sample_is_fixed_and_skips_seasonal():
+    name = S.NAMES["dev"][0]
+    cases = pd.DataFrame(dict(alert_id=[f"A{i:03d}" for i in range(30)], customer_id=[f"{name}:CL-{i}" for i in range(30)],
+                              verdict=["seasonal", "deterioration", "contraction", "inconclusive", "deterioration"] * 6))
+    a, b = S.sample_alerts(cases, 7), S.sample_alerts(cases, 7)
+    assert a == b and len(a) == 7
+    assert set(cases.set_index("alert_id").loc[a, "verdict"]) == {"deterioration", "contraction", "inconclusive"}

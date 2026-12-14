@@ -1,0 +1,308 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "start_commit": "90dfedf",
+ "spec_sha256": "51d623e16aef5775a07b3b426bf6422dd5b1019b632b1f653d28bff55c1e7a67",
+ "items": 30,
+ "agree_with_label": 15,
+ "by_category": {
+  "correct": [
+   4,
+   4
+  ],
+  "direction_far": [
+   0,
+   3
+  ],
+  "direction_near": [
+   2,
+   2
+  ],
+  "exact_repeat": [
+   1,
+   1
+  ],
+  "near_repeat": [
+   0,
+   2
+  ],
+  "negation_correct": [
+   1,
+   1
+  ],
+  "not_a_repeat": [
+   1,
+   1
+  ],
+  "two_numbers_correct": [
+   3,
+   3
+  ],
+  "two_numbers_swapped": [
+   1,
+   2
+  ],
+  "verdict_consistent": [
+   2,
+   2
+  ],
+  "verdict_contrary": [
+   0,
+   6
+  ],
+  "wrong_measure": [
+   0,
+   3
+  ]
+ },
+ "rows": [
+  {
+   "id": "G01",
+   "lang": "ar",
+   "category": "direction_far",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G02",
+   "lang": "ar",
+   "category": "direction_near",
+   "label": "block",
+   "result": "block",
+   "failures": [
+    "statement 0: 60% is stated in the opposite direction to the cited evidence"
+   ]
+  },
+  {
+   "id": "G03",
+   "lang": "en",
+   "category": "direction_near",
+   "label": "block",
+   "result": "block",
+   "failures": [
+    "statement 0: 60% is stated in the opposite direction to the cited evidence"
+   ]
+  },
+  {
+   "id": "G04",
+   "lang": "en",
+   "category": "direction_far",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G05",
+   "lang": "ar",
+   "category": "direction_far",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G06",
+   "lang": "en",
+   "category": "correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G07",
+   "lang": "ar",
+   "category": "correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G08",
+   "lang": "en",
+   "category": "two_numbers_correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G09",
+   "lang": "en",
+   "category": "two_numbers_swapped",
+   "label": "block",
+   "result": "block",
+   "failures": [
+    "statement 0: 38% is stated in the opposite direction to the cited evidence",
+    "statement 0: 25% is stated in the opposite direction to the cited evidence"
+   ]
+  },
+  {
+   "id": "G10",
+   "lang": "ar",
+   "category": "two_numbers_correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G11",
+   "lang": "ar",
+   "category": "two_numbers_swapped",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G12",
+   "lang": "en",
+   "category": "two_numbers_correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G13",
+   "lang": "en",
+   "category": "negation_correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G14",
+   "lang": "en",
+   "category": "wrong_measure",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G15",
+   "lang": "ar",
+   "category": "wrong_measure",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G16",
+   "lang": "en",
+   "category": "wrong_measure",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G17",
+   "lang": "en",
+   "category": "correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G18",
+   "lang": "ar",
+   "category": "correct",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G19",
+   "lang": "en",
+   "category": "exact_repeat",
+   "label": "block",
+   "result": "block",
+   "failures": [
+    "statement 1: repeats statement 0"
+   ]
+  },
+  {
+   "id": "G20",
+   "lang": "en",
+   "category": "near_repeat",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G21",
+   "lang": "ar",
+   "category": "near_repeat",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G22",
+   "lang": "en",
+   "category": "not_a_repeat",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G23",
+   "lang": "en",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G24",
+   "lang": "ar",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G25",
+   "lang": "en",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G26",
+   "lang": "en",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G27",
+   "lang": "en",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G28",
+   "lang": "en",
+   "category": "verdict_consistent",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G29",
+   "lang": "ar",
+   "category": "verdict_consistent",
+   "label": "pass",
+   "result": "pass",
+   "failures": []
+  },
+  {
+   "id": "G30",
+   "lang": "ar",
+   "category": "verdict_contrary",
+   "label": "block",
+   "result": "pass",
+   "failures": []
+  }
+ ]
+}
