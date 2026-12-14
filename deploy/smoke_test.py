@@ -1,7 +1,7 @@
 """Smoke test for the Docker Compose deployment (Stage 3 slice f). SYNTHETIC DATA. Standard library only.
 
   python deploy/smoke_test.py check  [--env .env] [--base http://127.0.0.1:8600]
-  python deploy/smoke_test.py write  ...   # before `docker compose down`: leaves a marker account in the database
+  python deploy/smoke_test.py write  ...   # before `docker compose down`: leaves a marker account, an RM decision and an action
   python deploy/smoke_test.py persist ...  # after `docker compose up`: the marker and the cases are still there
 
 Passwords are read from the .env file and never printed.
@@ -19,7 +19,8 @@ from pathlib import Path
 
 RM, ADMIN = "rm008@washeej.example", "admin@washeej.example"
 MARKER = "smoke.persist@washeej.example"
-ACTION_NOTE = "smoke test action (synthetic)"
+JUNIOR = "junior.food@washeej.example"
+ACTION_NOTE ="smoke test action (synthetic)"
 STATE = Path(__file__).with_name(".smoke_state.json")      # case count seen before down/up (ignored by git)
 
 
@@ -118,9 +119,19 @@ def main(argv: list[str]) -> int:
         status, d = rm.call("POST", f"/api/cases/{case}/decision", {"decision": "approve", "reason": "evidence_convincing",
                                                                      "note": "smoke test (synthetic)"})
         expect(status == 200, f"RM decision recorded on {case}", d)
-        on = next((r["case_id"] for r in rm.call("GET", "/api/ops/queue")[1]["cases"]
+        queue = rm.call("GET", "/api/ops/queue")[1]["cases"]
+        on = next((r["case_id"] for r in queue
                    if "add_action" in rm.call("GET", f"/api/ops/cases/{r['case_id']}")[1].get("allowed", [])), None)
-        expect(on is not None, "a stored case where the RM may add an action", "none in rm_review, action_open or monitoring")
+        if on is None:      # a fresh seed has only new cases: the junior escalates one and the RM accepts it (the real path)
+            jr = Client(a.base)
+            jr.login(JUNIOR, env["WASHEEJ_SEED_PASSWORD"])
+            on = next((r["case_id"] for r in queue
+                       if "escalate" in jr.call("GET", f"/api/ops/cases/{r['case_id']}")[1].get("allowed", [])), None)
+            expect(on is not None, "a new case the junior may escalate")
+            status, w = jr.call("POST", f"/api/ops/cases/{on}/escalate", {"note": "smoke test (synthetic)"})
+            expect(status == 200 and w["status"] == "escalated", f"junior escalated {on}", w)
+            status, w = rm.call("POST", f"/api/ops/cases/{on}/accept", {"note": "smoke test (synthetic)"})
+            expect(status == 200 and "add_action" in w["allowed"], f"RM accepted {on}", w)
         status, w = rm.call("POST", f"/api/ops/cases/{on}/actions", {"type": "request_information", "notes": ACTION_NOTE})
         expect(status == 200 and any(x["notes"] == ACTION_NOTE for x in w.get("actions", [])), f"action recorded on {on}", w)
         action_id = max(x["id"] for x in w["actions"] if x["notes"] == ACTION_NOTE)
