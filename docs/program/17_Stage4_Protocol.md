@@ -82,14 +82,24 @@ fields, not the text. Step 1 therefore runs the model on a fixed sample with the
 The gate only gains rules; none is removed or relaxed. If a template report fails a new rule, the template wording
 changes, never the rule.
 
+**Not gate-only.** The text check (`_check_text`) is shared with the ten-question explanation check
+(`washeej/team/concern.py:260`), so Part G can change that check's pass flag. It does not compute the concern level, but
+Part G is still measured on its own against guardrails 1 to 10, and the ten-question pass rate is reported with the switch
+off and on.
+
 ### Part E: evidence types
 Every evidence item gets exactly one type: supporting, contradicting, neutral, missing, delayed or unreliable.
 - The first four map from fields that exist today (`direction`, `available`).
 - **Delayed** (a month expected but not yet received by the as-of date) and **unreliable** (a month flagged in
-  `data_coverage`) are added only if the step 2 check shows the public data can mark them. A type the data cannot show is
-  not built, and is reported as such.
+  `public/data_coverage.parquet`; public, not hidden) are added only if the step 2 check shows the public data can mark
+  them. A type the data cannot show is not built, and is reported as such.
 - Missing, delayed and unreliable items carry no figure and support no claim.
-- With all sources present and nothing flagged, every verdict, concern level and report is identical to switch off.
+- **A tool failure is not missing data.** With F1 off, the calendar check raises an error on card-sales alerts (Phase 8b).
+  Such an item is typed "unavailable: tool error", never "missing", and these alerts are reported separately in Parts E
+  and M.
+- **Identical when nothing is missing:** if the customer and every sector peer have all sources present and no flagged
+  month, every verdict, concern level and report is identical to switch off. Alerts where only a peer has a flagged month
+  are the Part M exception below.
 
 ### Part M: missing sources never read as zero
 F2 to F6 of Phase 8b (built, switch `WASHEEJ_AGENT_P8=D`, off), without F1, plus the missing-source rule chosen under D3,
@@ -99,6 +109,10 @@ must show:
 - no tool or gate failure;
 - no case moved to seasonal because counter-evidence disappeared, unless the chosen rule names that as allowed.
 
+**Peer-flagged months are allowed and reported.** F2 drops a sector peer with a flagged month from the median. On dev1
+that changed 1,964 alerts where only a peer was flagged (`30_Phase8b_Build.md`, item 2). Those changes are allowed under
+M. They are reported as their own group (verdict, concern and RM-routing moves) and count toward every guardrail.
+
 ### Part X: explanations
 Candidates from the roadmap: product-specific decline, payment-channel change, payer migration, payroll change,
 refinancing, recovery. For each one:
@@ -106,8 +120,20 @@ refinancing, recovery. For each one:
 2. In step 2, check on dev1-3 whether the public data can tell those cases apart from their look-alikes, in the Phase 8
    step 2 style.
 
-A candidate with no generator scenario, or no usable signal, **is not built** and is reported. "Payment-channel change"
-overlaps the existing `channel_migration`: it is either a refinement of that explanation or dropped, decided in step 2.
+A candidate with no generator scenario, or no usable signal, **is not built** and is reported.
+
+**Roll-up and signal family, fixed now.** These drive concern and routing, so they are not chosen on dev data.
+
+| Candidate | Rolls up to | Feeds breadth family |
+|---|---|---|
+| Product-specific decline (one product family moves away, the rest steady) | deterioration | products |
+| Payment-channel change: a **refinement** of `channel_migration`, not a new name | no cause established (as `channel_migration` today) | none |
+| Payer migration (the client's usual payers stop paying in through the bank) | deterioration | money in |
+| Payroll change (payroll leaves the bank while recorded headcount holds) | deterioration | payroll |
+| Refinancing with the bank (balance falls with a renewal or restructuring note, no outflow elsewhere) | no cause established | none |
+| Recovery (an earlier decline reverses) | no cause established | none |
+
+A payroll fall with falling headcount stays `business_contraction`, as today.
 New explanations may change the primary explanation, the concern level and routing to an RM. They may **not** change the
 [D] verdict (seasonal, contraction, deterioration or inconclusive) or the tau/delta rule.
 
@@ -134,7 +160,7 @@ Only in local mode, and skipped by the seasonal pre-check.
 
 | # | Test |
 |---|---|
-| T1 | **Switch off identical:** verdict, concern, scope, primary explanation and template report (English and Arabic) of every alert on `team_v1`, `team_v41_central_val1` and weekly `dev` match fingerprints recorded at the Stage 4 start commit. The start commit is not adde39d: R1, rule 8 and `report.py` have changed since then |
+| T1 | **Switch off identical:** verdict, concern level, ten-question pass flag, scope, primary explanation and template report (English and Arabic) of every alert on `team_v1`, `team_v41_central_val1` and weekly `dev` match fingerprints recorded at the Stage 4 start commit. The start commit is not adde39d: R1, rule 8 and `report.py` have changed since then |
 | T2 | **Gate never loosened:** on a frozen corpus, every report the current gate rejects is still rejected with any part on. The corpus is: the step 1 drafts; template reports on `team_v1`, val1 and weekly `dev`; and the T3 set. Checked by script against `washeej/gate.py` as of the start commit |
 | T3 | **Adversarial set**, English and Arabic, each sentence labelled block or pass before any rule is written. It includes: the doc 30 §4 sentence (block); false directions at increasing distance from the number (block); two numbers in one clause moving correctly in opposite directions (pass); near-repeats (block); verdict-contrary wording (block); a correct sentence for each measure (pass) |
 | T4 | **Templates pass the gate 100%**, English and Arabic, with every part on: dev1-3, val1-3 and, at the end, held-out |
@@ -151,10 +177,10 @@ The interval is a 95% bootstrap with seed 20261214. "Points" are percentage poin
 
 | Part | Rule |
 |---|---|
-| G | T2, T3 and T4 hold on held-out data. No gain bar: this part blocks wrong claims |
-| E | Every item has exactly one type; the type agrees with `available`, `direction` and the coverage flags on every held-out alert; with all sources present, output is identical to switch off |
+| G | T3 and T4 hold on held-out data. T2 holds on the step 7 held-out drafts: each is checked against the start-commit gate and the new gate, and none passes the new one while failing the old. No gain bar: this part blocks wrong claims |
+| E | Every item has exactly one type. The expected type is computed **independently** in `eval/` from the public tables (received months, `data_coverage` flags, values), not from the product's fields, and matches on every held-out alert. With nothing missing (Part E rule above), output is identical to switch off |
 | M | The audit rerun of section 4 on one held-out dataset meets every item. Plus the measures named by the rule chosen under D3 |
-| X | Per explanation: on the held-out cases of its mapped scenarios ("after" unit), the share with that explanation as primary rises by **at least 15 points**, with the interval excluding zero; and on look-alike scenarios it rises by **at most 5 points** |
+| X | Per explanation: on the held-out cases of its mapped scenarios ("after" unit), the share with that explanation as primary rises by **at least 15 points**, with the interval excluding zero. For a new explanation this starts from 0, so it is a **level bar**: at least 15% of its cases. For the payment-channel refinement it is measured against `channel_migration` today, on the same cases. On look-alike scenarios the share rises by **at most 5 points** |
 
 **Guardrails** (every part, alone and combined, on both units): guardrails 1 to 8 of `25_Phase8_Protocol.md` §5,
 unchanged. Plus:
