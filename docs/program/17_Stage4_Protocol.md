@@ -40,6 +40,8 @@ Local model only (qwen3:8b on Ollama), with the template fallback.
 | Seconds per local-model case (sets the sample size) | step 1 |
 | Case counts per part on dev1-3 (sets the held-out seed number) | step 1 |
 
+*Values recorded 14 Dec 2026 in `01_Roadmap.md` (step 1 entries, 79b41bd and a6df660); this table is unchanged since approval.*
+
 The 86% gate-pass figure in `00_Baseline_Audit.md` came from 49 cases at an older commit. It is not reused.
 
 **No saved model drafts exist.** The earlier local-model runs (`analysis_results/local_llm_eval/`) kept only pass/fail
