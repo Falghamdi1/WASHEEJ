@@ -5,7 +5,8 @@ Types, in the order they are decided:
   "missing"                  the item could not be computed (available is False): a source not received, short history,
                              no baseline, too few peers, no coverage table
   "unreliable"               the item reads the monthly table and a month this alert reads was not received in full
-                             (the coverage check's own count); its figures may be zeros that are not real
+                             (the coverage check's own count); its figures may be zeros that are not real. Also an
+                             item with a same-months-last-year figure when one of those months was not received
   "supporting" / "contradicting" / "neutral"   the item's own direction for its hypothesis
 
 "Delayed" is not built: the public coverage table (generator v3.1) only says received or missing, so a month that is
@@ -43,15 +44,24 @@ def _reads_monthly(e) -> bool:
     return e.tool not in _NO_MONTHLY_TOOLS and not (numeric and numeric <= _NOT_MONTHLY)
 
 
+LAST_YEAR_KEYS = frozenset({"change_vs_same_months_last_year_pct"})
+
+
+def last_year_not_received(evidence) -> int:
+    return max([int(e.values.get("last_year_months_not_received") or 0) for e in evidence
+                if e.tool == "data_coverage_check" and e.available] or [0])
+
+
 def types_for(evidence) -> list[str]:
     flagged = months_not_received(evidence) > 0
+    flagged_ly = last_year_not_received(evidence) > 0
     out = []
     for e in evidence:
         if is_tool_error(e):
             out.append(TOOL_ERROR)
         elif not e.available:
             out.append("missing")
-        elif flagged and _reads_monthly(e):
+        elif (flagged and _reads_monthly(e)) or (flagged_ly and LAST_YEAR_KEYS & set(e.values)):
             out.append("unreliable")
         else:
             out.append({"for": "supporting", "against": "contradicting", "neutral": "neutral"}[e.direction])

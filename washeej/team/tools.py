@@ -16,6 +16,7 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
+from washeej import s4
 from washeej.schemas import Alert, EvidenceItem
 from washeej.tools import _Ev, _clip, _r
 
@@ -528,12 +529,18 @@ def data_coverage_check(ctx, alert: Alert) -> list[EvidenceItem]:
         return ev.items
     c = ctx.coverage[(ctx.coverage.customer_id == alert.customer_id) & ctx.coverage.month.isin(w.union(base))]
     bad = c[c.status != "received"]
+    ly_bad = {}
+    if s4.on("E"):          # Stage 4 Part E: the calendar check's last-year figure reads months 12 back
+        _, _, _, ly = _months(alert)
+        n = int(((ctx.coverage.customer_id == alert.customer_id) & ctx.coverage.month.isin(ly)
+                 & (ctx.coverage.status != "received")).sum())
+        ly_bad = {"last_year_months_not_received": n} if n else {}
     if len(bad) == 0:
-        ev.add("none", "neutral", 0, {"months_checked": int(len(c)), "months_not_received": 0},
+        ev.add("none", "neutral", 0, {"months_checked": int(len(c)), "months_not_received": 0, **ly_bad},
                f"All {len(c)} months used for this alert were received in full.")
         return ev.items
     months = ", ".join(sorted(bad.month.dt.strftime("%Y-%m")))
-    v = {"months_not_received": int(len(bad)), "months_checked": int(len(c)), "affected_months": months}
+    v = {"months_not_received": int(len(bad)), "months_checked": int(len(c)), "affected_months": months, **ly_bad}
     for h in ("seasonal", "contraction", "deterioration"):
         ev.add(h, "against", 0.5, v, f"{len(bad)} of {len(c)} months behind this alert were not received in full ({months}): "
                "the change may be a data gap, not customer behaviour.")

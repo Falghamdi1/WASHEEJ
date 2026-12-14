@@ -146,6 +146,13 @@ def check(report: Report, dx: Diagnosis, alert: Alert, cfg: DiagnoseConfig = Dia
             failures.append(f"statement {i}: mentions another bank without transfer-destination evidence")
     for i, t in enumerate([report.next_investigation] + list(report.missing_evidence)):
         _check_text(t, list(ev.values()), f"free text {i}", failures, ad)
+    if s4.on("E"):                                     # Stage 4 Part E: no claim from unreliable or tool-error items
+        from washeej.evidence_types import NOT_CLAIMABLE, types_for
+        bad = {e.evidence_id for e, t in zip(dx.evidence, types_for(dx.evidence)) if t in NOT_CLAIMABLE and t != "missing"}
+        for i, s in enumerate(report.statements):
+            if s.kind != "unknown" and bad & set(s.evidence_ids):
+                failures.append(f"statement {i}: E claim: cites evidence that is unreliable or from a tool error "
+                                f"{sorted(bad & set(s.evidence_ids))}")
     if s4.on("G"):                                     # Stage 4 Part G: G3 near-repeat, G4 verdict (adds failures only)
         from washeej import gate_s4
         failures.extend(gate_s4.report_failures(report))

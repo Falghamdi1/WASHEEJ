@@ -443,6 +443,9 @@ def expected_types(ctx, alert, items) -> list[str]:
     cov = getattr(ctx, "coverage", None)
     flagged = cov is not None and bool(((cov.customer_id == alert.customer_id) & cov.month.isin(months)
                                         & (cov.status != "received")).any())
+    last_year = {(end - 12 - k).to_timestamp() for k in range(0, 3)}    # the calendar check's same months last year
+    flagged_ly = cov is not None and bool(((cov.customer_id == alert.customer_id) & cov.month.isin(last_year)
+                                           & (cov.status != "received")).any())
     out = []
     for e in items:
         numeric = {k for k, v in e.values.items() if isinstance(v, (int, float)) and not isinstance(v, bool)}
@@ -451,7 +454,7 @@ def expected_types(ctx, alert, items) -> list[str]:
             out.append("unavailable: tool error")
         elif not e.available:
             out.append("missing")
-        elif flagged and monthly:
+        elif (flagged and monthly) or (flagged_ly and "change_vs_same_months_last_year_pct" in e.values):
             out.append("unreliable")
         else:
             out.append({"for": "supporting", "against": "contradicting", "neutral": "neutral"}[e.direction])

@@ -42,6 +42,30 @@ def test_types_and_their_order(T):
     assert set(T.TYPES) == {"supporting", "contradicting", "neutral", "missing", "unreliable", "unavailable: tool error"}
 
 
+def test_last_year_figures_are_unreliable_when_a_last_year_month_is_missing(T):
+    cov = _e("DAT-1", "data_coverage_check", "neutral", hypothesis="none", months_not_received=0, months_checked=9,
+             last_year_months_not_received=1)
+    yoy = _e("BAS-3", "baseline_calendar_check", "for", hypothesis="seasonal", change_vs_same_months_last_year_pct=-4.0)
+    lvl = _e("SEC-1", "sector_compare", "for", hypothesis="seasonal", customer_change_pct=-20.0)
+    assert T.types_for([cov, yoy, lvl]) == ["neutral", "unreliable", "supporting"]
+
+
+def test_gate_stops_a_draft_citing_unreliable_or_tool_error_evidence(monkeypatch):
+    from washeej.gate import check
+    from washeej.schemas import Statement
+    hs = S.hosts()
+    a, dx = hs["deterioration"]
+    bad = _e("INF-9", "inflow_outflow_compare", "for", money_in_change_pct=-100.0)
+    dx2 = dx.model_copy(update={"evidence": list(dx.evidence) + [COV_GAP, bad]})
+    from washeej.report import template_report
+    rep = template_report(a, dx).model_copy(update={"statements": [
+        Statement(text="Money in fell 100%.", kind="fact", evidence_ids=["INF-9"])]})
+    monkeypatch.delenv(S.SWITCH, raising=False)
+    assert not [f for f in check(rep, dx2, a) if "E claim" in f]
+    monkeypatch.setenv(S.SWITCH, "E")
+    assert [f for f in check(rep, dx2, a) if "E claim" in f]
+
+
 def test_short_history_and_no_coverage_table_are_missing(T):
     short = _e("BAS-2", "baseline_calendar_check", "neutral", available=False, hypothesis="seasonal", history_months=10)
     nocov = _e("DAT-1", "data_coverage_check", "neutral", available=False, hypothesis="none")
