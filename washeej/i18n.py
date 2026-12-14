@@ -615,7 +615,8 @@ def tr(text: str) -> str:
 
 # The start-commit gate reads «نما» inside «بينما» as a rise, and «منافس» is a forbidden word, so Arabic template reports
 # with them fail the gate (0 of 200 team_v1 alerts passed at 90dfedf). The rule is not loosened; the wording changes.
-_S4_WORDING = (("بينما", "في حين"), ("عرض منافس", "عرض بديل"))
+# «عرض منافس» only in the missing-evidence sentence: the recorded interaction "competitor offer mentioned" keeps its name.
+_S4_WORDING = (("بينما", "في حين"), ("الخدمة، عرض منافس، أو ظروف النشاط", "الخدمة، عرض بديل، أو ظروف النشاط"))
 
 
 def _s4_wording(r: str) -> str:

@@ -131,6 +131,7 @@ def test_arabic_template_wording_changes_only_with_the_switch(monkeypatch):
     assert "منافس" in tr(en)
     monkeypatch.setenv(S.SWITCH, "G")
     assert "منافس" not in tr(en) and "عرض بديل" in tr(en)
+    assert tr("competitor_offer_mentioned") == "ذكر عرض منافس"       # a recorded interaction keeps its name
 
 
 # ------------------------------------------------------------------ seeds, Part X map, sample
