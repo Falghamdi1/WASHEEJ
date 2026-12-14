@@ -121,4 +121,20 @@ def test_three_tools_say_not_received_for_a_missing_feed(source, tool, kind, mon
 
 def test_new_texts_have_arabic(MS):
     from washeej.i18n import tr
-    assert tr(MS.WITHHELD_LINE) != MS.WITHHELD_LINE
+    from washeej.team.tools import NO_REGISTER
+    assert tr(MS.WITHHELD_LINE) != MS.WITHHELD_LINE and tr(NO_REGISTER) != NO_REGISTER
+
+
+def test_no_register_marks_the_expected_level_checks(monkeypatch):
+    """Without the product register no expected level exists: the calendar, sector and persistence checks say the
+    register was not received (marked), not "short history" (found by the agreement check, 14 Dec 2026)."""
+    from eval import p8b_audit as B
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    base = TeamContext.load(DEV1)
+    ctx = B.remove(base, "product_register", None)
+    B.predict(ctx)
+    monkeypatch.setenv(s4.SWITCH, "M")
+    a = next(a for a in base.alerts if a.alert_id == "ALM-04518")
+    kinds = {e.values.get("missing_source") for e in run_all(ctx, a) if not e.available}
+    assert {"baseline_calendar_check", "sector_compare", "persistence_check"} <= kinds

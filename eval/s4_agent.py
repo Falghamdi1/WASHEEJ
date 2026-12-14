@@ -487,10 +487,71 @@ def main_types(args) -> None:
     (OUT / f"s4_types_{args.tag}_{sw}.json").write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
 
 
+# ===================================================================================== Part M on complete data
+def main_mfull(args) -> None:
+    """Part M on the full (complete) data: every alert with the switch off and with M. Rule C must withhold nothing that
+    is not on an alert whose own months were not received; the F2 peer-flagged group is reported on its own. Hidden roles
+    are joined after both runs."""
+    from washeej.diagnose import diagnose
+    from washeej.gate import apply_gate
+    from washeej.missing_source import WITHHELD_LINE
+    from washeej.report import template_report
+    from washeej.team.concern import assess
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    from collections import Counter
+    res = dict(label=config.SYNTHETIC_LABEL, datasets={})
+    for name in args.datasets.split(","):
+        ctx = TeamContext.load(name)
+        cov = ctx.coverage
+        bad = set() if cov is None else set(zip(*cov[cov.status != "received"][["customer_id", "month"]].values.T))
+        rows = []
+        for a in sorted(ctx.alerts, key=lambda a: a.alert_id):
+            out = {}
+            for sw in (None, "M"):
+                if sw:
+                    os.environ[SWITCH] = sw
+                else:
+                    os.environ.pop(SWITCH, None)
+                items = run_all(ctx, a)
+                dx = diagnose(a, items)
+                g = apply_gate(template_report(a, dx), dx, a)
+                out[sw] = (items, dx, g, assess(a, dx, g.final_report))
+            os.environ.pop(SWITCH, None)
+            (i0, d0, g0, s0), (i1, d1, g1, s1) = out[None], out["M"]
+            end = pd.Period(str(a.as_of)[:7], "M")
+            own = any((a.customer_id, (end - k).to_timestamp()) in bad for k in range(9))
+            key = lambda it: sorted((e.tool, e.hypothesis, e.direction, e.strength, e.available, e.text) for e in it)
+            tools = sorted({e.tool for e in i0 + i1} - {t for t in {e.tool for e in i0 + i1}
+                                                       if key([e for e in i0 if e.tool == t]) == key([e for e in i1 if e.tool == t])})
+            rows.append(dict(alert_id=a.alert_id, customer_id=f"{name}:{a.customer_id}", own_flagged=own, tools_changed=",".join(tools),
+                             verdict=d0.verdict.value, verdict_on=d1.verdict.value, concern=s0.concern, concern_on=s1.concern,
+                             gate=g0.passed, gate_on=g1.passed, withheld=WITHHELD_LINE in d1.missing_evidence,
+                             marked=sorted({str(e.values["missing_source"]) for e in i1 if "missing_source" in e.values})))
+        d = pd.DataFrame(rows)
+        truth = P8.load_truth((name,))[["customer_id", "role"]]
+        d = d.merge(truth, on="customer_id", how="left")
+        changed = d[d.tools_changed != ""]
+        d["group"] = ["own month not received" if o else ("peer only (sector_compare)" if t == "sector_compare" else ("none" if t == "" else "other"))
+                      for o, t in zip(d.own_flagged, d.tools_changed)]
+        moved = d[(d.verdict != d.verdict_on) | (d.concern != d.concern_on)]
+        res["datasets"][name] = dict(
+            alerts=len(d), alerts_with_items_changed=int(len(changed)), by_group=d[d.group != "none"].group.value_counts().to_dict(),
+            tools_changed=Counter(t for ts in changed.tools_changed for t in ts.split(",")),
+            rule_c_withheld=int(d.withheld.sum()), rule_c_withheld_without_own_month=int((d.withheld & ~d.own_flagged).sum()),
+            alerts_with_a_marker=int((d.marked.str.len() > 0).sum()), markers=Counter(k for ks in d.marked for k in ks),
+            gate_failed_on=int((~d.gate_on).sum()), gate_failed_off=int((~d.gate).sum()),
+            moves={f"{g} | {r} | verdict {a}->{b} | concern {c}->{e}": int(n) for (g, r, a, b, c, e), n in
+                   moved.groupby(["group", "role", "verdict", "verdict_on", "concern", "concern_on"]).size().items()},
+            decliners_newly_seasonal=int(((d.role == "decline") & (d.verdict != "seasonal") & (d.verdict_on == "seasonal")).sum()))
+        print(name, json.dumps(res["datasets"][name], default=int), flush=True)
+    (OUT / f"s4_mfull_{args.tag}.json").write_text(json.dumps(res, indent=1, default=int), encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
-                replay=main_replay, templates=main_templates, types=main_types)
+                replay=main_replay, templates=main_templates, types=main_types, mfull=main_mfull)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")

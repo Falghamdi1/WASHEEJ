@@ -99,6 +99,14 @@ def _no_interaction_feed(ctx, as_of) -> bool:
     return not bool(((d <= a) & (d > a - pd.Timedelta(days=120))).any())
 
 
+NO_REGISTER = "The product register was not received, so the expected level of this measure cannot be computed."
+
+
+def _no_register(ctx) -> bool:
+    """Stage 4 Part M only: no product register at all, so the expected levels (built from it) cannot exist."""
+    return s4.on("M") and len(ctx.products) == 0
+
+
 def _missing(ev, hypothesis: str, text: str, kind: str | None = None) -> None:
     """`kind`: the check whose feed did not arrive, marked only under Stage 4 Part M (washeej/missing_source.py)."""
     ev.add(hypothesis, "neutral", 0, {"missing_source": kind} if kind and s4.on("M") else {}, text, available=False)
@@ -122,6 +130,9 @@ def baseline_calendar_check(ctx, alert: Alert) -> list[EvidenceItem]:
     events = ", ".join(alert.calendar_overlap) or "none"
     if _window_gap(ctx.preds[PRIMARY], cid, meas, w):
         _missing(ev, "seasonal", _gap_text(name), "baseline_calendar_check")
+        return ev.items
+    if (ch_sec is None or ch_lvl is None) and _no_register(ctx):
+        _missing(ev, "seasonal", NO_REGISTER, "baseline_calendar_check")
         return ev.items
     if ch_sec is None or ch_lvl is None:
         ev.add("seasonal", "neutral", 0, {"history_months": alert.history_weeks},
@@ -175,6 +186,9 @@ def sector_compare(ctx, alert: Alert) -> list[EvidenceItem]:
     g = s.groupby("customer_id")[["value_sar", "expected_sar"]].sum()
     g = g[g.expected_sar > 0]
     _, _, ch = _pred_change(ctx, cid, meas, w, SECONDARY)
+    if ch is None and _no_register(ctx):
+        _missing(ev, "seasonal", NO_REGISTER, "sector_compare")
+        return ev.items
     if len(g) < 4 or ch is None:
         ev.add("seasonal", "neutral", 0, {"peers": int(len(g))}, "Too few sector peers to compare.", available=False)
         return ev.items
@@ -524,6 +538,9 @@ def persistence_check(ctx, alert: Alert) -> list[EvidenceItem]:
         _missing(ev, "none", f"{MEAS_NAME[meas]} was not received for the latest month, so persistence cannot be judged.", "persistence_check")
         return ev.items
     s = p[(p.customer_id == alert.customer_id) & (p.measure == meas) & (p.week_start <= end)].dropna(subset=["z"]).sort_values("week_start")
+    if len(s) < 3 and _no_register(ctx):
+        _missing(ev, "none", NO_REGISTER, "persistence_check")
+        return ev.items
     if len(s) < 3:
         ev.add("none", "neutral", 0, {}, "Not enough months to assess persistence.", available=False)
         return ev.items

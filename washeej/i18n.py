@@ -244,6 +244,8 @@ PHRASES: dict[str, str] = {
         "لم تصل بيانات التحويلات إلى حسابات العميل في بنوك أخرى، لذا لا يمكن التحقق من انتقال الأموال.",
     "Failed transactions were not received, so service problems cannot be judged.":
         "لم تصل بيانات العمليات المرفوضة، لذا لا يمكن تقييم مشكلات الخدمة.",
+    "The product register was not received, so the expected level of this measure cannot be computed.":
+        "لم يصل سجل المنتجات، لذا لا يمكن حساب المستوى المتوقع لهذا المقياس.",
     "A source that did not arrive could have counted against this verdict, so no verdict is given.":
         "مصدر بيانات لم يصل كان يمكن أن يُحتسب ضد هذا الحكم، لذا لا يُعطى حكم.",
     # the ten questions: fixed answers
