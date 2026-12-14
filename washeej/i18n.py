@@ -407,6 +407,10 @@ TEMPLATES: list[tuple[str, str]] = [
     ("{n1} of {n2} months behind this alert were not received in full ({id}): the change may be a data gap, not customer behaviour.",
      "{n1} من {n2} أشهر خلف هذا التنبيه لم تصل كاملة ({id}): قد يكون التغيّر فجوة في البيانات، لا سلوكاً من العميل."),
     ("Tool {t} failed.", "تعذّر تشغيل {t}."),
+    # ---- Stage 4 Part E (washeej/evidence_types.py; used only with WASHEEJ_AGENT_S4 containing E)
+    ("Tool {t} could not run (a tool error, not missing data).", "تعذّر تشغيل {t} (خطأ في الأداة، وليس بيانات ناقصة)."),
+    ("Evidence read from months not received in full is not used for any claim.",
+     "الأدلة المأخوذة من أشهر لم تصل كاملة لا تُستخدم لدعم أي ادعاء."),
     # ---- report headline with scope (report.py)
     ("{t} (single product)", "{t} (منتج واحد)"), ("{t} (several products)", "{t} (عدة منتجات)"),
     ("{t} (relationship-wide)", "{t} (على مستوى العلاقة)"),

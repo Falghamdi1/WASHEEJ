@@ -26,7 +26,7 @@ from urllib.parse import urlparse
 
 import pandas as pd
 
-from washeej import config
+from washeej import config, s4
 from washeej.context import PRIMARY
 from washeej.schemas import to_jsonable
 from washeej.team.tools import MEAS_NAME, _trigger
@@ -51,6 +51,15 @@ def _evidence_groups(dx) -> dict:
                  or (e.hypothesis not in (lead, "none") and e.direction == "for")], key=lambda e: -e.strength)
     miss = [e.text for e in dx.evidence if not e.available]
     miss += [m for m in dx.missing_evidence if m not in miss]
+    if s4.on("E"):          # Stage 4 Part E: each item's type; unreliable and tool-error items never listed as support
+        from washeej.evidence_types import types_for
+        ty = dict(zip([e.evidence_id for e in dx.evidence], types_for(dx.evidence)))
+        typed = lambda e: dict(item(e), type=ty[e.evidence_id])
+        keep = lambda es: [typed(e) for e in es if ty[e.evidence_id] in ("supporting", "contradicting", "neutral")]
+        return dict(lead=lead, supports=keep(sup), against=keep(ag),
+                    unreliable=[typed(e) for e in dx.evidence if ty[e.evidence_id] == "unreliable"],
+                    unavailable=[typed(e) for e in dx.evidence if ty[e.evidence_id] == "unavailable: tool error"],
+                    missing=[m for m in dx.missing_evidence if not m.startswith("Tool ")])
     return dict(lead=lead, supports=[item(e) for e in sup], against=[item(e) for e in ag], missing=miss)
 
 

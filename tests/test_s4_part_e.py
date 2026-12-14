@@ -83,8 +83,35 @@ def test_no_claim_from_unreliable_or_tool_error_items(monkeypatch, T):
 
 
 @pytest.mark.parametrize("name", ["team_v1"])
-def test_identical_when_nothing_is_flagged(name, monkeypatch):
-    """team_v1 has no coverage table and no tool error: switch E changes nothing (protocol Part E, last point)."""
-    monkeypatch.setenv(S.SWITCH, "E")
-    ref = __import__("json").loads(S.FINGERPRINTS.read_text(encoding="utf-8"))
-    assert S.fingerprint(name) == ref[name]
+def test_identical_when_nothing_is_flagged(name, monkeypatch, T):
+    """team_v1 has no coverage table, so nothing is flagged: switch E changes nothing, except on alerts with a tool error
+    (9 of 200 at the start commit: the calendar check raises KeyError), whose missing-evidence line now says "tool error"
+    and nothing else changes. Those alerts are reported separately (protocol Part E)."""
+    from washeej.diagnose import diagnose
+    from washeej.report import template_report
+    from washeej.team.concern import assess
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    ctx = TeamContext.load(name)
+    errs = 0
+    for a in sorted(ctx.alerts, key=lambda a: a.alert_id):
+        ev = run_all(ctx, a)
+        out = {}
+        for sw in (None, "E"):
+            if sw:
+                monkeypatch.setenv(S.SWITCH, sw)
+            else:
+                monkeypatch.delenv(S.SWITCH, raising=False)
+            dx = diagnose(a, ev)
+            r = template_report(a, dx)
+            s = assess(a, dx, r)
+            out[sw] = (dx.model_dump(), r.model_dump(), s.concern, s.primary_explanation, s.questions_checked)
+        if "unavailable: tool error" not in T.types_for(ev):
+            assert out[None] == out["E"], a.alert_id
+            continue
+        errs += 1
+        off, on = out[None], out["E"]
+        assert off[2:] == on[2:] and off[0]["hypotheses"] == on[0]["hypotheses"] and off[0]["verdict"] == on[0]["verdict"]
+        changed = set(off[0]["missing_evidence"]) ^ set(on[0]["missing_evidence"])
+        assert changed and all(m.startswith("Tool ") for m in changed), (a.alert_id, changed)
+    assert errs == 9

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
+from washeej import s4
 from washeej.schemas import Alert, Diagnosis, EvidenceItem, HypothesisScore, HYPOTHESES, Verdict
 
 STANDARD_UNKNOWNS = ["The customer's activity at other banks (not visible to this bank)",
@@ -82,6 +83,9 @@ def diagnose(alert: Alert, evidence: list[EvidenceItem], cfg: DiagnoseConfig = D
     else:
         verdict, confidence = Verdict.INCONCLUSIVE, "n/a"
     missing = list(dict.fromkeys([e.text for e in evidence if not e.available] + STANDARD_UNKNOWNS))   # one line per gap
+    if s4.on("E"):          # Stage 4 Part E: a tool error is not missing data; unreliable items named (scores unchanged)
+        from washeej.evidence_types import missing_lines
+        missing = list(dict.fromkeys(missing_lines(evidence) + STANDARD_UNKNOWNS))
     if verdict == Verdict.CONTRACTION:
         missing.append("Recent financial statements or management accounts")
     scope = "n/a" if verdict in (Verdict.SEASONAL, Verdict.INCONCLUSIVE) else _scope(alert, evidence)

@@ -2,6 +2,7 @@
 Used when LLM_MODE=template, as the offline fallback, and as the reference the gate is tested on."""
 from __future__ import annotations
 
+from washeej import s4
 from washeej.playbook import PLAYBOOK, default_action
 from washeej.schemas import Alert, Diagnosis, Report, Statement, Verdict
 
@@ -30,8 +31,12 @@ def template_report(alert: Alert, dx: Diagnosis) -> Report:
     v = dx.verdict
     top = {h.name for h in sorted(dx.hypotheses, key=lambda h: h.score, reverse=True)[:2]}
     statements = []
+    ok = None
+    if s4.on("E"):          # Stage 4 Part E: missing, unreliable and tool-error items support no claim
+        from washeej.evidence_types import claimable
+        ok = claimable(dx.evidence)
     for e in sorted(dx.evidence, key=lambda e: e.strength, reverse=True):
-        if not e.available or e.direction == "neutral" and e.hypothesis != "none":
+        if not e.available or e.direction == "neutral" and e.hypothesis != "none" or ok is not None and e.evidence_id not in ok:
             continue
         if e.direction == "neutral" or e.hypothesis in top or e.strength >= 0.4:
             same = next((s for s in statements if s.text == e.text), None)
@@ -39,7 +44,8 @@ def template_report(alert: Alert, dx: Diagnosis) -> Report:
                 same.evidence_ids.append(e.evidence_id)   # citing all of them (gate rule 8 rejects repetition)
             else:
                 statements.append(Statement(text=e.text, kind="fact", evidence_ids=[e.evidence_id]))
-    support_ids = [e.evidence_id for e in dx.evidence if e.direction == "for" and e.hypothesis == v.value][:3]
+    support_ids = [e.evidence_id for e in dx.evidence if e.direction == "for" and e.hypothesis == v.value
+                   and (ok is None or e.evidence_id in ok)][:3]
     statements.append(Statement(text=_ASSUMPTION[v], kind="assumption", evidence_ids=support_ids))
     for m in dx.missing_evidence[:4]:
         statements.append(Statement(text=m, kind="unknown"))

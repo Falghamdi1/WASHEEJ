@@ -20,6 +20,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass, field
 
+from washeej import s4
 from washeej.gate import _check_text
 from washeej.playbook import PLAYBOOK
 from washeej.schemas import Alert, Diagnosis, EvidenceItem, Report
@@ -232,10 +233,15 @@ def questions(alert: Alert, dx: Diagnosis, report: Report, ex: list[ExplanationS
     ev = {e.evidence_id: e for e in dx.evidence}
     drops = [m for m in alert.measures if m.change_pct <= -10]
     lead = dx.verdict.value if dx.verdict.value != "inconclusive" else max(dx.hypotheses, key=lambda h: h.score).name
-    fors = sorted([e for e in dx.evidence if e.available and e.direction == "for" and e.hypothesis == lead], key=lambda e: -e.strength)
-    against = sorted([e for e in dx.evidence if e.available and ((e.hypothesis == lead and e.direction == "against")
+    ok = None
+    if s4.on("E"):          # Stage 4 Part E: answers quote no unreliable or tool-error item
+        from washeej.evidence_types import claimable
+        ok = claimable(dx.evidence)
+    usable = [e for e in dx.evidence if ok is None or e.evidence_id in ok]
+    fors = sorted([e for e in usable if e.available and e.direction == "for" and e.hypothesis == lead], key=lambda e: -e.strength)
+    against = sorted([e for e in usable if e.available and ((e.hypothesis == lead and e.direction == "against")
                       or (e.hypothesis not in (lead, "none") and e.direction == "for"))], key=lambda e: -e.strength)
-    unusual = [e for e in dx.evidence if e.tool in ("baseline_calendar_check", "sector_compare") and e.available and e.direction != "neutral"]
+    unusual = [e for e in usable if e.tool in ("baseline_calendar_check", "sector_compare") and e.available and e.direction != "neutral"]
     alts = sorted([e for e in ex if e.score > 0 or e.status == "not supported"], key=lambda e: -e.score)
     q = {
         "what_changed": "; ".join(f"{m.measure}: {m.change_pct}% against expected over the case window" for m in drops)
