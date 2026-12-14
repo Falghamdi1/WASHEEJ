@@ -53,7 +53,8 @@ docker compose down
 docker compose up -d
 ```
 `python deploy/smoke_test.py write` before `down` and `python deploy/smoke_test.py persist` after `up` check that an
-account and the stored cases survive; both passed. `docker compose down -v` deletes the volume and all data.
+account, the stored cases, an RM decision and an action survive; both passed (14 Dec 2026). On a fresh seed, `write`
+moves one case along the real path first (the junior escalates it, the RM accepts it), so it changes that case's status. `docker compose down -v` deletes the volume and all data.
 
 The `setup` service runs once per `up` as the owner role (migrations, the application role, demo data; safe to rerun)
 and the application then connects as `washeej_app`. The application is published on `127.0.0.1:8600` only; the
