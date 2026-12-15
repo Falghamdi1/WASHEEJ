@@ -234,9 +234,10 @@ def main_count(args) -> None:
 
 
 # ===================================================================================== local-model sample
-def sample_alerts(cases: pd.DataFrame, n: int) -> list[str]:
-    """Fixed-seed sample of dev1 alerts, spread over verdicts the local model writes (seasonal goes to the pre-check)."""
-    d = cases[cases.customer_id.str.startswith(NAMES["dev"][0] + ":") & (cases.verdict != "seasonal")].sort_values("alert_id")
+def sample_alerts(cases: pd.DataFrame, n: int, dataset: str = NAMES["dev"][0]) -> list[str]:
+    """Fixed-seed sample of one dataset's alerts (dev1 in step 1, the first held-out dataset in step 7), spread over
+    verdicts the local model writes (seasonal goes to the pre-check)."""
+    d = cases[cases.customer_id.str.startswith(dataset + ":") & (cases.verdict != "seasonal")].sort_values("alert_id")
     rng = np.random.default_rng(SAMPLE_SEED)
     per = {v: g.alert_id.tolist() for v, g in d.groupby("verdict")}
     picks: list[str] = []
@@ -252,9 +253,13 @@ def main_sample(args) -> None:
     switch_off()
     from washeej.agent import investigate
     from washeej.team.context import TeamContext
-    cases = pd.read_parquet(cases_path("dev"))
-    picks = sample_alerts(cases, args.n)
-    name = NAMES["dev"][0]
+    if args.split == "heldout":                             # step 7 (amendment 15 Dec 2026): frozen code, fixed n and tag
+        s7 = step7_guard()
+        assert args.n == s7["sample_n"] and args.tag == "heldout", "step 7 runs the recorded sample only"
+        cases, name = pd.read_parquet(OUT / "s4_cases_heldout_off.parquet"), NAMES["heldout"][0]
+    else:
+        cases, name = pd.read_parquet(cases_path("dev")), NAMES["dev"][0]
+    picks = sample_alerts(cases, args.n, name)
     ctx = TeamContext.load(name)
     by_id = {a.alert_id: a for a in ctx.alerts}            # case tables prefix customer ids only; alert ids are raw
     path = OUT / f"s4_sample_drafts_{args.tag}.jsonl"
@@ -271,7 +276,7 @@ def main_sample(args) -> None:
                 inv = investigate(ctx, by_id[pid], mode="local", language=lang)
                 if inv.mode != "local" or inv.llm_error:      # model down: stop rather than save template reports as drafts
                     raise SystemExit(f"stopped: {pid} {lang} ran as {inv.mode} ({inv.llm_error})")
-                row = dict(wall_seconds=round(time.time() - t1, 2),case=pid, language=lang, mode=inv.mode, model=inv.model, verdict=inv.diagnosis.verdict.value,
+                row = dict(wall_seconds=round(time.time() - t1, 2), dataset=name, case=pid, language=lang, mode=inv.mode, model=inv.model, verdict=inv.diagnosis.verdict.value,
                            tools_called=inv.tools_called, invalid_tool_calls=inv.invalid_tool_calls,
                            tool_selection_fallback=inv.tool_selection_fallback, attempts=inv.attempts, json_valid=inv.json_valid,
                            first_attempt_failures=inv.first_attempt_failures, gate_passed=inv.gate.passed,
@@ -327,14 +332,17 @@ def replay_drafts(path) -> list[dict]:
     from washeej.team.context import TeamContext
     from washeej.tools import run_all
     rows = [json.loads(x) for x in path.read_text(encoding="utf-8").splitlines() if x.strip()]
-    ctx = TeamContext.load(NAMES["dev"][0])
-    by_id = {a.alert_id: a for a in ctx.alerts}
-    old, dxs, out = start_gate().check, {}, []
+    ctxs, old, dxs, out = {}, start_gate().check, {}, []
     for r in rows:
+        name = r.get("dataset", NAMES["dev"][0])           # step 1 rows carry no dataset: dev1
+        if name not in ctxs:
+            ctx = TeamContext.load(name)
+            ctxs[name] = (ctx, {a.alert_id: a for a in ctx.alerts})
+        ctx, by_id = ctxs[name]
         a = by_id[r["case"]]
-        if r["case"] not in dxs:
-            dxs[r["case"]] = diagnose(a, run_all(ctx, a))
-        dx = dxs[r["case"]]
+        if (name, r["case"]) not in dxs:
+            dxs[(name, r["case"])] = diagnose(a, run_all(ctx, a))
+        dx = dxs[(name, r["case"])]
         for i, raw in enumerate(r["raw_outputs"], 1):
             try:
                 rep = _parse_report(raw, a, dx, r["language"])
@@ -353,6 +361,8 @@ def replay_drafts(path) -> list[dict]:
 def main_replay(args) -> None:
     """T2 on the step 1 drafts, and what Part G blocks on them (switch as set). Summary to program_stage4/."""
     sw = os.environ.get(SWITCH) or "off"
+    if args.tag == "heldout":
+        step7_guard(OUT / f"s4_replay_{args.tag}_{sw}.json")
     path = OUT / f"s4_sample_drafts_{args.tag}.jsonl"
     rows = replay_drafts(path)
     same = sum(r["old"] == r["recorded"] for r in rows)
@@ -884,12 +894,135 @@ def main_baselines(args) -> None:
     out.write_text(json.dumps(res, indent=1), encoding="utf-8")
 
 
+# ===================================================================================== step 7: local model on held-out
+# Amendment 15 Dec 2026 (user: "Yes, amend and run"): the step 1 sample command read dev1 only. Step 7 runs the same
+# sample (100 alerts, seed 20261214, switches off, English and Arabic) on the first held-out dataset, replays every draft
+# through the start gate and the gate with G and GE (T2), and reports Parts T and AR (D4: reported, no pass rule).
+FREEZE_S7 = OUT / "s4_freeze_step7.json"
+STEP7_N = 100                                              # as step 1: 200 drafts took 5,440 s, under the 3-hour cap
+
+
+def step7_guard(out=None) -> dict:
+    """Step 7 runs on the code recorded in FREEZE_S7 with a clean tree; an output named here is written once."""
+    s7 = json.loads(FREEZE_S7.read_text(encoding="utf-8"))
+    assert not _git("diff", "--name-only", s7["commit"], "HEAD", "--", "washeej", "eval"), "code changed since the step 7 freeze"
+    assert not _git("status", "--porcelain", "--", "washeej", "eval"), "uncommitted changes under washeej/ or eval/"
+    assert out is None or not out.exists(), f"{out.name} exists: held-out is scored once"
+    return s7
+
+
+def main_freeze7(args) -> None:
+    assert not _git("status", "--porcelain", "--", "washeej", "eval", "tests"), "commit everything before the freeze"
+    assert not FREEZE_S7.exists(), "the freeze is recorded once"
+    ho = json.loads(FREEZE_HO.read_text(encoding="utf-8"))["commit"]
+    val = json.loads(FREEZE.read_text(encoding="utf-8"))["commit"]
+    assert not _git("diff", "--name-only", val, "HEAD", "--", "washeej"), "washeej/ changed since the validation freeze"
+    assert not (OUT / "s4_sample_drafts_heldout.jsonl").exists(), "no step 7 draft may exist at the freeze"
+    commit = _git("rev-parse", "HEAD").strip()
+    files = {f: hashlib.sha256((config.ROOT / f).read_bytes()).hexdigest() for f in frozen_files()}
+    res = dict(label=config.SYNTHETIC_LABEL, commit=commit, heldout_freeze=ho, validation_freeze=val,
+               eval_changed_since_heldout_freeze=_git("diff", "--name-only", ho, "HEAD", "--", "eval").split(),
+               amendment="user, 15 Dec 2026: \"Yes, amend and run\"", dataset=NAMES["heldout"][0], sample_n=STEP7_N,
+               sample_seed=SAMPLE_SEED, switches_while_drafting="off", replay_switches=["G", "GE"], files=files)
+    FREEZE_S7.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(commit, len(files), "files")
+
+
+def expected_tools(evidence, verdict: str, choosable) -> dict:
+    """Part T (section 4), defined in eval/: tools the model may choose whose items are available and not neutral, and
+    the strongest tool for and against the verdict (none for inconclusive)."""
+    ok = [e for e in evidence if e.tool in set(choosable) and e.available]
+    exp = sorted({e.tool for e in ok if e.direction != "neutral"})
+
+    def strongest(direction):
+        c = [e for e in ok if e.hypothesis == verdict and e.direction == direction]
+        return max(c, key=lambda e: e.strength).tool if c else None
+    return dict(expected=exp, strongest_for=strongest("for"), strongest_against=strongest("against"))
+
+
+def part_t(rows) -> dict:
+    out = {}
+    for lang in ("en", "ar"):
+        rs = [r for r in rows if r["language"] == lang]
+        hit = sum(len(set(r["tools_called"]) & set(r["expected"]["expected"])) for r in rs)
+        tot = sum(len(r["expected"]["expected"]) for r in rs)
+        sf = [r for r in rs if r["expected"]["strongest_for"]]
+        sa = [r for r in rs if r["expected"]["strongest_against"]]
+        out[lang] = dict(drafts=len(rs), expected_tool_recall_pooled=hit / tot if tot else None,
+                         strongest_for_called=[sum(r["expected"]["strongest_for"] in r["tools_called"] for r in sf), len(sf)],
+                         strongest_against_called=[sum(r["expected"]["strongest_against"] in r["tools_called"] for r in sa), len(sa)],
+                         invalid_tool_calls=sum(len(r["invalid_tool_calls"]) for r in rs),
+                         fallback=sum(bool(r["tool_selection_fallback"]) for r in rs),
+                         gate_passed=sum(bool(r["gate_passed"]) for r in rs))
+    return out
+
+
+def ar_local(replay_rows) -> dict:
+    """Part AR, local model (reported): per language, drafts whose final attempt hits each Part G check."""
+    out = {}
+    for lang in ("en", "ar"):
+        rs = [r for r in replay_rows if r["language"] == lang and r["last"]]
+        out[lang] = dict(drafts=len(rs), **{g: sum(g in r["rules"] for r in rs) for g in G_RULES}, any=sum(bool(r["rules"]) for r in rs))
+    return out
+
+
+def reading_sample(rows, k: int = 12) -> list[dict]:
+    ar = sorted((r for r in rows if r["language"] == "ar"), key=lambda r: r["case"])
+    idx = np.random.default_rng(SAMPLE_SEED).choice(len(ar), size=min(k, len(ar)), replace=False)
+    return [ar[i] for i in sorted(idx)]
+
+
+def main_step7(args) -> None:
+    """Parts T and AR on the held-out drafts and G's T2 from the replays (written once)."""
+    from washeej.agent import TOOL_DESCRIPTIONS
+    from washeej.diagnose import diagnose
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    out = OUT / "s4_step7_heldout.json"
+    s7 = step7_guard(out)
+    switch_off()
+    rows = [json.loads(x) for x in (OUT / "s4_sample_drafts_heldout.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    assert len(rows) == 2 * s7["sample_n"], f"{len(rows)} drafts, expected {2 * s7['sample_n']}"
+    ctx = TeamContext.load(s7["dataset"])
+    by_id, choosable = {a.alert_id: a for a in ctx.alerts}, list(getattr(ctx, "tool_descriptions", None) or TOOL_DESCRIPTIONS)
+    exp = {}
+    for r in rows:
+        if r["case"] not in exp:
+            a = by_id[r["case"]]
+            ev = run_all(ctx, a)
+            exp[r["case"]] = expected_tools(ev, diagnose(a, ev).verdict.value, choosable)
+        r["expected"] = exp[r["case"]]
+    res = dict(label=config.SYNTHETIC_LABEL, step7_freeze=s7["commit"], dataset=s7["dataset"], cases=s7["sample_n"],
+               verdicts=pd.Series([r["verdict"] for r in rows if r["language"] == "en"]).value_counts().to_dict(),
+               part_t=part_t(rows), seconds_median={l: float(np.median([r["seconds"] for r in rows if r["language"] == l])) for l in ("en", "ar")})
+    for sw in s7["replay_switches"]:
+        rp = [json.loads(x) for x in (OUT / f"s4_replay_heldout_{sw}_rows.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+        summ = json.loads((OUT / f"s4_replay_heldout_{sw}.json").read_text(encoding="utf-8"))
+        res[f"replay_{sw}"] = dict(outputs=summ["outputs"], start_gate_reproduces_recorded=summ["start_gate_reproduces_recorded"],
+                                   t2_loosened=summ["t2_loosened"], blocked_old=summ["blocked_old"], blocked_new=summ["blocked_new"],
+                                   final_drafts_passing_new_gate={l: sum(r["last"] and not r["new"] for r in rp if r["language"] == l) for l in ("en", "ar")},
+                                   ar_local=ar_local(rp))
+    res["g_t2_holds"] = all(not res[f"replay_{sw}"]["t2_loosened"] for sw in s7["replay_switches"])
+    out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
+    en = {r["case"]: r for r in rows if r["language"] == "en"}
+    md = [f"# Stage 4 step 7: twelve Arabic drafts to read ({config.SYNTHETIC_LABEL})", "",
+          f"Dataset `{s7['dataset']}`, qwen3:8b, switches off while drafting; chosen by seed {SAMPLE_SEED}. Gate = the gate the run used.", ""]
+    for r in reading_sample(rows):
+        f, e = r["final_report"], en[r["case"]]["final_report"]
+        md += [f"## {r['case']} ({r['verdict']}); gate passed: {r['gate_passed']}", "", "**Arabic**", "", f["headline"], "",
+               *[f"- {s['text']} `{','.join(s['evidence_ids'])}`" for s in f["statements"]], "", f["next_investigation"], "",
+               "**English draft of the same case**", "", e["headline"], "",
+               *[f"- {s['text']} `{','.join(s['evidence_ids'])}`" for s in e["statements"]], ""]
+    (OUT / "s4_step7_ar_reading.md").write_text("\n".join(md), encoding="utf-8")
+    print(json.dumps(res, indent=1, ensure_ascii=False))
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
                 replay=main_replay, templates=main_templates, types=main_types, mfull=main_mfull, freeze=main_freeze,
                 idcheck=main_idcheck, s4cases=main_s4cases, judge=main_judge, eident=main_eident, hgen=main_hgen, hfinger=main_hfinger,
-                baselines=main_baselines)
+                baselines=main_baselines, freeze7=main_freeze7, step7=main_step7)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")

@@ -95,3 +95,23 @@ fix (efbf9a0) and sets what is scored on held-out.
 - **Open question for the user (Part AR, step 7):** the protocol writes "%" placement as "%15", but the Arabic catalog
   writes "{p}%" (on team_v1 with GE, all 200 Arabic reports have "15%" and none "%15"). Both placements are counted; the
   reading is the user's.
+
+## 5. Amendment for step 7 (15 Dec 2026, after step 6 was scored, before any held-out draft exists)
+
+**All data are SYNTHETIC.** User, 15 Dec 2026: "Yes, amend and run".
+
+- **Why:** at the held-out freeze (66400e7) the step 1 sample command could draft only on dev1, so step 7 needs a change under
+  `eval/`. Nothing under `washeej/` changes; step 6 results are not touched.
+- **What changes (eval only, tests first in `tests/test_s4_step7.py`):**
+  - `sample --split heldout`: the step 1 sample unchanged in kind (100 alerts, seed 20261214, seasonal skipped, spread
+    over verdicts; English then Arabic; switches off while drafting) on `team_s4h_central_1`; every draft saved to
+    `s4_sample_drafts_heldout.jsonl`. A stopped run resumes without redrafting any case.
+  - `replay --tag heldout` with G and with GE: each attempt through the start-commit gate and the new gate (T2), written once.
+  - `step7`: Part T (expected tools defined in `eval/`: tools the model may choose whose items are available and not
+    neutral, and the strongest tool for and against the verdict; recall, invalid calls, fallback, gate pass), Part AR on
+    the model drafts (share of final drafts hitting each Part G check, Arabic next to English), G's T2 result, and twelve
+    Arabic drafts chosen by seed 20261214 for the user to read (`s4_step7_ar_reading.md`).
+  - Step 7 freeze record `s4_freeze_step7.json`: commit, file hashes, n, dataset, switches. Step 7 commands refuse to run
+    if code under `washeej/` or `eval/` differs from it or is uncommitted.
+- **Rules unchanged:** Parts T and AR on model drafts are reported (D4). **G is adopted only if no held-out draft
+  attempt that the start gate blocks passes the new gate** (with G and with GE). The "%" placement question stays the user's.
