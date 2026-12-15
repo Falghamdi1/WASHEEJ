@@ -111,6 +111,8 @@ fix (efbf9a0) and sets what is scored on held-out.
     neutral, and the strongest tool for and against the verdict; recall, invalid calls, fallback, gate pass), Part AR on
     the model drafts (share of final drafts hitting each Part G check, Arabic next to English), G's T2 result, and twelve
     Arabic drafts chosen by seed 20261214 for the user to read (`s4_step7_ar_reading.md`).
+  - In the reading file, a draft the gate blocked twice is shown as the model's last output with its gate failures (the
+    run's final report is then the gate's withheld stub, not the model's text).
   - Step 7 freeze record `s4_freeze_step7.json`: commit, file hashes, n, dataset, switches. Step 7 commands refuse to run
     if code under `washeej/` or `eval/` differs from it or is uncommitted.
 - **Rules unchanged:** Parts T and AR on model drafts are reported (D4). **G is adopted only if no held-out draft

@@ -972,9 +972,23 @@ def reading_sample(rows, k: int = 12) -> list[dict]:
     return [ar[i] for i in sorted(idx)]
 
 
+def shown_report(row: dict, parse) -> dict:
+    """What the reader sees: a passed draft's final report; for a draft the gate blocked twice, the model's last output
+    (the run's final report is then the gate's withheld stub, not the model's text), with the gate's failures."""
+    if row["gate_passed"]:
+        return dict(source="final report (passed the gate)", **{k: row["final_report"][k] for k in ("headline", "statements", "next_investigation")})
+    try:
+        r = parse(row["raw_outputs"][-1])
+        return dict(source="model's last output (blocked by the gate)", headline=r["headline"], statements=r["statements"],
+                    next_investigation=r["next_investigation"], gate_failures=row["gate_failures"])
+    except (json.JSONDecodeError, KeyError, ValueError, TypeError):
+        return dict(source="model's last output, not a valid report (raw text)", headline=row["raw_outputs"][-1][:2000],
+                    statements=[], next_investigation="", gate_failures=row["gate_failures"])
+
+
 def main_step7(args) -> None:
     """Parts T and AR on the held-out drafts and G's T2 from the replays (written once)."""
-    from washeej.agent import TOOL_DESCRIPTIONS
+    from washeej.agent import TOOL_DESCRIPTIONS, _parse_report
     from washeej.diagnose import diagnose
     from washeej.team.context import TeamContext
     from washeej.tools import run_all
@@ -985,12 +999,13 @@ def main_step7(args) -> None:
     assert len(rows) == 2 * s7["sample_n"], f"{len(rows)} drafts, expected {2 * s7['sample_n']}"
     ctx = TeamContext.load(s7["dataset"])
     by_id, choosable = {a.alert_id: a for a in ctx.alerts}, list(getattr(ctx, "tool_descriptions", None) or TOOL_DESCRIPTIONS)
-    exp = {}
+    exp, dxs = {}, {}
     for r in rows:
         if r["case"] not in exp:
             a = by_id[r["case"]]
             ev = run_all(ctx, a)
-            exp[r["case"]] = expected_tools(ev, diagnose(a, ev).verdict.value, choosable)
+            dxs[r["case"]] = diagnose(a, ev)
+            exp[r["case"]] = expected_tools(ev, dxs[r["case"]].verdict.value, choosable)
         r["expected"] = exp[r["case"]]
     res = dict(label=config.SYNTHETIC_LABEL, step7_freeze=s7["commit"], dataset=s7["dataset"], cases=s7["sample_n"],
                verdicts=pd.Series([r["verdict"] for r in rows if r["language"] == "en"]).value_counts().to_dict(),
@@ -1007,11 +1022,16 @@ def main_step7(args) -> None:
     en = {r["case"]: r for r in rows if r["language"] == "en"}
     md = [f"# Stage 4 step 7: twelve Arabic drafts to read ({config.SYNTHETIC_LABEL})", "",
           f"Dataset `{s7['dataset']}`, qwen3:8b, switches off while drafting; chosen by seed {SAMPLE_SEED}. Gate = the gate the run used.", ""]
+    def parser(case, lang):
+        a = by_id[case]
+        return lambda raw: _parse_report(raw, a, dxs[case], lang).model_dump(mode="json")
     for r in reading_sample(rows):
-        f, e = r["final_report"], en[r["case"]]["final_report"]
-        md += [f"## {r['case']} ({r['verdict']}); gate passed: {r['gate_passed']}", "", "**Arabic**", "", f["headline"], "",
+        e0 = en[r["case"]]
+        f, e = shown_report(r, parser(r["case"], "ar")), shown_report(e0, parser(r["case"], "en"))
+        md += [f"## {r['case']} ({r['verdict']})", "", f"**Arabic** ({f['source']})", "", f["headline"], "",
                *[f"- {s['text']} `{','.join(s['evidence_ids'])}`" for s in f["statements"]], "", f["next_investigation"], "",
-               "**English draft of the same case**", "", e["headline"], "",
+               *([f"Gate failures: {'; '.join(f['gate_failures'])}", ""] if f.get("gate_failures") else []),
+               f"**English draft of the same case** ({e['source']})", "", e["headline"], "",
                *[f"- {s['text']} `{','.join(s['evidence_ids'])}`" for s in e["statements"]], ""]
     (OUT / "s4_step7_ar_reading.md").write_text("\n".join(md), encoding="utf-8")
     print(json.dumps(res, indent=1, ensure_ascii=False))

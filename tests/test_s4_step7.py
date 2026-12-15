@@ -73,3 +73,18 @@ def test_reading_sample_is_twelve_arabic_drafts_by_fixed_seed():
     rows = [dict(case=f"ALM-{i:05d}", language=lang) for i in range(40) for lang in ("en", "ar")]
     a = S.reading_sample(rows)
     assert len(a) == 12 and all(r["language"] == "ar" for r in a) and a == S.reading_sample(rows)
+
+
+def test_reader_sees_the_models_text_when_the_gate_blocked_the_draft():
+    stub = dict(headline="Inconclusive: the draft report was blocked by the evidence gate", statements=[], next_investigation="x")
+    model = dict(headline="عنوان النموذج", statements=[dict(text="جملة", evidence_ids=["E1"])], next_investigation="خطوة")
+    parse = lambda raw: model if raw == "last" else None
+    blocked = dict(gate_passed=False, final_report=stub, raw_outputs=["first", "last"], gate_failures=["G1 direction: ..."])
+    s = S.shown_report(blocked, parse)
+    assert s["headline"] == "عنوان النموذج" and s["gate_failures"] == ["G1 direction: ..."] and "blocked" in s["source"]
+    passed = dict(gate_passed=True, final_report=model, raw_outputs=["x"], gate_failures=[])
+    assert S.shown_report(passed, parse)["headline"] == "عنوان النموذج"
+    bad = dict(gate_passed=False, final_report=stub, raw_outputs=["{not json"], gate_failures=["output is not a valid report JSON"])
+    def boom(raw):
+        raise ValueError
+    assert S.shown_report(bad, boom)["headline"] == "{not json"
