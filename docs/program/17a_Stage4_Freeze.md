@@ -66,3 +66,32 @@ before the freeze did not cover the edit.
   freeze", pending the user's acceptance. The guards in `eval/s4_agent.py` (case tables and judgements on validation)
   now see a code change against the freeze commit; they are not edited, and no validation step that uses them is
   left to run.
+
+## 4. Amendment for step 6 (15 Dec 2026, before any held-out data exist)
+
+User decision after the validation result (G go, E go, M no-go): **"Accept, score G, E, GE"**. This accepts the section 3
+fix (efbf9a0) and sets what is scored on held-out.
+
+- **Parts scored:** G and E alone, and G+E combined (switch `GE`), each against switch off. M is not scored (dropped at
+  validation). "With every part on" in T4 now means `GE`.
+- **Held-out data:** `team_s4h_central_1` to `team_s4h_central_7`, seeds 72020-72026 (the step 1 count), generator v3.1
+  as frozen, central regime; each dataset's `meta/v3_config.json` is compared with val2's (only name and seed may differ)
+  and every file is hashed once (`s4_heldout_data.json`). A second generator identity check regenerates val1 under a new
+  name (`team_v41_central_val1_idcheck2`) before the held-out data are generated.
+- **Held-out freeze record:** `s4_freeze_heldout.json`, written at the commit that carries this amendment. It asserts that
+  nothing under `washeej/` changed since 932c19e and that no held-out dataset exists yet. Every held-out command refuses
+  to run if code under `washeej/` or `eval/` differs from that commit, if the tree is dirty, or if its output exists
+  (scored once).
+- **Harness changes (eval only, tests first in `tests/test_s4_judge.py`):** split `heldout`; switch `GE`; the verdict-move
+  count now pairs alerts within their dataset (the validation `moves` field was wrong, section 2 of the roadmap entry);
+  commands `hgen`, `hfinger`, `baselines` (rule 7, report only: lag12 and level6, the monthly path's counterparts of
+  lag-52 and a calendar-blind baseline; the monthly path has no Gregorian-only regression); Part AR's deterministic checks
+  added to the template run as report fields (no en-dash range; same figures, evidence ids and verdict as English;
+  where "%" sits).
+- **Held-out measures (step 6):** guardrails 1-10 on both units for G, E and GE against off (if GE breaks a guardrail no
+  single part breaks, nothing combined is adopted); T4 and T2 on templates with GE; Part E's type check and "identical
+  when nothing is flagged" with E; T3 in the test suite at the held-out freeze commit; baselines beside the results.
+  **G is not fully adopted after step 6:** its T2 on held-out model drafts is step 7.
+- **Open question for the user (Part AR, step 7):** the protocol writes "%" placement as "%15", but the Arabic catalog
+  writes "{p}%" (on team_v1 with GE, all 200 Arabic reports have "15%" and none "%15"). Both placements are counted; the
+  reading is the user's.

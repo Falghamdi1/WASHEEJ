@@ -101,3 +101,42 @@ def test_freeze_files_cover_washeej_and_the_stage4_scorers():
     for f in ("eval/s4_agent.py", "eval/p8_agent.py", "eval/p8b_audit.py", "washeej/missing_source.py", "washeej/gate_s4.py",
               "washeej/evidence_types.py", "washeej/sim/team_generator_v3.py"):
         assert f in files
+
+
+# ===================================================================================== step 6 (amendment 15 Dec 2026)
+def test_held_out_split_names_and_seeds():
+    assert S.NAMES["heldout"] == tuple(f"team_s4h_central_{i}" for i in range(1, 8))
+    assert S.HELD_OUT_SEEDS == tuple(range(72020, 72027))
+    assert S.NAMES["val"] == ("team_v41_central_val1", "team_v41_central_val2", "team_v41_central_val3")
+
+
+def test_switch_ge_is_known_and_turns_on_g_and_e_only(monkeypatch):
+    from washeej import s4
+    assert "GE" in S.S4_SWITCHES
+    monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
+    S.set_s4_switch("GE")
+    assert s4.on("G") and s4.on("E") and not s4.on("M")
+    S.set_s4_switch("off")
+
+
+def test_held_out_guard_is_keyed_by_split(tmp_path):
+    (tmp_path / "s4_judge_val_G.json").write_text("{}", encoding="utf-8")
+    S.s4_val_guard("G", code_changed=False, dirty=False, out=tmp_path, split="heldout")      # val judged, held-out not
+    (tmp_path / "s4_judge_heldout_G.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(AssertionError, match="already been judged"):
+        S.s4_val_guard("G", code_changed=False, dirty=False, out=tmp_path, split="heldout")
+
+
+def test_moves_pair_alerts_within_a_dataset_only():
+    off = pd.DataFrame(dict(customer_id=["d1:C1", "d2:C1"], alert_id=["ALM-1", "ALM-1"], verdict=["seasonal", "deterioration"]))
+    assert S.verdict_moves(off, off.copy()) == {}
+    on = off.assign(verdict=["seasonal", "inconclusive"])
+    assert S.verdict_moves(off, on) == {"deterioration->inconclusive": 1}
+
+
+def test_arabic_checks():
+    ok = S.ar_checks(["Money in is -12.5% against 1,200 SAR."], ["الأموال الواردة -12.5% مقابل 1,200 ريال."])
+    assert ok == dict(en_dash_range=False, figures_differ=False, pct_after_number=1, pct_before_number=0)
+    bad = S.ar_checks(["From 3 to 5 months, 15%."], ["من 3–5 أشهر، %16."])
+    assert bad["en_dash_range"] and bad["figures_differ"] and bad["pct_before_number"] == 1
+    assert S.ar_checks(["5 peers"], ["٥ من النظراء"])["figures_differ"] is False          # Arabic-Indic digits read as digits

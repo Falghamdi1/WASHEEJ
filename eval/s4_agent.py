@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 
@@ -36,8 +37,10 @@ FINGERPRINTS = FIXTURES / "s4_off_fingerprints.json"      # T1, recorded once
 ADVERSARIAL = FIXTURES / "s4_adversarial.json"            # T3, labels fixed before any Part G rule
 ADVERSARIAL_START = FIXTURES / "s4_adversarial_start.json"   # the start-commit gate's result on T3 (T2 reference)
 FINGERPRINTED = P8.FINGERPRINTED                          # team_v1, team_v41_central_val1, weekly dev
-NAMES = P8.NAMES
 HELD_OUT_FIRST_SEED = 72020
+# Step 6 (amendment 15 Dec 2026, before any held-out data): seven held-out datasets, seeds 72020-72026 (step 1 count)
+HELD_OUT_SEEDS = tuple(range(HELD_OUT_FIRST_SEED, HELD_OUT_FIRST_SEED + 7))
+NAMES = {**P8.NAMES, "heldout": tuple(f"team_s4h_central_{i}" for i in range(1, 8))}
 SAMPLE_SEED = 20261214
 
 # Part X: candidate -> generator scenarios it should cover, and their look-alikes (eval only; fixed in step 1, 14 Dec,
@@ -368,6 +371,30 @@ def main_replay(args) -> None:
     print(json.dumps(res, indent=1, ensure_ascii=False))
 
 
+_INDIC = str.maketrans("٠١٢٣٤٥٦٧٨٩٫", "0123456789.")
+
+
+def _texts(rep) -> list[str]:
+    return [rep.headline, rep.next_investigation, *rep.missing_evidence, *[s.text for s in rep.statements]]
+
+
+def _figures(texts) -> list[float]:
+    out = []
+    for t in texts:
+        t = re.sub(r"(?<=\d)[,٬](?=\d)", "", (t or "").translate(_INDIC))
+        out += [float(x) for x in re.findall(r"\d+(?:\.\d+)?", t)]
+    return sorted(out)
+
+
+def ar_checks(en_texts, ar_texts) -> dict:
+    """Part AR, deterministic (section 4): no en-dash range, same figures as the English report (sign and order not
+    compared), and where "%" sits. The protocol writes the placement as "%15"; the catalog writes "{p}%", so both
+    placements are counted and the reading is left to the user."""
+    ar = " ".join(t or "" for t in ar_texts).translate(_INDIC)
+    return dict(en_dash_range=bool(re.search(r"\d\s*[–—]\s*\d", ar)), figures_differ=_figures(en_texts) != _figures(ar_texts),
+                pct_after_number=len(re.findall(r"\d%", ar)), pct_before_number=len(re.findall(r"%\d", ar)))
+
+
 def template_rows(name: str) -> list[dict]:
     """Every alert's template report, English and Arabic, through the start gate and the gate as it is now (switch as
     set); team data also the ten-question check."""
@@ -391,6 +418,10 @@ def template_rows(name: str) -> list[dict]:
         for lang, rep in (("en", en), ("ar", ar)):
             row = dict(dataset=name, alert_id=a.alert_id, language=lang, verdict=dx.verdict.value,
                        old=old(rep, dx, a), new=check(rep, dx, a))
+            if lang == "ar":                    # Part AR deterministic checks (section 4), report fields
+                row["ar"] = ar_checks(_texts(en), _texts(ar))
+                row["ar"]["ids_or_verdict_differ"] = ([s.evidence_ids for s in en.statements] != [s.evidence_ids for s in ar.statements]
+                                                      or en.verdict != ar.verdict)
             if team and lang == "en":
                 s = assess(a, dx, en)
                 row.update(questions_checked=s.questions_checked, question_failures=s.question_failures)
@@ -401,6 +432,8 @@ def template_rows(name: str) -> list[dict]:
 def main_templates(args) -> None:
     """T4 (templates pass with the switch on), T2 on templates, ten-question pass rate (switch as set)."""
     sw = os.environ.get(SWITCH) or "off"
+    if args.tag == "heldout":
+        heldout_output_guard(OUT / f"s4_templates_{args.tag}_{sw}.json")
     res = dict(label=config.SYNTHETIC_LABEL, switch=sw, datasets={})
     for name in args.datasets.split(","):
         rows = template_rows(name)
@@ -411,6 +444,15 @@ def main_templates(args) -> None:
                            t2_loosened=[r["alert_id"] for r in R if r["old"] and not r["new"]],
                            failing_new=[(r["alert_id"], r["new"][:3]) for r in R if r["new"]][:20],
                            rule_hits={g: sum(g in rules_hit(r["new"]) for r in R) for g in G_RULES})
+        A_ = [r["ar"] for r in rows if "ar" in r]
+        d["ar_checks"] = dict(reports=len(A_), en_dash_range=sum(x["en_dash_range"] for x in A_),
+                              figures_differ=sum(x["figures_differ"] for x in A_),
+                              ids_or_verdict_differ=sum(x["ids_or_verdict_differ"] for x in A_),
+                              reports_with_pct_after_number=sum(x["pct_after_number"] > 0 for x in A_),
+                              reports_with_pct_before_number=sum(x["pct_before_number"] > 0 for x in A_),
+                              reports_with_both=sum(x["pct_after_number"] > 0 and x["pct_before_number"] > 0 for x in A_),
+                              first_differ=[r["alert_id"] for r in rows if "ar" in r and (r["ar"]["en_dash_range"] or r["ar"]["figures_differ"]
+                                                                                          or r["ar"]["ids_or_verdict_differ"])][:20])
         q = [r for r in rows if "questions_checked" in r]
         if q:
             d["questions_checked"] = [sum(r["questions_checked"] for r in q), len(q)]
@@ -468,6 +510,8 @@ def main_types(args) -> None:
     from washeej.team.context import TeamContext
     from washeej.tools import run_all
     sw = os.environ.get(SWITCH) or "off"
+    if args.tag == "heldout":
+        heldout_output_guard(OUT / f"s4_types_{args.tag}_{sw}.json")
     res = dict(label=config.SYNTHETIC_LABEL, switch=sw, datasets={})
     for name in args.datasets.split(","):
         ctx = TeamContext.load(name)
@@ -551,7 +595,7 @@ def main_mfull(args) -> None:
 # ===================================================================================== step 5: freeze and validation go / no-go
 # Reading rules: docs/program/17a_Stage4_Freeze.md (written before the freeze commit and before any validation run).
 FREEZE = OUT / "s4_freeze.json"
-S4_SWITCHES = ("off", "G", "E", "M", "GEM")
+S4_SWITCHES = ("off", "G", "E", "M", "GEM", "GE")        # GE: amendment 15 Dec 2026 (M dropped)
 TOP2 = ("early_warning", "high_priority")
 
 
@@ -573,18 +617,42 @@ def frozen_files() -> list[str]:
     return sorted(f for f in _git("ls-files", "--", "washeej", "eval").splitlines() if f)
 
 
-def s4_val_guard(switch: str, code_changed: bool, dirty: bool, out=OUT) -> None:
-    """Validation is one go / no-go per switch, on the frozen code (later commits may change only docs and tests)."""
+FREEZE_HO = OUT / "s4_freeze_heldout.json"                 # step 6: the commit held-out is scored at (amendment 15 Dec)
+
+
+def s4_val_guard(switch: str, code_changed: bool, dirty: bool, out=OUT, split: str = "val") -> None:
+    """Validation and held-out are one go / no-go per switch, on the frozen code (later commits may change only docs and
+    tests)."""
     assert not code_changed, "code under washeej/ or eval/ differs from the freeze commit"
     assert not dirty, "there are uncommitted changes under washeej/ or eval/"
-    assert not (out / f"s4_judge_val_{switch}.json").exists(), f"switch {switch} has already been judged on validation"
+    assert not (out / f"s4_judge_{split}_{switch}.json").exists(), f"switch {switch} has already been judged on {split}"
 
 
-def _frozen_guard(switch: str) -> str:
-    frozen = json.loads(FREEZE.read_text(encoding="utf-8"))["commit"]
+def _code_guard(split: str = "val") -> tuple[str, bool, bool]:
+    frozen = json.loads((FREEZE_HO if split == "heldout" else FREEZE).read_text(encoding="utf-8"))["commit"]
     changed = bool(_git("diff", "--name-only", frozen, "HEAD", "--", "washeej", "eval"))
-    s4_val_guard(switch, changed, bool(_git("status", "--porcelain", "--", "washeej", "eval")))
+    return frozen, changed, bool(_git("status", "--porcelain", "--", "washeej", "eval"))
+
+
+def _frozen_guard(switch: str, split: str = "val") -> str:
+    frozen, changed, dirty = _code_guard(split)
+    s4_val_guard(switch, changed, dirty, split=split)
     return frozen
+
+
+def heldout_output_guard(path) -> str:
+    """Held-out outputs are written once, on the held-out freeze commit."""
+    frozen, changed, dirty = _code_guard("heldout")
+    s4_val_guard("-", changed, dirty, split="heldout")
+    assert not path.exists(), f"{path.name} exists: held-out is scored once"
+    return frozen
+
+
+def verdict_moves(off: pd.DataFrame, on: pd.DataFrame) -> dict:
+    """Verdict moves off -> on, pairing each alert within its own dataset (customer ids carry the dataset prefix)."""
+    m = off.merge(on[["customer_id", "alert_id", "verdict"]], on=["customer_id", "alert_id"], suffixes=("", "_on"), validate="1:1")
+    assert len(m) == len(off) == len(on), "switch off and on must have the same alerts"
+    return {f"{a}->{b}": int(n) for (a, b), n in m.groupby(["verdict", "verdict_on"]).size().items() if a != b}
 
 
 def main_freeze(args) -> None:
@@ -592,7 +660,16 @@ def main_freeze(args) -> None:
     import platform
     from importlib.metadata import version
     assert not _git("status", "--porcelain", "--", "washeej", "eval", "tests"), "commit everything before the freeze"
-    assert not FREEZE.exists(), "the freeze is recorded once"
+    path = FREEZE_HO if args.split == "heldout" else FREEZE
+    assert not path.exists(), "the freeze is recorded once"
+    extra = {}
+    if args.split == "heldout":                                   # amendment 15 Dec 2026: no product code changed since validation
+        val = json.loads(FREEZE.read_text(encoding="utf-8"))["commit"]
+        assert not _git("diff", "--name-only", val, "HEAD", "--", "washeej"), "washeej/ changed since the validation freeze"
+        assert not any((config.SYNTH / n).exists() for n in NAMES["heldout"]), "held-out data must not exist at the freeze"
+        extra = dict(validation_freeze=val, eval_changed_since=_git("diff", "--name-only", val, "HEAD", "--", "eval").split(),
+                     amendment="user, 15 Dec 2026: \"Accept, score G, E, GE\"", switches=["off", "G", "E", "GE"],
+                     datasets=dict(zip(NAMES["heldout"], HELD_OUT_SEEDS)))
     files = {f: hashlib.sha256((config.ROOT / f).read_bytes()).hexdigest() for f in frozen_files()}
     libs = {}
     for p in ("numpy", "pandas", "pyarrow", "scipy", "statsmodels", "scikit-learn", "hijridate", "pydantic", "openpyxl"):
@@ -601,8 +678,8 @@ def main_freeze(args) -> None:
         except Exception:
             libs[p] = None
     res = dict(label=config.SYNTHETIC_LABEL, commit=_git("rev-parse", "HEAD"), parts="G,E,M (X: none)", python=platform.python_version(),
-               libraries=libs, files=files, recorded=time.strftime("%Y-%m-%d %H:%M:%S"))
-    FREEZE.write_text(json.dumps(res, indent=1), encoding="utf-8")
+               libraries=libs, files=files, recorded=time.strftime("%Y-%m-%d %H:%M:%S"), **extra)
+    path.write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(res["commit"], len(files), "files", libs)
 
 
@@ -633,10 +710,11 @@ def main_idcheck(args) -> None:
     """Generator identity check: val1 regenerated under a new name with the frozen v3.1 settings, compared table by table."""
     import subprocess
     json.loads(FREEZE.read_text(encoding="utf-8"))                      # only after the freeze
-    src, new = "team_v41_central_val1", "team_v41_central_val1_idcheck"
+    src, new = "team_v41_central_val1", args.idname
     root = config.ROOT / "data" / "processed" / "synthetic"
     cfg = json.loads((root / src / "meta" / "v3_config.json").read_text(encoding="utf-8"))
-    if not (root / new).exists():
+    regenerated = not (root / new).exists()
+    if regenerated:
         subprocess.run([sys.executable, "-m", "washeej.sim.team_generator_v3", new, "--seed", str(cfg["seed"])], cwd=config.ROOT, check=True)
     res = dict(label=config.SYNTHETIC_LABEL, source=src, regenerated=new, **compare_tables(root / src, root / new, src, new))
     meta = {}
@@ -646,7 +724,9 @@ def main_idcheck(args) -> None:
         meta[p.name] = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k)) if isinstance(x, dict) else (x != y)
     res["meta_fields_that_differ"] = meta
     res["identical"] = not res["differ"] and not res["only_in_one"]
-    (OUT / "s4_idcheck.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    res["regenerated_now"] = regenerated
+    (OUT / ("s4_idcheck.json" if new == "team_v41_central_val1_idcheck" else f"s4_idcheck_{new}.json")).write_text(
+        json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
 
 
@@ -677,6 +757,8 @@ def main_s4cases(args) -> None:
     """Case table with the Stage 4 switch as given (validation: frozen code only)."""
     if args.split == "val" and args.switch != "off":
         _frozen_guard(args.switch)
+    if args.split == "heldout":
+        heldout_output_guard(cases_path(args.split, args.switch))
     set_s4_switch(args.switch)
     names = NAMES[args.split]
     parts = [A.rows_for(n) for n in names]
@@ -686,12 +768,11 @@ def main_s4cases(args) -> None:
 
 
 def main_judge(args) -> None:
-    frozen = _frozen_guard(args.switch) if args.split == "val" else None
+    frozen = _frozen_guard(args.switch, args.split) if args.split in ("val", "heldout") else None
     names = NAMES[args.split]
     off, on = (pd.read_parquet(cases_path(args.split, s)) for s in ("off", args.switch))
     res = dict(label=config.SYNTHETIC_LABEL, split=args.split, switch=args.switch, frozen_commit=frozen,
-               moves={f"{a}->{b}": int(n) for (a, b), n in off.merge(on, on="alert_id", suffixes=("", "_on"))
-                      .groupby(["verdict", "verdict_on"]).size().items() if a != b},
+               moves=verdict_moves(off, on),
                **judge_s4(P8.units(off, names), P8.units(on, names), on))
     (OUT / f"s4_judge_{args.split}_{args.switch}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
@@ -707,6 +788,8 @@ def main_eident(args) -> None:
     from washeej.team.concern import assess
     from washeej.team.context import TeamContext
     from washeej.tools import run_all
+    if args.tag == "heldout":
+        heldout_output_guard(OUT / f"s4_eident_{args.tag}.json")
     res = dict(label=config.SYNTHETIC_LABEL, datasets={})
     for name in args.datasets.split(","):
         ctx = TeamContext.load(name)
@@ -735,11 +818,78 @@ def main_eident(args) -> None:
     (OUT / f"s4_eident_{args.tag}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
 
 
+# ===================================================================================== step 6: held-out (amendment 15 Dec)
+def main_hgen(args) -> None:
+    """Generate the held-out datasets, only after the held-out freeze record; an existing dataset is never regenerated."""
+    import subprocess
+    json.loads(FREEZE_HO.read_text(encoding="utf-8"))
+    for name, seed in zip(NAMES["heldout"], HELD_OUT_SEEDS):
+        if not (config.SYNTH / name).exists():
+            subprocess.run([sys.executable, "-m", "washeej.sim.team_generator_v3", name, "--seed", str(seed)], cwd=config.ROOT, check=True)
+            print("generated", name, seed, flush=True)
+
+
+def main_hfinger(args) -> None:
+    """Held-out data fingerprint, once: SHA-256 of every file, and each v3 config against val2's (only name and seed may
+    differ)."""
+    path = OUT / "s4_heldout_data.json"
+    assert not path.exists(), "recorded once"
+    ref = json.loads((config.SYNTH / "team_v41_central_val2" / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+    res = dict(label=config.SYNTHETIC_LABEL, datasets={})
+    for name, seed in zip(NAMES["heldout"], HELD_OUT_SEEDS):
+        d = config.SYNTH / name
+        cfg = json.loads((d / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+        differ = sorted(k for k in set(cfg) | set(ref) if cfg.get(k) != ref.get(k))
+        assert cfg.get("seed") == seed, (name, cfg.get("seed"))
+        files = {str(f.relative_to(d)).replace("\\", "/"): hashlib.sha256(f.read_bytes()).hexdigest()
+                 for f in sorted(d.rglob("*")) if f.is_file()}
+        res["datasets"][name] = dict(seed=seed, config_fields_differ_from_val2=differ, files=files)
+        print(name, seed, "config differs from val2 in:", differ, len(files), "files", flush=True)
+    path.write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
+def main_baselines(args) -> None:
+    """Rule 7, report only (Stage 4 does not change detection): detection-only results of each single monthly baseline on
+    the given datasets. lag12 (same months last year) is the monthly path's counterpart of lag-52; level6 (own recent level,
+    no calendar) is its calendar-blind baseline (the monthly path has no Gregorian-only regression). Hidden roles are
+    joined after detection."""
+    from washeej.context import PRIMARY, SECONDARY
+    from washeej.detect import breach_table
+    from washeej.team.context import LAG, TeamContext
+    from washeej.team.monthly import CORE_MEASURES, MONTHLY_DETECT
+    out = OUT / f"s4_baselines_{args.tag}.json"
+    if args.tag == "heldout":
+        heldout_output_guard(out)
+    res = dict(label=config.SYNTHETIC_LABEL, note="detection only; unchanged by every Stage 4 switch", datasets={})
+    for name in args.datasets.split(","):
+        ctx = TeamContext.load(name)
+        truth = E._public(name)[0]
+        r = {}
+        for key, nm in ((LAG, "lag12 (same months last year)"), (SECONDARY, "level6 (own recent level, no calendar)"),
+                        (PRIMARY, "level6_sector (WASHEEJ primary)")):
+            p = ctx.preds[key]
+            bt = breach_table(p[p.measure.isin(CORE_MEASURES)], MONTHLY_DETECT)
+            fires = bt[bt.fire].groupby("customer_id").week_start.min()
+            x = truth.assign(first=truth.customer_id.map(fires))
+            row = {}
+            for role in ("decline", "distress"):
+                g = x[x.role == role]
+                row[role] = dict(customers=int(len(g)), by_onset=int((g["first"] <= g.onset_at).sum()),
+                                 by_onset_3m=int((g["first"] <= g.onset_at + pd.DateOffset(months=3)).sum()))
+            h = x[x.role == "healthy"]
+            row["healthy"] = dict(customers=int(len(h)), with_a_fire=int(h["first"].notna().sum()))
+            r[nm] = row
+        res["datasets"][name] = r
+        print(name, json.dumps(r), flush=True)
+    out.write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
                 replay=main_replay, templates=main_templates, types=main_types, mfull=main_mfull, freeze=main_freeze,
-                idcheck=main_idcheck, s4cases=main_s4cases, judge=main_judge, eident=main_eident)
+                idcheck=main_idcheck, s4cases=main_s4cases, judge=main_judge, eident=main_eident, hgen=main_hgen, hfinger=main_hfinger,
+                baselines=main_baselines)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")
@@ -747,6 +897,7 @@ if __name__ == "__main__":
     ap.add_argument("--tag", default="timing")
     ap.add_argument("--datasets", default="team_v1")
     ap.add_argument("--switch", choices=S4_SWITCHES, default="off")
+    ap.add_argument("--idname", default="team_v41_central_val1_idcheck")
     ns = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     cmds[ns.cmd](ns)
