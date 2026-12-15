@@ -267,3 +267,16 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   - **Templates with G, E and M**: every template passes the gate in English and Arabic on all six datasets (`team_v1` 200, `dev` 324, dev1 5,600, dev2 5,440, dev3 5,531, val1 5,652); 0 loosened; ten-question check passes on every team alert. This also reruns T4 after the Part E gap fixes.
   - **Full suite** (guarded, switch off, 1,812 s): 884 passed, 5 skipped, 0 failed (log `s4_suite_20261214m.log`); T1 switch-off fingerprints included.
   - Part M is not adopted: adoption needs the held-out checks (section 6). Next: step 4, Part X.
+- **15 Dec 2026, Stage 4 step 4: Part X signal check on dev — no candidate has a usable signal; nothing built.** Script and bars committed before any run (`eval/s4_x_signal.py`, f70b69d; synthetic dev1-3, switch off, 4,300 unit cases, 2,099 atoms). Usable signal = meets the bar in-sample **and** a condition chosen on two datasets meets it on the third in all three folds **and** beats all 20 shuffles. Bar: gain at least 15 points of the candidate's "after" cases; each look-alike at most 5 points; by roll-up, healthy and recovery newly reaching an RM at most 0.5 points, or decliners (non-deterioration primary, reaching an RM, top two levels) at most 2 points each, both units. R2's benign set is not extended (refinancing and recovery do not join it).
+  | Candidate | In-sample best (gain) | Left-out folds (gain; met?) | Shuffles reaching 15 | Usable |
+  |---|---|---|---|---|
+  | Product-specific decline | trigger not dormancy AND verdict deterioration (38.6) | 20 no, 21.4 yes, 33.3 no (look-alike T_channel, T_renewal) | 20 of 20 | no |
+  | Payment-channel refinement | trigger is POS volume (20.5; no cost) | 24 yes, 24 yes, 14.3 no | 0 of 20 | no (near miss) |
+  | Payer migration | money in fell 36% or more AND a long statement request (20.4) | 5.9, 23.5, 0; none met | 0 of 20 | no |
+  | Payroll change | deterioration score at least 0.6 (37.1) | 9.1 to 41.7; 1 of 3 met | 20 of 20 | no |
+  | Refinancing | renewal note within 120 days (23.5) | 25, 21.2, 24.2; 1 of 3 met (decliners to a non-deterioration primary 2.5 points in dev1; P04 look-alike 8.3 in dev3) | 0 of 20 | no (near miss) |
+  | Recovery (13 cases) | clearance letter request (15.4) | 0, 0, 0 | 20 of 20 | no |
+  - Payer migration's look-alike T_season has no "after" case in dev, so it was not measured.
+  - Overlap between the best conditions is real (for example the product-specific condition matches 60% of payroll-change cases), so even passing candidates would have needed the combined guardrail.
+  - **Near misses, not acted on:** payment channel (trigger POS volume) costs nothing on any fold and beats every shuffle, but gains 14.3 points on dev3 (bar 15). Refinancing (renewal note) gains over 15 on every fold but costs decliners. Building either now would change a rule written before the results; that is for the user.
+  - Part X result: **no explanation added** (a valid result under section 6). Stage 4 goes to step 5 (freeze) with G, E and M, unless the user decides otherwise.
