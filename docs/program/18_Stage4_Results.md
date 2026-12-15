@@ -12,7 +12,7 @@ Turning any part on is the user's decision (D1). Nothing here claims production 
 
 | Part | Rule (protocol §6) | Result | Adoptable |
 |---|---|---|---|
-| G: gate (direction over the clause, measure, near-repeats, verdict-contrary wording) | T3 and T4 on held-out; T2 on held-out model drafts | T3 holds, T4 holds (38,640 of 38,640 templates, English and Arabic), T2 holds on templates and on 256 model-draft attempts (0 loosened, with G and with GE) | **yes** (D1 open) |
+| G: gate (direction over the clause, measure, near-repeats, verdict-contrary wording) | T3 and T4 on held-out; T2 on held-out model drafts | T3 holds, T4 holds (38,640 of 38,640 templates, English and Arabic), T2 holds on the 98 model-draft attempts the start gate blocked (none passes with G or GE) | **yes** (D1 open) |
 | E: evidence types | one type per item, equal to a type computed in `eval/`; identical when nothing is flagged | 394,406 items, 0 mismatches; 2,435 flagged alerts; unflagged alerts 0 report differences. Passed the 17a reading: the `eval/` check is a second implementation, not fully independent (§4) | **yes** (D1 open) |
 | M: missing sources never read as zero (F2-F6 plus rule C) | Phase 8b audit on one dataset meets every item, plus rule C's measure | **failed rule g at validation** (ALM-02428, §5); dropped, not retuned, not scored on held-out | no |
 | X: explanations | 15-point level bar per explanation | not built: no candidate met the signal check on dev; the user chose "Skip X" (§6) | no |
@@ -23,7 +23,7 @@ Turning any part on is the user's decision (D1). Nothing here claims production 
 | Item | Met? |
 |---|---|
 | A pre-written agent protocol passes on held-out cases | **Partly.** G and E pass; M failed at validation; X was not built. "No change adopted" was a valid result; two parts are adoptable |
-| The gate is never loosened | **Yes.** T2: 0 loosened on 77,280 held-out template reports (English and Arabic), on 256 held-out model-draft attempts with G and with GE, and on the T3 set |
+| The gate is never loosened | **Yes.** On held-out, T2 rests on the 98 of 256 model-draft attempts the start gate blocked (40 English, 58 Arabic): none passes with G or with GE; and on the T3 sentences the start gate blocks (all still blocked). The 77,280 held-out template reports gave no loosening test: the start gate passes all of them |
 | No evidence invented | **Yes**, within what is checked: guardrail 8 (0 gate failures, 0 forbidden claims, 38,640 alerts, every switch); T6 in the test suite; with E, a statement citing an unreliable or tool-error item fails the gate |
 | Missing data never read as zero | **Not met.** Part M carried this item and failed. E covers part of it (unreliable months carry no figure and support no claim), but with M off, a feed that did not arrive is still read as zero by some checks (Phase 8b audit, `deliverables/data_intelligence/29_Phase8b_Audit.md`: for example missing interactions give "0 service complaint(s)"). **This is the main reason Stage 4 is not closed as a full pass** |
 
@@ -31,7 +31,7 @@ Turning any part on is the user's decision (D1). Nothing here claims production 
 
 7 held-out datasets `team_s4h_central_1..7` (seeds 72020-72026), 38,640 alerts. Values come from
 `s4_judge_heldout_{G,E,GE}.json`. **Every value is identical with the switch off, G, E and GE (change 0.00 points);
-verdict moves 0 and concern changes 0 for every switch.** Values below are therefore one number per row.
+verdict, concern level and primary explanation differ from off on 0 of 38,640 alerts for every switch (case tables).** Values below are therefore one number per row.
 
 | Guardrail | "first" unit: cases, value | "after" unit: cases, value |
 |---|---|---|
@@ -55,13 +55,13 @@ E, so it neither improves nor worsens them. They are not bank accuracy.
 ## 3. Part G
 
 - **Held-out templates (GE on):** 38,640 of 38,640 pass the start gate and the new gate, English and Arabic; G1-G4 hits
-  0; T2 loosened 0; ten-question check passes on all 38,640 alerts with the switch off and with GE.
+  0; no template is blocked by the start gate, so templates give no T2 test here; ten-question check passes on all 38,640 alerts with the switch off and with GE.
 - **T3:** 30 sentences labelled before any rule was written; with G on all 30 as labelled (start gate 15 of 30). The T3
   tests passed in the suite at the held-out freeze (897 passed, 5 skipped, 0 failed at 66400e7).
 - **T2 on held-out model drafts (step 7):** qwen3:8b, 100 alerts of `team_s4h_central_1` (seed 20261214, seasonal
   skipped), English and Arabic, switches off while drafting; 256 attempts including second attempts. The start gate
-  reproduces the recorded result on 256 of 256. **No attempt that the start gate blocks passes the new gate, with G and
-  with GE.**
+  reproduces the recorded result on 256 of 256 and blocks 98 of them (40 English, 58 Arabic). **None of the 98 passes
+  the new gate, with G or with GE.**
 - **Cost on the model drafts:** final drafts passing the gate, of 100:
 
   | | Start gate | G | GE |
@@ -84,7 +84,7 @@ E, so it neither improves nor worsens them. They are not bank accuracy.
   public coverage table (generator v3.1) says only received or missing, so "not yet received" cannot be shown.
 - Held-out, all 7 datasets: 394,406 items (contradicting 198,676; neutral 144,570; supporting 38,791; missing 8,268;
   tool error 2,075; unreliable 2,026); product type equals the `eval/` type on every item (0 mismatches). Alerts with an
-  unreliable item 367, with a tool error 2,075 (2,435 flagged in all). Unflagged alerts: 0 report differences, English
+  unreliable item 367, with a tool error 2,075 (2,435 flagged alerts; 7 have both). Unflagged alerts: 0 report differences, English
   and Arabic; all alerts: 0 verdict or concern differences.
 - **Independence:** §6 asks for the expected type computed independently from the public tables, not from the product's
   fields. The `eval/` check takes "missing" and the direction from the item's own fields (`available`, `direction`); only
@@ -92,8 +92,9 @@ E, so it neither improves nor worsens them. They are not bank accuracy.
   implementations agree; it is not a fully independent check.
 - On the model drafts, E adds 3 blocks (ALM-04241 English and Arabic, ALM-00134 Arabic), each a statement citing an
   unreliable item or the failed calendar check, as built.
-- All 2,075 tool errors are the calendar check's KeyError on card-sales alerts, present with the switch off (F1, its fix,
-  stays out under D2).
+- The held-out tool errors are one per alert (2,075 items on 2,075 alerts). On dev1 every tool error was the calendar
+  check's KeyError on card-sales alerts, present with the switch off (F1, its fix, stays out under D2); the tool name was
+  not rechecked on held-out.
 
 ## 5. Part M (dropped)
 
@@ -172,11 +173,13 @@ The sector rule catches the most declines and fires on the most healthy customer
 - **E's check is a second implementation**, not fully independent (§4).
 - The start gate (switch off) fails every Arabic template report (0 of 22,747 on dev data): it reads «نما» inside «بينما»
   and the Arabic for "a competing offer" contains «منافس». The product gates the English template and translates it, so
-  RMs were not affected; with G or E on, the Arabic wording changes and every template passes.
+  RMs were not affected. The Arabic wording change that lets every template pass sits under G only (`washeej/i18n.py`,
+  `s4.on("G")`); with E alone, the start gate still fails the Arabic templates.
 
 ## 11. Decisions for the user
 
-1. **D1:** turn G, E or both on in the product. Evidence: §1-4; cost and false blocks of G: §3.
+1. **D1:** turn G, E or both on in the product. Evidence: §1-4; cost and false blocks of G: §3. E alone leaves the
+   start gate failing every Arabic template (no effect on RMs, who see the gated English template translated; §10).
 2. **"%15" or "15%"** in Arabic (templates and model drafts both write "15%").
 3. **G's false-block patterns:** G1 on level values (no real hit on held-out) and G2 on "respectively" lists. Any change is
    a new version, tested on fresh drafts.
