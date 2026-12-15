@@ -182,12 +182,12 @@ def audit_one(base, sample, full_run, source: str, mode: str) -> dict:
 
 
 def main() -> None:
+    global DATASET
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit-variants", type=int)
     ap.add_argument("--sources", nargs="+", choices=SOURCES)        # rerun part of the audit
     ap.add_argument("--dataset", default=DATASET)                    # Stage 4 step 5: validation audit (val2)
     args = ap.parse_args()
-    global DATASET
     DATASET = args.dataset
     base = TeamContext.load(DATASET)
     sample = sample_alerts(base.alerts)

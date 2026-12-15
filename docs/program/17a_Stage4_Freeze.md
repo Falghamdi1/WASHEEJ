@@ -42,3 +42,27 @@ combined is adopted.
 **Order:** freeze commit; generator identity check (val1 regenerated under a new name with seed 72011, tables compared
 frame by frame, library versions recorded); val2 (72012) and val3 (72013) generated; then cases, judgements,
 templates, types, the E identity check, the M audit on val2 and M on complete val data, in that order.
+
+## 3. Deviation after the freeze (15 Dec 2026): syntax fix in the M audit script
+
+The freeze commit 932c19e added a `--dataset` argument to `eval/p8b_audit.py` with the `global DATASET` line after
+the first use of the name, so the file does not compile (Python: "name 'DATASET' is used prior to global
+declaration"). The validation chain stopped at the M audit on val2 with exit 1 before any audit work ran. A compile
+check of every file under `eval/`, `washeej/` and `tests/` found no other broken file. The tests that import the
+script (`tests/test_s4_part_m.py`, and `eval/p8b_rule_sim.py`) were also broken by the freeze commit; the tests run
+before the freeze did not cover the edit.
+
+- Fix: `global DATASET` moved to the first line of `main()`. Nothing else changed; the default still reads the module
+  constant, so behaviour is the same as intended at the freeze.
+- SHA-256 of `eval/p8b_audit.py`: at the freeze `63a378107a1b6ff1be6826066a45b312fb277271262978c8e4a8fcbe4115e9b4`,
+  after the fix `87a4ced2603cd9c34d080a7e4d69a6c94f0023bf8519e96240611278a172e739`. `s4_freeze.json` is kept
+  unchanged; the fix is a separate commit.
+- What ran on the unmodified frozen code: val2 and val3 generation, the case tables for off, G, E, M and GEM, the four
+  judgements, the templates with GEM, the E type check and the E identity check (all at commit 932c19e).
+- What runs after the fix: the M audit on val2 and M on complete val data. `eval/p8b_audit.py` is a scoring script,
+  not product code; no file under `washeej/` changed.
+- Check: `tests/test_s4_part_m.py` 10 passed after the fix.
+- Consequence: the M result is reported as "audit ran on a scoring script with a syntax-only fix committed after the
+  freeze", pending the user's acceptance. The guards in `eval/s4_agent.py` (case tables and judgements on validation)
+  now see a code change against the freeze commit; they are not edited, and no validation step that uses them is
+  left to run.
