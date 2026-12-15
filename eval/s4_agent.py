@@ -548,16 +548,205 @@ def main_mfull(args) -> None:
     (OUT / f"s4_mfull_{args.tag}.json").write_text(json.dumps(res, indent=1, default=int), encoding="utf-8")
 
 
+# ===================================================================================== step 5: freeze and validation go / no-go
+# Reading rules: docs/program/17a_Stage4_Freeze.md (written before the freeze commit and before any validation run).
+FREEZE = OUT / "s4_freeze.json"
+S4_SWITCHES = ("off", "G", "E", "M", "GEM")
+TOP2 = ("early_warning", "high_priority")
+
+
+def set_s4_switch(sw: str) -> None:
+    """The Stage 4 switch for this process; the Phase 8 switch is never set here."""
+    assert os.environ.get("WASHEEJ_AGENT_P8") is None, "the Phase 8 switch must be unset"
+    if sw == "off":
+        os.environ.pop(SWITCH, None)
+    else:
+        os.environ[SWITCH] = sw
+
+
+def _git(*a) -> str:
+    import subprocess
+    return subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def frozen_files() -> list[str]:
+    return sorted(f for f in _git("ls-files", "--", "washeej", "eval").splitlines() if f)
+
+
+def s4_val_guard(switch: str, code_changed: bool, dirty: bool, out=OUT) -> None:
+    """Validation is one go / no-go per switch, on the frozen code (later commits may change only docs and tests)."""
+    assert not code_changed, "code under washeej/ or eval/ differs from the freeze commit"
+    assert not dirty, "there are uncommitted changes under washeej/ or eval/"
+    assert not (out / f"s4_judge_val_{switch}.json").exists(), f"switch {switch} has already been judged on validation"
+
+
+def _frozen_guard(switch: str) -> str:
+    frozen = json.loads(FREEZE.read_text(encoding="utf-8"))["commit"]
+    changed = bool(_git("diff", "--name-only", frozen, "HEAD", "--", "washeej", "eval"))
+    s4_val_guard(switch, changed, bool(_git("status", "--porcelain", "--", "washeej", "eval")))
+    return frozen
+
+
+def main_freeze(args) -> None:
+    """Record the frozen commit, every file under washeej/ and eval/ with its SHA-256, and library versions."""
+    import platform
+    from importlib.metadata import version
+    assert not _git("status", "--porcelain", "--", "washeej", "eval", "tests"), "commit everything before the freeze"
+    assert not FREEZE.exists(), "the freeze is recorded once"
+    files = {f: hashlib.sha256((config.ROOT / f).read_bytes()).hexdigest() for f in frozen_files()}
+    libs = {}
+    for p in ("numpy", "pandas", "pyarrow", "scipy", "statsmodels", "scikit-learn", "hijridate", "pydantic", "openpyxl"):
+        try:
+            libs[p] = version(p)
+        except Exception:
+            libs[p] = None
+    res = dict(label=config.SYNTHETIC_LABEL, commit=_git("rev-parse", "HEAD"), parts="G,E,M (X: none)", python=platform.python_version(),
+               libraries=libs, files=files, recorded=time.strftime("%Y-%m-%d %H:%M:%S"))
+    FREEZE.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(res["commit"], len(files), "files", libs)
+
+
+def compare_tables(a, b, name_a: str, name_b: str) -> dict:
+    """Every parquet table of two dataset folders, frame by frame, with each folder's own name replaced in text columns."""
+    from pathlib import Path
+    a, b = Path(a), Path(b)
+    ta = {str(p.relative_to(a).with_suffix("")).replace("\\", "/"): p for p in a.rglob("*.parquet")}
+    tb = {str(p.relative_to(b).with_suffix("")).replace("\\", "/"): p for p in b.rglob("*.parquet")}
+
+    def norm(p, name):
+        d = pd.read_parquet(p)
+        for c in d.columns:
+            if d[c].dtype == object or pd.api.types.is_string_dtype(d[c]):
+                d[c] = d[c].astype(object).map(lambda v: v.replace(name, "<NAME>") if isinstance(v, str) else v)
+        return d
+
+    differ = []
+    for k in sorted(set(ta) & set(tb)):
+        try:
+            pd.testing.assert_frame_equal(norm(ta[k], name_a), norm(tb[k], name_b), check_exact=True)
+        except AssertionError:
+            differ.append(k)
+    return dict(tables=len(set(ta) & set(tb)), differ=differ, only_in_one=sorted(set(ta) ^ set(tb)))
+
+
+def main_idcheck(args) -> None:
+    """Generator identity check: val1 regenerated under a new name with the frozen v3.1 settings, compared table by table."""
+    import subprocess
+    json.loads(FREEZE.read_text(encoding="utf-8"))                      # only after the freeze
+    src, new = "team_v41_central_val1", "team_v41_central_val1_idcheck"
+    root = config.ROOT / "data" / "processed" / "synthetic"
+    cfg = json.loads((root / src / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+    if not (root / new).exists():
+        subprocess.run([sys.executable, "-m", "washeej.sim.team_generator_v3", new, "--seed", str(cfg["seed"])], cwd=config.ROOT, check=True)
+    res = dict(label=config.SYNTHETIC_LABEL, source=src, regenerated=new, **compare_tables(root / src, root / new, src, new))
+    meta = {}
+    for p in sorted((root / src / "meta").glob("*.json")):
+        x = json.loads(p.read_text(encoding="utf-8").replace(src, "<NAME>"))
+        y = json.loads((root / new / "meta" / p.name).read_text(encoding="utf-8").replace(new, "<NAME>"))
+        meta[p.name] = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k)) if isinstance(x, dict) else (x != y)
+    res["meta_fields_that_differ"] = meta
+    res["identical"] = not res["differ"] and not res["only_in_one"]
+    (OUT / "s4_idcheck.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res, indent=1))
+
+
+def judge_s4(off: pd.DataFrame, on: pd.DataFrame, on_alerts: pd.DataFrame | None = None) -> dict:
+    """Guardrails 1 to 8 (Phase 8 judge, its parts A to C dropped), plus 9 and 10, on both units."""
+    from washeej.team.concern import ROLL_UP
+    base = P8.judge(off, on, on_alerts)
+    key = ["unit", "customer_id"]
+    m = off.merge(on[key + ["alert_id", "primary", "concern"]], on=key, suffixes=("", "_on"), validate="1:1")
+    non_det = lambda p: p.map(lambda x: ROLL_UP.get(x) in ("seasonal", "contraction", "none"))
+    rails, broken = dict(base["guardrails"]), list(base["broken_guardrails"])
+    for unit in ("first", "after"):
+        d = m[(m.unit == unit) & (m.role == "decline")]
+        if not len(d):
+            continue
+        for label, a, b, floor, ceiling in (
+                ("9 decliners with a non-deterioration primary", non_det(d.primary), non_det(d.primary_on), None, 0.02),
+                ("10 decliners at the two highest levels", d.concern.isin(TOP2), d.concern_on.isin(TOP2), -0.02, None)):
+            a, b = a.to_numpy(float), b.to_numpy(float)
+            r = dict(cases=int(len(d)), off=float(a.mean()), on=float(b.mean()), change=float((b - a).mean()))
+            rails[f"{unit}: {label}"] = r
+            if (floor is not None and r["change"] < floor - P8.EPS) or (ceiling is not None and r["change"] > ceiling + P8.EPS):
+                broken.append(f"{unit}: {label} changed by {100 * r['change']:+.2f} points")
+    return dict(guardrails=rails, broken_guardrails=broken)
+
+
+def main_s4cases(args) -> None:
+    """Case table with the Stage 4 switch as given (validation: frozen code only)."""
+    if args.split == "val" and args.switch != "off":
+        _frozen_guard(args.switch)
+    set_s4_switch(args.switch)
+    names = NAMES[args.split]
+    parts = [A.rows_for(n) for n in names]
+    cases = pd.concat([E.prefix(p, n) for n, p in zip(names, parts)], ignore_index=True)
+    cases.to_parquet(cases_path(args.split, args.switch))
+    print(args.split, args.switch, "alerts", len(cases))
+
+
+def main_judge(args) -> None:
+    frozen = _frozen_guard(args.switch) if args.split == "val" else None
+    names = NAMES[args.split]
+    off, on = (pd.read_parquet(cases_path(args.split, s)) for s in ("off", args.switch))
+    res = dict(label=config.SYNTHETIC_LABEL, split=args.split, switch=args.switch, frozen_commit=frozen,
+               moves={f"{a}->{b}": int(n) for (a, b), n in off.merge(on, on="alert_id", suffixes=("", "_on"))
+                      .groupby(["verdict", "verdict_on"]).size().items() if a != b},
+               **judge_s4(P8.units(off, names), P8.units(on, names), on))
+    (OUT / f"s4_judge_{args.split}_{args.switch}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps(res, indent=1))
+
+
+def main_eident(args) -> None:
+    """Part E, "identical when nothing is flagged": E on against off on every alert of each dataset."""
+    from washeej.diagnose import diagnose
+    from washeej.evidence_types import types_for
+    from washeej.gate import apply_gate
+    from washeej.i18n import tr
+    from washeej.report import template_report
+    from washeej.team.concern import assess
+    from washeej.team.context import TeamContext
+    from washeej.tools import run_all
+    res = dict(label=config.SYNTHETIC_LABEL, datasets={})
+    for name in args.datasets.split(","):
+        ctx = TeamContext.load(name)
+        n = dict(alerts=0, flagged=0, unflagged_report_differs=[], verdict_or_concern_differs=[])
+        for a in sorted(ctx.alerts, key=lambda a: a.alert_id):
+            out = {}
+            for sw in ("off", "E"):
+                set_s4_switch(sw)
+                dx = diagnose(a, run_all(ctx, a))
+                g = apply_gate(template_report(a, dx), dx, a)
+                fr = g.final_report
+                ar = [tr(x) for x in [fr.headline, fr.next_investigation, *fr.missing_evidence, *[s.text for s in fr.statements]]]
+                out[sw] = (dx, fr.model_dump(mode="json"), ar, assess(a, dx, fr).concern)
+            set_s4_switch("off")
+            (d0, r0, a0, c0), (d1, r1, a1, c1) = out["off"], out["E"]
+            n["alerts"] += 1
+            flagged = bool({"unreliable", "unavailable: tool error"} & set(types_for(d1.evidence)))
+            n["flagged"] += flagged
+            if d0.verdict != d1.verdict or c0 != c1:
+                n["verdict_or_concern_differs"].append(a.alert_id)
+            if not flagged and (r0 != r1 or a0 != a1):
+                n["unflagged_report_differs"].append(a.alert_id)
+        n["passes"] = not n["unflagged_report_differs"] and not n["verdict_or_concern_differs"]
+        res["datasets"][name] = n
+        print(name, json.dumps({k: (v if not isinstance(v, list) else len(v)) for k, v in n.items()}), flush=True)
+    (OUT / f"s4_eident_{args.tag}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     cmds = dict(fingerprint=main_fingerprint, adversarial=main_adversarial, cases=main_cases, count=main_count, sample=main_sample,
-                replay=main_replay, templates=main_templates, types=main_types, mfull=main_mfull)
+                replay=main_replay, templates=main_templates, types=main_types, mfull=main_mfull, freeze=main_freeze,
+                idcheck=main_idcheck, s4cases=main_s4cases, judge=main_judge, eident=main_eident)
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=cmds)
     ap.add_argument("--split", choices=NAMES, default="dev")
     ap.add_argument("--n", type=int, default=4)
     ap.add_argument("--tag", default="timing")
     ap.add_argument("--datasets", default="team_v1")
+    ap.add_argument("--switch", choices=S4_SWITCHES, default="off")
     ns = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     cmds[ns.cmd](ns)

@@ -185,7 +185,10 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit-variants", type=int)
     ap.add_argument("--sources", nargs="+", choices=SOURCES)        # rerun part of the audit
+    ap.add_argument("--dataset", default=DATASET)                    # Stage 4 step 5: validation audit (val2)
     args = ap.parse_args()
+    global DATASET
+    DATASET = args.dataset
     base = TeamContext.load(DATASET)
     sample = sample_alerts(base.alerts)
     full = {a.alert_id: investigate(base, a) for alerts in sample.values() for a in alerts}
@@ -208,6 +211,8 @@ def main() -> None:
                    f"p8b_audit_{switch}.json" if not s4 else f"p8b_audit_S4{s4}{'_P8' + switch if switch else ''}.json")
     head = dict(label=config.SYNTHETIC_LABEL, switch=os.environ.get("WASHEEJ_AGENT_P8"), switch_s4=s4, dataset=DATASET, months=[str(m.date()) for m in sample],
                 cases=len(full), verdicts=dict(Counter(r["verdict"] for r in full.values())), control="identical")
+    if DATASET != "team_v41_central_dev1":
+        out = out.with_stem(out.stem + "_" + DATASET)
     if args.sources:
         variants = [v for v in variants if v[0] in args.sources]
         out = out.with_stem(out.stem + "_part")
