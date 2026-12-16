@@ -186,6 +186,7 @@ def test_each_run_is_audited(url, log):  # noqa: F811
 def _provision(owner_url: str, before_0004: bool) -> str:
     text = ROLES_SQL.read_text(encoding="utf-8")
     if before_0004:
+        text = text.replace(", approval_requests, approval_decisions", "")    # 0006 tables did not exist then either
         text = text.replace(", decisions", "").replace("decisions, ", "")
         assert "decisions" not in text
     sql = text.replace(":app_password", "'throwaway-test-password'")

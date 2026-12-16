@@ -144,6 +144,7 @@ html[dir="rtl"] .tour-slide { animation-name: tourin-rtl; }
 .pill.wf-closed { background: var(--panel); color: var(--muted); }
 .wf-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding: 10px; background: var(--panel-2); border-radius: var(--radius-sm); }
 .wf-error { color: var(--c-high); font-size: 13px; font-weight: 500; }
+.wf-waiting { display: grid; gap: 4px; padding: 8px 10px; background: var(--panel-2); border: 1px solid var(--rule); border-inline-start: 3px solid var(--c-inconclusive); border-radius: var(--radius-sm); }
 .wf-actions { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
 .wf-actions li { border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; }
 .wf-actions input { flex: 1; min-width: 140px; }

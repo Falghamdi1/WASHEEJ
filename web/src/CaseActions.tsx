@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Phone } from 'lucide-react'
 import { useT } from './i18n'
-import { actionName, actionStatusName, historyName, person, send, stepName, when, type Action, type Workflow } from './platform'
+import { actionName, actionStatusName, approvalKindName, historyName, person, send, stepName, when, type Action, type Workflow } from './platform'
 import Contacts from './Contacts'
 
 type Pair = [string, string]
@@ -16,8 +16,10 @@ const REASONS: Record<string, Pair[]> = {
   done_contact_customer: [['Spoke with the customer', 'تم الحديث مع العميل'], ['Meeting booked', 'تم حجز موعد'], ['No answer; try again', 'لم يرد؛ تُعاد المحاولة']],
   done: [['Completed as planned', 'أُنجز كما خُطط له'], ['Completed; follow-up needed', 'أُنجز ويحتاج متابعة']],
   cancelled: [['No longer needed', 'لم يعد مطلوباً'], ['Added by mistake', 'أُضيف بالخطأ']],
+  refuse: [['Contact the customer first', 'تواصل مع العميل أولاً'], ['The evidence does not support this yet', 'الأدلة لا تدعم ذلك بعد'], ['Not needed at this stage', 'غير لازمة في هذه المرحلة']],
 }
-const NEEDS_REASON = new Set(['escalate', 'close', 'return_from_supervisor'])
+// approve opens the form too (an optional note) so a consequential step is never one stray click
+const NEEDS_REASON = new Set(['escalate', 'close', 'return_from_supervisor', 'approve', 'refuse'])
 
 type Playbook = { step: string; never: string[] }
 
@@ -50,10 +52,20 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
     : run(`/api/ops/cases/${w.case_id}/actions`, { type, notes: presets ? withNote(chosen) : note.trim(), due_on: due || undefined, owner_id: owner ? Number(owner) : undefined })
   const open = w.actions.filter((a) => a.status === 'planned' || a.status === 'in_progress')
   const steps = w.allowed.filter((s) => s !== 'add_action')
+  const waiting = w.approval
 
   return (
     <div className="wf">
-      {open.length > 0 && <ul className="wf-actions">{open.map((a) => <OpenAction key={a.id} a={a} ar={ar} busy={busy} canChange={w.allowed.includes('add_action') || w.status === 'with_supervisor'}
+      {waiting && (
+        <div className="wf-waiting" role="status">
+          <b>{ar ? 'بانتظار موافقة المشرف' : "Waiting for a supervisor's approval"}: {approvalKindName(waiting.kind, ar)}</b>
+          <span className="small muted">{ar ? 'طلبها' : 'Asked by'} {person(waiting.requested_by)} · <span className="num">{when(waiting.requested_at, ar)}</span>
+            {waiting.owner && <> · {ar ? 'المسؤول' : 'Owner'}: {person(waiting.owner)}</>}
+            {waiting.due_on && <> · {ar ? 'المتابعة بحلول' : 'Follow up by'} <span className="num">{waiting.due_on}</span></>}</span>
+          {waiting.note && <div className="small" dir="auto">{waiting.note}</div>}
+          <span className="small muted">{ar ? 'لا تتغير الحالة حتى يوافق المشرف أو يرفض.' : 'The case does not move until the supervisor approves or refuses.'}</span>
+        </div>)}
+      {open.length > 0 && <ul className="wf-actions">{open.map((a) => <OpenAction key={a.id} a={a} ar={ar} busy={busy} canChange={w.allowed.includes('add_action') || w.status === 'with_supervisor' || (waiting !== null && w.owners.length > 0)}
         change={(body) => run(`/api/ops/actions/${a.id}`, body)} />)}</ul>}
 
       {(steps.length > 0 || w.allowed.includes('add_action')) && (
@@ -63,7 +75,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
               <option value="">{ar ? 'إضافة إجراء…' : 'Add an action…'}</option>
               {w.action_types.map((a) => <option key={a} value={a}>{actionName(a, ar)}</option>)}
             </select>)}
-          {steps.map((s) => <button key={s} className={`btn sm${s === 'close' || (s === 'escalate' && w.allowed.includes('add_action')) ? '' : ' primary'}`} disabled={busy} onClick={() => press(s)}>{stepName(s, ar)}</button>)}
+          {steps.map((s) => <button key={s} className={`btn sm${s === 'close' || s === 'refuse' || (s === 'escalate' && w.allowed.includes('add_action')) ? '' : ' primary'}`} disabled={busy} onClick={() => press(s)}>{stepName(s, ar)}</button>)}
         </div>)}
 
       {(step || type) && (

@@ -25,8 +25,8 @@ from sqlalchemy.orm import Session
 
 from washeej.evidence_types import NOT_CLAIMABLE, types_for
 from washeej.ops import audit
-from washeej.ops.models import (HYPOTHESES, Action, AlternativeExplanation, Case, CaseEvent, DecisionRecord, Detection,
-                                Investigation, Recommendation, User)
+from washeej.ops.models import (HYPOTHESES, Action, AlternativeExplanation, ApprovalDecision, ApprovalRequest, Case, CaseEvent,
+                                DecisionRecord, Detection, Investigation, Recommendation, User)
 from washeej.playbook import PLAYBOOK, default_action
 from washeej.schemas import to_jsonable
 from washeej.workflow import report_hash
@@ -34,7 +34,7 @@ from washeej.workflow import report_hash
 # The plan's closed list (S5-2): from the concern level only, never a new score. Every level in washeej/team/concern.py.
 PRIORITY_FROM_CONCERN = {"high_priority": "high", "early_warning": "medium", "monitor": "low", "contextual_change": "low",
                          "inconclusive": "low", "normal": "low"}
-STATUSES = ("open", "in_progress", "acted_on", "escalated", "monitoring", "dismissed", "closed")
+STATUSES = ("open", "in_progress", "acted_on", "escalated", "monitoring", "dismissed", "awaiting_approval", "closed")
 ROUTING_ACTIONS = frozenset({"escalate_supervisor", "continue_monitoring"})   # finishing these does not carry out the step
 OPEN_ACTION = ("planned", "in_progress")
 
@@ -43,12 +43,15 @@ def priority_for(concern: str) -> str:
     return PRIORITY_FROM_CONCERN[concern]
 
 
-def status_of(case_status: str, actions: list[tuple[str, str]], decision: str | None) -> str:
+def status_of(case_status: str, actions: list[tuple[str, str]], decision: str | None, awaiting: bool = False) -> str:
     """Where the recommendation stands, from the case status, its actions as (type, status) and the latest RM decision.
     Only a dismissal changes the status: approve and edit accept the recommendation (an edit may change the action, shown
-    apart as rm_decision.action_changed), and what follows shows in the actions."""
+    apart as rm_decision.action_changed), and what follows shows in the actions. `awaiting`: a step waits for a
+    supervisor's approval (slice c); that is where it stands until the supervisor answers."""
     if case_status == "closed":
         return "closed"
+    if awaiting:
+        return "awaiting_approval"
     if decision == "dismiss":
         return "dismissed"
     if case_status in ("escalated", "with_supervisor"):
@@ -138,6 +141,12 @@ def _latest_decision(s: Session, det: Detection) -> DecisionRecord | None:
                      .order_by(DecisionRecord.line_no.desc())).first()
 
 
+def _waiting(s: Session, case: Case) -> bool:
+    """Whether a step on this case waits for a supervisor (approval_requests without an answer; slice c)."""
+    return s.scalar(select(ApprovalRequest.id).outerjoin(ApprovalDecision, ApprovalDecision.request_id == ApprovalRequest.id)
+                    .where(ApprovalRequest.case_id == case.id, ApprovalDecision.id.is_(None)).limit(1)) is not None
+
+
 def view(s: Session, case: Case) -> dict | None:
     """The seven fields (reason, evidence, owner, priority, status, time, outcome) as one answer."""
     rec = current(s, case)
@@ -158,7 +167,7 @@ def view(s: Session, case: Case) -> dict | None:
     return dict(id=rec.id, action_id=rec.action_id, title=rec.title, next_investigation=rec.next_investigation,
                 human_review_required=rec.human_review_required, reason=rec.reason, evidence=rec.evidence,
                 owner=dict(name=owner.name if owner else None, source=source), priority=rec.priority, priority_source="concern level",
-                status=status_of(case.status, [(a.type, a.status) for a in actions], d and d.decision),
+                status=status_of(case.status, [(a.type, a.status) for a in actions], d and d.decision, _waiting(s, case)),
                 rm_decision=d and dict(decision=d.decision, reason=d.reason, final_action_id=d.final_action_id,
                                        action_changed=d.final_action_id != rec.action_id),
                 recommended_at=rec.recommended_at.isoformat(), outcome=dict(state="recorded" if text else "open", text=text),

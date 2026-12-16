@@ -36,6 +36,13 @@ CODES: dict[str, str] = {
     "close_needs_explanation": "closing a case needs an explanation",
     "open_actions_first": "finish or cancel the open actions first",
     "supervisor_only_return": "only a supervisor returns an escalation",
+    # supervisor approval (Stage 5 slice c)
+    "awaiting_approval": "this case is waiting for a supervisor's approval",
+    "no_supervisor_to_approve": "no other supervisor of this team can approve this step",
+    "no_pending_approval": "this case is not waiting for an approval",
+    "approval_needs_team_supervisor": "only a supervisor of the relationship manager's team can decide this",
+    "cannot_approve_own_request": "you asked for this step: another supervisor must decide it",
+    "refusal_needs_note": "a refusal needs a note",
     "unknown_action_type": "unknown action type",
     "action_not_allowed_in_status": "an action cannot be added to a case in its current status",
     "owner_not_eligible": "the owner must be a manager or supervisor who can see this case",

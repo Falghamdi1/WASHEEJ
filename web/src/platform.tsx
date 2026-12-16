@@ -8,10 +8,13 @@ export type Me = { name: string; email: string; role: Role; customers: string[];
 export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior' | 'reviewer'
 export type Action = { id: number; type: string; status: string; owner: string | null; due_on: string | null; notes: string; outcome: string; created_at: string; completed_at: string | null }
 export type Next = { step: string; action: string | null; who: string | null; mine: boolean }
+/** A step waiting for a supervisor of the RM's team (Stage 5 slice c). The case does not move until they answer. */
+export type Approval = { kind: string; requested_by: string | null; requested_at: string; note: string; concern: string; owner: string | null; due_on: string | null }
 export type Workflow = {
   case_id: string; status: string; allowed: string[]; action_types: string[]; assignee: string | null; manager: string | null; actions: Action[]
   next: Next | null; raised_by: string | null; escalated_at: string | null; opened_at: string | null; contact: 'none' | 'pending' | 'done'
   outcome: string; owners: { id: number; name: string }[]
+  approval: Approval | null
   history: { event: string; to: string; by: string | null; note: string; at: string }[]
 }
 
@@ -64,16 +67,20 @@ const NOTICE: Record<string, Pair> = {
   new_case: ['New case assigned to you', 'حالة جديدة أسندت إليك'], escalated: ['A case was escalated to you', 'صُعّدت إليك حالة'],
   to_supervisor: ['A case needs your decision', 'حالة تحتاج قرارك'], returned: ['The supervisor returned a case', 'أعاد المشرف الحالة'],
   action_assigned: ['An action was assigned to you', 'أسند إليك إجراء'],
+  approval_requested: ['A step needs your approval', 'خطوة تحتاج موافقتك'], approval_granted: ['Your request was approved', 'تمت الموافقة على طلبك'],
+  approval_refused: ['Your request was refused', 'رُفض طلبك'],
 }
 const STEP: Record<string, Pair> = {
   start_review: ['Start review', 'ابدأ المراجعة'], escalate: ['Escalate to the manager', 'صعّد إلى المدير'], accept: ['Accept the case', 'استلم الحالة'],
   resume: ['Back to review', 'أعد للمراجعة'], return_from_supervisor: ['Return to the manager', 'أعد إلى المدير'], close: ['Close the case', 'أغلق الحالة'],
+  approve: ['Approve', 'وافق'], refuse: ['Refuse', 'ارفض'],
 }
 const NEXT: Record<string, Pair> = {
   review: ['Start the review', 'بدء المراجعة'], escalate_or_finish: ['Review and escalate', 'المراجعة والتصعيد'], accept: ['Accept the escalation', 'استلام التصعيد'],
   choose_action: ['Decide and choose an action', 'اتخاذ القرار واختيار الإجراء'], carry_out: ['Carry out', 'تنفيذ'],
   supervisor_decides: ["Supervisor's decision", 'قرار المشرف'], check_again: ['Check again, then continue', 'إعادة الفحص ثم المتابعة'],
   close_or_follow_up: ['Close the case or add a follow-up', 'إغلاق الحالة أو إضافة متابعة'],
+  approve_or_refuse: ["Supervisor's approval", 'موافقة المشرف'],
 }
 export const nextName = (n: Next, ar: boolean) => (n.step === 'carry_out' && n.action ? `${pick(NEXT, n.step, ar)}: ${pick(ACTION, n.action, ar)}` : pick(NEXT, n.step, ar))
 /** Demonstration accounts carry "(demo)" in their names; the screens already say the data is synthetic. */
@@ -92,10 +99,15 @@ export const actionName = (k: string, ar: boolean) => pick(ACTION, k, ar)
 export const actionStatusName = (k: string, ar: boolean) => pick(ACTION_STATUS, k, ar)
 export const noticeName = (k: string, ar: boolean) => pick(NOTICE, k, ar)
 export const stepName = (k: string, ar: boolean) => pick(STEP, k, ar)
+/** What a waiting request asks for: closing the case, or the action it would add. */
+export const approvalKindName = (k: string, ar: boolean) => (k === 'close' ? (ar ? 'إغلاق الحالة' : 'Closing the case') : actionName(k, ar))
 export const historyName = (event: string, ar: boolean) => {
   const [head, tail] = event.split(':')
   if (head === 'created') return ar ? 'أُنشئت الحالة' : 'Case created'
   if (head === 'add_action') return `${ar ? 'إجراء' : 'Action'}: ${actionName(tail, ar)}`
   if (head === 'action') return `${ar ? 'حالة الإجراء' : 'Action'}: ${actionStatusName(tail, ar)}`
+  if (head === 'approval_asked') return `${ar ? 'طلب موافقة' : 'Approval requested'}: ${approvalKindName(tail, ar)}`
+  if (head === 'approval_granted') return ar ? 'وافق المشرف' : 'Supervisor approved'
+  if (head === 'approval_refused') return ar ? 'رفض المشرف' : 'Supervisor refused'
   return stepName(event, ar)
 }

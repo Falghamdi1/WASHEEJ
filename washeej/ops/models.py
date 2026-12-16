@@ -24,7 +24,7 @@ GENERATORS = ("template", "llm")
 SCORE_KINDS = ("anomaly_score", "rank", "evidence_balance")        # none of them is a probability (no probability on screen)
 # History: the application role may add rows but never change or delete them (roles.sql; migration 0003 for upgrades)
 HISTORY_TABLES = ("audit_log", "case_events", "evidence_items", "investigations", "alternative_explanations", "recommendations",
-                  "risk_assessments", "model_versions", "prediction_logs", "decisions")
+                  "risk_assessments", "model_versions", "prediction_logs", "decisions", "approval_requests", "approval_decisions")
 # RM decisions (washeej/workflow.py REASONS, Decision); slice d, migration 0004
 DECISIONS = ("approve", "edit", "dismiss")
 DECISION_REASONS = ("evidence_convincing", "matches_rm_knowledge", "action_adjusted", "wording_adjusted",
@@ -32,6 +32,9 @@ DECISION_REASONS = ("evidence_convincing", "matches_rm_knowledge", "action_adjus
                     "business_reason_known", "not_material", "other")
 # Stage 5 slice b (migration 0005): priority of a recommendation, taken only from the case's concern level
 PRIORITIES = ("high", "medium", "low")
+# Stage 5 slice c (migration 0006): steps that wait for a supervisor (S5-4). The kind is the step as it was asked for.
+APPROVAL_KINDS = ("close", "close_with_explanation", "refer_department")
+APPROVAL_DECISIONS = ("approved", "refused")
 
 
 def now() -> datetime:
@@ -358,3 +361,30 @@ class DecisionRecord(Row, Base):
     __table_args__ = (UniqueConstraint("dataset", "line_no"), Index("ix_decisions_dataset_alert", "dataset", "alert_ref"),
                       _one_of("decision", DECISIONS), _one_of("reason", DECISION_REASONS),
                       _one_of("report_verdict", VERDICTS), _one_of("generated_by", GENERATORS))
+
+
+# ------------------------------------------------------------------------------------------------ Stage 5 slice c (0006)
+class ApprovalRequest(Row, Base):
+    """A step that waits for a supervisor of the RM's team (washeej/ops/service.py needs_approval). History: rows are added,
+    never changed. The case keeps its status while the request waits; nothing else may move it."""
+    __tablename__ = "approval_requests"
+    case_id: Mapped[int] = mapped_column(ForeignKey("cases.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(30))
+    requested_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    concern: Mapped[str] = mapped_column(String(30))               # the case's concern level when it was asked
+    from_status: Mapped[str] = mapped_column(String(20))           # the case status when it was asked
+    note: Mapped[str] = mapped_column(Text)                        # the explanation (closing) or the action notes
+    owner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))     # an action: who would carry it out
+    due_on: Mapped[date | None] = mapped_column(Date)
+    __table_args__ = (_one_of("kind", APPROVAL_KINDS),)
+
+
+class ApprovalDecision(Row, Base):
+    """The supervisor's answer to one request. History: rows are added, never changed; one answer per request."""
+    __tablename__ = "approval_decisions"
+    request_id: Mapped[int] = mapped_column(ForeignKey("approval_requests.id"), unique=True)
+    decided_by: Mapped[int] = mapped_column(ForeignKey("users.id"))
+    decision: Mapped[str] = mapped_column(String(10))
+    note: Mapped[str] = mapped_column(Text, default="")
+    action_id: Mapped[int | None] = mapped_column(ForeignKey("actions.id"))   # the action the approval created, if any
+    __table_args__ = (_one_of("decision", APPROVAL_DECISIONS),)

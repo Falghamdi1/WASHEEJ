@@ -104,7 +104,7 @@
   "status": 403
  },
  "reviewer GET /api/ops/cases/ALM-00020": {
-  "sha256": "b966eacef131652f58b45b06c4f18b77bbfa4404c3eeb8ee466fd2f508be32f0",
+  "sha256": "e6228568c0351f613ab69d93c342e5de6d92555f00874aaf0cf2e4fc12ff64f7",
   "status": 200
  },
  "reviewer GET /api/ops/me": {
@@ -164,7 +164,7 @@
   "status": 403
  },
  "rm GET /api/ops/cases/ALM-00009": {
-  "sha256": "4b1fc24b262b9e716cb70269325e858931bddfd3c9195e57bc9bcd39380dc8ed",
+  "sha256": "3faca9501a3aa7a3ba16b953614b2dd7887fe81994f5d4a7df39ae24e1e8db15",
   "status": 200
  },
  "rm GET /api/ops/me": {

@@ -72,6 +72,8 @@ def test_every_state_names_one_next_step_and_who_owns_it(platform):
     w = platform["rm"].post(f"/api/ops/actions/{action}", json={"status": "done", "outcome": "Spoke with the customer"}).json()
     assert w["contact"] == "done" and w["next"]["step"] == "close_or_follow_up" and w["outcome"] == "Spoke with the customer"
     w = step(platform, "rm", "close", note="Reviewed, no further action")
+    assert w["next"]["step"] == "approve_or_refuse" and w["approval"]["kind"] == "close"   # Stage 5 slice c: this case is early_warning, so closing it waits for a supervisor
+    w = step(platform, "supervisor", "approve")
     assert w["next"] is None and w["outcome"] == "Reviewed, no further action"
 
 

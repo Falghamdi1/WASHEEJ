@@ -229,6 +229,7 @@ def test_0005_will_not_go_down_over_recommendation_history(tmp_path):
         n = s.query(Recommendation).count()
     engine.dispose()
     assert n > 0
+    db.downgrade(url, "0005")                         # 0006 holds no approvals here, so it steps down first
     with pytest.raises(Exception, match="history"):
         db.downgrade(url, "0004")
     e = db.make_engine(url)

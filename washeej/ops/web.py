@@ -80,13 +80,24 @@ def _names(s: Session, ids) -> dict[int, str]:
     return {u.id: u.name for u in s.scalars(select(User).where(User.id.in_({i for i in ids if i})))}
 
 
-def _allowed(view: Viewer, case: Case) -> list[str]:
+def _allowed(s: Session, view: Viewer, case: Case, waiting) -> list[str]:
+    if waiting is not None:                                  # nothing else moves the case while a step waits (slice c)
+        deciders = service.approvers_for(s, case, waiting.requested_by)
+        return ["approve", "refuse"] if view.access.can("act") and view.access.user.id in deciders else []
     out = [op for op, (capability, sources, _) in service.TRANSITIONS.items() if case.status in sources and view.access.can(capability)
            and (op != "return_from_supervisor" or view.access.user.role == "supervisor")
            and (op != "escalate" or case.rm_user_id != view.access.user.id)]
     if case.status in service.ACTION_FROM and view.access.can("act"):
         out.append("add_action")
     return sorted(out)
+
+
+def _approval(waiting, names: dict[int, str]) -> dict | None:
+    if waiting is None:
+        return None
+    return dict(kind=waiting.kind, requested_by=names.get(waiting.requested_by), requested_at=waiting.created_at.isoformat(),
+                note=waiting.note, concern=waiting.concern, owner=names.get(waiting.owner_id),
+                due_on=waiting.due_on and waiting.due_on.isoformat())
 
 
 def _owners(s: Session, view: Viewer, case: Case) -> list[dict]:
@@ -101,8 +112,9 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
     actions = list(s.scalars(select(Action).where(Action.case_id == case.id).order_by(Action.id)))
     history = list(s.scalars(select(CaseEvent).where(CaseEvent.case_id == case.id).order_by(CaseEvent.id)))
     coming = service.next_step(s, case, actions)
+    waiting = service.pending_approval(s, case)
     names = _names(s, [case.assignee_id, case.rm_user_id, coming and coming["user_id"], *[a.owner_id for a in actions],
-                       *[h.actor_id for h in history]])
+                       *[h.actor_id for h in history], waiting and waiting.requested_by, waiting and waiting.owner_id])
     raised = next((h.actor_id for h in history if h.event == "escalate"), None)
     outcome = next((h.note for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), "") \
         if case.status == "closed" else next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome and a.type not in service.ROUTING_ACTIONS), "")
@@ -111,8 +123,8 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
                              mine=coming["user_id"] == view.user_id),
         raised_by=names.get(raised), escalated_at=next((h.created_at.isoformat() for h in history if h.event == "escalate"), None),
         opened_at=history[0].created_at.isoformat() if history else None, contact=service.contact_state(actions), outcome=outcome,
-        owners=_owners(s, view, case), recommendation=recommendations.view(s, case),
-        case_id=alert_ref, status=case.status, allowed=_allowed(view, case), action_types=list(ACTION_TYPES),
+        owners=_owners(s, view, case), recommendation=recommendations.view(s, case), approval=_approval(waiting, names),
+        case_id=alert_ref, status=case.status, allowed=_allowed(s, view, case, waiting), action_types=list(ACTION_TYPES),
         assignee=names.get(case.assignee_id), manager=names.get(case.rm_user_id), updated_at=case.updated_at.isoformat(),
         actions=[dict(id=a.id, type=a.type, status=a.status, owner=names.get(a.owner_id), due_on=a.due_on and a.due_on.isoformat(),
                       notes=a.notes, outcome=a.outcome, created_at=a.created_at.isoformat(),
@@ -171,7 +183,8 @@ def new_action(alert_ref: str, request: Request, body: dict = Body(...), view: V
 
 STEPS = {"start_review": lambda s, a, c, note: service.start_review(s, a, c), "escalate": service.escalate,
          "accept": lambda s, a, c, note: service.accept(s, a, c), "resume": lambda s, a, c, note: service.resume(s, a, c),
-         "return_from_supervisor": service.return_from_supervisor, "close": service.close}
+         "return_from_supervisor": service.return_from_supervisor, "close": service.close,
+         "approve": service.approve, "refuse": service.refuse}
 
 
 @router.post("/cases/{alert_ref}/{step}")
