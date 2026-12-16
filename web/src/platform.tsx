@@ -73,7 +73,7 @@ const NOTICE: Record<string, Pair> = {
 const STEP: Record<string, Pair> = {
   start_review: ['Start review', 'ابدأ المراجعة'], escalate: ['Escalate to the manager', 'صعّد إلى المدير'], accept: ['Accept the case', 'استلم الحالة'],
   resume: ['Back to review', 'أعد للمراجعة'], return_from_supervisor: ['Return to the manager', 'أعد إلى المدير'], close: ['Close the case', 'أغلق الحالة'],
-  approve: ['Approve', 'وافق'], refuse: ['Refuse', 'ارفض'],
+  approve: ['Approve the request', 'الموافقة على الطلب'], refuse: ['Refuse the request', 'رفض الطلب'],
 }
 const NEXT: Record<string, Pair> = {
   review: ['Start the review', 'بدء المراجعة'], escalate_or_finish: ['Review and escalate', 'المراجعة والتصعيد'], accept: ['Accept the escalation', 'استلام التصعيد'],
