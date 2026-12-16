@@ -203,9 +203,9 @@ def test_the_case_and_customer_views_show_the_recorded_outcome(tmp_path):
         assert rows["synthetic"] is True and mine["resolution"] == "no_action_needed" and mine["status"] == "closed"
         for c in rows["cases"]:                                             # counts and codes only, no amounts
             assert set(c) == {"case_id", "data_month", "concern", "status", "closed_at", "resolution", "explanation"}
-        other = client("rm001")
-        if not any(c["case_id"] == ref for c in other.get("/api/ops/queue").json()["cases"]):
-            assert other.get(f"/api/ops/customers/{cust}/cases").status_code == 404
+        outsider = client("junior.logistics")                               # logistics only; this customer is not theirs
+        assert not any(c["case_id"] == ref for c in outsider.get("/api/ops/queue").json()["cases"])
+        assert outsider.get(f"/api/ops/customers/{cust}/cases").status_code == 404
 
         team = client("supervisor").get("/api/ops/team").json()
         assert team["by_resolution"] == {"no_action_needed": 1}
@@ -216,7 +216,7 @@ def test_the_case_and_customer_views_show_the_recorded_outcome(tmp_path):
 
 def test_no_screen_turns_outcomes_into_money():
     """Where outcomes are shown (case panel, customer view, team counts) no money formatter is used next to them."""
-    for name in ("CaseActions.tsx", "pages/CustomerView.tsx", "v3/OverviewExtras.tsx"):
+    for name in ("CaseActions.tsx", "CaseJourney.tsx", "pages/CustomerView.tsx", "v3/OverviewExtras.tsx"):
         text = (ROOT / "web" / "src" / name).read_text(encoding="utf-8")
         for line in text.splitlines():
             if "resolution" in line:

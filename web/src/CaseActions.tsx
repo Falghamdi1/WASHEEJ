@@ -47,10 +47,11 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
   }
   const withNote = (chosen: string) => [chosen, note.trim()].filter(Boolean).join(' · ')
   const presets = step ? REASONS[step] : type === 'close_with_explanation' ? REASONS.close_with_explanation : null
-  const chosen = reason || (presets ? say(presets[0]) : '')
-  const press = (s: string) => { setError(null); if (NEEDS_REASON.has(s)) { reset(); setStep(s) } else run(`/api/ops/cases/${w.case_id}/${s}`, {}) }
-  // closing records one outcome from the closed list, besides the explanation (slice d)
+  // closing records one outcome from the closed list, besides the explanation (slice d); neither is pre-selected there,
+  // so the explanation recorded is one the person chose and cannot contradict the outcome by default
   const closing = step === 'close' || type === 'close_with_explanation'
+  const chosen = reason || (presets && !closing ? say(presets[0]) : '')
+  const press = (s: string) => { setError(null); if (NEEDS_REASON.has(s)) { reset(); setStep(s) } else run(`/api/ops/cases/${w.case_id}/${s}`, {}) }
   const confirm = () => step ? run(`/api/ops/cases/${w.case_id}/${step}`, { note: withNote(chosen), resolution: closing ? resolution : undefined })
     : run(`/api/ops/cases/${w.case_id}/actions`, { type, notes: presets ? withNote(chosen) : note.trim(), due_on: due || undefined, owner_id: owner ? Number(owner) : undefined,
       resolution: closing ? resolution : undefined })
@@ -66,7 +67,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
           <span className="small muted">{ar ? 'طلبها' : 'Asked by'} {person(waiting.requested_by)} · <span className="num">{when(waiting.requested_at, ar)}</span>
             {waiting.owner && <> · {ar ? 'المسؤول' : 'Owner'}: {person(waiting.owner)}</>}
             {waiting.due_on && <> · {ar ? 'المتابعة بحلول' : 'Follow up by'} <span className="num">{waiting.due_on}</span></>}</span>
-          {waiting.resolution && <span className="small">{ar ? 'النتيجة المسجّلة' : 'Outcome to record'}: <b>{resolutionName(waiting.resolution, ar)}</b></span>}
+          {waiting.resolution && <span className="small">{ar ? 'النتيجة التي ستُسجَّل' : 'Outcome to record'}: <b>{resolutionName(waiting.resolution, ar)}</b></span>}
           {waiting.note && <div className="small" dir="auto">{waiting.note}</div>}
           <span className="small muted">{ar ? 'لا تتغير الحالة حتى يوافق المشرف أو يرفض.' : 'The case does not move until the supervisor approves or refuses.'}</span>
         </div>)}
@@ -107,7 +108,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
             </div>)}
           <label className="f">{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <div className="row">
-            <button className="btn sm primary" disabled={busy || (closing && !resolution)} onClick={confirm}>{ar ? 'تأكيد' : 'Confirm'}</button>
+            <button className="btn sm primary" disabled={busy || (closing && (!resolution || !(chosen || note.trim())))} onClick={confirm}>{ar ? 'تأكيد' : 'Confirm'}</button>
             <button className="btn sm ghost" onClick={reset}>{ar ? 'إلغاء' : 'Cancel'}</button>
           </div>
         </div>)}
