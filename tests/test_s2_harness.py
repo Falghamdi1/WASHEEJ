@@ -36,6 +36,8 @@ def test_every_seed_in_a_local_manifest_is_in_the_used_list():
     allowed = S.USED | (set(S.FRESH["val"]) if FZ.SPEC.exists() else set()) | (set(S.FRESH["test"]) if sealed_test_allowed() else set())
     from eval import s2_v2_seeds as SD2     # V2 validation seeds exist only with the V2 frozen file AND the recorded user approval (Amendment A3)
     allowed |= set(SD2.FRESH_V2) if (SD2.FROZEN_V2.exists() and SD2.APPROVAL.exists()) else set()
+    from eval import s4_agent as S4         # Stage 4 held-out seeds 72020-72026 (step 6 amendment, 15 Dec 2026, docs/program/17_Stage4_Protocol.md);
+    allowed |= set(S4.HELD_OUT_SEEDS)       # kept out of the frozen USED list on purpose (s2_seeds.py is hash-frozen; S4 asserts they are not in it)
     assert seen <= allowed, sorted(seen - allowed)
 
 
