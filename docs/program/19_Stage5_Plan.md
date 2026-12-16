@@ -1,7 +1,7 @@
 # Program Stage 5: RM workflow and case management, plan
 
 16 Dec 2026, branch `post-hackathon` (local, not pushed). **SYNTHETIC DATA ONLY.** A prototype, not production ready.
-**Written for the user's approval; no Stage 5 code is written before it.**
+**Approved by the user on 16 Dec 2026 ("Approve all"): the plan and S5-1 to S5-6 as recommended, including `npm ci` in `WASHEEJ_PROGRAM/web`.**
 
 Roadmap (`01_Roadmap.md`, Stage 5): recommendation records with reason, evidence, owner, priority, status, time and
 outcome; a supervisor approval step; a customer view separating product-level from relationship-wide change; resolution
