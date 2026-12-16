@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from washeej.api.paging import Limit, Offset, one_of, page
-from washeej.ops import audit, db, policy, service
+from washeej.ops import audit, db, policy, recommendations, service
 from washeej.ops.decision_store import DbDecisionLog
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
 from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
@@ -111,7 +111,7 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
                              mine=coming["user_id"] == view.user_id),
         raised_by=names.get(raised), escalated_at=next((h.created_at.isoformat() for h in history if h.event == "escalate"), None),
         opened_at=history[0].created_at.isoformat() if history else None, contact=service.contact_state(actions), outcome=outcome,
-        owners=_owners(s, view, case),
+        owners=_owners(s, view, case), recommendation=recommendations.view(s, case),
         case_id=alert_ref, status=case.status, allowed=_allowed(view, case), action_types=list(ACTION_TYPES),
         assignee=names.get(case.assignee_id), manager=names.get(case.rm_user_id), updated_at=case.updated_at.isoformat(),
         actions=[dict(id=a.id, type=a.type, status=a.status, owner=names.get(a.owner_id), due_on=a.due_on and a.due_on.isoformat(),

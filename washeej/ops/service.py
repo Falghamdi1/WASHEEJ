@@ -8,7 +8,7 @@ import pandas as pd
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from washeej.ops import audit, policy
+from washeej.ops import audit, policy, recommendations
 from washeej.ops.models import (ACTION_TYPES, Action, Case, CaseEvent, Customer, Detection, Escalation, EvidenceRow, Grant,
                                 Notification, Sector, Team, TeamMember, User, now)
 from washeej.workflow import report_hash
@@ -80,7 +80,10 @@ def sync_cases(s: Session, engine) -> int:
                     report_sha256=report_hash(inv.report))
         s.add(case)
         s.flush()
-        s.add(CaseEvent(case_id=case.id, event="created", to_status="new"))
+        created = CaseEvent(case_id=case.id, event="created", to_status="new")
+        s.add(created)
+        s.flush()
+        recommendations.record(s, case, inv, at=created.created_at)          # Stage 5 slice b: fixed facts, history
         notify(s, case.assignee_id, case, "new_case")
         added += 1
     s.flush()
@@ -88,7 +91,7 @@ def sync_cases(s: Session, engine) -> int:
 
 
 # ------------------------------------------------------------------------------------------------ where a case stands
-ROUTING_ACTIONS = {"escalate_supervisor", "continue_monitoring"}     # finishing these does not carry out the step
+ROUTING_ACTIONS = recommendations.ROUTING_ACTIONS            # finishing these does not carry out the step
 
 
 def next_step(s: Session, case: Case, actions: list[Action]) -> dict | None:
@@ -242,7 +245,9 @@ def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes:
     owner = s.get(User, owner_id) if owner_id else access.user
     if owner is None or not policy.access_for(s, owner, access.dataset).sees_case(case.id) or owner.role not in ("rm", "supervisor"):
         raise WorkflowError("owner_not_eligible", "the owner must be a manager or supervisor who can see this case")
-    action = Action(case_id=case.id, type=type_, owner_id=owner.id, notes=notes.strip(), due_on=due_on)
+    rec = recommendations.current(s, case)
+    action = Action(case_id=case.id, type=type_, owner_id=owner.id, notes=notes.strip(), due_on=due_on,
+                    recommendation_id=rec.id if rec else None)
     s.add(action)
     s.flush()
     to = {"escalate_supervisor": "with_supervisor", "continue_monitoring": "monitoring", "close_with_explanation": "closed"}.get(type_, "action_open")

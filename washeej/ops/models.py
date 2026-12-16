@@ -30,6 +30,8 @@ DECISIONS = ("approve", "edit", "dismiss")
 DECISION_REASONS = ("evidence_convincing", "matches_rm_knowledge", "action_adjusted", "wording_adjusted",
                     "known_seasonal_or_one_off", "customer_already_contacted", "evidence_wrong_or_stale",
                     "business_reason_known", "not_material", "other")
+# Stage 5 slice b (migration 0005): priority of a recommendation, taken only from the case's concern level
+PRIORITIES = ("high", "medium", "low")
 
 
 def now() -> datetime:
@@ -209,6 +211,7 @@ class Action(Row, Base):
     outcome: Mapped[str] = mapped_column(Text, default="")
     completed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+    recommendation_id: Mapped[int | None] = mapped_column(ForeignKey("recommendations.id"))      # 0005: what the action carries out
     __table_args__ = (_one_of("type", ACTION_TYPES), _one_of("status", ACTION_STATUSES))
 
 
@@ -234,8 +237,8 @@ class AuditEntry(Row, Base):
 
 
 # ------------------------------------------------------------------------------------------------ Stage 3 slice c (0003)
-# History tables (HISTORY_TABLES): rows are added, never changed. Nothing writes them yet; storing the engine's runs here
-# is a later step. Evidence stays in evidence_items.
+# History tables (HISTORY_TABLES): rows are added, never changed. Since Stage 5 slice b, sync_cases writes one investigation,
+# its alternative explanations and one recommendation per stored case. Evidence stays in evidence_items.
 class ModelVersion(Row, Base):
     """A frozen model's identity, the same fields as a Stage 2 freeze spec. No simulator parameters."""
     __tablename__ = "model_versions"
@@ -294,7 +297,15 @@ class Recommendation(Row, Base):
     title: Mapped[str] = mapped_column(String(200))
     next_investigation: Mapped[str] = mapped_column(Text, default="")
     human_review_required: Mapped[bool] = mapped_column(Boolean, default=True)
-    __table_args__ = (CheckConstraint("human_review_required", name="human_review"),)
+    # Stage 5 slice b (0005). Fixed facts only; owner, status and outcome come from the rows that link here
+    # (washeej/ops/recommendations.py). reason: verdict, scope, confidence, concern, the playbook rule that chose the action
+    # and the rule that set the verdict. evidence: ids for / against, and the items that may not support a claim.
+    reason: Mapped[dict] = mapped_column(JSON)
+    evidence: Mapped[dict] = mapped_column(JSON)
+    priority: Mapped[str] = mapped_column(String(10))
+    recommended_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))   # when the case was opened, also when backfilled
+    backfilled: Mapped[bool] = mapped_column(Boolean, default=False)
+    __table_args__ = (CheckConstraint("human_review_required", name="human_review"), _one_of("priority", PRIORITIES))
 
 
 class RiskAssessment(Row, Base):

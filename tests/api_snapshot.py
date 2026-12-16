@@ -17,7 +17,7 @@ from pathlib import Path
 
 FIXTURE = Path(__file__).parent / "fixtures" / "s3e_api_snapshot.json"
 CLOCK = {"at", "created_at", "updated_at", "opened_at", "escalated_at", "completed_at", "decided_at",
-         "wall_time", "wall_seconds", "records_per_second", "run_id"}      # wall clock, not engine state
+         "wall_time", "wall_seconds", "records_per_second", "run_id", "recommended_at"}      # wall clock, not engine state
 REVIEWER = "reviewer.snapshot@washeej.example"
 
 

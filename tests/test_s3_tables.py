@@ -20,6 +20,9 @@ from washeej.ops.models import HISTORY_TABLES, Base           # noqa: E402
 NEW = {"investigations", "alternative_explanations", "recommendations", "risk_assessments", "model_versions",
        "prediction_logs"}
 NOW = "current_timestamp"
+# Stage 5 slice b (0005): the fields a recommendation must have
+REC_COLS = "reason, evidence, priority, recommended_at, backfilled,"
+REC_VALS = "'{}', '{}', 'low', current_timestamp, false"
 
 
 def _exec(url_, sql: str, **params):
@@ -69,8 +72,8 @@ def _chain(url_) -> dict:
     inv = _scalar(url_, "select id from investigations where detection_id = :d", d=det)
     _exec(url_, f"insert into alternative_explanations (investigation_id, hypothesis, support, against, score, label, created_at) "
                 f"values (:i, 'seasonal', 0.4, 0.1, 0.6, 'Moderate evidence', {NOW})", i=inv)
-    _exec(url_, f"insert into recommendations (investigation_id, action_id, title, next_investigation, human_review_required, created_at) "
-                f"values (:i, 'PB-INC-1', 'Gather more evidence', 'Check payroll', true, {NOW})", i=inv)
+    _exec(url_, f"insert into recommendations (investigation_id, action_id, title, next_investigation, human_review_required, {REC_COLS} "
+                f"created_at) values (:i, 'PB-INC-1', 'Gather more evidence', 'Check payroll', true, {REC_VALS}, {NOW})", i=inv)
     _exec(url_, f"insert into risk_assessments (customer_id, as_of, model_version_id, score_kind, score, tier, label, created_at) "
                 f"values (:c, :a, :m, 'anomaly_score', 2.5, 'alert', '', {NOW})", c=cust, a=date(2026, 1, 31), m=mv)
     _exec(url_, f"insert into prediction_logs (model_version_id, customer_id, as_of, output, threshold, flagged, input_sha256, created_at) "
@@ -133,8 +136,8 @@ def test_the_database_enforces_closed_lists_and_human_review(url):  # noqa: F811
          f"values (:i, 'seasonal', 0, 0, 0.1, 'Weak evidence', {NOW})", dict(i=ids["investigation"])),        # duplicate
         ("insert into alternative_explanations (investigation_id, hypothesis, support, against, score, label, created_at) "
          f"values (:i, 'contraction', 0, 0, 1.5, 'Weak evidence', {NOW})", dict(i=ids["investigation"])),      # score > 1
-        ("insert into recommendations (investigation_id, action_id, title, next_investigation, human_review_required, created_at) "
-         f"values (:i, 'PB-X', 'x', '', false, {NOW})", dict(i=ids["investigation"])),                         # human decides
+        (f"insert into recommendations (investigation_id, action_id, title, next_investigation, human_review_required, {REC_COLS} "
+         f"created_at) values (:i, 'PB-X', 'x', '', false, {REC_VALS}, {NOW})", dict(i=ids["investigation"])),  # human decides
         ("insert into risk_assessments (customer_id, as_of, model_version_id, score_kind, score, tier, label, created_at) "
          f"values (:c, :a, null, 'probability', 0.9, null, '', {NOW})", dict(c=ids["customer"], a=date(2026, 2, 1))),
         ("insert into prediction_logs (model_version_id, customer_id, as_of, output, threshold, flagged, input_sha256, created_at) "
