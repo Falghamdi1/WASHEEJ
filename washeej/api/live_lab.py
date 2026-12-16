@@ -15,7 +15,8 @@ import re
 
 import numpy as np
 import pandas as pd
-from fastapi import APIRouter, Body, Depends, HTTPException, Request
+from fastapi import APIRouter, Body, Depends, Request
+from washeej.api.refusal import refuse
 from fastapi.responses import Response, StreamingResponse
 
 from washeej.live import sources
@@ -69,11 +70,11 @@ def check(name: str, view: Viewer = Depends(lab_user)):
     try:
         sources.folder(name)
     except ValueError:
-        raise HTTPException(404, "unknown dataset")
+        raise refuse(404, "unknown_dataset")
     frames, feeds, rep = sources.load(name, raw=False)
     info = next((d for d in sources.discover() if d["name"] == name), None)
     if info is None:
-        raise HTTPException(404, "unknown dataset")
+        raise refuse(404, "unknown_dataset")
     return out(dict(report=rep.to_json(), info=info))
 
 
@@ -87,12 +88,12 @@ def control(request: Request, body: dict = Body(...), view: Viewer = Depends(lab
         if act == "load":
             name = str(body.get("dataset", ""))
             if not any(d["name"] == name for d in sources.discover()):
-                raise HTTPException(404, "unknown dataset")
+                raise refuse(404, "unknown_dataset")
             lab.load(name, body.get("start") or None, body.get("end") or None, raw=bool(body.get("raw", True)))
             if view.on:
                 audit_now(request, view.user_id, "live_lab_load", "dataset", name)
         elif lab.engine is None and act not in ("speed", None):
-            raise HTTPException(409, "choose a dataset first")
+            raise refuse(409, "choose_dataset_first")
         elif act == "reset":
             lab.reset()
         elif act in ("start", "resume"):
@@ -105,12 +106,12 @@ def control(request: Request, body: dict = Body(...), view: Viewer = Depends(lab
             lab.speed(lab.unit, 0)
             lab.start()
         elif act not in ("speed", None):
-            raise HTTPException(400, "unknown action")
+            raise refuse(400, "unknown_action")
     except IncompatibleDataset as err:
         return Response(json.dumps(dict(error="incompatible", report=_scrub(err.report.to_json())), ensure_ascii=False),
                         status_code=422, media_type="application/json")
     except ValueError as err:
-        raise HTTPException(400, str(err))
+        raise refuse(400, "lab_request_invalid", str(err))
     return out(lab.state())
 
 
@@ -168,7 +169,7 @@ def customer(cid: str, view: Viewer = Depends(lab_user)):
     e = _lab(view).engine
     c = e.customer(cid) if e is not None else None
     if c is None:
-        raise HTTPException(404, "customer not in this dataset")
+        raise refuse(404, "customer_not_in_dataset")
     return out(c)
 
 
@@ -178,7 +179,7 @@ def evaluation(request: Request, view: Viewer = Depends(lab_user)):
     view.require(request, "evaluation")
     e = _lab(view).engine
     if e is None or not e.finished:
-        raise HTTPException(409, "finish the replay first: evaluation is only done after processing")
+        raise refuse(409, "finish_replay_first")
     from eval.live_eval import evaluate                     # the only place the answer key is read
     res = evaluate(e)
     if view.on:
@@ -192,20 +193,20 @@ async def import_dataset(request: Request, view: Viewer = Depends(lab_user)):
     written; written only as a new folder imported_<name>/public; never an answer key."""
     size = int(request.headers.get("content-length") or 0)
     if size > MAX_IMPORT_BYTES:
-        raise HTTPException(413, "import larger than 25 MB")
+        raise refuse(413, "import_too_large")
     raw = await request.body()
     if len(raw) > MAX_IMPORT_BYTES:
-        raise HTTPException(413, "import larger than 25 MB")
+        raise refuse(413, "import_too_large")
     try:
         body = json.loads(raw)
         name = str(body.get("name", "")).strip().lower()
         files = body.get("files") or {}
     except (ValueError, AttributeError):
-        raise HTTPException(400, "expected JSON with name and files")
+        raise refuse(400, "import_bad_json")
     if not re.fullmatch(r"[a-z0-9_]{1,40}", name):
-        raise HTTPException(400, "name: 1-40 lower-case letters, digits or _")
+        raise refuse(400, "import_bad_name")
     if not isinstance(files, dict) or set(files) - set(IMPORT_FILES) or not {"customers", "monthly"} <= set(files):
-        raise HTTPException(400, f"files: customers and monthly are required; allowed: {', '.join(IMPORT_FILES)}")
+        raise refuse(400, "import_missing_files", f"files: customers and monthly are required; allowed: {', '.join(IMPORT_FILES)}")
     frames = {}
     for k, text in files.items():
         if not isinstance(text, str) or not text.strip():
@@ -213,7 +214,7 @@ async def import_dataset(request: Request, view: Viewer = Depends(lab_user)):
         try:
             frames[k] = pd.read_csv(io.StringIO(text), dtype=str, keep_default_na=True)
         except Exception as err:
-            raise HTTPException(400, f"{k}: not a readable CSV ({err})")
+            raise refuse(400, "import_bad_csv", f"{k}: not a readable CSV ({err})")
     for k in list(frames):
         f = frames[k]
         f.columns = [str(c).strip() for c in f.columns]
@@ -224,7 +225,7 @@ async def import_dataset(request: Request, view: Viewer = Depends(lab_user)):
     try:
         path = sources.save_import(name, checked, rep)
     except FileExistsError:
-        raise HTTPException(409, "a dataset with this name already exists")
+        raise refuse(409, "dataset_exists")
     if view.on:
         audit_now(request, view.user_id, "live_lab_import", "dataset", path.name)
     return out(dict(ok=True, dataset=path.name, report=rep.to_json()))

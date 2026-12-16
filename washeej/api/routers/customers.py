@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import pandas as pd
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, Depends, Request
+from washeej.api.refusal import refuse
 
 from washeej.api.core import LEVEL_RANK, SIM, _series, _visible_rows, ok
 from washeej.api.paging import Limit, Offset, page
@@ -46,7 +47,7 @@ def customer_detail(cid: str, request: Request, view: Viewer = Depends(viewer)):
     e = SIM.engine
     ctx = e.ctx
     if ctx is None or cid not in set(ctx.customers.customer_id):
-        raise HTTPException(404, "customer not delivered yet")
+        raise refuse(404, "customer_not_delivered")
     last = e._last_delivered_month()
     cust = ctx.customer(cid)
     held = ctx.products_asof(cid, e.today)

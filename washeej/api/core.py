@@ -11,7 +11,7 @@ import time
 
 import numpy as np
 import pandas as pd
-from fastapi import HTTPException
+from washeej.api.refusal import refuse
 from fastapi.responses import JSONResponse
 
 from washeej import config, i18n
@@ -79,7 +79,7 @@ class Simulation:
     def load(self, dataset: str, start: str | None = None, end: str | None = None, snapshot_day: int = 1) -> None:
         self.pause()
         if dataset not in self.available():
-            raise HTTPException(404, f"dataset {dataset} not loaded")
+            raise refuse(404, "dataset_not_loaded", f"dataset {dataset} not loaded")
         self.engine = Engine(dataset, snapshot_day=snapshot_day, start=start, end=end)
         self.decisions = self.decision_log(dataset)
 

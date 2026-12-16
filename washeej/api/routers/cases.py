@@ -5,7 +5,8 @@ import subprocess
 import time
 
 import pandas as pd
-from fastapi import APIRouter, Body, Depends, HTTPException, Request
+from fastapi import APIRouter, Body, Depends, Request
+from washeej.api.refusal import refuse
 from fastapi.responses import Response
 
 from washeej import config
@@ -61,7 +62,7 @@ def case_detail(case_id: str, request: Request, view: Viewer = Depends(viewer)):
     case_or_404(request, view, e, case_id)
     with e.lock:
         if case_id not in e.cases:
-            raise HTTPException(404, "case not processed yet")
+            raise refuse(404, "case_not_processed")
         c, a, inv, asm, ctx = e.cases[case_id], e.alerts[case_id], e.investigations[case_id], e.assessments.get(case_id), e.ctx
     dx, rep = inv.diagnosis, inv.report
     meas = _trigger(a)
@@ -103,7 +104,7 @@ def decide(case_id: str, request: Request, body: dict = Body(...), view: Viewer 
         d = SIM.decisions.record(rep, body.get("rm_id", e.cases[case_id].customer_id), body["decision"], body["reason"], body.get("note", ""),
                                  final_action_id=body.get("action_id") if body["decision"] == "edit" else None)
     except ValueError as err:
-        raise HTTPException(400, str(err))
+        raise refuse(400, "decision_invalid", str(err))
     with e.lock:
         e._emit("rm.decision", "notice", f"RM decision recorded: {d.decision} ({d.reason}); action {d.final_action_id}.",
                 customer_id=e.cases[case_id].customer_id, case_id=case_id, data={"decision": d.decision, "report_sha256": d.report_sha256})
@@ -131,7 +132,7 @@ def case_report(case_id: str, request: Request, view: Viewer = Depends(viewer)):
     try:
         return ok(build_report(SIM.engine, case_id))
     except KeyError:
-        raise HTTPException(404, "case not processed yet")
+        raise refuse(404, "case_not_processed")
 
 
 @router.get("/api/cases/{case_id}/report.pdf")
@@ -146,9 +147,9 @@ def case_report_pdf(case_id: str, request: Request, lang: str = "en", view: View
     try:
         pdf = render_pdf(str(request.base_url), case_id, lang, **extra)
     except (FileNotFoundError, RuntimeError, OSError, ValueError) as err:
-        raise HTTPException(503, f"PDF engine unavailable ({err}); use the page's Print / Save as PDF instead")
+        raise refuse(503, "pdf_unavailable", f"PDF engine unavailable ({err}); use the page's Print / Save as PDF instead")
     except subprocess.TimeoutExpired:
-        raise HTTPException(503, "PDF engine timed out; use the page's Print / Save as PDF instead")
+        raise refuse(503, "pdf_timeout")
     name = f"WASHEEJ_case_{case_id}_{'ar' if lang == 'ar' else 'en'}_SYNTHETIC.pdf"
     return Response(pdf, media_type="application/pdf", headers={"Content-Disposition": f'attachment; filename="{name}"',
                                                                 "Cache-Control": "no-store"})

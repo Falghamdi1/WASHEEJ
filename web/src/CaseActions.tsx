@@ -37,7 +37,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
 
   const run = async (path: string, body: unknown) => {
     setBusy(true); setError(null)
-    const r = await send<Workflow>(path, body)
+    const r = await send<Workflow>(path, body, ar)
     setBusy(false)
     if (r.error !== null) { setError(r.error); return }
     onChange(r.data); reset()

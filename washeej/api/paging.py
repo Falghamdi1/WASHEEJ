@@ -3,7 +3,8 @@ before, so existing callers are unchanged; with them, the list is cut after scop
 where the cut is. Bounds are checked by FastAPI (422)."""
 from __future__ import annotations
 
-from fastapi import HTTPException, Query
+from fastapi import Query
+from washeej.api.refusal import refuse
 
 MAX_LIMIT = 500
 
@@ -27,5 +28,5 @@ def one_of(name: str, value: str | None, allowed) -> set[str] | None:
     asked = set(value.split(","))
     unknown = sorted(asked - set(allowed))
     if unknown:
-        raise HTTPException(400, f"unknown {name}: {', '.join(unknown)}")
+        raise refuse(400, "unknown_filter_value", f"unknown {name}: {', '.join(unknown)}")
     return asked

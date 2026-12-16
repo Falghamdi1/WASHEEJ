@@ -2,6 +2,7 @@
 // What is shown here is convenience only; every permission is enforced by the server.
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { post } from './api'
+import { refusalText } from './refusals'
 
 export type Me = { name: string; email: string; role: Role; customers: string[]; can: string[] }
 export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior' | 'reviewer'
@@ -28,14 +29,15 @@ export function PlatformProvider({ children }: { children: ReactNode }) {
 }
 export const usePlatform = () => useContext(C)
 
-/** A change request. Returns the new data, or the server's reason for refusing it. */
-export async function send<T>(path: string, body: unknown = {}): Promise<{ data: T; error: null } | { data: null; error: string }> {
+/** A change request. Returns the new data, or the server's reason for refusing it, in the user's language when the
+ *  answer carries a refusal code (Stage 5 slice a; web/src/refusals.ts). */
+export async function send<T>(path: string, body: unknown = {}, ar = false): Promise<{ data: T; error: null } | { data: null; error: string }> {
   try {
     return { data: await post<T>(path, body), error: null }
   } catch (e) {
     const text = String(e)
     const detail = /"detail":\s*"([^"]+)"/.exec(text)
-    return { data: null, error: detail ? detail[1] : text }
+    return { data: null, error: refusalText(text, ar) ?? (detail ? detail[1] : text) }
   }
 }
 

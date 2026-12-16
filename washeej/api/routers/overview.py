@@ -34,6 +34,7 @@ def overview(view: Viewer = Depends(viewer)):
         out["sector_concern"] = sec.reset_index().to_dict("records")
         decided = _decided()
         attn = df[df.concern.isin(["high_priority", "early_warning"]) & ~df.case_id.isin(decided)]
+        out["attention_total"] = int(len(attn))    # the footer counts from this list (Stage 5 slice a: was "Top 5 of 4")
         attn = attn.assign(rank=attn.concern.map(LEVEL_RANK)).sort_values(["rank", "priority_sar"], ascending=False).head(8)
         out["attention"] = attn.drop(columns=["rank"]).to_dict("records")
         out["explanations"] = df.primary_explanation.value_counts().to_dict()

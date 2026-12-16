@@ -12,7 +12,7 @@
   "status": 200
  },
  "demo GET /api/cases/ALM-NOT-THERE": {
-  "sha256": "83a8bc8356c559e94de2dd06ec7660cc2fdadb8c8312841d38ce6e5264beee2e",
+  "sha256": "ea5da64fcf248ce4564d4edb03be46d0e204c74f3d22d1ab8785cf6859715faf",
   "status": 404
  },
  "demo GET /api/cases?concern=early_warning,high_priority": {
@@ -52,7 +52,7 @@
   "status": 200
  },
  "demo GET /api/overview": {
-  "sha256": "a8eb0c3d007e9464f4fbdc88416023731bd86763861cfda85ee5879d8d69fb22",
+  "sha256": "c3f36ae37cad054115380f534e5e41782062bb7c4295c3a39d83a00c1ebcf5e9",
   "status": 200
  },
  "demo GET /api/ready": {
@@ -92,15 +92,15 @@
   "status": 200
  },
  "reviewer GET /api/evaluation": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "reviewer GET /api/lab": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "reviewer GET /api/ops/admin/audit": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "reviewer GET /api/ops/cases/ALM-00020": {
@@ -120,11 +120,11 @@
   "status": 200
  },
  "reviewer GET /api/ops/team": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "reviewer GET /api/overview": {
-  "sha256": "7e3a542c5d4692f1ee800d75a1dcef2d750e9434c9b8840ded96ff25cdb615b9",
+  "sha256": "28f61e319704b5aefe4e4db4cee3399bbdf6e8f156a305fc48979927a89853c6",
   "status": 200
  },
  "reviewer GET /api/state": {
@@ -152,15 +152,15 @@
   "status": 200
  },
  "rm GET /api/evaluation": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "rm GET /api/lab": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "rm GET /api/ops/admin/audit": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "rm GET /api/ops/cases/ALM-00009": {
@@ -180,11 +180,11 @@
   "status": 200
  },
  "rm GET /api/ops/team": {
-  "sha256": "d860cca9189abbbd5e58cbe969f5eff73c38ae08945ecb0614b763f954cc2e92",
+  "sha256": "cd77e4ab19710edc196df259010a28dfd8bd8bfabb7e89b2706c283f2ee305f1",
   "status": 403
  },
  "rm GET /api/overview": {
-  "sha256": "b7bfd41d3eaa11cb6ac03e6d41e21f6dc82bb9b1e991ba9949fb1d531804512a",
+  "sha256": "2f7b273456497c30fbf42284a5aa2c7ee30737049b5129f2ff741f4e021174ff",
   "status": 200
  },
  "rm GET /api/state": {

@@ -5,7 +5,8 @@ import os
 import threading
 from datetime import date
 
-from fastapi import APIRouter, Body, Depends, FastAPI, HTTPException, Query, Request
+from fastapi import APIRouter, Body, Depends, FastAPI, Query, Request
+from washeej.api.refusal import refuse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -42,7 +43,7 @@ router = APIRouter(prefix="/api/ops")
 def signed_in(request: Request) -> Viewer:
     view = viewer(request)
     if not view.on:
-        raise HTTPException(404, "platform mode is off")
+        raise refuse(404, "platform_off")
     return view
 
 
@@ -54,13 +55,13 @@ def _wrap(fn):
                 result = fn(s)
             except service.Forbidden as err:
                 s.commit()
-                raise HTTPException(403, str(err))
+                raise refuse(403, err.code, str(err))
             except service.NotFound as err:
                 s.commit()
-                raise HTTPException(404, str(err))
+                raise refuse(404, err.code, str(err))
             except service.WorkflowError as err:
                 s.rollback()
-                raise HTTPException(409, str(err))
+                raise refuse(409, err.code, str(err))
             s.commit()
             return result
     return run
@@ -71,7 +72,7 @@ def _stored_case(s: Session, request: Request, view: Viewer, alert_ref: str) -> 
     case = s.scalars(select(Case).join(Detection, Case.detection_id == Detection.id)
                      .where(Detection.alert_ref == alert_ref, Detection.dataset == view.access.dataset)).first()
     if case is None or not view.access.sees_case(case.id):
-        raise HTTPException(404, "case not processed yet")
+        raise refuse(404, "case_not_processed")
     return case
 
 
@@ -176,7 +177,7 @@ STEPS = {"start_review": lambda s, a, c, note: service.start_review(s, a, c), "e
 @router.post("/cases/{alert_ref}/{step}")
 def case_step(alert_ref: str, step: str, request: Request, body: dict = Body(default={}), view: Viewer = Depends(signed_in)):
     if step not in STEPS:
-        raise HTTPException(404, "unknown step")
+        raise refuse(404, "unknown_step")
 
     def run(s: Session):
         case = _stored_case(s, request, view, alert_ref)
@@ -190,7 +191,7 @@ def change_action(action_id: int, request: Request, body: dict = Body(...), view
     def run(s: Session):
         action = s.get(Action, action_id)
         if action is None or not view.access.sees_case(action.case_id):
-            raise HTTPException(404, "no such action")
+            raise refuse(404, "no_such_action")
         service.update_action(s, view.access, action, str(body.get("status", "")), str(body.get("outcome", ""))[:1000],
                               str(body["notes"])[:1000] if body.get("notes") else None)
         case = s.get(Case, action.case_id)
@@ -216,7 +217,7 @@ def read_notification(notification_id: int, request: Request, view: Viewer = Dep
     def run(s: Session):
         n = s.get(Notification, notification_id)
         if n is None or n.user_id != view.user_id:
-            raise HTTPException(404, "no such notification")
+            raise refuse(404, "no_such_notification")
         n.read_at = n.read_at or now()
         return dict(ok=True)
     return _wrap(run)(request)
@@ -226,10 +227,10 @@ def read_notification(notification_id: int, request: Request, view: Viewer = Dep
 def contacts(ref: str, request: Request, view: Viewer = Depends(signed_in)):
     if not view.customer(ref):
         _audit_now(request, view.user_id, "contacts_read", "customer", ref, "denied", "outside scope")
-        raise HTTPException(404, "customer not delivered yet")
+        raise refuse(404, "customer_not_delivered")
     if not view.access.can("contacts_basic"):
         _audit_now(request, view.user_id, "contacts_read", "customer", ref, "denied", f"role {view.access.user.role}")
-        raise HTTPException(403, "your role may not see contacts")
+        raise refuse(403, "contacts_not_allowed")
     full = view.access.can("contacts_full")
 
     def run(s: Session):
@@ -284,11 +285,11 @@ def create_user(request: Request, body: dict = Body(...), view: Viewer = Depends
     from washeej.api.auth import hash_password
     email, role, password = str(body.get("email", "")).strip().lower(), body.get("role"), str(body.get("password", ""))
     if role not in ROLES or "@" not in email or len(password) < 10:
-        raise HTTPException(400, "an email, a known role and a password of at least 10 characters are needed")
+        raise refuse(400, "account_fields_needed")
 
     def run(s: Session):
         if s.scalars(select(User).where(User.email == email)).first():
-            raise HTTPException(400, "that email already has an account")
+            raise refuse(400, "email_taken")
         u = User(email=email, name=str(body.get("name") or email)[:120], role=role, password_hash=hash_password(password))
         s.add(u)
         s.flush()
@@ -300,14 +301,14 @@ def create_user(request: Request, body: dict = Body(...), view: Viewer = Depends
 @router.post("/admin/users/{user_id}")
 def update_user(user_id: int, request: Request, body: dict = Body(...), view: Viewer = Depends(admin_only)):
     if "role" in body and body["role"] not in ROLES:
-        raise HTTPException(400, "unknown role")
+        raise refuse(400, "unknown_role")
     if user_id == view.user_id:
-        raise HTTPException(400, "an administrator does not change their own account here")
+        raise refuse(400, "admin_own_account")
 
     def run(s: Session):
         u = s.get(User, user_id)
         if u is None:
-            raise HTTPException(404, "no such user")
+            raise refuse(404, "no_such_user")
         changed = {k: body[k] for k in ("role", "active") if k in body}
         for k, v in changed.items():
             setattr(u, k, bool(v) if k == "active" else v)
@@ -321,12 +322,12 @@ def update_user(user_id: int, request: Request, body: dict = Body(...), view: Vi
 def add_grant(user_id: int, request: Request, body: dict = Body(...), view: Viewer = Depends(admin_only)):
     kind, value = body.get("kind"), str(body.get("value", "")).strip()
     if kind not in GRANT_KINDS or not value:
-        raise HTTPException(400, f"kind must be one of {GRANT_KINDS} and value is needed")
+        raise refuse(400, "grant_fields_needed", f"kind must be one of {GRANT_KINDS} and value is needed")
 
     def run(s: Session):
         u = s.get(User, user_id)
         if u is None:
-            raise HTTPException(404, "no such user")
+            raise refuse(404, "no_such_user")
         if not s.scalars(select(Grant).filter_by(user_id=user_id, kind=kind, value=value)).first():
             s.add(Grant(user_id=user_id, kind=kind, value=value))
             audit.record(s, view.user_id, "grant_added", "user", user_id, detail=f"{kind}:{value}")
@@ -340,7 +341,7 @@ def remove_grant(grant_id: int, request: Request, view: Viewer = Depends(admin_o
     def run(s: Session):
         g = s.get(Grant, grant_id)
         if g is None:
-            raise HTTPException(404, "no such grant")
+            raise refuse(404, "no_such_grant")
         audit.record(s, view.user_id, "grant_removed", "user", g.user_id, detail=f"{g.kind}:{g.value}")
         s.delete(g)
         return dict(ok=True)

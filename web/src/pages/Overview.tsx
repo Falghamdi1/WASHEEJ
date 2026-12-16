@@ -13,7 +13,7 @@ import { axisStyle, Chart, Concern, CONCERN_COLOR, CONCERN_ORDER, Empty, EventRo
 
 type OverviewData = {
   today: string; stats: Stats; customers: number; cases: number; by_concern?: Record<string, number>; customer_concern?: Record<string, number>
-  trend?: Record<string, number | string>[]; attention?: CaseRow[]
+  trend?: Record<string, number | string>[]; attention?: CaseRow[]; attention_total?: number
   explanations?: Record<string, number>; activity?: { month: string; actual: number | null; expected: number | null }[]
   recent_events?: EngineEvent[]
 }
@@ -144,7 +144,7 @@ export default function Overview() {
                     <div className="why"><b>{trigger(c.trigger, lang)}</b> · <Expl e={c.primary_explanation} /> · <span className="num">{fmtMonth(c.data_month, lang)}</span></div>
                   </Link>))}
               </div>
-              <div className="sheet-foot"><span className="muted">{ar ? `أعلى ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} من ${review}` : `Top ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} of ${review}`}</span>
+              <div className="sheet-foot"><span className="muted">{ar ? `أعلى ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} من ${data?.attention_total ?? (data?.attention || []).length}` : `Top ${Math.min((data?.attention || []).length, ui2 ? 5 : 99)} of ${data?.attention_total ?? (data?.attention || []).length}`}</span>
                 <Link to="/cases">{ar ? 'كل الحالات التي تحتاج مراجعة' : 'All cases that need review'}</Link></div>
             </>}
           </Sheet>

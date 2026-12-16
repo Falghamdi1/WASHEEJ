@@ -21,7 +21,7 @@ export default function Admin() {
   }, [])
   useEffect(load, [load])
   const change = async (path: string, body: unknown) => {
-    const r = await send(path, body)
+    const r = await send(path, body, ar)
     setError(r.error); load()
   }
   const remove = async (grant: number) => { await fetch(`/api/ops/admin/grants/${grant}`, { method: 'DELETE' }); load() }

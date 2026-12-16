@@ -21,6 +21,8 @@ from washeej.live.engine import SIM_LABEL
 
 WEB = config.ROOT / "web" / "dist"
 app = FastAPI(title="WASHEEJ API", description=SIM_LABEL, version="3.0")
+from washeej.api import refusal as _refusal  # noqa: E402
+_refusal.install(app)   # Stage 5 slice a: refusals answer {"detail", "code"}
 from washeej.api import auth as _auth  # noqa: E402
 _auth.install(app)   # no-op unless WASHEEJ_AUTH=on (see washeej/api/auth.py)
 from washeej.api import health as _health  # noqa: E402

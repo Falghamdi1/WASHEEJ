@@ -4,7 +4,8 @@ from __future__ import annotations
 import asyncio
 import json
 
-from fastapi import APIRouter, Body, Depends, HTTPException, Request
+from fastapi import APIRouter, Body, Depends, Request
+from washeej.api.refusal import refuse
 from fastapi.responses import StreamingResponse
 
 from washeej import config
@@ -56,7 +57,7 @@ def control(request: Request, body: dict = Body(...), view: Viewer = Depends(vie
     elif act == "run_all":
         SIM.run_to(str(SIM.engine.end.date()))
     elif act != "speed":
-        raise HTTPException(400, f"unknown action {act}")
+        raise refuse(400, "unknown_action", f"unknown action {act}")
     return ok(_snapshot(view))
 
 

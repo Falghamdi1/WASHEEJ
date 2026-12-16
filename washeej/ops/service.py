@@ -14,15 +14,23 @@ from washeej.ops.models import (ACTION_TYPES, Action, Case, CaseEvent, Customer,
 from washeej.workflow import report_hash
 
 
-class WorkflowError(Exception):
+class Refusal(Exception):
+    """A refused step. `code` is stable (washeej/api/refusal.py CODES); the message is the English detail."""
+
+    def __init__(self, code: str, message: str):
+        super().__init__(message)
+        self.code = code
+
+
+class WorkflowError(Refusal):
     """The step is not allowed from where the case or action stands."""
 
 
-class Forbidden(Exception):
+class Forbidden(Refusal):
     """The role may not do this."""
 
 
-class NotFound(Exception):
+class NotFound(Refusal):
     """Outside the user's scope, or not there: the two are deliberately indistinguishable."""
 
 
@@ -132,10 +140,10 @@ ACTION_STEPS = {"planned": {"in_progress", "cancelled"}, "in_progress": {"done",
 def _check(s: Session, access: policy.Access, case: Case, capability: str, operation: str) -> None:
     if not access.sees_case(case.id):
         audit.record(s, access.user.id, operation, "case", case.id, outcome="denied", detail="outside scope")
-        raise NotFound("case not found")
+        raise NotFound("case_not_found", "case not found")
     if not access.can(capability):
         audit.record(s, access.user.id, operation, "case", case.id, outcome="denied", detail=f"role {access.user.role}")
-        raise Forbidden(f"role '{access.user.role}' may not {operation}")
+        raise Forbidden("role_not_allowed", f"role '{access.user.role}' may not {operation}")
 
 
 def _move(s: Session, access: policy.Access, case: Case, event: str, to: str, note: str = "") -> None:
@@ -149,7 +157,7 @@ def _transition(s: Session, access: policy.Access, case: Case, operation: str, n
     capability, sources, target = TRANSITIONS[operation]
     _check(s, access, case, capability, operation)
     if case.status not in sources:
-        raise WorkflowError(f"cannot {operation} a case that is '{case.status}'")
+        raise WorkflowError("step_not_allowed_in_status", f"cannot {operation} a case that is '{case.status}'")
     _move(s, access, case, operation, to or target, note)
 
 
@@ -160,11 +168,11 @@ def start_review(s: Session, access: policy.Access, case: Case) -> None:
 
 def escalate(s: Session, access: policy.Access, case: Case, reason: str) -> None:
     if not reason.strip():
-        raise WorkflowError("an escalation needs a reason")
+        raise WorkflowError("escalation_needs_reason", "an escalation needs a reason")
     if case.rm_user_id is None:
-        raise WorkflowError("no relationship manager covers this customer")
+        raise WorkflowError("no_rm_covers_customer", "no relationship manager covers this customer")
     if case.rm_user_id == access.user.id:
-        raise WorkflowError("you are this case's relationship manager: review it, or escalate to a supervisor")
+        raise WorkflowError("rm_cannot_escalate_own", "you are this case's relationship manager: review it, or escalate to a supervisor")
     _transition(s, access, case, "escalate", reason)
     s.add(Escalation(case_id=case.id, from_user_id=access.user.id, to_user_id=case.rm_user_id, reason=reason.strip()))
     notify(s, case.rm_user_id, case, "escalated")
@@ -197,9 +205,9 @@ def resume(s: Session, access: policy.Access, case: Case) -> None:
 def close(s: Session, access: policy.Access, case: Case, explanation: str) -> None:
     _check(s, access, case, "act", "close")
     if not explanation.strip():
-        raise WorkflowError("closing a case needs an explanation")
+        raise WorkflowError("close_needs_explanation", "closing a case needs an explanation")
     if any(a.type != "continue_monitoring" for a in _open_actions(s, case)):
-        raise WorkflowError("finish or cancel the open actions first")
+        raise WorkflowError("open_actions_first", "finish or cancel the open actions first")
     _transition(s, access, case, "close", explanation.strip())
     _end_monitoring(s, case, "ended when the case was closed")
 
@@ -207,7 +215,7 @@ def close(s: Session, access: policy.Access, case: Case, explanation: str) -> No
 def return_from_supervisor(s: Session, access: policy.Access, case: Case, note: str) -> None:
     if access.user.role != "supervisor":
         _check(s, access, case, "act", "return_from_supervisor")
-        raise Forbidden("only a supervisor returns an escalation")
+        raise Forbidden("supervisor_only_return", "only a supervisor returns an escalation")
     _transition(s, access, case, "return_from_supervisor", note)
     for a in _open_actions(s, case):
         if a.type == "escalate_supervisor":
@@ -224,16 +232,16 @@ def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes:
                due_on: date | None = None) -> Action:
     _check(s, access, case, "act", "add_action")
     if type_ not in ACTION_TYPES:
-        raise WorkflowError(f"unknown action type '{type_}'")
+        raise WorkflowError("unknown_action_type", f"unknown action type '{type_}'")
     if case.status not in ACTION_FROM:
-        raise WorkflowError(f"cannot add an action to a case that is '{case.status}'")
+        raise WorkflowError("action_not_allowed_in_status", f"cannot add an action to a case that is '{case.status}'")
     if type_ == "close_with_explanation" and not notes.strip():
-        raise WorkflowError("closing a case needs an explanation")
+        raise WorkflowError("close_needs_explanation", "closing a case needs an explanation")
     if type_ == "close_with_explanation" and _open_actions(s, case):
-        raise WorkflowError("finish or cancel the open actions first")
+        raise WorkflowError("open_actions_first", "finish or cancel the open actions first")
     owner = s.get(User, owner_id) if owner_id else access.user
     if owner is None or not policy.access_for(s, owner, access.dataset).sees_case(case.id) or owner.role not in ("rm", "supervisor"):
-        raise WorkflowError("the owner must be a manager or supervisor who can see this case")
+        raise WorkflowError("owner_not_eligible", "the owner must be a manager or supervisor who can see this case")
     action = Action(case_id=case.id, type=type_, owner_id=owner.id, notes=notes.strip(), due_on=due_on)
     s.add(action)
     s.flush()
@@ -254,13 +262,13 @@ def update_action(s: Session, access: policy.Access, action: Action, status: str
     case = s.get(Case, action.case_id)
     _check(s, access, case, "act", "update_action")
     if status not in ACTION_STEPS[action.status]:
-        raise WorkflowError(f"an action cannot go from '{action.status}' to '{status}'")
+        raise WorkflowError("action_step_not_allowed", f"an action cannot go from '{action.status}' to '{status}'")
     if action.type == "escalate_supervisor" and status != "cancelled":
-        raise WorkflowError("a supervisor escalation is finished by the supervisor returning it")
+        raise WorkflowError("supervisor_escalation_returned_by_supervisor", "a supervisor escalation is finished by the supervisor returning it")
     if status == "done" and not outcome.strip():
-        raise WorkflowError("a finished action needs an outcome")
+        raise WorkflowError("action_done_needs_outcome", "a finished action needs an outcome")
     if status == "cancelled" and not (notes or outcome).strip():
-        raise WorkflowError("a cancelled action needs a reason")
+        raise WorkflowError("action_cancel_needs_reason", "a cancelled action needs a reason")
     action.status = status
     if notes:
         action.notes = notes.strip()

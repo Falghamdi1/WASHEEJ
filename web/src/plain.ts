@@ -1,5 +1,7 @@
 // Plain-language layer: every technical engine term the UI shows passes through here.
 // The engine's own wording stays available under "Technical details".
+import { refusalText } from './refusals'
+
 type L = 'en' | 'ar'
 type Pair = [string, string]
 const pick = (p: Pair | undefined, lang: L, fallback: string) => (p ? p[lang === 'ar' ? 1 : 0] : fallback)
@@ -166,6 +168,8 @@ export const values = (xs: string[] | null | undefined, lang: L) => (xs && xs.le
 export const errorText = (e: string | null | undefined, lang: L): string => {
   const s = e ?? ''
   if (s) console.warn('WASHEEJ:', s)
+  const coded = refusalText(s, lang === 'ar')        // Stage 5 slice a: a coded refusal in the user's language
+  if (coded) return coded
   if (/not-found|\b404\b/.test(s)) return lang === 'ar' ? 'غير موجود بعد في التاريخ المحاكى الحالي.' : 'Not available yet at the current simulated date.'
   if (/\b503\b/.test(s)) return lang === 'ar' ? 'الخدمة المحلية غير متاحة حالياً.' : 'The local service is not available right now.'
   if (/\b400\b/.test(s)) return lang === 'ar' ? 'تعذّر تنفيذ الطلب: تحقق من المدخلات.' : 'The request could not be completed: check the inputs.'
