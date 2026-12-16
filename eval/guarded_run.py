@@ -68,13 +68,19 @@ def main() -> int:
     log.parent.mkdir(parents=True, exist_ok=True)
     peaks = dict(tree_ws_mb=0, tree_commit_mb=0)
     low_min = dict(ram_avail_mb=10 ** 9, disk_free_gb=10 ** 9, commit_free_mb=10 ** 9)
+    # the start snapshot is taken before the child starts (17 Dec 2026, approved by the user): a cold GPU query took 1.56 s,
+    # long enough for a short child to end before the first sample and go unmeasured
+    start = RG.snapshot(config.RESULTS, children=False, gpu=True)
+    gpu_t = time.time()
+    for k in low_min:                                  # minima include the start, so a child shorter than one interval
+        if start.get(k) is not None:                   # still reports real values instead of the placeholder
+            low_min[k] = min(low_min[k], start[k])
     t0 = time.time()
     p = subprocess.Popen(cmd)
     ps = psutil.Process(p.pid)
     stopped = None
-    gpu_t = 0.0
     with open(log, "a", encoding="utf-8") as fh:
-        fh.write(json.dumps(dict(event="start", label=a.label, cmd=cmd, snapshot=RG.snapshot(config.RESULTS, children=False, gpu=True))) + "\n")
+        fh.write(json.dumps(dict(event="start", label=a.label, cmd=cmd, snapshot=start)) + "\n")
         fh.flush()
         while p.poll() is None:
             time.sleep(a.interval)
