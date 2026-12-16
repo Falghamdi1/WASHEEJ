@@ -27,7 +27,7 @@ Read `README.md`, then `PRODUCT_REQUIREMENTS.md`, `TECHNICAL_ARCHITECTURE.md` an
 
 ## Style
 - Brand colours and verdict colours: `PRODUCT_REQUIREMENTS.md` §7.1. Wordmark "WASHEEJ | وشيج". Official logo (supplied by the user, 29 Nov 2026): `assets/brand/washeej_brand_sheet.jpg`; use it through `web/src/Brand.tsx` as the sheet draws it, never redrawn or rearranged (`DESIGN.md`).
-- Arabic text: avoid en-dash ranges (write «من X إلى Y»), and keep "%" placement consistent ("%15").
+- Arabic text: avoid en-dash ranges (write «من X إلى Y»), and keep "%" placement consistent: store "15%" (the sign after the number, as every Arabic template and model draft does); after Arabic letters it displays as "%15". Decided by the user 16 Dec 2026.
 
 ## Legacy scripts
 `code/analysis/`, `code/presentation/` and `code/video/` are originals kept unmodified. Some use hard-coded `/home/claude/...` paths. Copy them before adapting, and do not edit them in place.
