@@ -33,6 +33,8 @@ services:
       WASHEEJ_AUTH_SECRET: ${WASHEEJ_AUTH_SECRET:?set it in .env}
       WASHEEJ_PRERUN: ${WASHEEJ_PRERUN:-2026-01-02}
       WASHEEJ_OFFLINE: "0"
+      # Stage 4 D1 (user, 16 Dec 2026): gate Part G and evidence types Part E on; .env may override. M and X stay off.
+      WASHEEJ_AGENT_S4: ${WASHEEJ_AGENT_S4:-GE}
     ports:
       - "127.0.0.1:8600:8600"  # this machine only; put TLS in front before anything else
     depends_on:

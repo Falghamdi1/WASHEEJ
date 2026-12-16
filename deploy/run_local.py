@@ -31,6 +31,7 @@ def main() -> int:
         (ROOT / "data" / "platform").mkdir(parents=True, exist_ok=True)
         os.environ["DATABASE_URL"] = "sqlite:///" + (ROOT / "data" / "platform" / "dev.db").as_posix()
     os.environ.setdefault("WASHEEJ_PRERUN", "2026-01-02")
+    os.environ.setdefault("WASHEEJ_AGENT_S4", "GE")    # Stage 4 D1 (user, 16 Dec 2026): G and E on; WASHEEJ_AGENT_S4=off turns them off
     # this launcher listens on 127.0.0.1 only; the server refuses perspective entry from anywhere else. Set 0 to turn off.
     os.environ.setdefault("WASHEEJ_DEMO_PERSPECTIVES", "1")
 

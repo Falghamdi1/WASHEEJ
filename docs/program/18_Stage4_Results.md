@@ -5,7 +5,7 @@
 recommended; D3 = rule C, the user's choice); freeze note and amendments `17a_Stage4_Freeze.md`. Step-by-step record:
 `01_Roadmap.md`, Stage 4 entries 14-16 Dec.
 
-**Every Stage 4 switch stays off in the product.** `WASHEEJ_AGENT_S4` unset is byte-identical to the start commit (T1).
+**D1 (16 Dec, after this report was written): the user turned G and E on through deploy config; the code default stays off (§11).** `WASHEEJ_AGENT_S4` unset is byte-identical to the start commit (T1).
 Turning any part on is the user's decision (D1). Nothing here claims production readiness.
 
 ## 1. Result
@@ -178,7 +178,7 @@ The sector rule catches the most declines and fires on the most healthy customer
 
 ## 11. Decisions for the user
 
-1. **D1:** turn G, E or both on in the product. Evidence: §1-4; cost and false blocks of G: §3. E alone leaves the
+1. **D1: decided 16 Dec 2026 by the user: G and E on, through deploy config** (`compose.yaml` app service `WASHEEJ_AGENT_S4: ${WASHEEJ_AGENT_S4:-GE}`, `deploy/run_local.py` default GE, documented in `deploy/env.example`; `WASHEEJ_AGENT_S4=off` turns it off). The code default stays off, so T1 and every switch-off test are unchanged; M and X stay off; `post-hackathon` only (not pushed; `main` and the demo `WASHEEJ_PLATFORM` unchanged). Tests `tests/test_s4_d1_deploy.py`. Not yet run in the Docker stack. Original question: turn G, E or both on in the product. Evidence: §1-4; cost and false blocks of G: §3. E alone leaves the
    start gate failing every Arabic template (no effect on RMs, who see the gated English template translated; §10).
 2. **"%15" or "15%"** in Arabic (templates and model drafts both write "15%").
 3. **G's false-block patterns:** G1 on level values (no real hit on held-out) and G2 on "respectively" lists. Any change is
