@@ -218,3 +218,76 @@ def test_priority_is_a_closed_list_in_the_database(world):
     world.rollback()
     add("low")                                                    # the same row with a listed priority is accepted
     world.rollback()
+
+
+@needs_data
+def test_0005_will_not_go_down_over_recommendation_history(tmp_path):
+    url = platform_url(tmp_path)
+    engine, Session = seeded(url)
+    with Session.begin() as s:
+        service.sync_cases(s, engine_state())
+        n = s.query(Recommendation).count()
+    engine.dispose()
+    assert n > 0
+    with pytest.raises(Exception, match="history"):
+        db.downgrade(url, "0004")
+    e = db.make_engine(url)
+    with e.connect() as c:
+        assert c.execute(sa.text("select count(*) from recommendations")).scalar() == n
+        assert c.execute(sa.text("select version_num from alembic_version")).scalar() == "0005"
+    e.dispose()
+
+
+def test_the_code_hash_ignores_line_endings(tmp_path, monkeypatch):
+    import hashlib
+    from pathlib import Path
+    root = Path(R.__file__).resolve().parents[2]
+    files = sorted((root / "washeej").rglob("*.py"))
+    lf = hashlib.sha256()
+    for p in files:
+        lf.update(p.relative_to(root).as_posix().encode())
+        lf.update(p.read_bytes().replace(b"\r\n", b"\n"))
+    assert R.engine_code_hash() == lf.hexdigest()[:16]
+
+
+@needs_data
+def test_the_backfill_command_reports_and_writes_all_or_nothing(tmp_path, monkeypatch, capsys):
+    url = platform_url(tmp_path)
+    engine, Session = seeded(url)
+    with Session.begin() as s:
+        service.sync_cases(s, engine_state())
+    with Session.begin() as s:
+        _strip_recommendations(s)
+    monkeypatch.setenv("DATABASE_URL", url)
+    monkeypatch.setattr("washeej.live.engine.Engine", lambda name: _Replayed())
+    assert R.main(["backfill", "team_v1", "--until", "2025-12-02", "--dry-run"]) == 0
+    assert "nothing was written" in capsys.readouterr().out
+    with Session() as s:
+        assert s.query(Recommendation).count() == 0
+        first = s.query(Case).order_by(Case.id).first()
+        good = first.report_sha256
+        first.report_sha256 = "0" * 64
+        s.commit()
+    assert R.main(["backfill", "team_v1", "--until", "2025-12-02"]) == 1
+    assert "report_hash_differs" in capsys.readouterr().out
+    with Session() as s:
+        assert s.query(Recommendation).count() == 0
+        s.query(Case).order_by(Case.id).first().report_sha256 = good
+        s.commit()
+    assert R.main(["backfill", "team_v1", "--until", "2025-12-02"]) == 0
+    out = capsys.readouterr().out
+    assert "WASHEEJ_AGENT_S4=" in out and "0 problems" in out
+    with Session() as s:
+        assert s.query(Recommendation).count() == s.query(Case).count()
+        assert all(r.backfilled for r in s.query(Recommendation))
+    engine.dispose()
+
+
+class _Replayed:
+    """The shared replay stands in for a fresh one (same dataset and date)."""
+    def __init__(self):
+        e = engine_state()
+        self.dataset, self.lock, self.investigations = e.dataset, e.lock, e.investigations
+
+    def run_until(self, until):
+        assert until == "2025-12-02"

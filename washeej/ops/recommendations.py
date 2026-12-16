@@ -44,7 +44,9 @@ def priority_for(concern: str) -> str:
 
 
 def status_of(case_status: str, actions: list[tuple[str, str]], decision: str | None) -> str:
-    """Where the recommendation stands, from the case status, its actions as (type, status) and the latest RM decision."""
+    """Where the recommendation stands, from the case status, its actions as (type, status) and the latest RM decision.
+    Only a dismissal changes the status: approve and edit accept the recommendation (an edit may change the action, shown
+    apart as rm_decision.action_changed), and what follows shows in the actions."""
     if case_status == "closed":
         return "closed"
     if decision == "dismiss":
@@ -63,12 +65,12 @@ def status_of(case_status: str, actions: list[tuple[str, str]], decision: str | 
 @functools.lru_cache(maxsize=1)
 def engine_code_hash() -> str:
     """The engine code that produced an investigation: every .py file under washeej/, path and bytes, first 16 hex digits.
-    Not the same as eval's cache key, which adds two eval files."""
+    Line endings are normalised. Not the same as eval's cache key, which adds two eval files."""
     root = Path(__file__).resolve().parents[2]
     h = hashlib.sha256()
     for p in sorted((root / "washeej").rglob("*.py")):
         h.update(p.relative_to(root).as_posix().encode())
-        h.update(p.read_bytes())
+        h.update(p.read_bytes().replace(b"\r\n", b"\n"))         # the same code on a CRLF or LF checkout
     return h.hexdigest()[:16]
 
 
@@ -131,8 +133,8 @@ def current(s: Session, case: Case) -> Recommendation | None:
                      .where(Investigation.detection_id == case.detection_id).order_by(Investigation.run_no.desc())).first()
 
 
-def _latest_decision(s: Session, det: Detection) -> str | None:
-    return s.scalars(select(DecisionRecord.decision).where(DecisionRecord.dataset == det.dataset, DecisionRecord.alert_ref == det.alert_ref)
+def _latest_decision(s: Session, det: Detection) -> DecisionRecord | None:
+    return s.scalars(select(DecisionRecord).where(DecisionRecord.dataset == det.dataset, DecisionRecord.alert_ref == det.alert_ref)
                      .order_by(DecisionRecord.line_no.desc())).first()
 
 
@@ -152,10 +154,13 @@ def view(s: Session, case: Case) -> dict | None:
     else:
         text = next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome and a.type not in ROUTING_ACTIONS), "")
     owner = s.get(User, owner_id) if owner_id else None
+    d = _latest_decision(s, det)
     return dict(id=rec.id, action_id=rec.action_id, title=rec.title, next_investigation=rec.next_investigation,
                 human_review_required=rec.human_review_required, reason=rec.reason, evidence=rec.evidence,
                 owner=dict(name=owner.name if owner else None, source=source), priority=rec.priority, priority_source="concern level",
-                status=status_of(case.status, [(a.type, a.status) for a in actions], _latest_decision(s, det)),
+                status=status_of(case.status, [(a.type, a.status) for a in actions], d and d.decision),
+                rm_decision=d and dict(decision=d.decision, reason=d.reason, final_action_id=d.final_action_id,
+                                       action_changed=d.final_action_id != rec.action_id),
                 recommended_at=rec.recommended_at.isoformat(), outcome=dict(state="recorded" if text else "open", text=text),
                 backfilled=rec.backfilled)
 
@@ -196,7 +201,8 @@ def backfill(s: Session, engine, dry_run: bool = False) -> BackfillResult:
                                            .values(recommendation_id=rec.id)).rowcount or 0
         result.added += 1
     audit.record(s, None, "recommendations_backfill", "dataset", engine.dataset,
-                 detail=f"added={result.added} actions_linked={result.actions_linked} engine_code_hash={engine_code_hash()}")
+                 detail=f"added={result.added} actions_linked={result.actions_linked} engine_code_hash={engine_code_hash()} "
+                        f"WASHEEJ_AGENT_S4={os.environ.get('WASHEEJ_AGENT_S4', '')!r}")
     s.flush()
     return result
 
@@ -222,6 +228,8 @@ def main(argv: list[str]) -> int:
         engine.dispose()
     for p in r.problems:
         print(f"cannot fill {p['case']}: {p['why']}")
+    print(f"engine replayed to {args[3]} with WASHEEJ_AGENT_S4={os.environ.get('WASHEEJ_AGENT_S4', '')!r}; "
+          f"engine_code_hash {engine_code_hash()}")
     print(("dry run: " if dry else "") + f"{r.would_add} cases to fill, {r.added} filled, {r.actions_linked} actions linked, "
           f"{len(r.problems)} problems" + ("; nothing was written" if r.problems or dry else ""))
     return 1 if r.problems else 0

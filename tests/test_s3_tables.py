@@ -114,6 +114,7 @@ def test_migration_0003_up_down_up_keeps_earlier_data(url):  # noqa: F811
     _chain(url)
     _exec(url, f"insert into users (email, name, password_hash, role, active, created_at, updated_at) "
                f"values ('reviewer.probe@x.example', 'x', 'x', 'reviewer', true, {NOW}, {NOW})")
+    _exec(url, "delete from recommendations")              # 0005 refuses to go down over recommendation history
     db.downgrade(url, "0002")
     assert not NEW & _tables(url)
     assert _scalar(url, "select count(*) from detections") == 1

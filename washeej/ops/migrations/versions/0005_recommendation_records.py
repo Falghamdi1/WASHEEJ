@@ -47,6 +47,10 @@ def upgrade() -> None:
 
 
 def downgrade() -> None:
+    rows = op.get_bind().execute(sa.text("SELECT count(*) FROM recommendations")).scalar()
+    if rows:
+        raise RuntimeError(f"recommendations holds {rows} rows of history; going below 0005 would drop their reason, evidence and "
+                           "priority, and 0005 could not be applied again. Nothing was changed.")
     with op.batch_alter_table('actions', schema=None) as batch_op:
         batch_op.drop_constraint(op.f('fk_actions_recommendation_id'), type_='foreignkey')
         batch_op.drop_column('recommendation_id')
