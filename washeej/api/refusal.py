@@ -43,6 +43,9 @@ CODES: dict[str, str] = {
     "approval_needs_team_supervisor": "only a supervisor of the relationship manager's team can decide this",
     "cannot_approve_own_request": "you asked for this step: another supervisor must decide it",
     "refusal_needs_note": "a refusal needs a note",
+    # resolution outcomes (Stage 5 slice d)
+    "close_needs_outcome": "closing a case needs an outcome from the list",
+    "unknown_outcome": "unknown outcome",
     "unknown_action_type": "unknown action type",
     "action_not_allowed_in_status": "an action cannot be added to a case in its current status",
     "owner_not_eligible": "the owner must be a manager or supervisor who can see this case",

@@ -84,7 +84,7 @@ def test_every_case_has_one_recommendation_with_all_seven_fields(world):
         assert view["priority"] == R.priority_for(case.concern) and view["priority_source"] == "concern level"
         assert view["owner"]["source"] in ("action", "manager", "assignee", "unassigned")
         assert view["status"] in R.STATUSES and view["status"] == "open"
-        assert view["outcome"] == {"state": "open", "text": ""}
+        assert view["outcome"] == {"state": "open", "text": "", "resolution": None}      # resolution: slice d
         assert view["backfilled"] is False
 
 

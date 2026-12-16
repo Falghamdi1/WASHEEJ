@@ -31,6 +31,8 @@ export const REFUSALS: Record<string, Pair> = {
   approval_needs_team_supervisor: ['Only a supervisor of the relationship manager\'s team can decide this.', 'القرار هنا لمشرف فريق مدير العلاقة وحده.'],
   cannot_approve_own_request: ['You asked for this step, so another supervisor must decide it.', 'أنت من طلب هذه الخطوة، لذا يقرر فيها مشرف آخر.'],
   refusal_needs_note: ['A refusal needs a note.', 'الرفض يحتاج إلى ملاحظة توضح سببه.'],
+  close_needs_outcome: ['Closing a case needs an outcome from the list.', 'إغلاق الحالة يحتاج إلى اختيار نتيجة من القائمة.'],
+  unknown_outcome: ['That outcome is not in the list.', 'هذه النتيجة ليست ضمن القائمة.'],
   unknown_action_type: ['This action type is not in the playbook.', 'نوع الإجراء هذا غير موجود في دليل الإجراءات.'],
   action_not_allowed_in_status: ['An action cannot be added while the case is in its current status.', 'لا يمكن إضافة إجراء والحالة في وضعها الحالي.'],
   owner_not_eligible: ['The owner must be a manager or supervisor who can see this case.', 'يجب أن يكون المسؤول مدير علاقة أو مشرفاً يمكنه رؤية هذه الحالة.'],

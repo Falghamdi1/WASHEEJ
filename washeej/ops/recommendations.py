@@ -141,6 +141,12 @@ def _latest_decision(s: Session, det: Detection) -> DecisionRecord | None:
                      .order_by(DecisionRecord.line_no.desc())).first()
 
 
+def closing_event(history: list[CaseEvent]) -> CaseEvent | None:
+    """The event that closed the case (the close step or the close action), latest first. Its `resolution` is the recorded
+    outcome (slice d); None for closes recorded before 0007."""
+    return next((h for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), None)
+
+
 def _waiting(s: Session, case: Case) -> bool:
     """Whether a step on this case waits for a supervisor (approval_requests without an answer; slice c)."""
     return s.scalar(select(ApprovalRequest.id).outerjoin(ApprovalDecision, ApprovalDecision.request_id == ApprovalRequest.id)
@@ -157,9 +163,10 @@ def view(s: Session, case: Case) -> dict | None:
     open_ = [a for a in actions if a.status in OPEN_ACTION and a.type not in ROUTING_ACTIONS]
     owner_id, source = next(((x, src) for x, src in ((open_[-1].owner_id if open_ else None, "action"), (case.rm_user_id, "manager"),
                                                      (case.assignee_id, "assignee")) if x), (None, "unassigned"))
+    resolution = None
     if case.status == "closed":
-        history = s.scalars(select(CaseEvent).where(CaseEvent.case_id == case.id).order_by(CaseEvent.id)).all()
-        text = next((h.note for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), "")
+        closing = closing_event(s.scalars(select(CaseEvent).where(CaseEvent.case_id == case.id).order_by(CaseEvent.id)).all())
+        text, resolution = (closing.note, closing.resolution) if closing else ("", None)
     else:
         text = next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome and a.type not in ROUTING_ACTIONS), "")
     owner = s.get(User, owner_id) if owner_id else None
@@ -170,7 +177,7 @@ def view(s: Session, case: Case) -> dict | None:
                 status=status_of(case.status, [(a.type, a.status) for a in actions], d and d.decision, _waiting(s, case)),
                 rm_decision=d and dict(decision=d.decision, reason=d.reason, final_action_id=d.final_action_id,
                                        action_changed=d.final_action_id != rec.action_id),
-                recommended_at=rec.recommended_at.isoformat(), outcome=dict(state="recorded" if text else "open", text=text),
+                recommended_at=rec.recommended_at.isoformat(), outcome=dict(state="recorded" if text else "open", text=text, resolution=resolution),
                 backfilled=rec.backfilled)
 
 

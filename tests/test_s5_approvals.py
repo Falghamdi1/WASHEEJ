@@ -116,7 +116,7 @@ def test_closing_an_early_warning_case_waits_and_a_team_supervisor_approves(worl
     case = a_case(world, GATED)
     rm, sup = rm_acc(world, case), boss(world)
     service.start_review(world, rm, case)
-    service.close(world, rm, case, "Customer confirmed a one-off contract gap")
+    service.close(world, rm, case, "Customer confirmed a one-off contract gap", "no_action_needed")
     assert case.status == "rm_review"                                       # unchanged while it waits
     req = service.pending_approval(world, case)
     assert req is not None and req.kind == "close" and req.requested_by == rm.user.id and req.concern == case.concern
@@ -142,7 +142,8 @@ def test_closing_through_the_close_action_also_waits(world):
     case = a_case(world, ("high_priority",))
     rm, sup = rm_acc(world, case), boss(world)
     service.start_review(world, rm, case)
-    assert service.add_action(world, rm, case, "close_with_explanation", notes="Relationship reduced by the customer") is None
+    assert service.add_action(world, rm, case, "close_with_explanation", notes="Relationship reduced by the customer",
+                              resolution="relationship_reduced") is None
     assert case.status == "rm_review" and world.query(Action).filter_by(case_id=case.id).count() == 0
     service.approve(world, sup, case, "Agreed")
     a = world.query(Action).filter_by(case_id=case.id).one()
@@ -174,7 +175,7 @@ def test_a_refusal_needs_a_note_and_puts_the_case_back(world):
     case = a_case(world, GATED)
     rm, sup = rm_acc(world, case), boss(world)
     service.start_review(world, rm, case)
-    service.close(world, rm, case, "No further concern")
+    service.close(world, rm, case, "No further concern", "no_action_needed")
     with pytest.raises(service.WorkflowError) as err:
         service.refuse(world, sup, case, "  ")
     assert err.value.code == "refusal_needs_note"
@@ -195,7 +196,7 @@ def test_a_refused_close_from_monitoring_goes_back_to_monitoring(world):
     rm, sup = rm_acc(world, case), boss(world)
     service.start_review(world, rm, case)
     service.add_action(world, rm, case, "continue_monitoring", notes="Check next month")
-    service.close(world, rm, case, "Recovered")
+    service.close(world, rm, case, "Recovered", "no_action_needed")
     assert case.status == "monitoring"
     service.refuse(world, sup, case, "Wait one more month")
     assert case.status == "monitoring"
@@ -222,8 +223,8 @@ def test_nothing_else_moves_the_case_while_it_waits(world):
     case = a_case(world, GATED)
     rm = rm_acc(world, case)
     service.start_review(world, rm, case)
-    service.close(world, rm, case, "x")
-    for step in (lambda: service.close(world, rm, case, "again"),
+    service.close(world, rm, case, "x", "no_action_needed")
+    for step in (lambda: service.close(world, rm, case, "again", "no_action_needed"),
                  lambda: service.add_action(world, rm, case, "contact_customer"),
                  lambda: service.add_action(world, rm, case, "escalate_supervisor", notes="y")):
         with pytest.raises(service.WorkflowError) as err:
@@ -237,7 +238,7 @@ def test_only_a_supervisor_of_the_rms_team_decides(world):
     case = a_case(world, GATED)
     rm = rm_acc(world, case)
     service.start_review(world, rm, case)
-    service.close(world, rm, case, "x")
+    service.close(world, rm, case, "x", "no_action_needed")
     with pytest.raises(service.Forbidden) as err:
         service.approve(world, rm, case, "")
     assert err.value.code == "approval_needs_team_supervisor"
@@ -260,7 +261,7 @@ def test_the_requester_cannot_approve_their_own_request(world):
     case = a_case(world, GATED)
     first, second = boss(world), acc(world, second_supervisor(world, in_team=True))
     service.start_review(world, first, case)
-    service.close(world, first, case, "Reviewed with the RM")
+    service.close(world, first, case, "Reviewed with the RM", "no_action_needed")
     with pytest.raises(service.Forbidden) as err:
         service.approve(world, first, case, "")
     assert err.value.code == "cannot_approve_own_request"
@@ -275,7 +276,7 @@ def test_a_gated_step_is_refused_when_no_other_supervisor_could_approve_it(world
     sup = boss(world)                                                       # the only supervisor of the team
     service.start_review(world, sup, case)
     with pytest.raises(service.WorkflowError) as err:
-        service.close(world, sup, case, "Reviewed")
+        service.close(world, sup, case, "Reviewed", "no_action_needed")
     assert err.value.code == "no_supervisor_to_approve"
     assert case.status == "rm_review" and service.pending_approval(world, case) is None
 
@@ -295,7 +296,7 @@ def test_paths_outside_the_gate_behave_as_before(world):
     low = a_case(world, ("monitor",))
     rm = rm_acc(world, low)
     service.start_review(world, rm, low)
-    service.close(world, rm, low, "Seasonal, as the customer said")
+    service.close(world, rm, low, "Seasonal, as the customer said", "no_action_needed")
     assert low.status == "closed" and events(world, low)[-1] == "close"
     high = a_case(world, GATED)
     rm = rm_acc(world, high)
@@ -340,7 +341,7 @@ def test_the_api_offers_approve_and_refuse_only_to_who_may_decide(tmp_path):
             return c
         rmc, supc = client(rm), client("supervisor")
         assert rmc.post(f"/api/ops/cases/{ref}/start_review", json={}).status_code == 200
-        w = rmc.post(f"/api/ops/cases/{ref}/close", json={"note": "Reviewed"}).json()
+        w = rmc.post(f"/api/ops/cases/{ref}/close", json={"note": "Reviewed", "resolution": "no_action_needed"}).json()
         assert w["status"] == "rm_review" and w["approval"]["kind"] == "close" and w["approval"]["note"] == "Reviewed"
         assert w["next"]["step"] == "approve_or_refuse" and "approve" not in w["allowed"] and "close" not in w["allowed"]
         assert w["recommendation"]["status"] == "awaiting_approval"
@@ -382,7 +383,7 @@ def test_0006_upgrades_a_database_that_already_holds_cases_and_will_not_go_down_
     from tests.ops_fixtures import PASSWORD
     from washeej.ops import seed
     url = platform_url(tmp_path)
-    db.upgrade(url, "0005")                                                   # a database in use before slice c
+    db.upgrade(url)                                 # filled through today's models, then taken down to 0005 (slice d adds columns)
     engine = db.make_engine(url)
     with db.sessions(engine).begin() as s:
         seed.seed(s, "team_v1", PASSWORD)
@@ -390,15 +391,17 @@ def test_0006_upgrades_a_database_that_already_holds_cases_and_will_not_go_down_
         before = {t: s.execute(sa.text(f"select count(*) from {t}")).scalar() for t in ("cases", "case_events", "recommendations")}
     engine.dispose()
     assert before["cases"] > 0
+    db.downgrade(url, "0005")                                                 # a database in use before slice c
     db.upgrade(url)
     engine = db.make_engine(url)
     with db.sessions(engine).begin() as s:
         assert {t: s.execute(sa.text(f"select count(*) from {t}")).scalar() for t in before} == before
-        case = a_case(s, GATED)
+        case = a_case(s, ("monitor",))
         rm = rm_acc(s, case)
         service.start_review(s, rm, case)
-        service.close(s, rm, case, "x")
+        service.add_action(s, rm, case, "refer_department", notes="x")      # waits; records no outcome
     engine.dispose()
+    db.downgrade(url, "0006")                                                 # 0007 holds no outcome here, so it steps down
     with pytest.raises(Exception, match="history"):
         db.downgrade(url, "0005")
     e = db.make_engine(url)

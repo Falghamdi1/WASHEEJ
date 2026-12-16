@@ -14,7 +14,7 @@ from washeej.api.paging import Limit, Offset, one_of, page
 from washeej.ops import audit, db, policy, recommendations, service
 from washeej.ops.decision_store import DbDecisionLog
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
-from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
+from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, RESOLUTIONS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
                                 Detection, Grant, Notification, User, now)
 from washeej.ops.seed import DOMAIN
 from washeej.team.concern import LEVELS
@@ -96,7 +96,7 @@ def _approval(waiting, names: dict[int, str]) -> dict | None:
     if waiting is None:
         return None
     return dict(kind=waiting.kind, requested_by=names.get(waiting.requested_by), requested_at=waiting.created_at.isoformat(),
-                note=waiting.note, concern=waiting.concern, owner=names.get(waiting.owner_id),
+                note=waiting.note, concern=waiting.concern, owner=names.get(waiting.owner_id), resolution=waiting.resolution,
                 due_on=waiting.due_on and waiting.due_on.isoformat())
 
 
@@ -116,7 +116,8 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
     names = _names(s, [case.assignee_id, case.rm_user_id, coming and coming["user_id"], *[a.owner_id for a in actions],
                        *[h.actor_id for h in history], waiting and waiting.requested_by, waiting and waiting.owner_id])
     raised = next((h.actor_id for h in history if h.event == "escalate"), None)
-    outcome = next((h.note for h in reversed(history) if h.event == "close" or h.event.startswith("add_action:close")), "") \
+    closing = recommendations.closing_event(history) if case.status == "closed" else None
+    outcome = (closing.note if closing else "") \
         if case.status == "closed" else next((a.outcome for a in reversed(actions) if a.status == "done" and a.outcome and a.type not in service.ROUTING_ACTIONS), "")
     return dict(
         next=coming and dict(step=coming["step"], action=coming.get("action"), who=names.get(coming["user_id"]),
@@ -124,12 +125,14 @@ def _workflow(s: Session, view: Viewer, case: Case, alert_ref: str) -> dict:
         raised_by=names.get(raised), escalated_at=next((h.created_at.isoformat() for h in history if h.event == "escalate"), None),
         opened_at=history[0].created_at.isoformat() if history else None, contact=service.contact_state(actions), outcome=outcome,
         owners=_owners(s, view, case), recommendation=recommendations.view(s, case), approval=_approval(waiting, names),
+        resolution=closing.resolution if closing else None, resolutions=list(RESOLUTIONS),
         case_id=alert_ref, status=case.status, allowed=_allowed(s, view, case, waiting), action_types=list(ACTION_TYPES),
         assignee=names.get(case.assignee_id), manager=names.get(case.rm_user_id), updated_at=case.updated_at.isoformat(),
         actions=[dict(id=a.id, type=a.type, status=a.status, owner=names.get(a.owner_id), due_on=a.due_on and a.due_on.isoformat(),
                       notes=a.notes, outcome=a.outcome, created_at=a.created_at.isoformat(),
                       completed_at=a.completed_at and a.completed_at.isoformat()) for a in actions],
-        history=[dict(event=h.event, to=h.to_status, by=names.get(h.actor_id), note=h.note, at=h.created_at.isoformat()) for h in history])
+        history=[dict(event=h.event, to=h.to_status, by=names.get(h.actor_id), note=h.note, at=h.created_at.isoformat(),
+                      resolution=h.resolution) for h in history])
 
 
 @router.get("/me")
@@ -176,7 +179,8 @@ def new_action(alert_ref: str, request: Request, body: dict = Body(...), view: V
     def run(s: Session):
         case = _stored_case(s, request, view, alert_ref)
         due = date.fromisoformat(body["due_on"]) if body.get("due_on") else None
-        service.add_action(s, view.access, case, str(body.get("type", "")), str(body.get("notes", ""))[:1000], body.get("owner_id"), due)
+        service.add_action(s, view.access, case, str(body.get("type", "")), str(body.get("notes", ""))[:1000], body.get("owner_id"), due,
+                           resolution=str(body.get("resolution") or "") or None)
         return _workflow(s, view, case, alert_ref)
     return _wrap(run)(request)
 
@@ -194,7 +198,11 @@ def case_step(alert_ref: str, step: str, request: Request, body: dict = Body(def
 
     def run(s: Session):
         case = _stored_case(s, request, view, alert_ref)
-        STEPS[step](s, view.access, case, str(body.get("note", ""))[:1000])
+        note = str(body.get("note", ""))[:1000]
+        if step == "close":                              # closing records an outcome from the closed list (slice d)
+            service.close(s, view.access, case, note, str(body.get("resolution") or ""))
+        else:
+            STEPS[step](s, view.access, case, note)
         return _workflow(s, view, case, alert_ref)
     return _wrap(run)(request)
 
@@ -256,6 +264,29 @@ def contacts(ref: str, request: Request, view: Viewer = Depends(signed_in)):
     return _wrap(run)(request)
 
 
+@router.get("/customers/{ref}/cases")
+def customer_cases(ref: str, request: Request, view: Viewer = Depends(signed_in)):
+    """This customer's stored cases that the viewer may open, with status and the recorded outcome (slice d). Codes and dates
+    only: no amounts. Closes recorded before migration 0007 have no outcome (null), and none is inferred."""
+    if not view.customer(ref):
+        raise refuse(404, "customer_not_delivered")
+
+    def run(s: Session):
+        rows = s.execute(select(Case, Detection).join(Detection, Case.detection_id == Detection.id)
+                         .join(Customer, Detection.customer_id == Customer.id)
+                         .where(Customer.customer_ref == ref, Customer.dataset == view.access.dataset,
+                                Case.id.in_(view.access.case_ids)).order_by(Detection.data_month, Case.id)).all()
+        out = []
+        for c, d in rows:
+            closing = recommendations.closing_event(list(s.scalars(select(CaseEvent).where(CaseEvent.case_id == c.id)
+                                                                     .order_by(CaseEvent.id)))) if c.status == "closed" else None
+            out.append(dict(case_id=d.alert_ref, data_month=d.data_month.isoformat(), concern=c.concern, status=c.status,
+                            closed_at=closing and closing.created_at.isoformat(), resolution=closing and closing.resolution,
+                            explanation=closing.note if closing else ""))
+        return dict(synthetic=True, cases=out)
+    return _wrap(run)(request)
+
+
 @router.get("/team")
 def team(request: Request, view: Viewer = Depends(signed_in)):
     """Counts of cases and outcomes within the viewer's scope (a supervisor's teams, an analyst's sectors)."""
@@ -270,7 +301,10 @@ def team(request: Request, view: Viewer = Depends(signed_in)):
         if view.access.user.role == "supervisor":
             for c in cases:
                 by_manager.setdefault(names.get(c.rm_user_id) or "unassigned", []).append(c.status)
+        closings = s.scalars(select(CaseEvent.resolution).where(CaseEvent.case_id.in_(view.access.case_ids),
+                                                                 CaseEvent.resolution.is_not(None)))
         return dict(cases=len(cases), by_status=count([c.status for c in cases]), actions=count([a.status for a in actions]),
+                    by_resolution=count(list(closings)),          # recorded outcomes, counted; never amounts
                     action_types=count([a.type for a in actions]), by_manager={k: count(v) for k, v in sorted(by_manager.items())})
     return _wrap(run)(request)
 

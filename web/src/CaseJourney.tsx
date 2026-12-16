@@ -3,7 +3,7 @@
 import { Check } from 'lucide-react'
 import { fmtDate } from './api'
 import { useT } from './i18n'
-import { actionName, actionStatusName, nextName, person, usePlatform, when, type Workflow } from './platform'
+import { actionName, actionStatusName, nextName, person, resolutionName, usePlatform, when, type Workflow } from './platform'
 import { decided } from './plain'
 
 type Decision = { decided_at: string; decision: string; rm_id: string }
@@ -33,7 +33,10 @@ export default function CaseJourney({ w, decision, openedOn }: { w: Workflow | n
       { key: 'contact', title: ar ? 'التواصل مع العميل' : 'Customer contact', value: { none: ar ? 'غير مخطط' : 'Not planned', pending: ar ? 'بانتظار التنفيذ' : 'Pending', done: ar ? 'تم' : 'Completed' }[w.contact],
         state: w.contact === 'done' ? 'done' : w.contact === 'pending' ? 'now' : 'todo' })
   }
-  steps.push({ key: 'outcome', title: ar ? 'النتيجة' : 'Outcome', value: w?.outcome || (closed ? (ar ? 'أُغلقت' : 'Closed') : (ar ? 'مفتوحة' : 'Open')), state: closed ? 'done' : 'todo' })
+  // a recorded outcome (slice d) leads; closes recorded before it say so rather than guess one
+  const recorded = w?.resolution ? resolutionName(w.resolution, ar) : null
+  steps.push({ key: 'outcome', title: ar ? 'النتيجة' : 'Outcome', value: recorded || w?.outcome || (closed ? (ar ? 'أُغلقت' : 'Closed') : (ar ? 'مفتوحة' : 'Open')),
+    sub: recorded ? w?.outcome || undefined : closed && w ? (ar ? 'لم تُسجَّل نتيجة من القائمة' : 'No outcome from the list recorded') : undefined, state: closed ? 'done' : 'todo' })
 
   return (
     <section className="journey3" aria-label={ar ? 'مسار الحالة' : 'Case progress'}>

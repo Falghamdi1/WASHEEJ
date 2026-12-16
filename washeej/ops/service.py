@@ -9,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from washeej.ops import audit, policy, recommendations
-from washeej.ops.models import (ACTION_TYPES, Action, ApprovalDecision, ApprovalRequest, Case, CaseEvent, Customer, Detection,
+from washeej.ops.models import (ACTION_TYPES, RESOLUTIONS, Action, ApprovalDecision, ApprovalRequest, Case, CaseEvent, Customer, Detection,
                                 Escalation, EvidenceRow, Grant, Notification, Sector, Team, TeamMember, User, now)
 from washeej.workflow import report_hash
 
@@ -154,24 +154,25 @@ def _check(s: Session, access: policy.Access, case: Case, capability: str, opera
         raise Forbidden("role_not_allowed", f"role '{access.user.role}' may not {operation}")
 
 
-def _move(s: Session, access: policy.Access, case: Case, event: str, to: str, note: str = "") -> None:
+def _move(s: Session, access: policy.Access, case: Case, event: str, to: str, note: str = "", resolution: str | None = None) -> None:
     if len(event) > EVENT_LENGTH:                       # PostgreSQL refuses it; SQLite would store it silently
         raise ValueError(f"case event name longer than {EVENT_LENGTH} characters: {event}")
-    s.add(CaseEvent(case_id=case.id, actor_id=access.user.id, event=event, from_status=case.status, to_status=to, note=note))
+    s.add(CaseEvent(case_id=case.id, actor_id=access.user.id, event=event, from_status=case.status, to_status=to, note=note,
+                    resolution=resolution))
     audit.record(s, access.user.id, event, "case", case.id, detail=f"{case.status} -> {to}")
     case.status = to
     s.flush()
 
 
 def _transition(s: Session, access: policy.Access, case: Case, operation: str, note: str = "", to: str | None = None,
-                approved: bool = False) -> None:
+                approved: bool = False, resolution: str | None = None) -> None:
     capability, sources, target = TRANSITIONS[operation]
     _check(s, access, case, capability, operation)
     if not approved:
         _not_waiting(s, case)
     if case.status not in sources:
         raise WorkflowError("step_not_allowed_in_status", f"cannot {operation} a case that is '{case.status}'")
-    _move(s, access, case, operation, to or target, note)
+    _move(s, access, case, operation, to or target, note, resolution)
 
 
 def start_review(s: Session, access: policy.Access, case: Case) -> None:
@@ -215,7 +216,16 @@ def resume(s: Session, access: policy.Access, case: Case) -> None:
     _end_monitoring(s, case, "review resumed")
 
 
-def close(s: Session, access: policy.Access, case: Case, explanation: str, _approved: bool = False) -> None:
+def _check_resolution(resolution: str | None) -> str:
+    """Closing records one outcome from the closed list (slice d, S5-5)."""
+    if not (resolution or "").strip():
+        raise WorkflowError("close_needs_outcome", "closing a case needs an outcome from the list")
+    if resolution not in RESOLUTIONS:
+        raise WorkflowError("unknown_outcome", f"unknown outcome '{resolution}'")
+    return resolution
+
+
+def close(s: Session, access: policy.Access, case: Case, explanation: str, resolution: str = "", _approved: bool = False) -> None:
     _check(s, access, case, "act", "close")
     if not _approved:
         _not_waiting(s, case)
@@ -225,10 +235,11 @@ def close(s: Session, access: policy.Access, case: Case, explanation: str, _appr
         raise WorkflowError("open_actions_first", "finish or cancel the open actions first")
     if case.status not in TRANSITIONS["close"][1]:
         raise WorkflowError("step_not_allowed_in_status", f"cannot close a case that is '{case.status}'")
+    _check_resolution(resolution)
     if not _approved and needs_approval("close", case.concern):
-        _ask_approval(s, access, case, "close", explanation.strip())
+        _ask_approval(s, access, case, "close", explanation.strip(), resolution=resolution)
         return
-    _transition(s, access, case, "close", explanation.strip(), approved=_approved)
+    _transition(s, access, case, "close", explanation.strip(), approved=_approved, resolution=resolution)
     _end_monitoring(s, case, "ended when the case was closed")
 
 
@@ -249,7 +260,7 @@ def _supervisors_of(s: Session, user_id: int | None) -> list[int]:
 
 
 def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes: str = "", owner_id: int | None = None,
-               due_on: date | None = None, _approved: bool = False) -> Action | None:
+               due_on: date | None = None, resolution: str | None = None, _approved: bool = False) -> Action | None:
     """The new action, or None when the step waits for a supervisor's approval (needs_approval)."""
     _check(s, access, case, "act", "add_action")
     if not _approved:
@@ -262,11 +273,12 @@ def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes:
         raise WorkflowError("close_needs_explanation", "closing a case needs an explanation")
     if type_ == "close_with_explanation" and _open_actions(s, case):
         raise WorkflowError("open_actions_first", "finish or cancel the open actions first")
+    resolution = _check_resolution(resolution) if type_ == "close_with_explanation" else None     # other actions record none
     owner = s.get(User, owner_id) if owner_id else access.user
     if owner is None or not policy.access_for(s, owner, access.dataset).sees_case(case.id) or owner.role not in ("rm", "supervisor"):
         raise WorkflowError("owner_not_eligible", "the owner must be a manager or supervisor who can see this case")
     if not _approved and needs_approval(type_, case.concern):
-        _ask_approval(s, access, case, type_, notes.strip(), owner_id=owner.id, due_on=due_on)
+        _ask_approval(s, access, case, type_, notes.strip(), owner_id=owner.id, due_on=due_on, resolution=resolution)
         return None
     rec = recommendations.current(s, case)
     action = Action(case_id=case.id, type=type_, owner_id=owner.id, notes=notes.strip(), due_on=due_on,
@@ -276,7 +288,7 @@ def add_action(s: Session, access: policy.Access, case: Case, type_: str, notes:
     to = {"escalate_supervisor": "with_supervisor", "continue_monitoring": "monitoring", "close_with_explanation": "closed"}.get(type_, "action_open")
     if type_ == "close_with_explanation":
         action.status, action.outcome, action.completed_at = "done", notes.strip(), now()
-    _move(s, access, case, f"add_action:{type_}", to, notes.strip())
+    _move(s, access, case, f"add_action:{type_}", to, notes.strip(), resolution)
     if type_ == "escalate_supervisor":
         for supervisor in _supervisors_of(s, case.rm_user_id):
             notify(s, supervisor, case, "to_supervisor")
@@ -339,12 +351,12 @@ def _not_waiting(s: Session, case: Case) -> None:
 
 
 def _ask_approval(s: Session, access: policy.Access, case: Case, kind: str, note: str, owner_id: int | None = None,
-                  due_on: date | None = None) -> ApprovalRequest:
+                  due_on: date | None = None, resolution: str | None = None) -> ApprovalRequest:
     approvers = approvers_for(s, case, access.user.id)
     if not approvers:
         raise WorkflowError("no_supervisor_to_approve", "no other supervisor of this team can approve this step")
     req = ApprovalRequest(case_id=case.id, kind=kind, requested_by=access.user.id, concern=case.concern, from_status=case.status,
-                          note=note, owner_id=owner_id, due_on=due_on)
+                          note=note, owner_id=owner_id, due_on=due_on, resolution=resolution)
     s.add(req)
     s.flush()
     _move(s, access, case, f"approval_asked:{kind}", case.status, note)
@@ -374,9 +386,9 @@ def approve(s: Session, access: policy.Access, case: Case, note: str = "") -> No
     _move(s, access, case, "approval_granted", case.status, note.strip())
     action = None
     if req.kind == "close":
-        close(s, access, case, req.note, _approved=True)
+        close(s, access, case, req.note, req.resolution or "", _approved=True)
     else:
-        action = add_action(s, access, case, req.kind, req.note, req.owner_id, req.due_on, _approved=True)
+        action = add_action(s, access, case, req.kind, req.note, req.owner_id, req.due_on, resolution=req.resolution, _approved=True)
     s.add(ApprovalDecision(request_id=req.id, decided_by=access.user.id, decision="approved", note=note.strip(),
                            action_id=action.id if action else None))
     notify(s, req.requested_by, case, "approval_granted")

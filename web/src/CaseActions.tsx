@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { Phone } from 'lucide-react'
 import { useT } from './i18n'
-import { actionName, actionStatusName, approvalKindName, historyName, person, send, stepName, when, type Action, type Workflow } from './platform'
+import { actionName, actionStatusName, approvalKindName, historyName, person, resolutionName, send, stepName, when, type Action, type Workflow } from './platform'
 import Contacts from './Contacts'
 
 type Pair = [string, string]
@@ -34,8 +34,9 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
   const [note, setNote] = useState('')
   const [due, setDue] = useState('')
   const [owner, setOwner] = useState('')
+  const [resolution, setResolution] = useState('')
   const [busy, setBusy] = useState(false)
-  const reset = () => { setStep(null); setType(''); setReason(''); setNote(''); setDue(''); setOwner('') }
+  const reset = () => { setStep(null); setType(''); setReason(''); setNote(''); setDue(''); setOwner(''); setResolution('') }
 
   const run = async (path: string, body: unknown) => {
     setBusy(true); setError(null)
@@ -48,8 +49,11 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
   const presets = step ? REASONS[step] : type === 'close_with_explanation' ? REASONS.close_with_explanation : null
   const chosen = reason || (presets ? say(presets[0]) : '')
   const press = (s: string) => { setError(null); if (NEEDS_REASON.has(s)) { reset(); setStep(s) } else run(`/api/ops/cases/${w.case_id}/${s}`, {}) }
-  const confirm = () => step ? run(`/api/ops/cases/${w.case_id}/${step}`, { note: withNote(chosen) })
-    : run(`/api/ops/cases/${w.case_id}/actions`, { type, notes: presets ? withNote(chosen) : note.trim(), due_on: due || undefined, owner_id: owner ? Number(owner) : undefined })
+  // closing records one outcome from the closed list, besides the explanation (slice d)
+  const closing = step === 'close' || type === 'close_with_explanation'
+  const confirm = () => step ? run(`/api/ops/cases/${w.case_id}/${step}`, { note: withNote(chosen), resolution: closing ? resolution : undefined })
+    : run(`/api/ops/cases/${w.case_id}/actions`, { type, notes: presets ? withNote(chosen) : note.trim(), due_on: due || undefined, owner_id: owner ? Number(owner) : undefined,
+      resolution: closing ? resolution : undefined })
   const open = w.actions.filter((a) => a.status === 'planned' || a.status === 'in_progress')
   const steps = w.allowed.filter((s) => s !== 'add_action')
   const waiting = w.approval
@@ -62,6 +66,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
           <span className="small muted">{ar ? 'طلبها' : 'Asked by'} {person(waiting.requested_by)} · <span className="num">{when(waiting.requested_at, ar)}</span>
             {waiting.owner && <> · {ar ? 'المسؤول' : 'Owner'}: {person(waiting.owner)}</>}
             {waiting.due_on && <> · {ar ? 'المتابعة بحلول' : 'Follow up by'} <span className="num">{waiting.due_on}</span></>}</span>
+          {waiting.resolution && <span className="small">{ar ? 'النتيجة المسجّلة' : 'Outcome to record'}: <b>{resolutionName(waiting.resolution, ar)}</b></span>}
           {waiting.note && <div className="small" dir="auto">{waiting.note}</div>}
           <span className="small muted">{ar ? 'لا تتغير الحالة حتى يوافق المشرف أو يرفض.' : 'The case does not move until the supervisor approves or refuses.'}</span>
         </div>)}
@@ -88,6 +93,10 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
               <p className="small never"><b>{ar ? 'لا تفعل' : 'Never'}:</b> {playbook.never.join(ar ? '؛ ' : '. ')}</p>
               <Contacts customerId={customerId} inline />
             </div>)}
+          {closing && <div className="wf-chips" role="radiogroup" aria-label={ar ? 'النتيجة' : 'Outcome'}>
+            <span className="small muted">{ar ? 'النتيجة (مطلوبة):' : 'Outcome (required):'}</span>
+            {w.resolutions.map((k) => <button key={k} type="button" role="radio" aria-checked={resolution === k} className={`chip${resolution === k ? ' on' : ''}`} onClick={() => setResolution(k)}>{resolutionName(k, ar)}</button>)}</div>}
+          {closing && <span className="small muted">{ar ? 'التوضيح' : 'Explanation'}:</span>}
           {presets && <div className="wf-chips" role="radiogroup" aria-label={ar ? 'السبب' : 'Reason'}>
             {presets.map((p) => <button key={p[0]} type="button" role="radio" aria-checked={chosen === say(p)} className={`chip${chosen === say(p) ? ' on' : ''}`} onClick={() => setReason(say(p))}>{say(p)}</button>)}</div>}
           {type && !presets && type !== 'continue_monitoring' && (
@@ -98,7 +107,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
             </div>)}
           <label className="f">{ar ? 'ملاحظة (اختيارية)' : 'Note (optional)'}<input type="text" maxLength={600} value={note} onChange={(e) => setNote(e.target.value)} /></label>
           <div className="row">
-            <button className="btn sm primary" disabled={busy} onClick={confirm}>{ar ? 'تأكيد' : 'Confirm'}</button>
+            <button className="btn sm primary" disabled={busy || (closing && !resolution)} onClick={confirm}>{ar ? 'تأكيد' : 'Confirm'}</button>
             <button className="btn sm ghost" onClick={reset}>{ar ? 'إلغاء' : 'Cancel'}</button>
           </div>
         </div>)}
@@ -106,7 +115,7 @@ export default function CaseActions({ w, onChange, customerId, playbook }: { w: 
 
       <details className="wf-history">
         <summary>{ar ? 'سجل الحالة' : 'Case history'} ({w.history.length})</summary>
-        <ol>{w.history.map((h, i) => <li key={i}><span className="small muted num">{when(h.at, ar)}</span> <b>{historyName(h.event, ar)}</b> <span className="small muted">{h.by ? person(h.by) : 'WASHEEJ'}</span>{h.note && <div className="small" dir="auto">{h.note}</div>}</li>)}</ol>
+        <ol>{w.history.map((h, i) => <li key={i}><span className="small muted num">{when(h.at, ar)}</span> <b>{historyName(h.event, ar)}</b>{h.resolution && <> · {resolutionName(h.resolution, ar)}</>} <span className="small muted">{h.by ? person(h.by) : 'WASHEEJ'}</span>{h.note && <div className="small" dir="auto">{h.note}</div>}</li>)}</ol>
       </details>
     </div>
   )

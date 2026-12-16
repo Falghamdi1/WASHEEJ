@@ -9,13 +9,14 @@ export type Role = 'admin' | 'rm' | 'supervisor' | 'analyst' | 'junior' | 'revie
 export type Action = { id: number; type: string; status: string; owner: string | null; due_on: string | null; notes: string; outcome: string; created_at: string; completed_at: string | null }
 export type Next = { step: string; action: string | null; who: string | null; mine: boolean }
 /** A step waiting for a supervisor of the RM's team (Stage 5 slice c). The case does not move until they answer. */
-export type Approval = { kind: string; requested_by: string | null; requested_at: string; note: string; concern: string; owner: string | null; due_on: string | null }
+export type Approval = { kind: string; requested_by: string | null; requested_at: string; note: string; concern: string; owner: string | null; due_on: string | null; resolution: string | null }
 export type Workflow = {
   case_id: string; status: string; allowed: string[]; action_types: string[]; assignee: string | null; manager: string | null; actions: Action[]
   next: Next | null; raised_by: string | null; escalated_at: string | null; opened_at: string | null; contact: 'none' | 'pending' | 'done'
   outcome: string; owners: { id: number; name: string }[]
   approval: Approval | null
-  history: { event: string; to: string; by: string | null; note: string; at: string }[]
+  resolution: string | null; resolutions: string[]
+  history: { event: string; to: string; by: string | null; note: string; at: string; resolution: string | null }[]
 }
 
 type Ctx = { loading: boolean; me: Me | null; can: (capability: string) => boolean }
@@ -70,6 +71,16 @@ const NOTICE: Record<string, Pair> = {
   approval_requested: ['A step needs your approval', 'خطوة تحتاج موافقتك'], approval_granted: ['Your request was approved', 'تمت الموافقة على طلبك'],
   approval_refused: ['Your request was refused', 'رُفض طلبك'],
 }
+// What closing a case recorded (Stage 5 slice d). Recorded events only: never amounts, never retention claims.
+const RESOLUTION: Record<string, Pair> = {
+  seasonal_or_one_off: ['Seasonal or one-off change', 'تغيّر موسمي أو عارض'],
+  customer_explained: ['The customer explained the change', 'أوضح العميل سبب التغيّر'],
+  business_contraction_confirmed: ['Business contraction confirmed', 'تأكّد انكماش نشاط العميل'],
+  relationship_kept: ['Relationship kept', 'استمرت العلاقة'],
+  relationship_reduced: ['Relationship reduced', 'تقلّصت العلاقة'],
+  no_action_needed: ['No action needed', 'لا حاجة إلى إجراء'],
+  other: ['Other (see the explanation)', 'أخرى (انظر التوضيح)'],
+}
 const STEP: Record<string, Pair> = {
   start_review: ['Start review', 'ابدأ المراجعة'], escalate: ['Escalate to the manager', 'صعّد إلى المدير'], accept: ['Accept the case', 'استلم الحالة'],
   resume: ['Back to review', 'أعد للمراجعة'], return_from_supervisor: ['Return to the manager', 'أعد إلى المدير'], close: ['Close the case', 'أغلق الحالة'],
@@ -99,6 +110,7 @@ export const actionName = (k: string, ar: boolean) => pick(ACTION, k, ar)
 export const actionStatusName = (k: string, ar: boolean) => pick(ACTION_STATUS, k, ar)
 export const noticeName = (k: string, ar: boolean) => pick(NOTICE, k, ar)
 export const stepName = (k: string, ar: boolean) => pick(STEP, k, ar)
+export const resolutionName = (k: string, ar: boolean) => pick(RESOLUTION, k, ar)
 /** What a waiting request asks for: closing the case, or the action it would add. */
 export const approvalKindName = (k: string, ar: boolean) => (k === 'close' ? (ar ? 'إغلاق الحالة' : 'Closing the case') : actionName(k, ar))
 export const historyName = (event: string, ar: boolean) => {

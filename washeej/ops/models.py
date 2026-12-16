@@ -35,6 +35,9 @@ PRIORITIES = ("high", "medium", "low")
 # Stage 5 slice c (migration 0006): steps that wait for a supervisor (S5-4). The kind is the step as it was asked for.
 APPROVAL_KINDS = ("close", "close_with_explanation", "refer_department")
 APPROVAL_DECISIONS = ("approved", "refused")
+# Stage 5 slice d (migration 0007): what closing a case recorded (S5-5). Recorded events, never amounts or retention claims.
+RESOLUTIONS = ("seasonal_or_one_off", "customer_explained", "business_contraction_confirmed", "relationship_kept",
+               "relationship_reduced", "no_action_needed", "other")
 
 
 def now() -> datetime:
@@ -192,6 +195,8 @@ class CaseEvent(Row, Base):
     from_status: Mapped[str | None] = mapped_column(String(20))
     to_status: Mapped[str] = mapped_column(String(20))
     note: Mapped[str] = mapped_column(Text, default="")
+    resolution: Mapped[str | None] = mapped_column(String(40))      # 0007: the outcome, on a closing event only
+    __table_args__ = (_one_of("resolution", RESOLUTIONS),)
 
 
 class Escalation(Row, Base):
@@ -376,7 +381,8 @@ class ApprovalRequest(Row, Base):
     note: Mapped[str] = mapped_column(Text)                        # the explanation (closing) or the action notes
     owner_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"))     # an action: who would carry it out
     due_on: Mapped[date | None] = mapped_column(Date)
-    __table_args__ = (_one_of("kind", APPROVAL_KINDS),)
+    resolution: Mapped[str | None] = mapped_column(String(40))      # 0007: a closing request's outcome, applied on approval
+    __table_args__ = (_one_of("kind", APPROVAL_KINDS), _one_of("resolution", RESOLUTIONS))
 
 
 class ApprovalDecision(Row, Base):

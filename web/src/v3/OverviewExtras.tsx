@@ -3,11 +3,11 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { get } from '../api'
 import { useT } from '../i18n'
-import { noticeName, send, statusName, usePlatform, when } from '../platform'
+import { noticeName, resolutionName, send, statusName, usePlatform, when } from '../platform'
 import { Sheet } from '../ui'
 
 type Note = { id: number; kind: string; case_id: string; company_name: string; read: boolean; at: string }
-type Team = { cases: number; by_status: Record<string, number>; by_manager: Record<string, Record<string, number>> }
+type Team = { cases: number; by_status: Record<string, number>; by_manager: Record<string, Record<string, number>>; by_resolution?: Record<string, number> }
 
 export default function OverviewExtras() {
   const { lang } = useT()
@@ -33,6 +33,8 @@ export default function OverviewExtras() {
       </Sheet>}
       {team && <Sheet title={ar ? 'نشاط الفريق' : 'Team activity'}>
         <dl className="facts">{Object.entries(team.by_status).map(([k, n]) => <div key={k} style={{ display: 'contents' }}><dt>{statusName(k, ar)}</dt><dd className="num">{n}</dd></div>)}</dl>
+        {team.by_resolution && Object.keys(team.by_resolution).length > 0 && <details><summary className="small">{ar ? 'النتائج المسجّلة عند الإغلاق (عدد الحالات، بيانات اصطناعية)' : 'Outcomes recorded at closing (cases, synthetic data)'}</summary>
+          <dl className="facts">{Object.entries(team.by_resolution).map(([k, n]) => <div key={k} style={{ display: 'contents' }}><dt>{resolutionName(k, ar)}</dt><dd className="num">{n}</dd></div>)}</dl></details>}
         {Object.keys(team.by_manager).length > 0 && <details><summary className="small">{ar ? 'حسب المدير' : 'By manager'}</summary>
           {Object.entries(team.by_manager).map(([m, s]) => <p key={m} className="small"><b>{m}</b>: {Object.entries(s).map(([k, n]) => `${statusName(k, ar)} ${n}`).join(ar ? '، ' : ', ')}</p>)}</details>}
       </Sheet>}

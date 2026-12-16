@@ -82,7 +82,7 @@ def test_junior_escalates_to_the_manager_who_acts_and_closes(world):
         service.update_action(world, manager, action, "done")             # done needs an outcome
     service.update_action(world, manager, action, "done", outcome="Customer is moving payroll providers")
     assert action.completed_at and case.status == "rm_review"
-    service.close(world, manager, case, "Review held; follow-up agreed")
+    service.close(world, manager, case, "Review held; follow-up agreed", "no_action_needed")   # slice d: an outcome
     assert case.concern == "early_warning" and case.status == "rm_review"     # Stage 5 slice c: this case is early_warning, so closing it waits for a supervisor
     service.approve(world, acc(world, "supervisor"), case)
     assert case.status == "closed"
@@ -138,7 +138,7 @@ def test_closing_and_monitoring_actions_move_the_case(world):
     assert case.status == "monitoring"
     service.resume(world, manager, case)
     assert case.status == "rm_review"
-    service.add_action(world, manager, case, "close_with_explanation", notes="Known seasonal closure")
+    service.add_action(world, manager, case, "close_with_explanation", notes="Known seasonal closure", resolution="seasonal_or_one_off")
     assert case.concern == "early_warning" and case.status == "rm_review"     # Stage 5 slice c: this case is early_warning, so closing it waits for a supervisor
     service.approve(world, acc(world, "supervisor"), case)
     a = world.query(Action).filter_by(case_id=case.id, type="close_with_explanation").one()
