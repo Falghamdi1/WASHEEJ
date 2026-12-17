@@ -122,8 +122,14 @@ PostgreSQL database and refuses to go down while it holds recorded history.
 - **PB-DET-01 title:** it says "(relationship-wide)" but the engine also gives it for several-product changes, so the
   screen shows "Several products" beside "RM relationship review (relationship-wide)". Fixing it means editing the
   engine's playbook text, which needs approval.
-- **`baseline_calendar_check` fails** for ALM-00013 and ALM-00024. This is already in the 14 Dec reports and was not
-  investigated.
+- **`baseline_calendar_check` fails** for ALM-00013 and ALM-00024 (investigated 17 Dec, after this report was first
+  written). It is the known card-sales `KeyError` (report 18 §11, item 6). `team/tools.py` reads a `card_sales` column
+  that the monthly table does not have; the fix (F1) builds it from POS and e-commerce, but only under the Phase 8
+  switch, which stays off (D2). On `team_v1` to 2 Jan 2026 it hits all 3 card-sales alerts of 46 (ALM-00013, ALM-00024,
+  ALM-00027) and no other. With the Phase 8 switch on (all of F1 to F6, with G and E), the check runs and gives evidence
+  against a seasonal cause on all three, plus a last-year comparison on ALM-00027. Verdict, confidence, scope and gate
+  result stay the same on all three. Whether to bring F1 into the default path is the user's decision: it changes the
+  engine's evidence and report text on card-sales alerts.
 - **The `httpx2` deprecation warning:** decide whether to move the test client now or leave it.
 - **Nothing is pushed.** Branch `post-hackathon` is local; `main` and `WASHEEJ_PLATFORM` are untouched.
 
