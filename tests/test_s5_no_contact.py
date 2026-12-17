@@ -195,7 +195,7 @@ def test_every_playbook_action_says_it_never_contacts_the_customer_automatically
 
 
 # ------------------------------------------------------------------------------------------------ the scan
-WATCHED = ("smtplib", "email", "http", "urllib.request", "urllib3", "requests", "httpx", "aiohttp", "socket", "ssl",
+WATCHED = ("smtplib", "email", "http", "urllib.request", "urllib3", "requests", "httpx", "httpx2", "httpcore", "httpcore2", "aiohttp", "socket", "ssl",
            "ftplib", "telnetlib", "imaplib", "poplib", "nntplib", "xmlrpc", "websocket", "websockets", "twilio", "boto3",
            "botocore", "paramiko", "subprocess", "webbrowser", "multiprocessing", "pycurl")
 OS_CALLS = {"system", "popen", "startfile", "execv", "execve", "execl", "execlp", "execvp", "spawnl", "spawnv", "spawnve",
