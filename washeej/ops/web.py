@@ -6,7 +6,7 @@ import threading
 from datetime import date
 
 from fastapi import APIRouter, Body, Depends, FastAPI, Query, Request
-from washeej.api.core import with_i18n
+from washeej import i18n
 from washeej.api.refusal import refuse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -298,7 +298,9 @@ def customer_cases(ref: str, request: Request, view: Viewer = Depends(signed_in)
                                                      action_changed=bool(rec) and dec.final_action_id != rec.action_id),
                             actions=[dict(type=a.type, status=a.status, due_on=a.due_on and a.due_on.isoformat(),
                                           completed_at=a.completed_at and a.completed_at.isoformat(), outcome=a.outcome) for a in acts]))
-        return with_i18n(dict(synthetic=True, cases=out))     # Arabic for the playbook titles, as the engine routes give
+        # Arabic for the playbook titles and codes, as the engine routes give; people's own notes are left out of the map
+        codes = [dict(c, explanation="", actions=[dict(a, outcome="") for a in c["actions"]]) for c in out]
+        return dict(synthetic=True, cases=out, _i18n={"ar": i18n.collect(dict(cases=codes))})
     return _wrap(run)(request)
 
 

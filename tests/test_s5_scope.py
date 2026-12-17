@@ -126,6 +126,8 @@ def test_the_customer_cases_route_shows_scope_action_decision_and_actions(tmp_pa
         assert [a["type"] for a in mine["actions"]] == ["request_information"]
         ar = rows["_i18n"]["ar"]                                           # the playbook titles come with their Arabic
         assert ar.get(mine["action_title"]) and ar.get(mine["rm_decision"]["final_action_title"])
+        notes = {c["explanation"] for c in rows["cases"]} | {a["outcome"] for c in rows["cases"] for a in c["actions"]}
+        assert not (notes - {""}) & set(ar)                                # people's notes are never run through the map
         assert set(mine["actions"][0]) == {"type", "status", "due_on", "completed_at", "outcome"}
         engine_rows = {r["case_id"]: r for r in rmc.get(f"/api/customers/{cust}").json()["cases"]}
         for c in rows["cases"]:
