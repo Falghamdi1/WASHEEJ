@@ -1,7 +1,7 @@
-# Program Stage 6: further models, protocol (pre-registration, DRAFT for approval)
+# Program Stage 6: further models, protocol (pre-registration, APPROVED)
 
 **SYNTHETIC DATA ONLY.** Written 17 Dec 2026 on branch `post-hackathon` (local, not pushed), **before any Stage 6 score**.
-Nothing has been generated, downloaded, fitted or scored for Stage 6. Status: **DRAFT, awaiting the user's approval**.
+Nothing had been generated, downloaded, fitted or scored for Stage 6 when it was written. Status: **APPROVED by the user on 17 Dec 2026 ("Approve as recommended"), unchanged from the draft at commit `89c0332`, with decisions S6-D1 to S6-D6 as recommended (§8).**
 After approval it is not changed to improve a result. A later change is recorded as a dated amendment, with its reason,
 before the split it affects is scored.
 
