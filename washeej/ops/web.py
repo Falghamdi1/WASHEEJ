@@ -6,6 +6,7 @@ import threading
 from datetime import date
 
 from fastapi import APIRouter, Body, Depends, FastAPI, Query, Request
+from washeej.api.core import with_i18n
 from washeej.api.refusal import refuse
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -15,8 +16,9 @@ from washeej.ops import audit, db, policy, recommendations, service
 from washeej.ops.decision_store import DbDecisionLog
 from washeej.ops.access import Viewer, audit_now as _audit_now, case_or_404, viewer
 from washeej.ops.models import (ACTION_TYPES, CASE_STATUSES, GRANT_KINDS, RESOLUTIONS, ROLES, Action, AuditEntry, Case, CaseEvent, Contact, Customer,
-                                Detection, Grant, Notification, User, now)
+                                Detection, Grant, Investigation, Notification, User, now)
 from washeej.ops.seed import DOMAIN
+from washeej.playbook import PLAYBOOK
 from washeej.team.concern import LEVELS
 
 # demo perspective (the role it shows) -> the seeded demonstration account behind it
@@ -266,8 +268,10 @@ def contacts(ref: str, request: Request, view: Viewer = Depends(signed_in)):
 
 @router.get("/customers/{ref}/cases")
 def customer_cases(ref: str, request: Request, view: Viewer = Depends(signed_in)):
-    """This customer's stored cases that the viewer may open, with status and the recorded outcome (slice d). Codes and dates
-    only: no amounts. Closes recorded before migration 0007 have no outcome (null), and none is inferred."""
+    """This customer's stored cases that the viewer may open, with status and the recorded outcome (slice d), and the stored
+    investigation's verdict and scope, the stored recommendation, the RM's decision and the case's actions (slice e). Codes,
+    dates and the people's own notes only: no amounts, and nothing re-derived. Closes recorded before migration 0007 have no
+    outcome (null); a case without a stored recommendation has no verdict, scope or action (null); none is inferred."""
     if not view.customer(ref):
         raise refuse(404, "customer_not_delivered")
 
@@ -280,10 +284,21 @@ def customer_cases(ref: str, request: Request, view: Viewer = Depends(signed_in)
         for c, d in rows:
             closing = recommendations.closing_event(list(s.scalars(select(CaseEvent).where(CaseEvent.case_id == c.id)
                                                                      .order_by(CaseEvent.id)))) if c.status == "closed" else None
+            rec = recommendations.current(s, c)
+            inv = rec and s.get(Investigation, rec.investigation_id)
+            dec = recommendations._latest_decision(s, d)
+            acts = s.scalars(select(Action).where(Action.case_id == c.id).order_by(Action.id))
             out.append(dict(case_id=d.alert_ref, data_month=d.data_month.isoformat(), concern=c.concern, status=c.status,
                             closed_at=closing and closing.created_at.isoformat(), resolution=closing and closing.resolution,
-                            explanation=closing.note if closing else ""))
-        return dict(synthetic=True, cases=out)
+                            explanation=closing.note if closing else "",
+                            verdict=inv.verdict if inv else None, scope=inv.scope if inv else None,
+                            action_id=rec.action_id if rec else None, action_title=rec.title if rec else None,
+                            rm_decision=dec and dict(decision=dec.decision, final_action_id=dec.final_action_id,
+                                                     final_action_title=PLAYBOOK[dec.final_action_id].title if dec.final_action_id in PLAYBOOK else None,
+                                                     action_changed=bool(rec) and dec.final_action_id != rec.action_id),
+                            actions=[dict(type=a.type, status=a.status, due_on=a.due_on and a.due_on.isoformat(),
+                                          completed_at=a.completed_at and a.completed_at.isoformat(), outcome=a.outcome) for a in acts]))
+        return with_i18n(dict(synthetic=True, cases=out))     # Arabic for the playbook titles, as the engine routes give
     return _wrap(run)(request)
 
 

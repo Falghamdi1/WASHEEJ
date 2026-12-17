@@ -661,3 +661,13 @@ html[dir="rtl"] .ui2 details.more > summary::before { transform: rotate(45deg); 
 .ui2 .case-page { padding-bottom: 150px; }              /* the sticky decision bar no longer covers the last content */
 .ui-switch { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 @media (max-width: 760px) { .ui2 .case-page { padding-bottom: 210px; } }
+
+/* Stage 5 slice e: one stored case's trail in the customer view (suggested step, decision, actions, recorded outcome) */
+.trail { padding: 0 16px; }
+.trail-case { border-bottom: 1px solid var(--rule-2); padding: 10px 0; }
+.trail-case > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; cursor: pointer; font-size: 13px; }
+.trail-case dl { display: grid; grid-template-columns: minmax(120px, max-content) 1fr; gap: 6px 16px; margin: 10px 0 2px; font-size: 13px; }
+.trail-case dt { color: var(--slate); font-weight: 600; font-size: 12px; }
+.trail-case dd { margin: 0; }
+.trail-case ul { margin: 0; padding-inline-start: 18px; }
+@media (max-width: 600px) { .trail-case dl { grid-template-columns: 1fr; gap: 2px; } .trail-case dd { margin-bottom: 8px; } }

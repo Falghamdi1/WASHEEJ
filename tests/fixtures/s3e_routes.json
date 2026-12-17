@@ -1467,7 +1467,7 @@
   },
   "/api/ops/customers/{ref}/cases": {
    "get": {
-    "description": "This customer's stored cases that the viewer may open, with status and the recorded outcome (slice d). Codes and dates\nonly: no amounts. Closes recorded before migration 0007 have no outcome (null), and none is inferred.",
+    "description": "This customer's stored cases that the viewer may open, with status and the recorded outcome (slice d), and the stored\ninvestigation's verdict and scope, the stored recommendation, the RM's decision and the case's actions (slice e). Codes,\ndates and the people's own notes only: no amounts, and nothing re-derived. Closes recorded before migration 0007 have no\noutcome (null); a case without a stored recommendation has no verdict, scope or action (null); none is inferred.",
     "operationId": "customer_cases_api_ops_customers__ref__cases_get",
     "parameters": [
      {

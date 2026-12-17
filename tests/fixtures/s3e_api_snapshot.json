@@ -1,6 +1,6 @@
 {
  "demo GET /api/cases": {
-  "sha256": "eeb85295e4d5c476e8ddb14ad6eaede6f175f22d18c06de4e8398b274b554f7b",
+  "sha256": "446fd797e97ca5f0dbcc221be819434324038e51ea5bba154cac7f309338e30f",
   "status": 200
  },
  "demo GET /api/cases/ALM-00001": {
@@ -16,15 +16,15 @@
   "status": 404
  },
  "demo GET /api/cases?concern=early_warning,high_priority": {
-  "sha256": "3f836ec8fa34b96eac8de9fd15fefe2ad081a18f8d16a6ed36552d66c71b6e40",
+  "sha256": "dcd3c4e0e2fc7f7f1f47eae46c6b8d3cac5e41e99ba84210cf5ed4b900b73a28",
   "status": 200
  },
  "demo GET /api/cases?q=CL-00037": {
-  "sha256": "0e80c26d1d1e1d1aaf532dab6b4e2a1af8c5562e9f3b140d3f268430828e9f2e",
+  "sha256": "415811cde1087fa533701ea6d34b76c0e2fe5196c24bda9f3c64d537901eee70",
   "status": 200
  },
  "demo GET /api/cases?status=open": {
-  "sha256": "3081a7bb3b2a9208c7dc84bed644cbd3be05da3e91da2a8f440f92cb007bbdae",
+  "sha256": "9295be3f470a6308b65a69cd078c43f8bcce68941a64c5f29643d1cc07849532",
   "status": 200
  },
  "demo GET /api/customers": {
@@ -32,7 +32,7 @@
   "status": 200
  },
  "demo GET /api/customers/CL-00037": {
-  "sha256": "0bbf20e25277a9dc8d9928a4592524e836379a1e38bad2849c99d46199ed1c35",
+  "sha256": "1cad26415875ae7ba0ae499a32273a5c2def41651b0366ea12ae927531360d6a",
   "status": 200
  },
  "demo GET /api/customers?q=CL-00037": {
@@ -52,7 +52,7 @@
   "status": 200
  },
  "demo GET /api/overview": {
-  "sha256": "c3f36ae37cad054115380f534e5e41782062bb7c4295c3a39d83a00c1ebcf5e9",
+  "sha256": "01f871acd63d9d9942ca0ba030693d1228320f2ab3085ce4d67979352dcfc2f2",
   "status": 200
  },
  "demo GET /api/ready": {
@@ -76,7 +76,7 @@
   "status": 200
  },
  "reviewer GET /api/cases": {
-  "sha256": "a8b56221d538bc3dccf014b2f4021e06b699c06277977a7c03273e374296b70a",
+  "sha256": "b0a7df0a5758e57d8165c25dacbfc837cc62be9ff23579373da84508cf984d8b",
   "status": 200
  },
  "reviewer GET /api/cases/ALM-00020": {
@@ -124,7 +124,7 @@
   "status": 403
  },
  "reviewer GET /api/overview": {
-  "sha256": "28f61e319704b5aefe4e4db4cee3399bbdf6e8f156a305fc48979927a89853c6",
+  "sha256": "9ca81701e3bb6ac74e6d0331241f05bffbb5730a8b9b013a24e00a24a750b8a9",
   "status": 200
  },
  "reviewer GET /api/state": {
@@ -136,7 +136,7 @@
   "status": 200
  },
  "rm GET /api/cases": {
-  "sha256": "2113f503731061bfce457f855047ca04dfc11b2160586cf3592a27d0c2cfbd9a",
+  "sha256": "d20ae7b1e3e2b1f23274abff94dad0d1c95ac196b043bcca9da84f4e39e129d2",
   "status": 200
  },
  "rm GET /api/cases/ALM-00009": {
@@ -184,7 +184,7 @@
   "status": 403
  },
  "rm GET /api/overview": {
-  "sha256": "2f7b273456497c30fbf42284a5aa2c7ee30737049b5129f2ff741f4e021174ff",
+  "sha256": "e3e62bec8ddc6aeee667a1d20a43c55b0182a671bb3322285e02a367c47bacfc",
   "status": 200
  },
  "rm GET /api/state": {

@@ -15,7 +15,7 @@ export type SimState = {
 export type CaseRow = {
   case_id: string; customer_id: string; company_name: string; sector: string; size_band: string; rm_id: string; opened_on: string
   data_month: string; tier: string; trigger: string; verdict: string; confidence: string; concern: string; concern_label: string
-  status: string; suppression_reason: string | null; primary_explanation: string | null; breadth: number | null; action_id: string
+  status: string; suppression_reason: string | null; primary_explanation: string | null; breadth: number | null; scope?: string; action_id: string
   action_title: string; headline: string; priority_sar: number; shortfall_sar: number | null; decision?: string | null; lead?: { state: string; rival: string | null }
 }
 

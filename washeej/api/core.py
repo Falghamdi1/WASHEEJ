@@ -164,6 +164,7 @@ def _case_rows() -> list[dict]:
                          trigger=c.trigger, verdict=c.verdict, confidence=c.confidence, concern=c.concern,
                          concern_label=LEVEL_LABEL.get(c.concern, c.concern), status=c.status, suppression_reason=c.suppression_reason,
                          primary_explanation=asm.primary_explanation if asm else None, breadth=asm.breadth if asm else None,
+                         scope=inv.diagnosis.scope,               # the engine's own diagnosis (Stage 5 slice e)
                          lead=lead_state(asm),
                          action_id=c.action_id, action_title=c.action_title, headline=c.headline,
                          priority_sar=priority(a, inv.diagnosis), shortfall_sar=a.revenue_at_risk_sar))

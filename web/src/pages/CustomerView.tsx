@@ -4,9 +4,10 @@ import { ArrowLeft } from 'lucide-react'
 import Contacts from '../Contacts'
 import { fmtDate, fmtMonth, fmtNum, fmtSAR, type CaseRow } from '../api'
 import { SECTOR, useT } from '../i18n'
-import { errorText, intent as intentLabel, measure as measureLabel } from '../plain'
+import { decided, errorText, intent as intentLabel, measure as measureLabel } from '../plain'
 import { useUiV2 } from '../uiv2'
-import { resolutionName, statusName } from '../platform'
+import { learn } from '../tr'
+import { actionName, actionStatusName, resolutionName, statusName } from '../platform'
 import { axisStyle, Chart, Concern, CONCERN_COLOR, Empty, Expl, Sheet, SkelRows, useData } from '../ui'
 
 type Pt = { month: string; actual: number | null; expected: number | null; lower: number | null; upper: number | null }
@@ -53,19 +54,60 @@ function CustomerSummary({ series }: { series: Record<string, Pt[]> }) {
     </p>)
 }
 
+type Stored = {
+  case_id: string; data_month: string; status: string; resolution: string | null; explanation: string; closed_at: string | null
+  verdict: string | null; scope: string | null; action_id: string | null; action_title: string | null
+  rm_decision: { decision: string; final_action_id: string; final_action_title: string | null; action_changed: boolean } | null
+  actions: { type: string; status: string; due_on: string | null; completed_at: string | null; outcome: string }[]
+}
+
+// one stored case's trail, oldest first: suggested step, the RM's decision, the actions, the recorded outcome (slice e)
+function Trail({ k, ar, v, tx, chosenBy }: { k: Stored; ar: boolean; v: (s: string | null | undefined) => string; tx: (s: string | null | undefined) => string; chosenBy: (k: Stored) => string }) {
+  const lang = ar ? 'ar' : 'en'
+  const dec = k.rm_decision
+  return (
+    <details className="trail-case">
+      <summary><Link className="tag link" to={`/cases/${k.case_id}`}>{k.case_id}</Link>
+        <span className="num">{fmtMonth(k.data_month, lang)}</span>
+        {k.scope && k.scope !== 'n/a' && <span className="chip">{v(k.scope)}</span>}
+        <span className="muted">{statusName(k.status, ar)}</span></summary>
+      <dl>
+        <dt>{ar ? 'الخطوة المقترحة' : 'Suggested step'}</dt>
+        <dd>{k.action_title ? <>{tx(k.action_title)} <span className="muted">({chosenBy(k)})</span></> : <span className="muted">{ar ? 'غير مسجّلة' : 'Not recorded'}</span>}</dd>
+        <dt>{ar ? 'قرار مدير العلاقة' : "RM's decision"}</dt>
+        <dd>{dec ? <>{decided(dec.decision, lang)}{dec.action_changed && dec.final_action_title && <> · {ar ? 'الخطوة المعتمدة: ' : 'step taken: '}{tx(dec.final_action_title)}</>}</> : <span className="muted">{ar ? 'لم يُسجَّل بعد' : 'Not recorded yet'}</span>}</dd>
+        <dt>{ar ? 'الإجراءات' : 'Actions'}</dt>
+        <dd>{k.actions.length ? <ul>{k.actions.map((a, i) => <li key={i}>{actionName(a.type, ar)} · {actionStatusName(a.status, ar)}
+          {a.due_on && <> · {ar ? 'الاستحقاق ' : 'due '}<span className="num">{fmtDate(a.due_on, lang)}</span></>}
+          {a.completed_at && <> · {ar ? 'أُنجز ' : 'done '}<span className="num">{fmtDate(a.completed_at.slice(0, 10), lang)}</span></>}
+          {a.outcome && <div className="muted">{a.outcome}</div>}</li>)}</ul> : <span className="muted">{ar ? 'لا توجد' : 'None'}</span>}</dd>
+        <dt>{ar ? 'النتيجة المسجّلة' : 'Recorded outcome'}</dt>
+        <dd>{k.status !== 'closed' ? <span className="muted">{ar ? 'الحالة مفتوحة' : 'The case is open'}</span>
+          : k.resolution ? <>{resolutionName(k.resolution, ar)}{k.explanation && <div className="muted">{k.explanation}</div>}</>
+          : <span className="muted">{ar ? 'أُغلقت، دون نتيجة مسجّلة' : 'Closed, no outcome recorded'}</span>}</dd>
+      </dl>
+    </details>)
+}
+
 export default function CustomerView() {
   const { id } = useParams()
-  const { t, lang, v } = useT()
+  const { t, lang, v, tx } = useT()
   const ar = lang === 'ar'
   const { data: d, loading, error } = useData<Profile>(`/api/customers/${id}`, [id])
   const ui2 = useUiV2()
   const [ctab, setCtab] = useState<'overview' | 'cases' | 'messages' | 'data'>('overview')
-  // platform mode only: where each stored case stands and the outcome recorded when it closed (slice d). Codes, no amounts.
-  const [recorded, setRecorded] = useState<Record<string, { status: string; resolution: string | null }> | null>(null)
+  // platform mode only: each stored case's status and recorded outcome (slice d), and its stored recommendation, the RM's
+  // decision and its actions (slice e). Stored values only: codes, dates and people's notes; no amounts, nothing re-derived.
+  const [recorded, setRecorded] = useState<Record<string, Stored> | null>(null)
   useEffect(() => {
-    fetch(`/api/ops/customers/${id}/cases`).then(async (r) => setRecorded(r.ok ? Object.fromEntries(((await r.json()).cases as { case_id: string; status: string; resolution: string | null }[]).map((k) => [k.case_id, k])) : null))
+    fetch(`/api/ops/customers/${id}/cases`).then(async (r) => { const j = r.ok ? await r.json() : null; if (j) learn(j); setRecorded(j ? Object.fromEntries((j.cases as Stored[]).map((k) => [k.case_id, k])) : null) })
       .catch(() => setRecorded(null))
   }, [id])
+  // what chose the suggested step: the scope only for a relationship deterioration (PB-DET-02 for a single product, PB-DET-01
+  // otherwise, as the engine's playbook does); for the other explanations the explanation itself sets the step
+  const chosenBy = (k: { verdict?: string | null; scope?: string | null }) => k.verdict === 'deterioration'
+    ? (ar ? 'اختاره نطاق التغيّر' : 'chosen by the scope of the change')
+    : (ar ? 'يحدده التفسير لا النطاق' : 'set by the explanation, not the scope')
   const recordedCell = (caseId: string) => {
     const k = recorded?.[caseId]
     if (!k) return '-'
@@ -107,11 +149,17 @@ export default function CustomerView() {
         </>)}
         <div className={ui2 ? 'stack' : 'grid g-1-1'}>
           {(!ui2 || ctab === 'cases') && <Sheet title={t('history')} flush meta={d.cases.length}>
-            {d.cases.length ? <table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_expl')}</th>{recorded && <th>{ar ? 'الوضع والنتيجة المسجّلة' : 'Status and recorded outcome'}</th>}<th>{t('col_case')}</th></tr></thead>
+            {d.cases.length ? <div style={{ overflowX: 'auto' }}><table className="t"><thead><tr><th>{t('col_month')}</th><th>{t('col_concern')}</th><th>{t('col_expl')}</th><th>{ar ? 'نطاق التغيّر' : 'Scope of the change'}</th><th>{ar ? 'الخطوة المقترحة' : 'Suggested step'}</th>{recorded && <th>{ar ? 'الوضع والنتيجة المسجّلة' : 'Status and recorded outcome'}</th>}<th>{t('col_case')}</th></tr></thead>
               <tbody>{d.cases.slice().sort((a, b) => a.data_month.localeCompare(b.data_month)).map((k) => (
                 <tr key={k.case_id}><td className="num">{fmtMonth(k.data_month, lang)}</td><td><Concern c={k.concern} /></td>
-                  <td><Expl e={k.primary_explanation} /></td>{recorded && <td className="small">{recordedCell(k.case_id)}</td>}<td><Link className="tag link" to={`/cases/${k.case_id}`}>{k.case_id}</Link></td></tr>))}</tbody></table>
+                  <td><Expl e={k.primary_explanation} /></td>
+                  <td className="small">{k.scope && k.scope !== 'n/a' ? <span className="chip">{v(k.scope)}</span> : <span className="muted">{ar ? 'لا ينطبق' : 'Not applicable'}</span>}</td>
+                  <td className="small">{tx(k.action_title)}<div className="muted">{chosenBy(k)}</div></td>{recorded && <td className="small">{recordedCell(k.case_id)}</td>}<td><Link className="tag link" to={`/cases/${k.case_id}`}>{k.case_id}</Link></td></tr>))}</tbody></table></div>
               : <Empty title={t('no_case')} />}
+          </Sheet>}
+          {(!ui2 || ctab === 'cases') && recorded && Object.keys(recorded).length > 0 && <Sheet title={ar ? 'القرارات والإجراءات لكل حالة' : 'Decisions and actions per case'} flush meta={Object.keys(recorded).length}>
+            <div className="trail">{Object.values(recorded).map((k) => <Trail key={k.case_id} k={k} ar={ar} v={v} tx={tx} chosenBy={chosenBy} />)}</div>
+            <p className="small muted" style={{ padding: '0 16px 12px' }}>{ar ? 'القيم المسجّلة كما هي، دون أي حساب جديد. بيانات اصطناعية.' : 'The recorded values as stored; nothing is recalculated. Synthetic data.'}</p>
           </Sheet>}
           {(!ui2 || ctab === 'messages') && <Sheet title={t('all_interactions')} flush meta={d.interactions.length}>
             <div style={{ padding: '0 16px 6px', maxHeight: 420, overflow: 'auto' }}>
