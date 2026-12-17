@@ -100,6 +100,26 @@ def test_iforest_missing_is_flagged_and_filled_with_the_median_not_zero():
     assert x[0, len(m.cols) + j] == 1.0
 
 
+def test_a_row_with_no_data_gets_no_score_from_either_model():
+    tr = _ft(seed=6)
+    m = M.IForest(list(M.SERIES), 1.0).fit(tr)
+    blank = tr.iloc[[0, 1]].copy()
+    blank.loc[blank.index[0], list(M.SERIES)] = np.nan
+    s = m.score(blank)
+    assert np.isnan(s[0]) and np.isfinite(s[1])
+    ft = _ft(n_cust=1, gaps=[(0, m_) for m_ in range(20)])
+    assert M.cusum_table(ft, 0.5).cusum.isna().all()
+
+
+def test_unscored_open_cases_go_after_scored_ones_in_their_level_in_todays_order():
+    from eval import s6_dev as D
+    oc = pd.DataFrame(dict(dataset="d1", rm_id="R1", month=pd.Timestamp("2024-06-01"), customer_id=[f"C{i}" for i in range(6)],
+                           concern="early_warning", priority=[6, 5, 4, 3, 2, 1.0]))
+    s = np.array([np.nan, 0.1, np.nan, 0.9, 0.5, np.nan])
+    o = D.order_by(oc, s).sort_values("pos_model")
+    assert list(o.customer_id) == ["C3", "C4", "C1", "C0", "C2", "C5"]
+
+
 # ------------------------------------------------------------------------------------------------ test 4: determinism
 def test_refits_give_identical_scores():
     ft = _ft(seed=4)

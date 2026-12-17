@@ -15,7 +15,10 @@ Fixed before any score (implementation of the protocol, not tuned):
 - R uses each model's setting chosen for E2 form K1; if that model has no setting with a beta*, the middle of its grid
   (k 0.5; max_features 1.0, scikit-learn's default). A candidate is frozen for R only if it meets all three R rules.
 - CUSUM has no whole-payer or renewal input, so its noWR variant equals its full variant (reported, as bank B in Stage 2).
-- Controls (never selectable): each model's chosen K1 score permuted within seed (seed 20261217), through the same transfer.
+- Controls (never selectable): each model's chosen K1 score permuted within seed (seed 20261217), through the same transfer;
+  its gain must stay below 3 points at every beta, or nothing is frozen (Amendment B2).
+- Unscored rows (Amendment B2): no score from either model where all its inputs are missing; in R they follow the scored
+  cases of their concern level, in today's order.
 """
 from __future__ import annotations
 
@@ -255,6 +258,11 @@ def main_transfer() -> None:
             x = permuted(scs[b], f"{st}|full")
             ctrl_rows += transfer_rows(b, x, ctxs[b], {f"CTRL-permuted-{m}@{st}": (st, False, m, "K1", st)})
     ctrl = V.summarise([r for r in ctrl_rows if r["variant"] == "full"])
+    # Amendment B2: the permuted control must stay below the 3-point rule-1 bar at every beta; otherwise nothing is frozen
+    sel["control_max_gain_pts"] = max(v["gain_pts"] for v in ctrl.values())
+    sel["control_ok"] = bool(sel["control_max_gain_pts"] < 3.0)
+    if not sel["control_ok"]:
+        sel["selected_before_control"], sel["selected"] = sel["selected"], None
     frozen, sec = {}, {}
     for key, e in sel["per_candidate"].items():
         if e.get("beta_star") is None:
@@ -284,6 +292,11 @@ def r_setting(m: str) -> str:
     return sel["chosen_setting"] or DEFAULT[m]
 
 
+def order_by(oc: pd.DataFrame, s: np.ndarray) -> pd.DataFrame:
+    """K5 order (Amendment B2): within each concern level, scored cases by score, then unscored cases in today's order."""
+    return R.model_order(oc.assign(score=np.where(np.isnan(s), -np.inf, s)), "score", within_level=True)
+
+
 def rank(b: str) -> None:
     require_s0()
     D = load_rows(b, REGIMES)
@@ -302,7 +315,7 @@ def rank(b: str) -> None:
     base = R.today_order(oc)
     systems = {"today": base.assign(pos=base.pos_today)}
     for (m, v), s in sc.items():
-        o = R.model_order(oc.assign(score=np.where(np.isnan(s), -np.inf, s)), "score", within_level=True)
+        o = order_by(oc, s)
         assert R.same_cases(oc, o), "reordering changed the set of open cases"
         systems[f"K5_{m}" + ("" if v == "full" else f"|{v}")] = o.assign(pos=o.pos_model)
     units = []

@@ -186,3 +186,34 @@ its neutral value is 0 (development median 0.00 in every bank). Stage 2 makes th
 **Change:** each series is centred at its neutral value, `z = (x - c) / s`, with `c` = 0 for `inflow_ratio` and `c` = 1
 for the other three. Nothing else changes: the scale `s`, the sign convention, `k`, the 6-month minimum, missing months,
 forms, operating point and rules are as approved. The centres come from the feature definitions, not from any result.
+
+## Amendment B2 (17 Dec 2026, before any Stage 6 score): details the approved text left open
+
+**Reason:** writing the harness showed five points that §2-§6 do not settle. Each is fixed here, before anything is fitted
+or scored, so that none is decided after seeing a result. **Status: awaiting the user's approval together with B1.**
+
+1. **Choosing a setting.** For each model and form, among the settings that have a `beta*` (CUSUM `k`, Isolation Forest
+   `max_features`), take the one with the largest pooled transfer gain. Then apply the eligibility rules (a) to (d) to
+   that setting. There is no tie rule: the largest gain wins.
+2. **R's setting.** R uses each model's setting chosen for E2 form K1. If that model has no setting with a `beta*`, R
+   uses the middle of its grid: `k` 0.5, and `max_features` 1.0 (scikit-learn's default). §3's R rule is unchanged: a
+   candidate is frozen only if it meets all three R rules on development. When both pass, the larger gain is taken.
+3. **CUSUM ablation.** CUSUM reads no whole-payer indicator and no `fac_renewal`, so its "without" variant equals its
+   full variant. Rule 3 is then met trivially. This is reported as such, as for bank B in Stage 2.
+4. **The leakage control (harness test 2).** "A shuffled-label check of the selection step gives a gain of about 0"
+   cannot be met literally. Adding warnings can only add detections, so a random added score detects some decliners by
+   chance, and its interval sits at or above 0. The check is therefore made concrete:
+   - each model's chosen K1 score is permuted within seed (seed 20261217) and run through the same transfer;
+   - its pooled gain must stay **below 3 points (the rule-1 bar) at every beta in the grid**;
+   - if it does not, nothing is frozen and the result is reported as a harness failure.
+
+   The unsupervised scorers themselves read no label, role or onset; a unit test checks that.
+5. **Rows with no data.** Stage 2 recorded open cases with no feature row on development: 963, 297, 1,835 and 926 in
+   banks A to D, about 10% of open cases. Without a rule, the two models would treat them in opposite ways. Isolation
+   Forest would fill every value with a median and set every missing flag, so the case would look highly unusual and go
+   to the top. CUSUM would give no score, so the case would go to the bottom. The same rule now applies to both models:
+   - a row whose model inputs are **all** missing gets **no score**;
+   - in E2 it cannot add a warning;
+   - in R it follows the scored cases of its concern level, in today's order.
+
+   Harness tests check both models and the order.

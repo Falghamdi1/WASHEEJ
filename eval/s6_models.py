@@ -5,7 +5,8 @@ S6-C  CUSUM on the customer's own monthly series. z = sign * (x - centre) / s, s
       EARLIER values of that series (floor 0.05); S_t = max(0, S_{t-1} - z_t - k). A missing value leaves S unchanged
       (never read as zero). Fewer than 6 earlier values: no score for that series. Row score = max over series.
 S6-I  Isolation Forest per bank, fitted without labels. Missing values are filled with the TRAINING median and flagged
-      by one indicator column per feature; a column with no training value is dropped. Score = -score_samples.
+      by one indicator column per feature; a column with no training value is dropped. Score = -score_samples; a row
+      with every model column missing gets no score (Amendment B2).
 """
 from __future__ import annotations
 
@@ -79,4 +80,6 @@ class IForest:
         return self
 
     def score(self, df: pd.DataFrame) -> np.ndarray:
-        return -self.model.score_samples(self._x(df))
+        """NaN (no score) where every model column is missing (Amendment B2): absence of data is not read as unusual."""
+        s = -self.model.score_samples(self._x(df))
+        return np.where(df[self.cols].isna().all(axis=1).to_numpy(), np.nan, s)
