@@ -119,9 +119,9 @@ PostgreSQL database and refuses to go down while it holds recorded history.
 
 ## 8. Open items for the user
 
-- **PB-DET-01 title:** it says "(relationship-wide)" but the engine also gives it for several-product changes, so the
-  screen shows "Several products" beside "RM relationship review (relationship-wide)". Fixing it means editing the
-  engine's playbook text, which needs approval.
+- **PB-DET-01 title (done 17 Dec, approved by the user):** it said "(relationship-wide)" but the engine also gives it
+  for several-product changes. It now reads "RM relationship review"; the scope shows beside it. The Arabic is
+  unchanged. Recommendation records saved before keep the old title (history is add-only).
 - **`baseline_calendar_check` fails** for ALM-00013 and ALM-00024 (investigated 17 Dec, after this report was first
   written). It is the known card-sales `KeyError` (report 18 §11, item 6). `team/tools.py` reads a `card_sales` column
   that the monthly table does not have; the fix (F1) builds it from POS and e-commerce, but only under the Phase 8

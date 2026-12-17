@@ -19,7 +19,7 @@ PLAYBOOK: dict[str, PlaybookAction] = {a.action_id: a for a in [
                           "Inform the credit team if the customer has facilities with the bank",
                           "Do not treat as a retention case"],
                    never=_NEVER_COMMON),
-    PlaybookAction(action_id="PB-DET-01", verdict=Verdict.DETERIORATION, title="RM relationship review (relationship-wide)",
+    PlaybookAction(action_id="PB-DET-01", verdict=Verdict.DETERIORATION, title="RM relationship review",
                    steps=["RM calls the customer to review service quality and changing needs",
                           "Review recent service incidents, pricing and turnaround times internally before the call",
                           "Check whether the current banking package still fits the customer's operations",

@@ -156,7 +156,7 @@ PHRASES: dict[str, str] = {
         "سقف: حالة مستوى المراقبة (أساس واحد، أو إشارة تفاعل أو خدمة وحدها) لا تتجاوز الإنذار المبكر؛ والحالة بعدد إشارات مستقلة 1 لا تتجاوز المراقبة.",
     # playbook (playbook.PLAYBOOK)
     "No action: seasonal pattern": "لا إجراء: نمط موسمي", "Business-health check-in": "متابعة سلامة النشاط",
-    "RM relationship review (relationship-wide)": "مراجعة شاملة للعلاقة من مدير العلاقة",
+    "RM relationship review": "مراجعة شاملة للعلاقة من مدير العلاقة",
     "Product-level review": "مراجعة على مستوى المنتج", "Monitor and gather missing evidence": "المراقبة واستكمال الأدلة الناقصة",
     "Close the alert as seasonal": "إغلاق التنبيه بوصفه موسمياً",
     "Re-check automatically after the calendar event ends": "إعادة الفحص تلقائياً بعد انتهاء المناسبة",
