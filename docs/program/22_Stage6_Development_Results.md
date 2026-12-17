@@ -6,6 +6,9 @@ accuracy, lead time or revenue.
 Written 17 Dec 2026 on branch `post-hackathon` (local, not pushed). The protocol is `21_Stage6_Protocol.md`, approved with
 Amendments B1 and B2. Engine code hash `52f6f885b5a603bb` before and after. Scoring ran at commit `6f028c8`.
 
+**Status: Stage 6 CLOSED by the user on 18 Dec 2026 ("Close Stage 6") on this development result.** Nothing is validated, and today's
+engine stays.
+
 ## 1. Result
 
 **Nothing is eligible on development for either question, so nothing goes to validation.** Today's engine stays (§7 of the protocol).
@@ -172,5 +175,5 @@ per bank. The chance level is the Stage 2 one, as computed by `eval.s2_dev.evalu
 - **Unchanged:** V2-G remains the only model that has passed a sealed test (+8.38 points). It is still not integrated.
 - **Not done, by design:** validation and the sealed test, which the protocol rules out when nothing is eligible. Also XGBoost and
   CatBoost (deferred under S6-D3), and the hazard model and survival forest (excluded under S6-D2).
-- **For the user:** whether to close Stage 6 on this result. The roadmap's Stage 7 is integration, which would mean V2-G under its
-  approved terms, not a Stage 6 model.
+- **Closed:** the user closed Stage 6 on this result on 18 Dec 2026. The roadmap's Stage 7 is integration, which would mean V2-G under
+  its approved terms, not a Stage 6 model.
