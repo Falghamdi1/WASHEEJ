@@ -73,9 +73,19 @@ PostgreSQL database and refuses to go down while it holds recorded history.
 - **The demo has one supervisor.** Since the approver must be someone else, the supervisor perspective can no longer close
   an `early_warning` or `high_priority` case or refer one; both are refused with `no_supervisor_to_approve`.
 - **Closing needs an outcome.** Closes recorded before 0007 show "no outcome from the list recorded"; nothing is inferred.
-- **Existing tests changed only where the new rules require it:** three tests that close the `early_warning` case
-  ALM-00020 gain the approval step; close calls pass an outcome; two schema tests step migrations down in the new order.
-  No other assertion changed.
+- **Existing tests changed** (each listed in the roadmap entry of its slice):
+  - Slice b: `test_s3_tables.py` inserts carry the new required columns, and its 0003 up/down/up test empties
+    `recommendations` first (0005 refuses to go down over recorded history).
+  - Slice c: three tests that close the `early_warning` case ALM-00020 gain the approval step and its two events
+    (`test_ops_workflow.py` 2, `test_ops_refinement.py` 1). `test_s3_decisions.py`'s pre-0004 role script also drops the
+    two 0006 tables. Slice b's "0005 will not go down" test steps down to 0005 first.
+  - Slice d: close calls pass an outcome (`test_ops_workflow.py` 2, `test_ops_refinement.py` 1, `test_s5_approvals.py`
+    12). Slice b's view test expects the new `resolution` key. Slice c's 0006 migration test fills its database at head,
+    then steps down, using a referral.
+  - Slice e: slice d's exact-keys test for the customer-cases route now checks its own keys as a subset, because slice e
+    adds keys to the same answer. **This makes that test weaker:** extra keys no longer fail it.
+  - Full-suite fix: `test_s2_harness`'s allowed seeds also include the Stage 4 held-out seeds
+    (`eval.s4_agent.HELD_OUT_SEEDS`), as it already did for the V2 seeds.
 - **API snapshot:** retaken after slices a to e; each changed answer differs only by the added fields (`code`,
   `attention_total`, `recommendation`, `rm_decision`, `approval`, `resolution`, `scope` and their Arabic labels). With
   those removed, every hash equals the reference before the slice.
@@ -87,6 +97,7 @@ PostgreSQL database and refuses to go down while it holds recorded history.
 | S5-3 amendment (approved 16 Dec) | The stored case rows do not hold everything an investigation row needs, so a backfill "from the stored rows" would have invented fields. Old cases are filled only by re-deriving them and matching the stored report hash, all or nothing. Stricter than the plan |
 | S5-4 storage | The approval wait is its own add-only record, not a new case status: adding a status rebuilds `cases`, which SQLite refuses once other tables point at it. Behaviour as decided |
 | Backfill with Stage 4 off | Chosen by the user on 17 Dec for the one backfill command, because the old cases were made with Stage 4 off; the app runs with G and E |
+| How "the app reports GE" was checked | No endpoint returns the Stage 4 switch (`/api/runtime` and `/api/meta` do not). It was checked inside the running app container by importing `washeej.s4`: G and E on, M and X off. The engine's behaviour with G and E on is shown by the gate check (46 of 46 pass) |
 | `eval/guarded_run.py` (Stage 2 frozen file) | Edited with the user's approval ("Yes, edit it", 17 Dec): the start snapshot is taken before the child starts, so a short child no longer reports placeholder minima. The first change to a Stage 2 frozen file since tag `stage2-final`, which keeps the frozen version |
 | Seed test | `test_s2_harness` now also allows the Stage 4 held-out seeds (72020 to 72026) instead of editing the hash-frozen seed list |
 | Environment | Before the final suite the Python packages were reinstalled (a disk cleanup had deleted the shared package folder by mistake). Libraries in the Stage 2 and Stage 4 freeze records are pinned to the same versions; web and test libraries are newer (fastapi 0.168.1, pytest 9.2.0). One new warning (Starlette's test client prefers `httpx2`); no test affected |
