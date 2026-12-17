@@ -190,7 +190,7 @@ forms, operating point and rules are as approved. The centres come from the feat
 ## Amendment B2 (17 Dec 2026, before any Stage 6 score): details the approved text left open
 
 **Reason:** writing the harness showed five points that §2-§6 do not settle. Each is fixed here, before anything is fitted
-or scored, so that none is decided after seeing a result. **Status: awaiting the user's approval together with B1.**
+or scored, so that none is decided after seeing a result. **Status: B1 and B2 APPROVED by the user on 17 Dec 2026 ("Approve B1 and B2"), unchanged from commit `2dcacbe`.**
 
 1. **Choosing a setting.** For each model and form, among the settings that have a `beta*` (CUSUM `k`, Isolation Forest
    `max_features`), take the one with the largest pooled transfer gain. Then apply the eligibility rules (a) to (d) to
