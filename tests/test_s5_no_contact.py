@@ -60,31 +60,41 @@ def _from_socketpair() -> bool:
     return False
 
 
+class Tripwires:
+    """Every way out that the egress guard does not see (it lets loopback through, so a local mail relay would pass).
+    Armed by the test once its own setup is done: the PostgreSQL test server is itself started with subprocess."""
+
+    def __init__(self, monkeypatch):
+        self.mp, self.hits = monkeypatch, []
+
+    def arm(self) -> None:
+        hits = self.hits
+        for owner, name in SPIED:
+            if not hasattr(owner, name):                                        # os.startfile exists on Windows only
+                continue
+            label = f"{getattr(owner, '__name__', owner)}.{name}"
+
+            def spy(*a, _label=label, **k):
+                hits.append(_label)
+                raise OutboundCalled(_label)
+            self.mp.setattr(owner, name, spy)
+        check = runtime.EgressGuard._check
+
+        def counted(guard, host):                                               # every socket a Python call opens, except
+            if not _from_socketpair():                                          # the event loop's own self-pipe
+                hits.append(f"socket to {host.decode() if isinstance(host, bytes) else host}")
+            return check(guard, host)
+        self.mp.setattr(runtime.EgressGuard, "_check", counted)
+        runtime.GUARD.uninstall()
+        runtime.GUARD.reset()
+        runtime.GUARD.install()
+
+
 @pytest.fixture
 def tripwires(monkeypatch):
-    """Every way out that the egress guard does not see (it lets loopback through, so a local mail relay would pass)."""
-    hits: list[str] = []
-    for owner, name in SPIED:
-        if not hasattr(owner, name):                                            # os.startfile exists on Windows only
-            continue
-        label = f"{getattr(owner, '__name__', owner)}.{name}"
-
-        def spy(*a, _label=label, **k):
-            hits.append(_label)
-            raise OutboundCalled(_label)
-        monkeypatch.setattr(owner, name, spy)
-    check = runtime.EgressGuard._check
-
-    def counted(guard, host):                                                   # every socket a Python call opens, except
-        if not _from_socketpair():                                              # the event loop's own self-pipe
-            hits.append(f"socket to {host.decode() if isinstance(host, bytes) else host}")
-        return check(guard, host)
-    monkeypatch.setattr(runtime.EgressGuard, "_check", counted)
-    runtime.GUARD.uninstall()
-    runtime.GUARD.reset()
-    runtime.GUARD.install()
+    tw = Tripwires(monkeypatch)
     try:
-        yield hits
+        yield tw
     finally:
         runtime.GUARD.uninstall()
         runtime.GUARD.reset()
@@ -122,11 +132,12 @@ def test_contact_customer_only_records_an_action(tmp_path, tripwires):
             contacts_before = [_texts(c) for c in contacts]
             last_note = max([n.id for n in s.query(Notification)] or [0])
         assert reach, "the customer has stored contact details, so the test can look for them"
+        tripwires.arm()                                                         # setup done; from here nothing may reach out
 
         c = TestClient(server.app, base_url="http://testserver")
         r = c.post("/api/auth/login", json={"email": f"{rm}@washeej.example", "password": PASSWORD})
         assert r.status_code == 200
-        ok = lambda r: (r.status_code == 200, (r.status_code, r.text[:300], tripwires))   # noqa: E731
+        ok = lambda r: (r.status_code == 200, (r.status_code, r.text[:300], tripwires.hits))   # noqa: E731
         r = c.post(f"/api/ops/cases/{ref}/start_review", json={})
         assert ok(r)[0], ok(r)[1]
         assert r.json()["contact"] == "none"
@@ -145,15 +156,13 @@ def test_contact_customer_only_records_an_action(tmp_path, tripwires):
         assert ok(r)[0], ok(r)[1]
         assert r.json()["contact"] == "done"                                    # done only because the person said so
 
-        assert tripwires == []                                                  # no mail, process, browser, HTTP call or socket
+        assert tripwires.hits == []                                             # no mail, process, browser, HTTP call or socket
         assert runtime.GUARD.status()["blocked_attempts"] == 0
         with plat.Session() as s:
             after = {m.__name__: s.query(m).count() for m in (Action, CaseEvent, Notification, AuditEntry)}
             assert after["Action"] == before["Action"] + 1                      # one stored action, nothing else acted
             made = s.query(Notification).filter(Notification.id > last_note).all()           # made by this flow
-            assert made and {n.user_id for n in made} <= {u.id for u in s.query(User)}   # in-app, to bank users only
-            assert {(n.case_id, n.kind) for n in made} == {(case_id, "action_assigned")}
-            assert sup_id in {n.user_id for n in made}
+            assert {(n.case_id, n.kind, n.user_id) for n in made} == {(case_id, "action_assigned", sup_id)}   # in-app only
             rows = (s.query(Action).filter_by(case_id=case_id).all() + s.query(CaseEvent).filter_by(case_id=case_id).all()
                     + made + s.query(AuditEntry).all())
             for row in rows:                                                    # no record carries a way to reach the customer
@@ -166,6 +175,7 @@ def test_contact_customer_only_records_an_action(tmp_path, tripwires):
 
 def test_the_tripwires_fire_when_something_does_reach_out(tripwires):
     """The spies are live: without this, an empty list could mean they were never installed."""
+    tripwires.arm()
     with pytest.raises(OutboundCalled):
         smtplib.SMTP("127.0.0.1", 25)
     with pytest.raises(OutboundCalled):
@@ -175,7 +185,7 @@ def test_the_tripwires_fire_when_something_does_reach_out(tripwires):
     a, b = socket.socketpair()                                                  # the event loop's self-pipe is not counted
     a.close(), b.close()
     socket.getaddrinfo("127.0.0.1", 25)                                         # any other socket lookup is, loopback included
-    assert tripwires == ["SMTP.__init__", "urllib.request.urlopen", "subprocess.Popen", "socket to 127.0.0.1"]
+    assert tripwires.hits == ["SMTP.__init__", "urllib.request.urlopen", "subprocess.Popen", "socket to 127.0.0.1"]
 
 
 def test_every_playbook_action_says_it_never_contacts_the_customer_automatically():
@@ -210,6 +220,8 @@ def _scan(path: Path) -> tuple[set[str], ast.Module]:
     for node in ast.walk(tree):
         if isinstance(node, ast.Import):
             found |= {w for a in node.names if (w := _watched(a.name))}
+        elif isinstance(node, ast.ImportFrom) and node.module == "os":
+            found |= {f"os.{a.name}" for a in node.names if a.name in OS_CALLS}
         elif isinstance(node, ast.ImportFrom) and node.level == 0 and node.module:
             for a in node.names:
                 w = _watched(f"{node.module}.{a.name}") or _watched(node.module)
@@ -251,7 +263,7 @@ def test_the_scan_sees_the_forms_a_grep_would_miss(tmp_path):
     p = tmp_path / "x.py"
     for src, want in [("import json, smtplib", "smtplib"), ("def f():\n    import requests", "requests"),
                       ("__import__('smtplib')", "smtplib"), ("import importlib\nimportlib.import_module(name)", "dynamic import"),
-                      ("from urllib import request", "urllib.request"), ("import os\nos.system('x')", "os.system"),
+                      ("from urllib import request", "urllib.request"), ("import os\nos.system('x')", "os.system"), ("from os import system", "os.system"),
                       ("async def f(asyncio):\n    await asyncio.open_connection('h', 1)", "open_connection")]:
         p.write_text(src, encoding="utf-8")
         assert want in _scan(p)[0], src
@@ -272,10 +284,11 @@ def test_the_listed_files_use_their_way_out_only_as_described():
     assert re.search(r"subprocess\.run\(\[exe, \*browser_args\(", src)        # the browser is started only via browser_args
 
 
-def test_the_allowed_ways_out_refuse_any_host_that_is_not_local_or_approved(monkeypatch):
+def test_the_allowed_ways_out_refuse_any_host_that_is_not_local_or_approved(monkeypatch, tripwires):
     from washeej.api.case_report import browser_args
     from washeej.llm.backends import BackendError, OllamaBackend, OpenAICompatBackend, check_endpoint
     monkeypatch.delenv("WASHEEJ_LLM_ALLOWED_HOSTS", raising=False)
+    tripwires.arm()
     for url in ("http://smtp.example.com:25", "https://api.sms.example.com/send", "http://10.0.0.5:11434"):
         with pytest.raises(BackendError):
             check_endpoint(url)
@@ -286,4 +299,6 @@ def test_the_allowed_ways_out_refuse_any_host_that_is_not_local_or_approved(monk
     for url in ("http://example.com/x", "http://10.0.0.5:8000/cases/1/report"):
         with pytest.raises(ValueError):
             browser_args(url, "out.pdf", "profile")
-    assert runtime.model_info("qwen3:8b", "http://mail.example.com")["available"] is False   # not contacted
+    info = runtime.model_info("qwen3:8b", "http://mail.example.com")
+    assert info == dict(available=False, reason="endpoint is not local or approved; not contacted")
+    assert tripwires.hits == []                                                 # refused before any lookup or request
