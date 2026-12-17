@@ -328,3 +328,4 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
 - **17 Dec 2026, Stage 5 results written** (`20_Stage5_Results.md`): the three acceptance conditions met on synthetic data; open items for the user listed there (§8).
 
 - **17 Dec 2026, `baseline_calendar_check` failure on ALM-00013 and ALM-00024 explained:** the known card-sales `KeyError` (report 18 §11 item 6; fix F1 sits behind the Phase 8 switch, off under D2). It hits all 3 card-sales alerts of 46 on `team_v1` to 2 Jan 2026 (ALM-00013, ALM-00024, ALM-00027). With the Phase 8 switch on (F1 to F6, with G and E), the check gives evidence against a seasonal cause on all three. Verdict, confidence, scope and gate result do not change. Nothing changed; the decision is the user's (`20_Stage5_Results.md` §8).
+- **17 Dec 2026, decided by the user: leave F1 off** ("Leave it off"). D2 stands; the card-sales calendar check stays a recorded tool error with the Phase 8 switch off.

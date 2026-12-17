@@ -128,8 +128,7 @@ PostgreSQL database and refuses to go down while it holds recorded history.
   switch, which stays off (D2). On `team_v1` to 2 Jan 2026 it hits all 3 card-sales alerts of 46 (ALM-00013, ALM-00024,
   ALM-00027) and no other. With the Phase 8 switch on (all of F1 to F6, with G and E), the check runs and gives evidence
   against a seasonal cause on all three, plus a last-year comparison on ALM-00027. Verdict, confidence, scope and gate
-  result stay the same on all three. Whether to bring F1 into the default path is the user's decision: it changes the
-  engine's evidence and report text on card-sales alerts.
+  result stay the same on all three. **Decided by the user on 17 Dec: leave it off** (D2 stands; F1 stays behind the Phase 8 switch).
 - **The `httpx2` deprecation warning:** decide whether to move the test client now or leave it.
 - **Nothing is pushed.** Branch `post-hackathon` is local; `main` and `WASHEEJ_PLATFORM` are untouched.
 
