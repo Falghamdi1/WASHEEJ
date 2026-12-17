@@ -173,3 +173,16 @@ Without a pass, today's engine stays, and the report says why. Integration itsel
 | S6-D4 | Seeds | Validation 82010-82012 and sealed test 83009-83012, all new |
 | S6-D5 | Disk | Generate validation and sealed sets in sequence within the current 14 GB, with no deletions |
 | S6-D6 | Candidates and forms | S6-C and S6-I, as in §2, with the settings fixed above |
+
+## Amendment B1 (17 Dec 2026, before any Stage 6 score): CUSUM centre per series
+
+**Reason: a factual error in §2.1, found while writing the harness, before anything was fitted or scored.** §2.1 centres
+every series at 1: `z = (x - 1) / s`. That holds for `payer_count_ratio`, `bal_mean_ratio` and `own_out_ratio`, which are
+ratios to the customer's own usual level (development medians 1.00, 1.01 and 1.06). It is wrong for `inflow_ratio`, which
+is that ratio **minus the same-month median of the customer's sector peers** (`eval/event_features.py`, `sector_adj`):
+its neutral value is 0 (development median 0.00 in every bank). Stage 2 makes the same exception
+(`eval/s2_models.RATIO_NEUTRAL`).
+
+**Change:** each series is centred at its neutral value, `z = (x - c) / s`, with `c` = 0 for `inflow_ratio` and `c` = 1
+for the other three. Nothing else changes: the scale `s`, the sign convention, `k`, the 6-month minimum, missing months,
+forms, operating point and rules are as approved. The centres come from the feature definitions, not from any result.
