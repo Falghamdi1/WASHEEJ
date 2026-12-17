@@ -129,7 +129,7 @@ PostgreSQL database and refuses to go down while it holds recorded history.
   ALM-00027) and no other. With the Phase 8 switch on (all of F1 to F6, with G and E), the check runs and gives evidence
   against a seasonal cause on all three, plus a last-year comparison on ALM-00027. Verdict, confidence, scope and gate
   result stay the same on all three. **Decided by the user on 17 Dec: leave it off** (D2 stands; F1 stays behind the Phase 8 switch).
-- **The `httpx2` deprecation warning:** decide whether to move the test client now or leave it.
+- **The `httpx2` deprecation warning:** fixed 17 Dec, approved by the user: `httpx2` installed for the test client; 258 related tests pass with no warning (roadmap).
 - **Nothing is pushed.** Branch `post-hackathon` is local; `main` and `WASHEEJ_PLATFORM` are untouched.
 
 ## 9. Sources
