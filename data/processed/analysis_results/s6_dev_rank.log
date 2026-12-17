@@ -1,0 +1,33 @@
+a R done 9041 open cases
+[s6_rank_a] exit 0 in 42s | peak tree working set 1088 MB, peak tree commit 2405 MB, max system commit 14998 MB, max pagefile used 147 MB, min disk free 17.59 GB, min RAM available 6046 MB, GPU VRAM peak 0 MB
+b R done 4555 open cases
+[s6_rank_b] exit 0 in 21s | peak tree working set 648 MB, peak tree commit 2038 MB, max system commit 14508 MB, max pagefile used 147 MB, min disk free 17.58 GB, min RAM available 6601 MB, GPU VRAM peak None MB
+c R done 13655 open cases
+[s6_rank_c] exit 0 in 42s | peak tree working set 937 MB, peak tree commit 2292 MB, max system commit 14752 MB, max pagefile used 147 MB, min disk free 17.58 GB, min RAM available 6321 MB, GPU VRAM peak 0 MB
+d R done 8885 open cases
+[s6_rank_d] exit 0 in 42s | peak tree working set 881 MB, peak tree commit 2220 MB, max system commit 14682 MB, max pagefile used 147 MB, min disk free 17.58 GB, min RAM available 6376 MB, GPU VRAM peak 0 MB
+{
+ "K5_C": {
+  "diff": 0.002429149797570851,
+  "ci95": [
+   -0.007287744909719557,
+   0.012244897959183673
+  ],
+  "rule1": false,
+  "rule2": true,
+  "rule3": true,
+  "frozen_for_validation": false
+ },
+ "K5_I": {
+  "diff": -0.0024291497975708507,
+  "ci95": [
+   -0.010636422063911393,
+   0.005964434775760907
+  ],
+  "rule1": false,
+  "rule2": true,
+  "rule3": false,
+  "frozen_for_validation": false
+ }
+}
+[s6_rsummary] exit 0 in 11s | peak tree working set 0 MB, peak tree commit 0 MB, max system commit None MB, max pagefile used None MB, min disk free 17.57 GB, min RAM available 7241 MB, GPU VRAM peak None MB

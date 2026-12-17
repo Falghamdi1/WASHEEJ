@@ -1,0 +1,188 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "protocol": "docs/program/21_Stage6_Protocol.md",
+ "settings": {
+  "a": {
+   "C": "C1.0",
+   "I": "I1.0"
+  },
+  "b": {
+   "C": "C1.0",
+   "I": "I1.0"
+  },
+  "c": {
+   "C": "C1.0",
+   "I": "I1.0"
+  },
+  "d": {
+   "C": "C1.0",
+   "I": "I1.0"
+  }
+ },
+ "missing_score": {
+  "a": {
+   "C": 963,
+   "I": 963,
+   "n": 9041
+  },
+  "b": {
+   "C": 315,
+   "I": 297,
+   "n": 4555
+  },
+  "c": {
+   "C": 1835,
+   "I": 1835,
+   "n": 13655
+  },
+  "d": {
+   "C": 926,
+   "I": 926,
+   "n": 8885
+  }
+ },
+ "today_precision_at_5_pooled": 0.2433198380566802,
+ "eligible_units_checked_against_A2": {
+  "pooled": {
+   "5": 494,
+   "10": 16
+  },
+  "bank": {
+   "a": 90,
+   "b": 10,
+   "c": 302,
+   "d": 92
+  }
+ },
+ "eligible_units_pooled": 494,
+ "clusters": 77,
+ "systems": {
+  "K5_C": {
+   "diff": 0.002429149797570851,
+   "ci95": [
+    -0.007287744909719557,
+    0.012244897959183673
+   ],
+   "units": 494,
+   "clusters": 77,
+   "width": 0.01953264286890323,
+   "decisive": true,
+   "by_bank": {
+    "a": {
+     "eligible_units": 90,
+     "diff": 0.008888888888888889,
+     "today": 0.23555555555555557,
+     "system": 0.24444444444444444
+    },
+    "b": {
+     "eligible_units": 10,
+     "diff": 0.02,
+     "today": 0.48,
+     "system": 0.5
+    },
+    "c": {
+     "eligible_units": 302,
+     "diff": 0.0006622516556291396,
+     "today": 0.21258278145695364,
+     "system": 0.21324503311258275
+    },
+    "d": {
+     "eligible_units": 92,
+     "diff": 2.413528314402514e-18,
+     "today": 0.3260869565217392,
+     "system": 0.3260869565217392
+    }
+   },
+   "rule2": true,
+   "without_whole_payer_and_renewals": {
+    "diff": 0.002429149797570851,
+    "ci95": [
+     -0.007287744909719557,
+     0.012244897959183673
+    ]
+   },
+   "rule3": true,
+   "distress_counted_as_non_hit": {
+    "diff": 0.013360323886639677,
+    "ci95": [
+     0.004975435608541858,
+     0.02215941227889757
+    ]
+   },
+   "k10_descriptive_only": {
+    "units": 16,
+    "diff": -0.0125,
+    "ci95": [
+     -0.03529411764705883,
+     0.012500000000000004
+    ]
+   },
+   "rule1": false,
+   "frozen_for_validation": false
+  },
+  "K5_I": {
+   "diff": -0.0024291497975708507,
+   "ci95": [
+    -0.010636422063911393,
+    0.005964434775760907
+   ],
+   "units": 494,
+   "clusters": 77,
+   "width": 0.0166008568396723,
+   "decisive": true,
+   "by_bank": {
+    "a": {
+     "eligible_units": 90,
+     "diff": -0.008888888888888889,
+     "today": 0.23555555555555557,
+     "system": 0.22666666666666668
+    },
+    "b": {
+     "eligible_units": 10,
+     "diff": 0.0,
+     "today": 0.48,
+     "system": 0.48
+    },
+    "c": {
+     "eligible_units": 302,
+     "diff": -3.676235180878002e-19,
+     "today": 0.21258278145695364,
+     "system": 0.21258278145695364
+    },
+    "d": {
+     "eligible_units": 92,
+     "diff": -0.004347826086956519,
+     "today": 0.3260869565217392,
+     "system": 0.32173913043478264
+    }
+   },
+   "rule2": true,
+   "without_whole_payer_and_renewals": {
+    "diff": -0.003238866396761133,
+    "ci95": [
+     -0.012145792898732733,
+     0.005738147187168296
+    ]
+   },
+   "rule3": false,
+   "distress_counted_as_non_hit": {
+    "diff": 0.007692307692307692,
+    "ci95": [
+     -0.0007492050031799866,
+     0.016632018479033405
+    ]
+   },
+   "k10_descriptive_only": {
+    "units": 16,
+    "diff": -0.006250000000000002,
+    "ci95": [
+     -0.020000000000000007,
+     0.0
+    ]
+   },
+   "rule1": false,
+   "frozen_for_validation": false
+  }
+ },
+ "selected": null
+}

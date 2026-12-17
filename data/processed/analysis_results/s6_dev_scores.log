@@ -1,0 +1,16 @@
+a seed 1 scored 53845
+a seed 2 scored 53838
+a seed 3 scored 53887
+[s6_scores_a] exit 0 in 61s | peak tree working set 561 MB, peak tree commit 1937 MB, max system commit 14480 MB, max pagefile used 148 MB, min disk free 17.71 GB, min RAM available 6610 MB, GPU VRAM peak 0 MB
+b seed 1 scored 52154
+b seed 2 scored 52235
+b seed 3 scored 52200
+[s6_scores_b] exit 0 in 31s | peak tree working set 428 MB, peak tree commit 1818 MB, max system commit 14271 MB, max pagefile used 148 MB, min disk free 17.7 GB, min RAM available 6812 MB, GPU VRAM peak None MB
+c seed 1 scored 53839
+c seed 2 scored 53865
+c seed 3 scored 53844
+[s6_scores_c] exit 0 in 63s | peak tree working set 703 MB, peak tree commit 2089 MB, max system commit 14535 MB, max pagefile used 148 MB, min disk free 17.68 GB, min RAM available 6662 MB, GPU VRAM peak 0 MB
+d seed 1 scored 53857
+d seed 2 scored 53851
+d seed 3 scored 53873
+[s6_scores_d] exit 0 in 51s | peak tree working set 501 MB, peak tree commit 1900 MB, max system commit 14366 MB, max pagefile used 148 MB, min disk free 17.66 GB, min RAM available 6768 MB, GPU VRAM peak 0 MB

@@ -1,0 +1,151 @@
+a transfer done
+b transfer done
+c transfer done
+d transfer done
+S6-C-K1 secondary done
+S6-C-K2 secondary done
+S6-I-K1 secondary done
+S6-I-K2 secondary done
+{
+ "per_candidate": {
+  "S6-C-K1": {
+   "settings": [
+    {
+     "setting": "C0.25",
+     "beta_star": 0.15,
+     "gain_pts": 0.49382716049382713
+    },
+    {
+     "setting": "C0.5",
+     "beta_star": 0.15,
+     "gain_pts": 0.5555555555555556
+    },
+    {
+     "setting": "C1.0",
+     "beta_star": 0.15,
+     "gain_pts": 0.6172839506172839
+    }
+   ],
+   "chosen_setting": "C1.0",
+   "eligible": false,
+   "candidate": "S6-C-K1@C1.0",
+   "beta_star": 0.15,
+   "worst_realized": 0.4761904761904745,
+   "gain_pts": 0.6172839506172839,
+   "ci95_pts": [
+    0.24691358024691357,
+    0.9876543209876543
+   ],
+   "gain_noWR_pts": 0.6172839506172839,
+   "detected": 535,
+   "s0_detected": 525,
+   "n": 1620,
+   "b_worst_within_allowance": true,
+   "c_gain_at_least_3_ci_above_0": false,
+   "d_half_kept_without_wholepayer_renewals": true
+  },
+  "S6-C-K2": {
+   "settings": [
+    {
+     "setting": "C0.25",
+     "beta_star": 0.2,
+     "gain_pts": 0.24691358024691357
+    },
+    {
+     "setting": "C0.5",
+     "beta_star": 0.2,
+     "gain_pts": 0.30864197530864196
+    },
+    {
+     "setting": "C1.0",
+     "beta_star": 0.2,
+     "gain_pts": 0.3703703703703704
+    }
+   ],
+   "chosen_setting": "C1.0",
+   "eligible": false,
+   "candidate": "S6-C-K2@C1.0",
+   "beta_star": 0.2,
+   "worst_realized": 0.3968253968253954,
+   "gain_pts": 0.3703703703703704,
+   "ci95_pts": [
+    0.12345679012345678,
+    0.6790123456790124
+   ],
+   "gain_noWR_pts": 0.3703703703703704,
+   "detected": 531,
+   "s0_detected": 525,
+   "n": 1620,
+   "b_worst_within_allowance": true,
+   "c_gain_at_least_3_ci_above_0": false,
+   "d_half_kept_without_wholepayer_renewals": true
+  },
+  "S6-I-K1": {
+   "settings": [
+    {
+     "setting": "I0.5",
+     "beta_star": 0.05,
+     "gain_pts": 0.0
+    },
+    {
+     "setting": "I1.0",
+     "beta_star": 0.1,
+     "gain_pts": 0.06172839506172839
+    }
+   ],
+   "chosen_setting": "I1.0",
+   "eligible": false,
+   "candidate": "S6-I-K1@I1.0",
+   "beta_star": 0.1,
+   "worst_realized": 0.5185185185185182,
+   "gain_pts": 0.06172839506172839,
+   "ci95_pts": [
+    0.0,
+    0.1851851851851852
+   ],
+   "gain_noWR_pts": 0.0,
+   "detected": 526,
+   "s0_detected": 525,
+   "n": 1620,
+   "b_worst_within_allowance": false,
+   "c_gain_at_least_3_ci_above_0": false,
+   "d_half_kept_without_wholepayer_renewals": false
+  },
+  "S6-I-K2": {
+   "settings": [
+    {
+     "setting": "I0.5",
+     "beta_star": 0.1,
+     "gain_pts": 0.49382716049382713
+    },
+    {
+     "setting": "I1.0",
+     "beta_star": 0.2,
+     "gain_pts": 0.30864197530864196
+    }
+   ],
+   "chosen_setting": "I0.5",
+   "eligible": false,
+   "candidate": "S6-I-K2@I0.5",
+   "beta_star": 0.1,
+   "worst_realized": 0.31746031746031633,
+   "gain_pts": 0.49382716049382713,
+   "ci95_pts": [
+    0.1851851851851852,
+    0.8641975308641975
+   ],
+   "gain_noWR_pts": 0.30864197530864196,
+   "detected": 533,
+   "s0_detected": 525,
+   "n": 1620,
+   "b_worst_within_allowance": true,
+   "c_gain_at_least_3_ci_above_0": false,
+   "d_half_kept_without_wholepayer_renewals": true
+  }
+ },
+ "eligible": [],
+ "selected": null,
+ "control_max_gain_pts": 0.24691358024691357,
+ "control_ok": true
+}
+[s6_transfer] exit 0 in 73s | peak tree working set 838 MB, peak tree commit 2320 MB, max system commit 14795 MB, max pagefile used 148 MB, min disk free 17.65 GB, min RAM available 6383 MB, GPU VRAM peak 0 MB
