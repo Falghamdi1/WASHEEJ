@@ -1,4 +1,4 @@
-code hash da526c96fb646af2; 36 of 36 to score
+code hash 1ede64bccd12ff2e; 36 of 36 to score
 scored p7fr_p6v4_a_pessimistic_dev1
 scored p7fr_p6v4_a_pessimistic_dev2
 scored p7fr_p6v4_a_pessimistic_dev3
@@ -35,4 +35,4 @@ scored p7fr_p6v4_d_central_dev3
 scored p7fr_p6v4_d_favourable_dev1
 scored p7fr_p6v4_d_favourable_dev2
 scored p7fr_p6v4_d_favourable_dev3
-[s7_s0_score] exit 0 in 11987s | peak tree working set 1972 MB, peak tree commit 5522 MB, max system commit 17947 MB, max pagefile used 174 MB, min disk free 14.37 GB, min RAM available 5257 MB, GPU VRAM peak 0 MB
+[s7_s0_score] exit 0 in 11876s | peak tree working set 1854 MB, peak tree commit 5462 MB, max system commit 17797 MB, max pagefile used 170 MB, min disk free 12.96 GB, min RAM available 5534 MB, GPU VRAM peak 0 MB
