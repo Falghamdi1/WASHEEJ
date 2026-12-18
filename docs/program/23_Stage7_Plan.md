@@ -1,7 +1,7 @@
-# Program Stage 7: integration and regression, plan and integration proposal (DRAFT, awaiting approval)
+# Program Stage 7: integration and regression, plan and integration proposal (APPROVED 18 Dec 2026)
 
 **SYNTHETIC DATA ONLY.** Written 18 Dec 2026 on branch `post-hackathon` (local, not pushed), after the user said "Start Stage 7".
-Nothing has been built or run for Stage 7. **No file under `washeej/` changes until the user approves this plan.**
+**Approved 18 Dec 2026:** the user answered "Approve as recommended", which approves S7-D1 to S7-D6 as recommended in §5. This lifts the standing "do not integrate" instruction for V2-G only, behind an off switch whose code default and deploy configuration stay off.
 
 ## 0. What Stage 7 is
 
