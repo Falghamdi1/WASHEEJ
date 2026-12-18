@@ -1,0 +1,4 @@
+........................................................................ [ 60%]
+................................................                         [100%]
+120 passed, 28 deselected in 970.56s (0:16:10)
+[s7_parity_full] exit 0 in 973s | peak tree working set 5340 MB, peak tree commit 7326 MB, max system commit 19528 MB, max pagefile used 166 MB, min disk free 13.78 GB, min RAM available 2244 MB, GPU VRAM peak 0 MB
