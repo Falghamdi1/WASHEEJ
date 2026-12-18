@@ -1,0 +1,873 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "stage2_code_hash": "c16d776a4916d3e2",
+ "code_hash": "da526c96fb646af2",
+ "datasets": {
+  "p7fr_p6v4_a_pessimistic_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 962,
+    "stage2": 962,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_pessimistic_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 985,
+    "stage2": 985,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_pessimistic_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1065,
+    "stage2": 1065,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_central_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 957,
+    "stage2": 957,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_central_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 990,
+    "stage2": 990,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_central_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1068,
+    "stage2": 1068,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_favourable_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 957,
+    "stage2": 957,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_favourable_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 992,
+    "stage2": 992,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_a_favourable_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1065,
+    "stage2": 1065,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_pessimistic_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 522,
+    "stage2": 522,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_pessimistic_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 493,
+    "stage2": 493,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_pessimistic_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 499,
+    "stage2": 499,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_central_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 527,
+    "stage2": 527,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_central_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 496,
+    "stage2": 496,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_central_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 500,
+    "stage2": 500,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_favourable_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 521,
+    "stage2": 521,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_favourable_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 495,
+    "stage2": 495,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_b_favourable_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 502,
+    "stage2": 502,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_pessimistic_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1570,
+    "stage2": 1570,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_pessimistic_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1486,
+    "stage2": 1486,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_pessimistic_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1484,
+    "stage2": 1484,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_central_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1570,
+    "stage2": 1570,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_central_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1492,
+    "stage2": 1492,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_central_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1493,
+    "stage2": 1493,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_favourable_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1577,
+    "stage2": 1577,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_favourable_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1492,
+    "stage2": 1492,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_c_favourable_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1491,
+    "stage2": 1491,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_pessimistic_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 994,
+    "stage2": 994,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_pessimistic_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 931,
+    "stage2": 931,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_pessimistic_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1034,
+    "stage2": 1034,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_central_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 995,
+    "stage2": 995,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_central_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 937,
+    "stage2": 937,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_central_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1034,
+    "stage2": 1034,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_favourable_dev1": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 995,
+    "stage2": 995,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_favourable_dev2": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 928,
+    "stage2": 928,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  },
+  "p7fr_p6v4_d_favourable_dev3": {
+   "cases": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "flags": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "fvc": {
+    "identical": true,
+    "rows_differing": 0,
+    "per_column": {}
+   },
+   "warning_months": {
+    "now": 1037,
+    "stage2": 1037,
+    "only_now": 0,
+    "only_stage2": 0
+   },
+   "warning_flag_set_identical": true
+  }
+ },
+ "warning_flag_set_identical_everywhere": true,
+ "all_identical": true
+}
