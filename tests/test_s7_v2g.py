@@ -178,8 +178,12 @@ def test_a6_outside_the_domain_is_not_applicable_with_a_reason(name, reason, swi
 def test_a6_a_column_not_delivered_is_not_applicable(switch_on, monkeypatch):
     real = M().features.table
     monkeypatch.setattr(M().features, "table", lambda n: real(n).drop(columns=["bal_mean_ratio"]))
-    w = M().model_warnings("p7fr_p6v4_a_central_test5")
-    assert not w.applicable and "bal_mean_ratio" in w.reason and w.warnings.empty
+    M().clear()                                                   # scores kept in memory by earlier tests
+    try:
+        w = M().model_warnings("p7fr_p6v4_a_central_test5")
+        assert not w.applicable and "bal_mean_ratio" in w.reason and w.warnings.empty
+    finally:
+        M().clear()
 
 
 def test_a6_without_lightgbm_it_refuses_clearly(switch_on, monkeypatch):

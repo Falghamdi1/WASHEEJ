@@ -15,6 +15,8 @@ type St = {
   dataset?: string; status?: string; today?: string; next_record_day?: string | null; start?: string; end?: string; position?: number; total?: number
   records_total?: number; by_source?: Record<string, number>; by_source_total?: Record<string, number>; customers_affected?: number; customers?: number
   records_per_second?: number; stats?: Record<string, number>; report?: Report
+  // Stage 7: present only while WASHEEJ_MODEL_E2=V2G; a label and dates, never a number
+  model_e2?: { applicable: boolean | null; reason?: string; status?: string; label: { en: string; ar: string }; warnings: { customer_id: string; data_month: string }[] }
 }
 type Ds = { name: string; layout: string; compatible: boolean | null; reason?: string; customers?: number; months?: number; first_month?: string; last_month?: string; interactions?: number | null; coverage?: boolean; raw_feeds?: Record<string, number>; granularity?: string; has_answer_key: boolean; imported?: boolean }
 
@@ -139,6 +141,7 @@ export default function LiveLab() {
           <div><span className="lbl">{L('Speed', 'السرعة')}</span><b className="num">{fmtNum(state?.records_per_second)} {L('rec/s', 'سجل/ث')}</b></div>
         </div>
         {state?.error && <p className="wf-error" role="alert">{state.error}</p>}
+        {state?.model_e2 && state.model_e2.applicable === false && <p className="note">{L('After-onset model (V2-G): not applicable here', 'نموذج ما بعد بدء التراجع (V2-G): لا ينطبق هنا')} · <span dir="auto">{state.model_e2.reason}</span></p>}
 
         <div className="lab-ledger">
           {([['Records processed', 'سجلات عولجت', s.records_processed], ['Customers affected', 'عملاء تأثروا', state?.customers_affected], ['Detection runs', 'مرات الكشف', s.detection_runs],
@@ -244,7 +247,8 @@ type Cust = { customer_id: string; company_name: string | null; sector: string; 
   timeline: { month: string; below: string[]; alert: string | null; concern: string | null; enough_history: boolean }[]
   series: { measure: string; points: { month: string; value: number | null; expected: number | null; lower: number | null }[] }[]
   cases: { case_id: string; month: string; status: string; concern: string; verdict: string; headline: string; action: string; gate: boolean | null; primary: string | null
-    evidence_for: { id: string; text: string }[]; evidence_against: { id: string; text: string }[]; unknowns: string[] }[] }
+    evidence_for: { id: string; text: string }[]; evidence_against: { id: string; text: string }[]; unknowns: string[] }[]
+  model_e2?: { label: { en: string; ar: string }; data_months: string[] } }
 
 function Customer({ cid, setCid, version, ar, lang }: { cid: string | null; setCid: (c: string | null) => void; version: string; ar: boolean; lang: 'en' | 'ar' }) {
   const L = (en: string, a: string) => (ar ? a : en)
@@ -269,6 +273,7 @@ function Customer({ cid, setCid, version, ar, lang }: { cid: string | null; setC
       {list.map((x) => <option key={x.customer_id} value={x.customer_id}>{x.customer_id}{x.company_name ? ` · ${x.company_name}` : ''}{x.concern ? ` · ${lvl(x.concern, ar)}` : ''}</option>)}</select>}>
       {!c ? <p className="muted small">{L('Choose a customer, or click one in the stream.', 'اختر عميلاً، أو انقر عليه في التدفق.')}</p> : <div className="lab-cust">
         <p><b dir="auto">{c.company_name || c.customer_id}</b> <span className="muted small">{c.customer_id} · {c.sector}</span> {c.thread && <Concern c={c.thread.concern} />}</p>
+        {c.model_e2 && <p className="note" dir="auto">{ar ? c.model_e2.label.ar : c.model_e2.label.en} <span className="muted">({c.model_e2.data_months.map((m) => fmtMonth(m, lang)).join(', ')})</span></p>}
         {st && <dl className="facts lab-state">
           {st.mtd_month && <><dt>{L('Money in, month to date', 'الوارد منذ بداية الشهر')}</dt><dd className="num">{fmtSAR(st.mtd_in, lang)} ({st.mtd_month})</dd></>}
           {st.top_payer_share != null && <><dt>{L("Top payer's share", 'حصة أكبر دافع')}</dt><dd className="num">{Math.round(st.top_payer_share * 100)}%</dd></>}

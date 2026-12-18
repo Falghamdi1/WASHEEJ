@@ -12,6 +12,8 @@ dependencies = [
 dev = ["pytest>=8", "pgserver>=0.1.4", "httpx2>=2.18"]
 # platform mode (database, roles, case-to-action); not needed for the offline demo
 platform = ["sqlalchemy>=2.0", "alembic>=1.13", "psycopg[binary]>=3.2"]
+# V2-G after-onset model (Program Stage 7, S7-D4): off by default, not in the Docker image; the frozen files need exactly 4.7.0
+model = ["lightgbm==4.7.0"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

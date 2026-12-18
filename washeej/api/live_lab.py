@@ -12,6 +12,7 @@ import io
 import json
 import math
 import re
+import threading
 
 import numpy as np
 import pandas as pd
@@ -19,6 +20,7 @@ from fastapi import APIRouter, Body, Depends, Request
 from washeej.api.refusal import refuse
 from fastapi.responses import Response, StreamingResponse
 
+from washeej import model_e2
 from washeej.live import sources
 from washeej.live.lab import IncompatibleDataset, LabSessions
 from washeej.ops.access import Viewer, audit_now, viewer
@@ -60,6 +62,14 @@ def _lab(view: Viewer):
     return LABS.get(f"user:{view.user_id}" if view.on else "local")
 
 
+def _model(lab, wait: bool) -> dict | None:
+    """Stage 7 V2-G block (washeej/model_e2). None, and nothing added to any answer, while WASHEEJ_MODEL_E2 is off."""
+    e = lab.engine
+    if e is None or not model_e2.on():
+        return None
+    return model_e2.lab_view(e.dataset, e.today, dict(e.cases), wait=wait)
+
+
 @router.get("/datasets")
 def datasets(view: Viewer = Depends(lab_user)):
     return out(dict(datasets=sources.discover(), loaded=_lab(view).engine.dataset if _lab(view).engine else None))
@@ -90,6 +100,8 @@ def control(request: Request, body: dict = Body(...), view: Viewer = Depends(lab
             if not any(d["name"] == name for d in sources.discover()):
                 raise refuse(404, "unknown_dataset")
             lab.load(name, body.get("start") or None, body.get("end") or None, raw=bool(body.get("raw", True)))
+            if model_e2.on():                                       # V2-G scores in the background; the replay does not wait
+                threading.Thread(target=model_e2.scored, args=(name,), daemon=True).start()
             if view.on:
                 audit_now(request, view.user_id, "live_lab_load", "dataset", name)
         elif lab.engine is None and act not in ("speed", None):
@@ -117,7 +129,11 @@ def control(request: Request, body: dict = Body(...), view: Viewer = Depends(lab
 
 @router.get("/state")
 def state(view: Viewer = Depends(lab_user)):
-    return out(_lab(view).state())
+    lab = _lab(view)
+    s, block = lab.state(), _model(lab, wait=True)
+    if block is not None:
+        s["model_e2"] = block
+    return out(s)
 
 
 @router.get("/stream")
@@ -138,7 +154,10 @@ async def stream(request: Request, after: int = 0, view: Viewer = Depends(lab_us
                 yield f"id: {ev.seq}\nevent: lab\ndata: {json.dumps(_scrub(ev.to_json()), ensure_ascii=False, default=str)}\n\n"
             tick += 1
             if tick % 3 == 0 or batch:
-                yield f"event: state\ndata: {json.dumps(_scrub(lab.state()), ensure_ascii=False, default=str)}\n\n"
+                st, block = lab.state(), _model(lab, wait=False)
+                if block is not None:
+                    st["model_e2"] = block
+                yield f"event: state\ndata: {json.dumps(_scrub(st), ensure_ascii=False, default=str)}\n\n"
             if not batch:
                 await asyncio.sleep(0.3)
     return StreamingResponse(gen(), media_type="text/event-stream", headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
@@ -161,6 +180,12 @@ def customers(q: str = "", view: Viewer = Depends(lab_user)):
                          concern=th["concern"] if th else None, case_id=th["case_id"] if th else None, records=st.get("records", 0)))
     order = {"high_priority": 0, "early_warning": 1, "monitor": 2, "inconclusive": 3, "contextual_change": 4, "normal": 5}
     rows.sort(key=lambda x: (order.get(x["concern"], 9), -x["records"], x["customer_id"]))
+    block = _model(_lab(view), wait=True)
+    if block and block["applicable"]:
+        flagged = model_e2.flagged_customers(block)
+        for row in rows[:300]:
+            if row["customer_id"] in flagged:
+                row["model_e2"] = dict(label=model_e2.LABEL, data_months=flagged[row["customer_id"]])
     return out(dict(customers=rows[:300], total=len(rows)))
 
 
@@ -170,6 +195,11 @@ def customer(cid: str, view: Viewer = Depends(lab_user)):
     c = e.customer(cid) if e is not None else None
     if c is None:
         raise refuse(404, "customer_not_in_dataset")
+    block = _model(_lab(view), wait=True)
+    if block and block["applicable"]:
+        months = model_e2.flagged_customers(block).get(cid)
+        if months:
+            c["model_e2"] = dict(label=model_e2.LABEL, data_months=months)
     return out(c)
 
 

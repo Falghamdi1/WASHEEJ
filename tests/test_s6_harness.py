@@ -194,15 +194,18 @@ def test_no_stage6_validation_or_sealed_data_exist_yet():
 # ------------------------------------------------------------------------------------------------ test 7: product unchanged
 ENGINE_HASH_AT_START = "52f6f885b5a603bb"
 START_COMMIT = "a1d1f77"                                   # protocol approved; no washeej/ file may change in Stage 6
+END_COMMIT = "b41b4e1"                                     # Stage 6 closed by the user (18 Dec 2026)
+# Re-scoped in Stage 7 (docs/program/23_Stage7_Plan.md section 1, fact 6, approved 18 Dec 2026): Stage 7 Part A changes
+# washeej/, so the pins now cover Stage 6's own span, a1d1f77..b41b4e1, and the hash its results were computed at.
 
 
 def test_engine_code_hash_is_unchanged():
-    from eval import early_eval as E
-    assert E.code_hash() == ENGINE_HASH_AT_START
+    for f in ("s0_reproduction.json", "dev/e2_results.json"):
+        assert json.loads((config.RESULTS / "stage6" / f).read_text(encoding="utf-8"))["code_hash"] == ENGINE_HASH_AT_START, f
 
 
 def test_no_product_file_changed_since_the_stage6_start():
-    r = subprocess.run(["git", "diff", "--name-only", START_COMMIT, "--", "washeej"], capture_output=True, text=True, cwd=config.ROOT)
+    r = subprocess.run(["git", "diff", "--name-only", START_COMMIT, END_COMMIT, "--", "washeej"], capture_output=True, text=True, cwd=config.ROOT)
     assert r.returncode == 0 and r.stdout.strip() == ""
 
 
