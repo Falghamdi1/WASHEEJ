@@ -30,7 +30,7 @@ def main(argv: list[str]) -> int:
     try:
         with db.sessions(engine).begin() as s:
             print(json.dumps(model_e2.record(s, argv[1])))
-    except model_e2.Refused as err:
+    except model_e2.NotApplicable as err:
         print(f"not recorded: {err}")
         return 1
     finally:

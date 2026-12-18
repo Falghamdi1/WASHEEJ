@@ -105,7 +105,7 @@ def test_a2_a_changed_model_file_is_refused(tmp_path, monkeypatch):
     monkeypatch.setattr(M(), "spec", lambda: fake)
     M().load_models.cache_clear()
     try:
-        with pytest.raises(M().Refused, match="model file"):
+        with pytest.raises(M().NotApplicable, match="model file"):
             M().load_models()
     finally:
         monkeypatch.undo()
@@ -197,7 +197,7 @@ def test_a6_without_lightgbm_it_refuses_clearly(switch_on, monkeypatch):
     M().load_models.cache_clear()
     monkeypatch.setattr(builtins, "__import__", no_lgb)
     try:
-        with pytest.raises(M().Refused, match="lightgbm"):
+        with pytest.raises(M().NotApplicable, match="lightgbm"):
             M().load_models()
     finally:
         monkeypatch.undo()
@@ -269,7 +269,7 @@ def test_a6_a9_switch_on_outside_the_domain_changes_nothing_but_the_note(name, s
     block = d["state"].pop("model_e2")
     for row in d["customers"]["customers"]:
         assert "model_e2" not in row
-    assert block == dict(applicable=False, reason=M().domain(name).reason, label=M().LABEL, warnings=[])
+    assert block == dict(applicable=False, reason=M().domain(name).reason.both(), label=M().LABEL, warnings=[])
     assert dict(answers=P.digest(d), n_customers_with_case=len(d["detail"]), n_events=d["state"].get("n_events")) == OFF["datasets"][name]
 
 

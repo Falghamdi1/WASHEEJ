@@ -16,7 +16,7 @@ type St = {
   records_total?: number; by_source?: Record<string, number>; by_source_total?: Record<string, number>; customers_affected?: number; customers?: number
   records_per_second?: number; stats?: Record<string, number>; report?: Report
   // Stage 7: present only while WASHEEJ_MODEL_E2=V2G; a label and dates, never a number
-  model_e2?: { applicable: boolean | null; reason?: string; status?: string; label: { en: string; ar: string }; warnings: { customer_id: string; data_month: string }[] }
+  model_e2?: { applicable: boolean | null; reason?: { en: string; ar: string }; status?: string; label: { en: string; ar: string }; warnings: { customer_id: string; data_month: string }[] }
 }
 type Ds = { name: string; layout: string; compatible: boolean | null; reason?: string; customers?: number; months?: number; first_month?: string; last_month?: string; interactions?: number | null; coverage?: boolean; raw_feeds?: Record<string, number>; granularity?: string; has_answer_key: boolean; imported?: boolean }
 
@@ -141,7 +141,7 @@ export default function LiveLab() {
           <div><span className="lbl">{L('Speed', 'السرعة')}</span><b className="num">{fmtNum(state?.records_per_second)} {L('rec/s', 'سجل/ث')}</b></div>
         </div>
         {state?.error && <p className="wf-error" role="alert">{state.error}</p>}
-        {state?.model_e2 && state.model_e2.applicable === false && <p className="note">{L('After-onset model (V2-G): not applicable here', 'نموذج ما بعد بدء التراجع (V2-G): لا ينطبق هنا')} · <span dir="auto">{state.model_e2.reason}</span></p>}
+        {state?.model_e2 && state.model_e2.applicable === false && <p className="note">{L('After-onset model (V2-G): not applicable here', 'نموذج ما بعد بدء التراجع (V2-G): لا ينطبق هنا')} · <span dir="auto">{state.model_e2.reason && (ar ? state.model_e2.reason.ar : state.model_e2.reason.en)}</span></p>}
 
         <div className="lab-ledger">
           {([['Records processed', 'سجلات عولجت', s.records_processed], ['Customers affected', 'عملاء تأثروا', state?.customers_affected], ['Detection runs', 'مرات الكشف', s.detection_runs],
