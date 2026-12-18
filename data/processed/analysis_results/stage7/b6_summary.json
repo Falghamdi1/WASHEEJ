@@ -1,0 +1,58 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "note": "reported only; no pass rule and no gate change (plan B6)",
+ "stage7": {
+  "drafts": 200,
+  "recorded": {
+   "en": {
+    "n": 100,
+    "gate_passed": 79,
+    "first_attempt_passed": 77
+   },
+   "ar": {
+    "n": 100,
+    "gate_passed": 75,
+    "first_attempt_passed": 64
+   }
+  },
+  "final_output_blocked_off": {
+   "en": 21,
+   "ar": 25
+  },
+  "final_output_blocked_G": {
+   "en": 22,
+   "ar": 30
+  },
+  "final_output_blocked_GE": {
+   "en": 22,
+   "ar": 32
+  }
+ },
+ "step7_16dec": {
+  "drafts": 200,
+  "recorded": {
+   "en": {
+    "n": 100,
+    "gate_passed": 81,
+    "first_attempt_passed": 79
+   },
+   "ar": {
+    "n": 100,
+    "gate_passed": 77,
+    "first_attempt_passed": 65
+   }
+  },
+  "final_output_blocked_off": {
+   "en": 19,
+   "ar": 23
+  },
+  "final_output_blocked_G": {
+   "en": 20,
+   "ar": 28
+  },
+  "final_output_blocked_GE": {
+   "en": 21,
+   "ar": 30
+  }
+ }
+}
