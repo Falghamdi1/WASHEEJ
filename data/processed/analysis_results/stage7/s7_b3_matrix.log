@@ -1,0 +1,25 @@
+== 1 original demonstration dataset: team_v1
+{"passed": true, "failures": [], "records": 3520, "alerts": 200, "seconds_total": 41.4}
+== 2 improved synthetic dataset (v2x, 1,000 customers): team_v2x_dev1
+{"passed": true, "failures": [], "records": 29759, "alerts": 2071, "seconds_total": 432.2}
+== 3 development dataset (with feed coverage): team_gen_dev
+{"passed": true, "failures": [], "records": 4522, "alerts": 293, "seconds_total": 55.7}
+== 4 different population (1,500 customers, other period): p6v4_a_central_dev1
+{"passed": true, "failures": [], "records": 2357304, "alerts": 2978, "seconds_total": 2009.9}
+== 5 additional event types (raw transaction, balance, payroll, facility feeds): team_v41_central_dev1
+{"passed": true, "failures": [], "records": 1587925, "alerts": 1775, "seconds_total": 1081.9}
+== 6 missing and delayed sources (no messages, missing months, late balances): p6v4_d_central_dev1
+{"passed": true, "failures": [], "records": 2298305, "alerts": 2845, "seconds_total": 1944.8}
+== 7 healthy customers only: lab_healthy_s91001
+{"passed": true, "failures": [], "records": 1334084, "alerts": 1265, "seconds_total": 263.4}
+== 8 stable and seasonal customers only: lab_stable_seasonal
+{"passed": true, "failures": [], "records": 616082, "alerts": 539, "seconds_total": 115.0}
+== 9 recovery and distress scenarios: lab_recovery_s91002
+{"passed": true, "failures": [], "records": 1290486, "alerts": 1379, "seconds_total": 280.0}
+== 10 newly generated, never used before: lab_new_s91003
+{"passed": true, "failures": [], "records": 1344197, "alerts": 1257, "seconds_total": 261.9}
+== 11 steady data imported from CSV (no-alert check): imported_steady_demo
+{"passed": true, "failures": [], "records": 730, "alerts": 0, "seconds_total": 7.0}
+== 12 generated steady-only population (v2 generator): lab_steady_s92001
+{"passed": true, "failures": [], "records": 5900, "alerts": 368, "seconds_total": 69.0}
+[s7_b3_matrix] exit 0 in 6567s | peak tree working set 2600 MB, peak tree commit 4227 MB, max system commit 16590 MB, max pagefile used 169 MB, min disk free 15.96 GB, min RAM available 4864 MB, GPU VRAM peak 0 MB
