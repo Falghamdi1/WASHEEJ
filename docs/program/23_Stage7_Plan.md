@@ -132,3 +132,15 @@ Timing will be measured as each check runs; the largest are B4 (about 3 h 20 min
 | S7-D6 | Keep and drop list | As §4 |
 
 Pushing or merging to `main` is not part of Stage 7. It stays a separate ask after the changelog.
+
+## 6. Decision during the build (18 Dec 2026)
+
+**S7-D7, label only (the user: "Keep label-only").** As built, V2-G does not add warnings or open cases. With the switch on, the
+live lab shows the label in §2.1 beside each customer the model flagged (with the data months), plus "not applicable" and the
+reason outside the domain. Cases, events, investigations and actions are byte-identical to the switch-off answers (test A9). This
+departs from §2.1, which described the model's warnings joining the engine's (the K1 form) and running the normal investigation.
+Consequence: the product points the RM at V2-G's warnings but does not deliver the warning set that earned the sealed-test gain.
+Two further departures, recorded in the changelog: version and prediction records are written by `python -m washeej.model_e2
+record <dataset>` (the live lab writes nothing to the database), and A5 compares V2-G's own warnings exactly; S0's warnings are
+checked on the development datasets (B4).
+
