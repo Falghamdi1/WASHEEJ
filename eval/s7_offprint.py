@@ -25,7 +25,7 @@ OUT = config.ROOT / "tests" / "fixtures" / "s7_off_fingerprints.json"
 START_COMMIT = "2e761fe"
 # dataset -> replay end. The v4 copy is inside V2-G's domain (bank A, first release); lab_* and team_v1 are outside it.
 DATASETS = {"p7fr_p6v4_a_central_val7": "2026-09-05", "lab_healthy_s91001": None, "team_v1": "2025-07-05"}
-VOLATILE = {"wall_seconds", "records_per_second", "seconds", "run_id", "rate", "unit"}
+VOLATILE = {"wall_seconds", "wall_time", "records_per_second", "seconds", "run_id", "rate", "unit"}
 TIMING = re.compile(r"finished in [0-9.]+s")
 
 
