@@ -1,0 +1,22 @@
+{
+ "datasets": {
+  "lab_healthy_s91001": {
+   "answers": "203cd41b67bb999b1f67af11eae5deeba655bb1fb961af56a2b1d2f48dc8ce28",
+   "n_customers_with_case": 232,
+   "n_events": 12769
+  },
+  "p7fr_p6v4_a_central_val7": {
+   "answers": "dd2831c6e1bf99ad28557e7d5d554c56a8afb9ddf63e4caae0091c44198df1f6",
+   "n_customers_with_case": 300,
+   "n_events": 25038
+  },
+  "team_v1": {
+   "answers": "c26b757cbff08df09bb54cf24a01e7b6675294c60dcca44b839fc2459a55d19b",
+   "n_customers_with_case": 0,
+   "n_events": 184
+  }
+ },
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "start_commit": "2e761fe",
+ "switch": "WASHEEJ_MODEL_E2"
+}
