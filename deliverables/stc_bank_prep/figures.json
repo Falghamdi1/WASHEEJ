@@ -10,11 +10,13 @@
     "kind": "text",
     "text": "+8.38 points [7.27, 9.58]"
    },
-   "provenance": "final",
+   "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
-   ]
+   ],
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
   },
   {
    "id": "sealed-stress-max",
@@ -25,11 +27,13 @@
     "kind": "text",
     "text": "C +0.41"
    },
-   "provenance": "final",
+   "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
-   ]
+   ],
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
   },
   {
    "id": "sealed-decliners",
@@ -70,11 +74,13 @@
     "kind": "text",
     "text": "warns 39% of healthy and recovery customers"
    },
-   "provenance": "final",
+   "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
-   ]
+   ],
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
   },
   {
    "id": "sealed-early-v2",
@@ -85,11 +91,13 @@
     "kind": "text",
     "text": "| **176** | **177** |"
    },
-   "provenance": "final",
+   "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
-   ]
+   ],
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
   },
   {
    "id": "sealed-early-s0",
@@ -100,11 +108,13 @@
     "kind": "text",
     "text": "| **176** | **177** |"
    },
-   "provenance": "final",
+   "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
-   ]
+   ],
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
   },
   {
    "id": "e2-window",
@@ -212,51 +222,6 @@
    ]
   },
   {
-   "id": "v3-map-size",
-   "value": "33",
-   "supports": "text runs replaced in v3",
-   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
-   "check": {
-    "kind": "python",
-    "expr": "sum(len(v) for v in __import__('json').loads((ROOT / 'deliverables/stc_bank_prep/deck_v3/v3_text_map.json').read_text(encoding='utf-8')).values())",
-    "equals": 33
-   },
-   "provenance": "design",
-   "files": [
-    "01_Deck_Audit.md"
-   ]
-  },
-  {
-   "id": "chart-step-1",
-   "value": "1",
-   "supports": "illustrative chart steps on slide 2 (من 1 إلى 3)",
-   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
-   "check": {
-    "kind": "text",
-    "text": "من 1 إلى 3"
-   },
-   "provenance": "design",
-   "files": [
-    "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
-   ]
-  },
-  {
-   "id": "chart-step-3",
-   "value": "3",
-   "supports": "illustrative chart steps on slide 2 (من 1 إلى 3)",
-   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
-   "check": {
-    "kind": "text",
-    "text": "من 1 إلى 3"
-   },
-   "provenance": "design",
-   "files": [
-    "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
-   ]
-  },
-  {
    "id": "old-recall90",
    "value": "59.7%",
    "supports": "deck v2 slide 7 figure: recall within about 90 days, G2 seen holdout (corrected)",
@@ -327,6 +292,21 @@
    },
    "provenance": "historical",
    "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "verdict-hypotheses",
+   "value": "3",
+   "supports": "explanations roll up into 3 hypotheses (seasonal, contraction, deterioration)",
+   "source": "washeej/schemas.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.schemas', fromlist=['HYPOTHESES']).HYPOTHESES)",
+    "equals": 3
+   },
+   "provenance": "final",
    "files": [
     "01_Deck_Audit.md"
    ]

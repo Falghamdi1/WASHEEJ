@@ -1,8 +1,8 @@
 # Deck audit and corrected copy v3
 
-**SYNTHETIC DATA ONLY.** Program Stage 8, B1 (plan `docs/program/25_Stage8_Plan.md`, S8-D2 and S8-D4 approved 19 Dec 2026). Every
-figure in the corrected deck comes from a result file on the final commit (`13c433f`, engine code hash `1ede64bccd12ff2e`); the
-register is `figures.json`. Nothing here is a production-readiness or compliance claim.
+**SYNTHETIC DATA ONLY.** Program Stage 8, B1 (plan `docs/program/25_Stage8_Plan.md`, S8-D2 and S8-D4 approved 19 Dec 2026). The register of
+figures is `figures.json`. **Not every figure in v3 is on the final commit** (`13c433f`, engine code hash `1ede64bccd12ff2e`):
+the sealed-test comparisons date from 8 Dec (§4). That needs the user's decision before v3 is used. Nothing here is a production-readiness or compliance claim.
 
 ## 1. What was audited
 
@@ -17,7 +17,7 @@ The files in `final_submission/` are outside git. v1 and v2 are not edited; v3 s
 
 | Where | Was | Now | Why |
 |---|---|---|---|
-| Slide 7 | "الإنذار المبكر خلال 90 يومًا" with 59.7%, read as "decline cases warned in advance" | "الرصد بعد بدء التراجع، خلال 60 يومًا": **+8.38** points more decliners detected, in an independent sealed test, by an evaluated model that is **not switched on** in the product | 59.7% (`03_Improvement_Results.md` §8, "G2 seen holdout", commit `3ab5320`, 27 Nov) is recall within about 90 days with a **median lead of 0 days**; the same row's 60-day early recall is 6.9%. Older data and engine. Stage 2's sealed test is reproduced on the final commit (Stage 7 A5) |
+| Slide 7 | "الإنذار المبكر خلال 90 يومًا" with 59.7%, read as "decline cases warned in advance" | "الرصد بعد بدء التراجع، خلال 60 يومًا": **+8.38** points more decliners detected, in an independent sealed test, by an evaluated model that is **not switched on** in the product | 59.7% (`03_Improvement_Results.md` §8, "G2 seen holdout", commit `3ab5320`, 27 Nov) is recall within about 90 days with a **median lead of 0 days**; the same row's 60-day early recall is 6.9%. Older data and engine. The new figure is from Stage 2's sealed test of 8 Dec; see §4 |
 | Slide 7 | 1.7% "false alerts on stable customers" | **+0.41** points: the largest rise in warnings on non-decliners in any bank | Same old row as above. The sealed test's rule 2 reports the rise per bank; bank C is the largest |
 | Slide 7 | A sample of companies with months and sectors, and an independent test set of customers | **2,160** decliners and **20,880** healthy or recovering customers in the sealed test, across 4 synthetic banks | The old sample-size figures could not be traced to a result file. The new ones are the sealed test's populations |
 | Slide 7 | A test count from the 20 Nov review | **1,060** tests passed on the final code, 19 Dec 2026 | Stage 7 B1 (`s7_b1_suite.log`) |
@@ -37,7 +37,7 @@ is an aim, not a measured claim. Slide 2's chart point "here the bank detects de
 supports it. **Slides 1 and 9 spell a team member's name two ways (رندة, رندا); unchanged until the user decides (S8-D6).**
 
 **How v3 was made.** `deck_v3/build_v3.ps1` opens a copy of v2 in PowerPoint, replaces exactly the runs listed in
-`deck_v3/v3_text_map.json` (all 33 found once each, or nothing is saved), removes the two bars, and saves v3 and its PDF. Fonts and
+`deck_v3/v3_text_map.json` (every run found exactly once, or nothing is saved), removes the two bars, and saves v3 and its PDF. Fonts and
 layout are PowerPoint's own. Checked by eye on every changed slide.
 
 | File | SHA-256 |
@@ -62,16 +62,21 @@ These describe the first prototype on the weekly ledger. They must not be shown 
 
 ## 4. Figures in v3 and where they come from
 
-| Figure | Source on the final commit |
+| Figure | Source (tracked in git) |
 |---|---|
-| +8.38 points; 2,160 decliners; within 60 days after onset | `docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md` §1 rule 1 |
-| +0.41 points (bank C), largest rise on non-decliners | same, §1 rule 2 |
-| 20,880 healthy or recovering customers; 39% warned at least once by today's engine | same, §4 |
-| 177 against 176 early warnings | same, §4 table |
+| +8.38 points (8 Dec engine); 2,160 decliners; within 60 days after onset | `docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md` §1 rule 1 |
+| +0.41 points (bank C), largest rise on non-decliners (8 Dec engine) | same, §1 rule 2 |
+| 20,880 healthy or recovering customers; 39% warned at least once by today's engine (8 Dec engine) | same, §4 |
+| 177 against 176 early warnings (8 Dec engine) | same, §4 table |
 | 4 synthetic banks | same, §1 (banks A to D) |
 | 1,060 tests passed | `data/processed/analysis_results/stage7/s7_b1_suite.log` |
 | 11 evidence checks, 8 explanations | `washeej/team/tools.py` (`TEAM_TOOLS`), `washeej/team/concern.py` (`EXPLANATIONS`) |
 
-The sealed-test figures were produced on 8 Dec by the frozen model; Stage 7 A5 reproduced its warning sets exactly on the final
-code, on the 48 sealed datasets it was measured on (and the 36 validation datasets), which is why they count as final-commit figures. Old figures (59.7%, 6.9%, median lead 0 days) appear
-only in §2 above, as what was corrected.
+**Provenance of the sealed-test figures (corrected 19 Dec).** They come from the Stage 2 sealed test of 8 Dec (commit `b55e667`,
+engine code hash `c16d776a4916d3e2`). Stage 7 A5 reproduced V2-G's own warning sets exactly on the final code, on the 48 sealed
+datasets and the 36 validation datasets. **It did not re-score today's engine (S0) on the sealed data**: S0 was checked on the 36
+development datasets only (Stage 7 B4, identical). So every figure that compares with S0 on the sealed data (+8.38, +0.41, 177
+against 176, 39%) is from the 8 Dec engine, not the final commit. The population counts (2,160 and 20,880) do not depend on the
+engine. An earlier draft of this audit said these figures were reproduced on the final commit; that was wrong.
+
+Old figures (59.7%, 6.9%, median lead 0 days) appear only in §2 above, as what was corrected.
