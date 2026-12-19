@@ -43,6 +43,7 @@ NON_FIGURES = [
     r"<[^>\n]*>",                                    # svg / html tags and their attributes
     r"\b\d{1,2} " + MONTHS + r"(?: \d{4})?\b",       # 19 Dec 2026, 5 Dec
     r"\b" + MONTHS + r" \d{4}\b",
+    r"\b\d{1,2} (?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)(?: \d{4})?",
     r"\b\d{4}-\d{2}(?:-\d{2})?\b",                   # 2026-12-19, 2027-06
     r"\b20\d\d\b",                                   # years
     r"\b\d+(?:\.\d+){2,}\b",                         # versions 4.7.0
@@ -51,10 +52,13 @@ NON_FIGURES = [
     r"\bS\d-D\d+\b|\bD-\d\b|\bPB-DET-\d+\b",         # decision ids
     r"\b[A-Z]{1,2}\d{1,2}\b",                        # step ids: A1, B7, C3, P3, F1, G1, T2, R1
     r"§\s?\d+(?:\.\d+)*",
-    r"\b(?:[Ss]tage|[Pp]hase|[Pp]art|[Ss]lide|[Ss]lides|[Rr]ule|[Ss]tep|[Bb]ank) \d+(?:(?:,| and| to|-) ?\d+)*\b",
+    r"\bSHA-256\b",
+    r"\b(?:[Ss]tages?|[Pp]hases?|[Pp]art|[Ss]lides?|[Rr]ules?|[Ss]teps?|[Bb]ank) \d+(?:(?:,| and| to|-) ?\d+)*\b",
     r"المرحلة \d+|الشريحة \d+",
     r"(?m)^\s*\d+[.)]\s",                            # numbered list markers
     r"(?m)^#+\s*\d+(?:\.\d+)*\.?",                   # numbered headings
+    r"(?m)^\s*\d{1,2}\s*$",                          # deck layout: page numbers and step circles on their own run
+    r"(?m)^\s*\d{1,2} · ",                           # deck layout: section eyebrows "01 · " and chart step "4 · "
     r"\b[0-9a-f]*[a-f][0-9a-f]*\b(?<=\w{7})",        # git hashes (7+ hex with a letter)
     r"\bv\d+\b|_v\d+\b",                             # file versions
     r"\b\d{2}_[A-Za-z]\w*",                          # numbered file names 01_Deck_Audit
@@ -146,7 +150,7 @@ def test_register_sources_tracked_and_checks_pass():
             if chk["text"] not in body:
                 problems.append(f"{f['id']}: text not found in {src}: {chk['text']!r}")
         elif chk["kind"] == "python":
-            got = eval(chk["expr"], {"__builtins__": __builtins__})  # expressions are written in the register, not read from data
+            got = eval(chk["expr"], {"__builtins__": __builtins__, "ROOT": ROOT})  # expressions are written in the register, not read from data
             if str(got) != str(chk["equals"]):
                 problems.append(f"{f['id']}: {chk['expr']} = {got!r}, expected {chk['equals']!r}")
         else:

@@ -1,0 +1,335 @@
+{
+ "about": "Program Stage 8 figure register (A1). Every number in the STC Bank material is listed here with its source on the final commit 13c433f (engine code hash 1ede64bccd12ff2e). Checked by tests/test_s8_material.py. SYNTHETIC DATA ONLY.",
+ "figures": [
+  {
+   "id": "sealed-gain",
+   "value": "8.38",
+   "supports": "V2-G detection gain within 60 days after onset, sealed test, banks A to D (points)",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "+8.38 points [7.27, 9.58]"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-stress-max",
+   "value": "0.41",
+   "supports": "largest per-bank rise in stress-set share warned (bank C, points)",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "C +0.41"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-decliners",
+   "value": "2,160",
+   "supports": "decliners in the sealed test, banks A to D",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "of 2,160 decliners"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-healthy",
+   "value": "20,880",
+   "supports": "healthy and recovery customers in the sealed test",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "8,103 of 20,880"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-healthy-warned",
+   "value": "39%",
+   "supports": "today's engine warns this share of healthy and recovery customers at least once",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "warns 39% of healthy and recovery customers"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-early-v2",
+   "value": "177",
+   "supports": "60-day early-warning measure, V2",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| **176** | **177** |"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-early-s0",
+   "value": "176",
+   "supports": "60-day early-warning measure, S0",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| **176** | **177** |"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "e2-window",
+   "value": "60",
+   "supports": "E2 is detection within 60 days after onset",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "decliners warned within 60 days after onset"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "sealed-banks",
+   "value": "4",
+   "supports": "synthetic banks A to D in the sealed decision",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "(4 banks by 4 seeds)"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "suite-final",
+   "value": "1,060",
+   "supports": "tests passed on the final code (Stage 7 B1)",
+   "source": "data/processed/analysis_results/stage7/s7_b1_suite.log",
+   "check": {
+    "kind": "text",
+    "text": "1060 passed, 5 skipped"
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "team-tools",
+   "value": "11",
+   "supports": "evidence tools used on the demo (team) data",
+   "source": "washeej/team/tools.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.team.tools', fromlist=['TEAM_TOOLS']).TEAM_TOOLS)",
+    "equals": 11
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "explanations",
+   "value": "8",
+   "supports": "competing explanations scored by the investigation",
+   "source": "washeej/team/concern.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.team.concern', fromlist=['EXPLANATIONS']).EXPLANATIONS)",
+    "equals": 8
+   },
+   "provenance": "final",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "a5-sealed-datasets",
+   "value": "48",
+   "supports": "sealed datasets on which Stage 7 A5 reproduced V2-G's warnings exactly",
+   "source": "docs/program/24_Stage7_Changelog.md",
+   "check": {
+    "kind": "text",
+    "text": "36 validation-V2 and 48 sealed"
+   },
+   "provenance": "final",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "a5-val-datasets",
+   "value": "36",
+   "supports": "validation datasets in Stage 7 A5",
+   "source": "docs/program/24_Stage7_Changelog.md",
+   "check": {
+    "kind": "text",
+    "text": "36 validation-V2 and 48 sealed"
+   },
+   "provenance": "final",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "v3-map-size",
+   "value": "33",
+   "supports": "text runs replaced in v3",
+   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
+   "check": {
+    "kind": "python",
+    "expr": "sum(len(v) for v in __import__('json').loads((ROOT / 'deliverables/stc_bank_prep/deck_v3/v3_text_map.json').read_text(encoding='utf-8')).values())",
+    "equals": 33
+   },
+   "provenance": "design",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "chart-step-1",
+   "value": "1",
+   "supports": "illustrative chart steps on slide 2 (من 1 إلى 3)",
+   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
+   "check": {
+    "kind": "text",
+    "text": "من 1 إلى 3"
+   },
+   "provenance": "design",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "chart-step-3",
+   "value": "3",
+   "supports": "illustrative chart steps on slide 2 (من 1 إلى 3)",
+   "source": "deliverables/stc_bank_prep/deck_v3/v3_text_map.json",
+   "check": {
+    "kind": "text",
+    "text": "من 1 إلى 3"
+   },
+   "provenance": "design",
+   "files": [
+    "WASHEEJ_Final_Submission_v3.pptx",
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "old-recall90",
+   "value": "59.7%",
+   "supports": "deck v2 slide 7 figure: recall within about 90 days, G2 seen holdout (corrected)",
+   "source": "deliverables/data_intelligence/03_Improvement_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| G2 seen holdout | 6.9% | 59.7% | 68.5% | 0.678 | 1.7% | 0.2292 | 0 (n=107) |"
+   },
+   "provenance": "historical",
+   "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "old-early60",
+   "value": "6.9%",
+   "supports": "same row: 60-day early recall",
+   "source": "deliverables/data_intelligence/03_Improvement_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| G2 seen holdout | 6.9% | 59.7% | 68.5% | 0.678 | 1.7% | 0.2292 | 0 (n=107) |"
+   },
+   "provenance": "historical",
+   "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "old-healthy",
+   "value": "1.7%",
+   "supports": "deck v2 slide 7 figure: healthy warned, same row (corrected)",
+   "source": "deliverables/data_intelligence/03_Improvement_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| G2 seen holdout | 6.9% | 59.7% | 68.5% | 0.678 | 1.7% | 0.2292 | 0 (n=107) |"
+   },
+   "provenance": "historical",
+   "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "old-lead",
+   "value": "0",
+   "supports": "same row: median lead, days",
+   "source": "deliverables/data_intelligence/03_Improvement_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "| G2 seen holdout | 6.9% | 59.7% | 68.5% | 0.678 | 1.7% | 0.2292 | 0 (n=107) |"
+   },
+   "provenance": "historical",
+   "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  },
+  {
+   "id": "old-window90",
+   "value": "90",
+   "supports": "same table: recall within about 90 days",
+   "source": "deliverables/data_intelligence/03_Improvement_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "recall within ~90 days"
+   },
+   "provenance": "historical",
+   "commit": "3ab5320",
+   "files": [
+    "01_Deck_Audit.md"
+   ]
+  }
+ ]
+}

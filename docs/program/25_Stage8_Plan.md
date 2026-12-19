@@ -47,7 +47,9 @@ of Stage 7 must be rerun (4.5 h or more) and the user asked first.
    standard library (no install), as long as only text changes.
 6. **Source files.** 144 files under `data/processed/analysis_results/` are tracked in git; many others are not. The Stage 2 sealed
    result (`15_Stage2_E2_V2_Sealed_Test_Results.md`) and the Stage 7 changelog are tracked. Stage 7 A5 reproduced V2-G's warning
-   sets exactly on all 120 datasets on the final code, so the Stage 2 sealed figures are reproduced on the final commit.
+   sets exactly on the final code on the 48 sealed and 36 validation datasets (corrected 19 Dec: an earlier draft said all 120;
+   the other 36 are development datasets, checked for features and scores), so the Stage 2 sealed figures are reproduced on the
+   final commit.
 7. **Videos.** `deliverables/launch_video` (brag video) and `WASHEEJ_PLATFORM/deliverables/rm_product_demo` show figures and
    claims that have not been inventoried.
 
