@@ -21,12 +21,12 @@ is real banking accuracy, lead time or revenue.
 
 | # | Check | Result | Evidence |
 |---|---|---|---|
-| B1 | Full suite, SQLite | **1060 passed, 5 skipped, 0 failed** (41 min, Docker stopped). Baseline: 993 passed, 5 skipped. The extra tests include the 40 Stage 7 tests and the Stage 6 harness tests added after the 17 Dec run | `stage7/s7_b1_suite.log`, 61cfe5b |
+| B1 | Full suite, SQLite | **1060 passed, 5 skipped, 0 failed** (41 min, Docker stopped). Baseline: 993 passed, 5 skipped. The extra tests include the 40 Stage 7 tests and the 19 Stage 6 harness tests (added 17 Dec at 19:26, after that run) | `stage7/s7_b1_suite.log`, 61cfe5b |
 | B2 | Platform tests on PostgreSQL | **269 passed**, the same 19 files and count as the Stage 5 baseline | `stage7/s7_b2_pg.log`, c8180e1 |
 | B3 | Live-lab matrix | **12 of 12 passed.** Records, alerts, missing values and window start equal `docs/platform/live/matrix_results.json` on every dataset (1 h 50 min) | `stage7/live/matrix_results.json`, `stage7/s7_b3_matrix.log`, 2e6d610 |
 | B4 | Stage 2 comparison | **S0 at `1ede64bccd12ff2e` is identical to Stage 2 on all 36 development datasets**: cases, flags and the false-versus-correct split, and the warning sets with nothing added and nothing missing. Re-score took 3 h 18 min at 2 workers | `stage7/s0_reproduction.json`, `stage7/s7_s0_score.log`, 6d5abe8 |
 | B4 (A5) | V2-G reproduction | **All 148 tests in `test_s7_v2g.py` passed with `WASHEEJ_S7_FULL=1`** on the final code (25 min). That is the 120 parity tests (A3 features on 36 development datasets; A4 scores and A5 V2-G warning sets exactly equal on 36 validation-V2 and 48 sealed bank A to D datasets) plus the 28 other tests A1 to A9. Before the fix: 120 parity tests passed at b06c52b | `stage7/s7_parity_full.log` |
-| B5 | Agent protocol | Inside B1, all passed: the Stage 4 held-out checks (`test_s4_agent`, `test_s4_judge`, `test_s4_part_e`, `test_s4_part_m`, `test_s4_step7`, `test_s4_d1_deploy`), and the Phase 8 switch-off fingerprints and guards (`test_p8_agent`). One Phase 8 test skipped (§5) | `stage7/s7_b1_suite.log` |
+| B5 | Agent protocol | Inside B1, all passed. **Recomputed on the final code:** the Stage 4 switch-off fingerprints (T1 in `test_s4_agent`, against the reference pinned at the Stage 4 start commit), the Part E and Part M rule tests, the deploy-configuration checks, and the Phase 8 switch-off fingerprints and guards (`test_p8_agent`). **Re-read only, not recomputed:** the Stage 4 held-out judgements (T2 to T4, steps 6 and 7) in `test_s4_step7`, which check the saved 15 and 16 Dec result files. One Phase 8 test skipped (§5) | `stage7/s7_b1_suite.log` |
 | B6 | Local-model sample | Reported only (table below) | `stage7/b6_summary.json`, `stage7/b6_drafts.jsonl`, f86684a |
 | B7 | Docker | **All PASS.** Fresh clone at f86684a with a newly generated `.env`, built in 123 s. Smoke check, then write (marker account, RM decision, junior escalation, RM acceptance, action 1 on ALM-00026), then `docker compose down` with the volume kept, then `up -d`, then persist: the marker, 7 stored cases, the decision and action 1 all survived. Inside the container `WASHEEJ_MODEL_E2` is unset, `WASHEEJ_AGENT_S4` is `GE`, and lightgbm is not installed (S7-D4) | `stage7/s7_b7_docker.log`, `stage7/s7_b7_docker_build.log`, e346ab7 |
 
@@ -44,8 +44,12 @@ as the 16 Dec step 7 sample, in English and Arabic. Out of 100 drafts per langua
 | Final drafts blocked, GE (English / Arabic) | 22 / 32 | 21 / 30 |
 
 - Stage 7 is about 2 lower on every line.
-- The drafting path does not import V2-G code (test A8), and the S0 cases are identical (B4).
-- Whether the gap is the local model's run-to-run variation was not investigated.
+- **The gate itself is unchanged.** Replayed with today's code, it blocks 19 English and 23 Arabic of the 16 Dec drafts, which
+  matches their recorded 81 and 77 passes. The gap is in the new drafts.
+- More than V2-G changed between the two runs. The drafting path does not import V2-G (test A8), but these `washeej/` commits
+  landed after the 16 Dec drafts (bea3a76): Stage 5 slices a to e (f3a4a77 to 5b0b4ba, refusals, recommendations, approval,
+  outcomes, customer view) and the PB-DET-01 title (ef03d13), which appears in reports.
+- Whether the gap comes from the local model's run-to-run variation, from those changed inputs, or both, was not separated.
 - B6 has no pass rule, and the gate was not changed.
 
 ## 3. Changes since the hackathon: keep or drop
@@ -89,7 +93,7 @@ as the 16 Dec step 7 sample, in English and Arabic. Out of 100 drafts per langua
    - A rerun adds nothing.
 3. **A5 scope.** A5 compares V2-G's own warnings exactly on the 84 validation and sealed datasets. S0's warnings are checked on
    the 36 development datasets (B4), not again on those 84.
-4. **Domain check reads no simulator file (fixed after the first B1 run, 4e6007e).**
+4. **Domain check reads no simulator file (fixed after the first B1 run, 4e6007e). This changes the domain rule approved in plan §2.1 and awaits the user's approval.**
    - As first built, the domain check opened `meta/v3_config.json` and `meta/bank_profile.json`. It used only the generator name
      and the bank letter, but those files hold simulator parameters (seed, decline and distress shares). That breaks CLAUDE.md
      rule 6, and the guard `test_generator_v4` caught it.
@@ -98,6 +102,8 @@ as the 16 Dec step 7 sample, in English and Arabic. Out of 100 drafts per langua
    - The separate generator-name check is dropped. All 168 first-release copies on this machine name a `p6v4_*` (generator v4)
      source.
    - A first-release copy of some other generator would now be accepted. None exists, and the copy step makes none.
+   - `source_manifest.json` has no generator field, so no non-parameter file can replace the check. Restoring it any other way
+     means another `washeej/` change and another Part B cycle (4.5 h or more).
 5. **Exception renamed; reasons in Arabic too (same commit).**
    - The exception `Refused` was taken by the guard `test_s5_refusals` for an API refusal without a known code. It is now
      `NotApplicable`.
