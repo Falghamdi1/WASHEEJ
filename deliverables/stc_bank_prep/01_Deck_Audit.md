@@ -34,7 +34,8 @@ The files in `final_submission/` are outside git. v1 and v2 are not edited; v3 s
 
 **Left as they were, for the user to judge:** the tagline "افهم العلاقة قبل أن تضعف" (understand the relationship before it weakens)
 is an aim, not a measured claim. Slide 2's chart point "here the bank detects decline today" is marked illustrative, but no result
-supports it. **Slides 1 and 9 spell a team member's name two ways (رندة, رندا); unchanged until the user decides (S8-D6).**
+supports it. Slides 1 and 9 spelled a team member's name two ways (رندة, رندا); the user chose رندا (S8-D6, 19 Dec 2026), so v3's slide 1
+now matches slide 9.
 
 **How v3 was made.** `deck_v3/build_v3.ps1` opens a copy of v2 in PowerPoint, replaces exactly the runs listed in
 `deck_v3/v3_text_map.json` (every run found exactly once, or nothing is saved), removes the two bars, and saves v3 and its PDF. Fonts and
@@ -43,8 +44,8 @@ layout are PowerPoint's own. Checked by eye on every changed slide.
 | File | SHA-256 |
 |---|---|
 | v2 source | `8d52f2678ee0571e04486887bf9b4e2d4946c1656497b56f4455af5542d82e3c` |
-| `WASHEEJ_Final_Submission_v3.pptx` | `db9344fed517e47cf18897a89aae5c0ea80b1353a0a46432ddc8bd44a3cc145b` |
-| `WASHEEJ_Final_Submission_v3.pdf` | `ebfe895c4f284263c6c9ede8a5135533aa4ffa756a3f35c85e2cc21d2b9351c7` |
+| `WASHEEJ_Final_Submission_v3.pptx` | `89f84953a71b4d28057af1f91b23c998a4a7d2d16c1ccc19957a1f2c9a5e86af` |
+| `WASHEEJ_Final_Submission_v3.pdf` | `14a4014999ee5fc3e99aafc970a3f6115a282d7cb225a7bf5d698b7fed76bda1` |
 
 ## 3. Earlier hackathon decks (17 Nov; audit only)
 
@@ -59,6 +60,8 @@ These describe the first prototype on the weekly ledger. They must not be shown 
 - **Slide 10:** "All eight phases complete; validated on synthetic data". These were the hackathon phases; it reads as a
   completeness claim. Replace with what Stages 2 to 7 found.
 - **Slide 12** and slide 1 keep the tagline (see §2).
+- **The team slide** spells the name رندة (in `deliverables/presentation/build/build.js`); the user chose رندا (S8-D6). Not
+  changed here: these decks are audit only.
 
 ## 4. Figures in v3 and where they come from
 

@@ -3,8 +3,8 @@
 **SYNTHETIC DATA ONLY.** Written 19 Dec 2026 on branch `post-hackathon` (local, not pushed), after the user said "Start Stage 8".
 Nothing here is a production-readiness or compliance claim.
 **Approved 19 Dec 2026:** the user answered "Approve as recommended", which approves S8-D1 to S8-D5, S8-D7 and S8-D8 as
-recommended in §5. S8-D6 (the team member's name) has no recommendation and is still open: slides 1 and 9 are left unchanged
-until the user says which spelling is right.
+recommended in §5. S8-D6 (the team member's name) had no recommendation; the user chose رندا on 19 Dec 2026, and v3's slide 1 now matches
+slide 9.
 
 ## 0. What Stage 8 is
 
@@ -117,7 +117,7 @@ sending is the user's step. No new data, downloads or installs. No re-rendered v
 | S8-D3 | External market figures (Greenwich, McKinsey) | Drop them from the STC Bank material. Keeping them would need the sources checked and an "external" class in the register |
 | S8-D4 | Corrected deck | Make `v3` (Arabic, text-only XML edits, no install) from v2, plus the audit table. The English deck in `deliverables/presentation/` gets the audit only |
 | S8-D5 | Languages | Discovery questions and pilot proposal in Arabic and English; demo script and technical document in English with Arabic screen names |
-| S8-D6 | Team member's name: رندة or رندا? | No recommendation; the user knows |
+| S8-D6 | Team member's name: رندة or رندا? | No recommendation; the user knows. **Decided 19 Dec 2026: رندا** |
 | S8-D7 | Formats | Markdown and SVG in the repository; PDF copies printed with the installed Edge browser if wanted (no download) |
 | S8-D8 | Arabic local-model button in the demo | Not used live; the bug is disclosed in the technical document's limits |
 

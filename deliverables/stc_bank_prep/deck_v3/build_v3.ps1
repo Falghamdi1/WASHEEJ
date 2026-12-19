@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 # Program Stage 8, S8-D4 (approved 19 Dec 2026): corrected deck v3 from v2, text-only run replacements from v3_text_map.json.
-# WASHEEJ_Final_Submission.pptx and _v2.pptx stay untouched. Slides 1 and 9 names are not edited (S8-D6 open).
+# WASHEEJ_Final_Submission.pptx and _v2.pptx stay untouched. Slide 1's name follows slide 9 (spelling decided in S8-D6, the user, 19 Dec 2026).
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $out  = 'C:\Users\falgh\Washeej\final_submission'
 $src  = "$out\WASHEEJ_Final_Submission_v2.pptx"

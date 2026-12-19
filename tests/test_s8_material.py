@@ -30,7 +30,7 @@ TEXT_SUFFIXES = {".md", ".mmd", ".svg"}
 AUDIT_FILE = "01_Deck_Audit.md"
 EXPECTED = ["01_Deck_Audit.md", "02_Demo_Script.md", "03_Architecture.mmd", "03_Architecture.svg", "04_Technical_Document.md",
             "05_Discovery_Questions.md", "06_Pilot_Proposal.md", "07_Video_Inventory.md"]
-V3_SHA256 = "db9344fed517e47cf18897a89aae5c0ea80b1353a0a46432ddc8bd44a3cc145b"   # as recorded in 01_Deck_Audit.md
+V3_SHA256 = "89f84953a71b4d28057af1f91b23c998a4a7d2d16c1ccc19957a1f2c9a5e86af"   # as recorded in 01_Deck_Audit.md
 DECK_V3 = ROOT.parent / "final_submission" / "WASHEEJ_Final_Submission_v3.pptx"  # new copy beside v2 (P1); v1, v2 never edited; 28 MB, kept out of git
 
 ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
