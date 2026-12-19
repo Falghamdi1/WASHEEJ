@@ -124,6 +124,9 @@ sending is the user's step. No new data, downloads or installs. No re-rendered v
 **Amendment S8-A1 (approved by the user, 19 Dec 2026):** v3 slide 7 also removes the two bars (four shapes) that drew the old
 percentages as proportions. This is the one non-text change to the deck, beyond the text-only edits of S8-D4 (`01_Deck_Audit.md`).
 
+**Decision S8-D9 (the user, 19 Dec 2026):** slide 7 keeps V2-G's +8.38 points as its headline, labelled as an evaluated model
+that is not switched on; today's engine's own detection stays in the technical document and the footnote.
+
 ## 6. Order and effort
 
 A1 and A2 first (about half a day), then B1 to B7 (complexity M in the roadmap), then C1 to C4. Each document is
