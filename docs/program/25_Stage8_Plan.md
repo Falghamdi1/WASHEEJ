@@ -40,8 +40,9 @@ of Stage 7 must be rerun (4.5 h or more) and the user asked first.
    reviewer role, no Stage 5 workflow, no Parts G and E. `post-hackathon` (`13c433f`) has all of them and runs locally or in Docker
    (the `washeej-f` stack is still on this machine). Running it needs no push.
 4. **An open agent bug affects a live demo.** On 28 Nov the Arabic local-model report stated the wrong direction ("improving" on a
-   deterioration case). The gate fix (rule 8, repeated statements) is merged, but wrong-direction wording is still not caught by the
-   gate. The demo script must avoid live Arabic local-model reports or disclose the bug.
+   deterioration case). The gate fix (rule 8, repeated statements) is merged. *Corrected 19 Dec:* an earlier draft said wrong-direction
+   wording is still not caught; with Stage 4 Part G on (the deploy configuration), the gate also rejects verdict-contrary wording and
+   checks each statement's direction, but the 28 Nov case has not been re-run. The demo script avoids live Arabic local-model reports.
 5. **Tools.** The deck was built with Node (`deliverables/presentation/build/build.js`); its `node_modules` would need a download.
    `python-pptx` and `python-docx` are not installed. A corrected deck copy can be made by editing the slide XML text with the
    standard library (no install), as long as only text changes.

@@ -41,7 +41,9 @@ NON_FIGURES = [
     r"```.*?```",                                    # code blocks
     r"\]\([^)]*\)",                                  # markdown link targets
     r"https?://\S+",
+    r"<defs>.*?</defs>|<style>.*?</style>",          # svg drawing definitions and css
     r"<[^>\n]*>",                                    # svg / html tags and their attributes
+    r"(?m)^\s*classDef .*$",                         # mermaid styling lines
     r"\b\d{1,2} " + MONTHS + r"(?: \d{4})?\b",       # 19 Dec 2026, 5 Dec
     r"\b" + MONTHS + r" \d{4}\b",
     r"\b\d{1,2} (?:يناير|فبراير|مارس|أبريل|مايو|يونيو|يوليو|أغسطس|سبتمبر|أكتوبر|نوفمبر|ديسمبر)(?: \d{4})?",

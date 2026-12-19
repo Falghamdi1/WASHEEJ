@@ -47,7 +47,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -62,7 +63,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -77,7 +79,8 @@
    "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ],
    "commit": "b55e667",
    "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
@@ -94,7 +97,8 @@
    "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ],
    "commit": "b55e667",
    "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
@@ -111,7 +115,8 @@
    "provenance": "historical",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ],
    "commit": "b55e667",
    "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
@@ -128,7 +133,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -143,7 +149,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -158,7 +165,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -174,7 +182,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -190,7 +199,8 @@
    "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
    ]
   },
   {
@@ -308,7 +318,143 @@
    },
    "provenance": "final",
    "files": [
-    "01_Deck_Audit.md"
+    "01_Deck_Audit.md",
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "sealed-s0-detected",
+   "value": "702",
+   "supports": "today's engine: decliners detected within 60 days after onset, sealed test, of 2,160",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "702 to 883 of 2,160 decliners"
+   },
+   "provenance": "historical",
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit.",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "sealed-v2-detected",
+   "value": "883",
+   "supports": "with V2-G: decliners detected within 60 days after onset, sealed test, of 2,160",
+   "source": "docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "702 to 883 of 2,160 decliners"
+   },
+   "provenance": "historical",
+   "commit": "b55e667",
+   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit.",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "pg-tests",
+   "value": "269",
+   "supports": "database-backed tests passed on PostgreSQL on the final code (Stage 7 B2)",
+   "source": "data/processed/analysis_results/stage7/s7_b2_pg.log",
+   "check": {
+    "kind": "text",
+    "text": "269 passed"
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "matrix-12",
+   "value": "12",
+   "supports": "live-lab scenarios, each passing every check (Stage 7 B3)",
+   "source": "data/processed/analysis_results/stage7/live/matrix_results.json",
+   "check": {
+    "kind": "python",
+    "expr": "sum(all(c for c in r['checks'].values()) for r in __import__('json').loads((ROOT / 'data/processed/analysis_results/stage7/live/matrix_results.json').read_text(encoding='utf-8'))['results'].values())",
+    "equals": 12
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "roles",
+   "value": "6",
+   "supports": "user roles",
+   "source": "washeej/ops/models.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.ops.models', fromlist=['ROLES']).ROLES)",
+    "equals": 6
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "close-outcomes",
+   "value": "7",
+   "supports": "closing outcomes in the closed list",
+   "source": "washeej/ops/models.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.ops.models', fromlist=['RESOLUTIONS']).RESOLUTIONS)",
+    "equals": 7
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "task-kinds",
+   "value": "7",
+   "supports": "kinds of RM task in the closed list",
+   "source": "washeej/ops/models.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.ops.models', fromlist=['ACTION_TYPES']).ACTION_TYPES)",
+    "equals": 7
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "rec-fields",
+   "value": "7",
+   "supports": "fields of every recommendation (reason, evidence, owner, priority, status, time, outcome)",
+   "source": "docs/program/20_Stage5_Results.md",
+   "check": {
+    "kind": "text",
+    "text": "Every recommendation has the seven fields (reason, evidence, owner, priority, status, time, outcome)"
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
+   ]
+  },
+  {
+   "id": "playbook",
+   "value": "5",
+   "supports": "fixed playbook steps",
+   "source": "washeej/playbook.py",
+   "check": {
+    "kind": "python",
+    "expr": "len(__import__('washeej.playbook', fromlist=['PLAYBOOK']).PLAYBOOK)",
+    "equals": 5
+   },
+   "provenance": "final",
+   "files": [
+    "04_Technical_Document.md"
    ]
   }
  ]

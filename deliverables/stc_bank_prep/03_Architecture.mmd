@@ -1,0 +1,51 @@
+%% WASHEEJ architecture at commit 13c433f (Program Stage 8, B3). SYNTHETIC DATA ONLY. Source for 03_Architecture.svg.
+%% Dashed boxes are behind an off switch; the dotted box is off in code and on in the deploy configuration. Nothing leaves the machine: the database has no published port, the app listens on
+%% the loopback address, and the language model runs locally through Ollama (template fallback when it is absent).
+flowchart LR
+  subgraph DATA["Synthetic data (Parquet + DuckDB)"]
+    D1["Customer activity: accounts, products,<br/>transactions, balances, payroll, interactions"]
+    D2["Ingest and validation<br/>(bad rows quarantined, never repaired)"]
+  end
+  subgraph ENGINE["Detection and investigation (deterministic)"]
+    E1["Customer baselines<br/>Hijri and Gregorian calendar, sector"]
+    E2["Persistence rule<br/>warning when a shortfall persists"]
+    E3["Evidence tools<br/>each item has an id and a strength"]
+    E4["Diagnosis<br/>competing explanations or INCONCLUSIVE"]
+    E5["Evidence gate<br/>blocks any figure not in the evidence"]
+    G["Gate Part G and evidence types Part E<br/>on by deploy configuration"]
+  end
+  subgraph AGENT["One investigation agent"]
+    A1["Local language model (Ollama)<br/>writes the report only"]
+    A2["Template report<br/>offline fallback"]
+  end
+  subgraph OFF["Off switches (code default off)"]
+    M1["V2-G LightGBM model<br/>label only, validated domain only"]
+    P8["Agent fixes F1 to F6"]
+  end
+  subgraph WORK["Workflow (PostgreSQL or SQLite)"]
+    W1["Case and recommendation record<br/>reason, evidence, owner, priority, status, time, outcome"]
+    W2["Fixed playbook and closed list of RM tasks<br/>no automatic client contact"]
+    W3["Supervisor approval, closing outcome,<br/>full history and audit log"]
+  end
+  subgraph UI["Web app (React), Arabic and English"]
+    U1["RM: work list, case page, decision"]
+    U2["Supervisor, analyst, junior,<br/>read-only reviewer, administrator"]
+    U3["Live lab (analysts, supervisors)"]
+  end
+  D1 --> D2 --> E1 --> E2 --> E3 --> E4 --> E5
+  G -.-> E5
+  E4 --> A1
+  E4 --> A2
+  A1 --> E5
+  A2 --> E5
+  E5 --> W1 --> W2 --> W3
+  W1 --> U1
+  W3 --> U2
+  E2 --> U3
+  M1 -.-> U3
+  P8 -.-> A1
+  U1 -->|"approve, edit or dismiss, with a reason"| W3
+  classDef off stroke-dasharray: 5 5
+  classDef deploy stroke-dasharray: 2 2
+  class M1,P8 off
+  class G deploy

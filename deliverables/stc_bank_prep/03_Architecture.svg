@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 760" font-family="Segoe UI, Arial, sans-serif">
+  <title>WASHEEJ architecture at the final commit (synthetic data only)</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0A3A63"/>
+    </marker>
+    <style>
+      .col{fill:#F4F6FA;stroke:#D5DCE6;stroke-width:1}
+      .box{fill:#FFFFFF;stroke:#0A3A63;stroke-width:1.4}
+      .off{fill:#FFFFFF;stroke:#8A97A8;stroke-width:1.4;stroke-dasharray:6 5}
+      .dep{fill:#FFFFFF;stroke:#AE7549;stroke-width:1.6;stroke-dasharray:2 3}
+      .hd{font-size:15px;font-weight:700;fill:#0A3A63}
+      .t{font-size:13px;fill:#1B2A3A}
+      .s{font-size:11.5px;fill:#55657A}
+      .ln{stroke:#0A3A63;stroke-width:1.4;fill:none;marker-end:url(#arr)}
+      .dl{stroke:#8A97A8;stroke-width:1.3;fill:none;stroke-dasharray:5 4;marker-end:url(#arr)}
+      .note{font-size:12px;fill:#55657A}
+    </style>
+  </defs>
+
+  <text x="40" y="38" font-size="22" font-weight="700" fill="#0A3A63">WASHEEJ: from activity data to the relationship manager's decision</text>
+  <text x="40" y="62" class="note">What runs at the final commit of the program. SYNTHETIC DATA ONLY. A prototype: not production ready, no compliance claim.</text>
+
+  <!-- columns -->
+  <rect class="col" x="30" y="90" width="220" height="470" rx="8"/>
+  <text x="44" y="116" class="hd">Synthetic data</text>
+  <text x="44" y="134" class="s">Parquet and DuckDB</text>
+  <rect class="col" x="270" y="90" width="270" height="470" rx="8"/>
+  <text x="284" y="116" class="hd">Detection and investigation</text>
+  <text x="284" y="134" class="s">deterministic code</text>
+  <rect class="col" x="560" y="90" width="200" height="470" rx="8"/>
+  <text x="574" y="116" class="hd">One investigation agent</text>
+  <text x="574" y="134" class="s">writes the report, decides nothing</text>
+  <rect class="col" x="780" y="90" width="240" height="470" rx="8"/>
+  <text x="794" y="116" class="hd">Workflow</text>
+  <text x="794" y="134" class="s">PostgreSQL or SQLite</text>
+  <rect class="col" x="1040" y="90" width="210" height="470" rx="8"/>
+  <text x="1054" y="116" class="hd">Web app</text>
+  <text x="1054" y="134" class="s">Arabic and English</text>
+
+  <!-- data -->
+  <rect class="box" x="44" y="152" width="192" height="88" rx="6"/>
+  <text x="56" y="176" class="t">Customer activity</text>
+  <text x="56" y="196" class="s">accounts, products, transactions,</text>
+  <text x="56" y="212" class="s">balances, payroll, interactions</text>
+  <rect class="box" x="44" y="268" width="192" height="72" rx="6"/>
+  <text x="56" y="292" class="t">Ingest and validation</text>
+  <text x="56" y="312" class="s">bad rows quarantined,</text>
+  <text x="56" y="328" class="s">never repaired</text>
+
+  <!-- engine -->
+  <rect class="box" x="284" y="152" width="242" height="56" rx="6"/>
+  <text x="296" y="174" class="t">Customer baselines</text>
+  <text x="296" y="194" class="s">Hijri and Gregorian calendar, sector</text>
+  <rect class="box" x="284" y="222" width="242" height="56" rx="6"/>
+  <text x="296" y="244" class="t">Persistence rule</text>
+  <text x="296" y="264" class="s">warns when a shortfall persists</text>
+  <rect class="box" x="284" y="292" width="242" height="56" rx="6"/>
+  <text x="296" y="314" class="t">Evidence tools</text>
+  <text x="296" y="334" class="s">each item has an id and a strength</text>
+  <rect class="box" x="284" y="362" width="242" height="56" rx="6"/>
+  <text x="296" y="384" class="t">Diagnosis</text>
+  <text x="296" y="404" class="s">competing explanations, or INCONCLUSIVE</text>
+  <rect class="box" x="284" y="432" width="242" height="56" rx="6"/>
+  <text x="296" y="454" class="t">Evidence gate</text>
+  <text x="296" y="474" class="s">blocks any figure not in the evidence</text>
+  <rect class="dep" x="284" y="500" width="242" height="48" rx="6"/>
+  <text x="296" y="520" class="s">Gate Part G and evidence types Part E:</text>
+  <text x="296" y="537" class="s">off in code, on in the deploy configuration</text>
+
+  <!-- agent -->
+  <rect class="box" x="574" y="292" width="172" height="72" rx="6"/>
+  <text x="586" y="316" class="t">Local language model</text>
+  <text x="586" y="336" class="s">Ollama on this machine;</text>
+  <text x="586" y="352" class="s">report wording only</text>
+  <rect class="box" x="574" y="384" width="172" height="56" rx="6"/>
+  <text x="586" y="406" class="t">Template report</text>
+  <text x="586" y="426" class="s">offline fallback</text>
+
+  <!-- workflow -->
+  <rect class="box" x="794" y="152" width="212" height="104" rx="6"/>
+  <text x="806" y="176" class="t">Case and recommendation</text>
+  <text x="806" y="196" class="s">reason, evidence, owner,</text>
+  <text x="806" y="212" class="s">priority, status, time, outcome</text>
+  <rect class="box" x="794" y="272" width="212" height="88" rx="6"/>
+  <text x="806" y="296" class="t">Fixed playbook</text>
+  <text x="806" y="316" class="s">closed list of RM tasks;</text>
+  <text x="806" y="332" class="s">no automatic client contact</text>
+  <rect class="box" x="794" y="376" width="212" height="104" rx="6"/>
+  <text x="806" y="400" class="t">Approval and history</text>
+  <text x="806" y="420" class="s">supervisor approval, closing</text>
+  <text x="806" y="436" class="s">outcome, full history,</text>
+  <text x="806" y="452" class="s">audit log</text>
+
+  <!-- ui -->
+  <rect class="box" x="1054" y="152" width="182" height="88" rx="6"/>
+  <text x="1066" y="176" class="t">Relationship manager</text>
+  <text x="1066" y="196" class="s">work list, case page,</text>
+  <text x="1066" y="212" class="s">approve, edit or dismiss,</text>
+  <text x="1066" y="228" class="s">with a reason</text>
+  <rect class="box" x="1054" y="272" width="182" height="104" rx="6"/>
+  <text x="1066" y="296" class="t">Other roles</text>
+  <text x="1066" y="316" class="s">supervisor, analyst, junior,</text>
+  <text x="1066" y="332" class="s">read-only reviewer,</text>
+  <text x="1066" y="348" class="s">administrator</text>
+  <rect class="box" x="1054" y="392" width="182" height="56" rx="6"/>
+  <text x="1066" y="414" class="t">Live lab</text>
+  <text x="1066" y="434" class="s">analysts and supervisors</text>
+
+  <!-- flow -->
+  <path class="ln" d="M140,240 V266"/>
+  <path class="ln" d="M236,304 H262 V180 H282"/>
+  <path class="ln" d="M405,208 V220"/>
+  <path class="ln" d="M405,278 V290"/>
+  <path class="ln" d="M405,348 V360"/>
+  <path class="ln" d="M405,418 V430"/>
+  <path class="ln" d="M526,390 H550 V328 H572"/>
+  <path class="ln" d="M550,390 V412 H572"/>
+  <path class="ln" d="M660,440 V460 H528"/>
+  <path class="ln" d="M526,460 H770 V204 H792"/>
+  <path class="ln" d="M900,256 V270"/>
+  <path class="ln" d="M900,360 V374"/>
+  <path class="ln" d="M1006,196 H1052"/>
+  <path class="ln" d="M1006,428 H1030 V324 H1052"/>
+  <path class="ln" d="M1145,240 V256 H1020 V400 H1008"/>
+
+  <!-- off switches -->
+  <rect class="col" x="30" y="580" width="1220" height="120" rx="8"/>
+  <text x="44" y="606" class="hd">Behind off switches (code default off)</text>
+  <text x="776" y="606" class="hd">Network boundary</text>
+  <rect class="off" x="44" y="620" width="380" height="64" rx="6"/>
+  <text x="56" y="644" class="t">V2-G LightGBM model</text>
+  <text x="56" y="664" class="s">a label in the live lab only, on its validated synthetic domain</text>
+  <rect class="off" x="444" y="620" width="300" height="64" rx="6"/>
+  <text x="456" y="644" class="t">Agent fixes F1 to F6</text>
+  <text x="456" y="664" class="s">built, not turned on</text>
+  <rect class="box" x="764" y="620" width="472" height="64" rx="6"/>
+  <text x="776" y="644" class="t">Nothing leaves the machine</text>
+  <text x="776" y="664" class="s">database has no published port; the app listens on loopback only</text>
+  <path class="dl" d="M234,620 V570 H1145 V450"/>
+
+  <text x="40" y="735" class="note">No probability is shown on screen. The language model and the V2-G model are never evidence of cause. A person decides every action.</text>
+</svg>
