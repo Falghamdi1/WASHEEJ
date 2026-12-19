@@ -346,3 +346,9 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   dated amendment to plan §2.1, recorded in `23_Stage7_Plan.md` §7) and the other departures in `24_Stage7_Changelog.md` §4.
   V2-G stays behind `WASHEEJ_MODEL_E2`, code default and deploy configuration off, label only. Nothing pushed; push or merge
   is a separate ask. Next per the roadmap: Stage 8 (STC Bank preparation), which needs its own approval.
+- **19 Dec 2026, Stage 8 started (user: "Start Stage 8"):** plan drafted, `25_Stage8_Plan.md` (DRAFT, not approved). Part A: a
+  figure register and a test written first (every figure traced to a tracked result file on `13c433f`; no banned claims;
+  synthetic label; Arabic style). Part B: deck audit and corrected copy, demo script, architecture diagram, technical document,
+  discovery questions, pilot proposal (a proposal, not an agreement), video inventory. No product change. The audit found the
+  deck's 59.7% "early warning within 90 days" is recall within about 90 days with a median lead of 0 days, from an old engine.
+  Decisions S8-D1 to D8 for the user. Nothing built.
