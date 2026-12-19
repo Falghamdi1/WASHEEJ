@@ -121,6 +121,9 @@ sending is the user's step. No new data, downloads or installs. No re-rendered v
 | S8-D7 | Formats | Markdown and SVG in the repository; PDF copies printed with the installed Edge browser if wanted (no download) |
 | S8-D8 | Arabic local-model button in the demo | Not used live; the bug is disclosed in the technical document's limits |
 
+**Amendment S8-A1 (approved by the user, 19 Dec 2026):** v3 slide 7 also removes the two bars (four shapes) that drew the old
+percentages as proportions. This is the one non-text change to the deck, beyond the text-only edits of S8-D4 (`01_Deck_Audit.md`).
+
 ## 6. Order and effort
 
 A1 and A2 first (about half a day), then B1 to B7 (complexity M in the roadmap), then C1 to C4. Each document is
