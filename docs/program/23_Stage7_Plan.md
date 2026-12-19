@@ -1,4 +1,4 @@
-# Program Stage 7: integration and regression, plan and integration proposal (APPROVED 18 Dec 2026)
+# Program Stage 7: integration and regression, plan and integration proposal (APPROVED 18 Dec 2026; CLOSED 19 Dec 2026)
 
 **SYNTHETIC DATA ONLY.** Written 18 Dec 2026 on branch `post-hackathon` (local, not pushed), after the user said "Start Stage 7".
 **Approved 18 Dec 2026:** the user answered "Approve as recommended", which approves S7-D1 to S7-D6 as recommended in §5. This lifts the standing "do not integrate" instruction for V2-G only, behind an off switch whose code default and deploy configuration stay off.
@@ -144,3 +144,9 @@ Two further departures, recorded in the changelog: version and prediction record
 record <dataset>` (the live lab writes nothing to the database), and A5 compares V2-G's own warnings exactly; S0's warnings are
 checked on the development datasets (B4).
 
+## 7. Amendment and closure (19 Dec 2026)
+
+**Domain rule amended; Stage 7 closed (the user: "Approve and close").** The generator-v4 check in §2.1 is dropped: the
+generator name is held only in simulator files that hold simulator parameters, which product code may not read (CLAUDE.md
+rule 6). The domain check now reads only `meta/first_release.json` (bank A to D, source present, event tables present except
+bank B). Details and Part B results: `24_Stage7_Changelog.md`. Push or merge stays a separate ask.

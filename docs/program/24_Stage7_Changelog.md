@@ -1,4 +1,4 @@
-# Program Stage 7: changelog and regression results
+# Program Stage 7: changelog and regression results (STAGE 7 CLOSED 19 Dec 2026)
 
 **SYNTHETIC DATA ONLY.** Written 19 Dec 2026 on branch `post-hackathon` (local, not pushed). Plan: `23_Stage7_Plan.md`
 (approved 18 Dec 2026, S7-D1 to S7-D6; S7-D7 during the build). Nothing here is a production-readiness claim, and no figure here
@@ -16,6 +16,9 @@ is real banking accuracy, lead time or revenue.
   every later check were rerun on the fixed code. The first run's logs are kept.
 - **Each change since the hackathon has a keep or drop decision** (§3). These are the §4 list of the plan, approved with S7-D6.
 - Pushing or merging to `main` is not part of Stage 7. It is a separate ask.
+- **Approved and closed, 19 Dec 2026.** The user answered "Approve and close" to "Approve dropping the generator check and
+  close Stage 7?". This approves the domain-rule change in §4.4 (the generator-v4 check is dropped) and the other departures
+  in §4, and closes Stage 7. Nothing is pushed or merged.
 
 ## 2. Part B on the final code
 
@@ -93,7 +96,7 @@ as the 16 Dec step 7 sample, in English and Arabic. Out of 100 drafts per langua
    - A rerun adds nothing.
 3. **A5 scope.** A5 compares V2-G's own warnings exactly on the 84 validation and sealed datasets. S0's warnings are checked on
    the 36 development datasets (B4), not again on those 84.
-4. **Domain check reads no simulator file (fixed after the first B1 run, 4e6007e). This changes the domain rule approved in plan §2.1 and awaits the user's approval.**
+4. **Domain check reads no simulator file (fixed after the first B1 run, 4e6007e). This changes the domain rule approved in plan §2.1; approved by the user on 19 Dec 2026 ("Approve and close").**
    - As first built, the domain check opened `meta/v3_config.json` and `meta/bank_profile.json`. It used only the generator name
      and the bank letter, but those files hold simulator parameters (seed, decline and distress shares). That breaks CLAUDE.md
      rule 6, and the guard `test_generator_v4` caught it.
