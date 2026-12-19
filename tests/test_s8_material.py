@@ -37,8 +37,8 @@ ARABIC_DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 MONTHS = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*"
 # Stripped before numbers are collected. Each pattern is a non-figure kind; nothing here may hide a result figure.
 NON_FIGURES = [
+    r"```.*?```",                                    # code blocks (before inline code, which would split a fence)
     r"`[^`\n]*`",                                    # inline code: paths, commands, ids, hashes
-    r"```.*?```",                                    # code blocks
     r"\]\([^)]*\)",                                  # markdown link targets
     r"https?://\S+",
     r"<defs>.*?</defs>|<style>.*?</style>",          # svg drawing definitions and css

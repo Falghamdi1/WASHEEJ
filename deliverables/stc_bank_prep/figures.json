@@ -456,6 +456,146 @@
    "files": [
     "04_Technical_Document.md"
    ]
+  },
+  {
+   "id": "demo-payroll-gap",
+   "value": "19.1%",
+   "supports": "demo case ALM-00026: payroll through the bank below expected, case window",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "str(round((1-__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['window']['actual_total']/__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['window']['expected_total'])*100,1))+'%'",
+    "equals": "19.1%"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-payroll-actual",
+   "value": "225",
+   "supports": "demo case: payroll paid in the case window, SAR thousands",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "round(__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['window']['actual_total']/1000)",
+    "equals": "225"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-payroll-expected",
+   "value": "278",
+   "supports": "demo case: payroll expected for the same months, SAR thousands",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "round(__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['window']['expected_total']/1000)",
+    "equals": "278"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-employees-now",
+   "value": "9",
+   "supports": "demo case: employees paid in the last month",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['employees']['now']",
+    "equals": "9"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-employees-usual",
+   "value": "13",
+   "supports": "demo case: employees usually paid",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['employees']['usual']",
+    "equals": "13"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-employees-recorded",
+   "value": "14",
+   "supports": "demo case: company's recorded headcount",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['story']['employees']['recorded']",
+    "equals": "14"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-transfer-ratio",
+   "value": "5.69",
+   "supports": "demo case: transfers to own accounts at other banks against usual (times)",
+   "source": "data/processed/analysis_results/stage8/c3_case_ALM-00026.json",
+   "check": {
+    "kind": "python",
+    "expr": "__import__('json').load(open(ROOT/'data/processed/analysis_results/stage8/c3_case_ALM-00026.json',encoding='utf-8'))['diagnosis']['evidence'][4]['values']['ratio_to_baseline']",
+    "equals": "5.69"
+   },
+   "provenance": "final",
+   "files": [
+    "02_Demo_Script.md"
+   ],
+   "note": "Case answer captured from the app on the final code (13c433f, engine 1ede64bccd12ff2e, Part G and E on) in the Stage 8 C3 dry run, 19 Dec 2026."
+  },
+  {
+   "id": "demo-path-10min",
+   "value": "10",
+   "supports": "length of the full demo path, minutes",
+   "source": "docs/program/25_Stage8_Plan.md",
+   "check": {
+    "kind": "text",
+    "text": "a 10-minute and a 3-minute path"
+   },
+   "provenance": "design",
+   "files": [
+    "02_Demo_Script.md"
+   ]
+  },
+  {
+   "id": "demo-path-3min",
+   "value": "3",
+   "supports": "length of the short demo path, minutes",
+   "source": "docs/program/25_Stage8_Plan.md",
+   "check": {
+    "kind": "text",
+    "text": "a 10-minute and a 3-minute path"
+   },
+   "provenance": "design",
+   "files": [
+    "02_Demo_Script.md"
+   ]
   }
  ]
 }
