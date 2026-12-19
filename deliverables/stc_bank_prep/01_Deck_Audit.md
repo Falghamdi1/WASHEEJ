@@ -1,8 +1,8 @@
 # Deck audit and corrected copy v3
 
 **SYNTHETIC DATA ONLY.** Program Stage 8, B1 (plan `docs/program/25_Stage8_Plan.md`, S8-D2 and S8-D4 approved 19 Dec 2026). The register of
-figures is `figures.json`. **Not every figure in v3 is on the final commit** (`13c433f`, engine code hash `1ede64bccd12ff2e`):
-the sealed-test comparisons date from 8 Dec (§4). That needs the user's decision before v3 is used. Nothing here is a production-readiness or compliance claim.
+figures is `figures.json`. Every figure in v3 is on the final code (engine code hash `1ede64bccd12ff2e`): the sealed-test
+comparisons from 8 Dec were reproduced on it on 19 Dec (§4). Nothing here is a production-readiness or compliance claim.
 
 ## 1. What was audited
 
@@ -67,19 +67,21 @@ These describe the first prototype on the weekly ledger. They must not be shown 
 
 | Figure | Source (tracked in git) |
 |---|---|
-| +8.38 points (8 Dec engine); 2,160 decliners; within 60 days after onset | `docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md` §1 rule 1 |
-| +0.41 points (bank C), largest rise on non-decliners (8 Dec engine) | same, §1 rule 2 |
-| 20,880 healthy or recovering customers; 39% warned at least once by today's engine (8 Dec engine) | same, §4 |
-| 177 against 176 early warnings (8 Dec engine) | same, §4 table |
+| +8.38 points; 2,160 decliners; within 60 days after onset | `docs/program/15_Stage2_E2_V2_Sealed_Test_Results.md` §1 rule 1 |
+| +0.41 points (bank C), largest rise on non-decliners | same, §1 rule 2 |
+| 20,880 healthy or recovering customers; 39% warned at least once by today's engine | same, §4 |
+| 177 against 176 early warnings | same, §4 table |
 | 4 synthetic banks | same, §1 (banks A to D) |
 | 1,060 tests passed | `data/processed/analysis_results/stage7/s7_b1_suite.log` |
 | 11 evidence checks, 8 explanations | `washeej/team/tools.py` (`TEAM_TOOLS`), `washeej/team/concern.py` (`EXPLANATIONS`) |
 
-**Provenance of the sealed-test figures (corrected 19 Dec).** They come from the Stage 2 sealed test of 8 Dec (commit `b55e667`,
-engine code hash `c16d776a4916d3e2`). Stage 7 A5 reproduced V2-G's own warning sets exactly on the final code, on the 48 sealed
-datasets and the 36 validation datasets. **It did not re-score today's engine (S0) on the sealed data**: S0 was checked on the 36
-development datasets only (Stage 7 B4, identical). So every figure that compares with S0 on the sealed data (+8.38, +0.41, 177
-against 176, 39%) is from the 8 Dec engine, not the final commit. The population counts (2,160 and 20,880) do not depend on the
-engine. An earlier draft of this audit said these figures were reproduced on the final commit; that was wrong.
+**Provenance of the sealed-test figures (corrected 19 Dec, then reproduced 19 Dec).** They come from the Stage 2 sealed test of
+8 Dec (commit `b55e667`, engine code hash `c16d776a4916d3e2`). Stage 7 A5 reproduced V2-G's own warning sets exactly on the final
+code, on the 48 sealed datasets and the 36 validation datasets. A5 did not re-score today's engine (S0) on the sealed data, so on
+19 Dec Stage 8 re-scored S0 on the final code (engine code hash `1ede64bccd12ff2e`) on the same 48 sealed datasets: cases, flags
+and warning sets are identical on every dataset (`data/processed/analysis_results/stage8/s0_sealed_reproduction.json`). So the
+figures that compare with S0 (+8.38, +0.41, 177 against 176, 39%) hold on the final code. The population counts (2,160 and 20,880)
+do not depend on the engine. An earlier draft of this audit said these figures were reproduced on the final commit before that
+re-score was run; that was premature.
 
 Old figures (59.7%, 6.9%, median lead 0 days) appear only in §2 above, as what was corrected.

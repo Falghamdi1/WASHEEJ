@@ -10,13 +10,12 @@
     "kind": "text",
     "text": "+8.38 points [7.27, 9.58]"
    },
-   "provenance": "historical",
+   "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
    ],
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true)."
   },
   {
    "id": "sealed-stress-max",
@@ -27,13 +26,12 @@
     "kind": "text",
     "text": "C +0.41"
    },
-   "provenance": "historical",
+   "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md"
    ],
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true)."
   },
   {
    "id": "sealed-decliners",
@@ -76,14 +74,13 @@
     "kind": "text",
     "text": "warns 39% of healthy and recovery customers"
    },
-   "provenance": "historical",
+   "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md",
     "04_Technical_Document.md"
    ],
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true)."
   },
   {
    "id": "sealed-early-v2",
@@ -94,14 +91,13 @@
     "kind": "text",
     "text": "| **176** | **177** |"
    },
-   "provenance": "historical",
+   "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md",
     "04_Technical_Document.md"
    ],
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true)."
   },
   {
    "id": "sealed-early-s0",
@@ -112,14 +108,13 @@
     "kind": "text",
     "text": "| **176** | **177** |"
    },
-   "provenance": "historical",
+   "provenance": "final",
    "files": [
     "WASHEEJ_Final_Submission_v3.pptx",
     "01_Deck_Audit.md",
     "04_Technical_Document.md"
    ],
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit."
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true)."
   },
   {
    "id": "e2-window",
@@ -331,9 +326,8 @@
     "kind": "text",
     "text": "702 to 883 of 2,160 decliners"
    },
-   "provenance": "historical",
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit.",
+   "provenance": "final",
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true).",
    "files": [
     "04_Technical_Document.md"
    ]
@@ -347,9 +341,8 @@
     "kind": "text",
     "text": "702 to 883 of 2,160 decliners"
    },
-   "provenance": "historical",
-   "commit": "b55e667",
-   "note": "Sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2). Stage 7 A5 reproduced V2-G's own warning sets on the final code; today's engine (S0) was not re-scored on the sealed data, so this figure is not on the final commit.",
+   "provenance": "final",
+   "note": "Stage 2 sealed test of 8 Dec (commit b55e667, engine code hash c16d776a4916d3e2), reproduced on the final code (engine code hash 1ede64bccd12ff2e): Stage 7 A5 reproduced V2-G's warning sets exactly on the 48 sealed datasets, and Stage 8 re-scored today's engine (S0) on the same 48 on 19 Dec with identical cases, flags and warning sets (data/processed/analysis_results/stage8/s0_sealed_reproduction.json, all_identical true).",
    "files": [
     "04_Technical_Document.md"
    ]

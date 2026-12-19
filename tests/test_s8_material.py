@@ -212,6 +212,16 @@ def test_engine_code_hash_unchanged():
     assert code_hash() == FINAL_HASH
 
 
+def test_sealed_s0_reproduced_on_final_code():
+    """The sealed figures are 'final' only because S0 was re-scored on the final code (19 Dec)."""
+    rel = "data/processed/analysis_results/stage8/s0_sealed_reproduction.json"
+    assert _tracked(rel)
+    rep = json.loads((ROOT / rel).read_text(encoding="utf-8"))
+    assert rep["code_hash"] == FINAL_HASH
+    assert len(rep["datasets"]) == 48
+    assert rep["all_identical"] is True and rep["warning_flag_set_identical_everywhere"] is True
+
+
 @pytest.mark.parametrize("pattern", [r"59\.7", r"\b622\b"])
 def test_deck_v3_drops_corrected_figures(pattern):
     if not DECK_V3.exists():

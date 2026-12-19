@@ -49,8 +49,9 @@ of Stage 7 must be rerun (4.5 h or more) and the user asked first.
 6. **Source files.** 144 files under `data/processed/analysis_results/` are tracked in git; many others are not. The Stage 2 sealed
    result (`15_Stage2_E2_V2_Sealed_Test_Results.md`) and the Stage 7 changelog are tracked. Stage 7 A5 reproduced V2-G's warning
    sets exactly on the final code on the 48 sealed and 36 validation datasets (corrected 19 Dec: an earlier draft said all 120;
-   the other 36 are development datasets, checked for features and scores), so the Stage 2 sealed figures are reproduced on the
-   final commit.
+   the other 36 are development datasets, checked for features and scores). A5 did not re-score today's engine (S0) on the
+   sealed data; Stage 8 did so on 19 Dec on the final code, identical on all 48 (`stage8/s0_sealed_reproduction.json`), so the
+   Stage 2 sealed figures are reproduced on the final code.
 7. **Videos.** `deliverables/launch_video` (brag video) and `WASHEEJ_PLATFORM/deliverables/rm_product_demo` show figures and
    claims that have not been inventoried.
 

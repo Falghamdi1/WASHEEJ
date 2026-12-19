@@ -84,7 +84,7 @@ On the final code:
 
 Detection improves after onset; **early warning does not**. Today's engine warns a large share of healthy customers at least once;
 the sealed rules limit any rise in that share, not its level. These are synthetic results and say nothing about accuracy on a
-bank's customers.
+bank's customers. The test was run on 8 Dec and reproduced exactly on the final code on 19 Dec, for both today's engine and V2-G.
 
 ## 7. Security and deployment as built
 
