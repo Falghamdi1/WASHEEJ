@@ -356,3 +356,11 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   on `post-hackathon` at `13c433f` run locally; final-commit figures only; external market figures dropped; corrected deck v3;
   Arabic and English for questions and proposal; Markdown and SVG; Arabic local-model button not used live). S8-D6 (name
   spelling) open. Push or merge stays a separate ask.
+- **19 Dec 2026, Stage 8 CLOSED by the user** ("Close Stage 8"). Material in `deliverables/stc_bank_prep/`: deck audit and
+  corrected copy v3 (outside git in `final_submission/`, slide 7 bars removed under amendment S8-A1, headline +8.38 kept as an
+  evaluated model that is not switched on, S8-D9; name رندا, S8-D6), demo script with a dry run on the final code (C3),
+  architecture diagram, technical document, discovery questions, pilot proposal (a proposal, not an agreement) and video
+  inventory. Every figure is in `figures.json` and traces to a tracked result file on the final code; the sealed-test figures
+  became final after today's engine was re-scored on the 48 sealed datasets on 19 Dec, identical to 8 Dec
+  (`stage8/s0_sealed_reproduction.json`). Checks C1 to C5 met (C5 full suite not rerun: no product change; engine code hash
+  `1ede64bccd12ff2e`). Stages 2 to 8 are closed; Stage 1 was the baseline audit (`00_Baseline_Audit.md`) behind this roadmap, approved 5 Dec. Nothing pushed; push or merge is a separate ask.

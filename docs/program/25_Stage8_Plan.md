@@ -1,7 +1,8 @@
-# Program Stage 8: STC Bank preparation, plan (APPROVED 19 Dec 2026)
+# Program Stage 8: STC Bank preparation, plan (APPROVED 19 Dec 2026, CLOSED 19 Dec 2026)
 
 **SYNTHETIC DATA ONLY.** Written 19 Dec 2026 on branch `post-hackathon` (local, not pushed), after the user said "Start Stage 8".
 Nothing here is a production-readiness or compliance claim.
+**Closed 19 Dec 2026:** the user answered "Close Stage 8" after checks C1 to C5 were met (§3).  
 **Approved 19 Dec 2026:** the user answered "Approve as recommended", which approves S8-D1 to S8-D5, S8-D7 and S8-D8 as
 recommended in §5. S8-D6 (the team member's name) had no recommendation; the user chose رندا on 19 Dec 2026, and v3's slide 1 now matches
 slide 9.
