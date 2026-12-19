@@ -352,3 +352,7 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   discovery questions, pilot proposal (a proposal, not an agreement), video inventory. No product change. The audit found the
   deck's 59.7% "early warning within 90 days" is recall within about 90 days with a median lead of 0 days, from an old engine.
   Decisions S8-D1 to D8 for the user. Nothing built.
+- **19 Dec 2026, Stage 8 plan APPROVED by the user** ("Approve as recommended"): S8-D1 to D5, D7 and D8 as recommended (demo
+  on `post-hackathon` at `13c433f` run locally; final-commit figures only; external market figures dropped; corrected deck v3;
+  Arabic and English for questions and proposal; Markdown and SVG; Arabic local-model button not used live). S8-D6 (name
+  spelling) open. Push or merge stays a separate ask.

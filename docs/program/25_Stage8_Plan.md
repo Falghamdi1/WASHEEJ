@@ -1,7 +1,10 @@
-# Program Stage 8: STC Bank preparation, plan (DRAFT, not approved)
+# Program Stage 8: STC Bank preparation, plan (APPROVED 19 Dec 2026)
 
 **SYNTHETIC DATA ONLY.** Written 19 Dec 2026 on branch `post-hackathon` (local, not pushed), after the user said "Start Stage 8".
-Nothing is built until the user approves the decisions in §5. Nothing here is a production-readiness or compliance claim.
+Nothing here is a production-readiness or compliance claim.
+**Approved 19 Dec 2026:** the user answered "Approve as recommended", which approves S8-D1 to S8-D5, S8-D7 and S8-D8 as
+recommended in §5. S8-D6 (the team member's name) has no recommendation and is still open: slides 1 and 9 are left unchanged
+until the user says which spelling is right.
 
 ## 0. What Stage 8 is
 
