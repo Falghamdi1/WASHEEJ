@@ -1,7 +1,7 @@
 # Deck audit and corrected copy v3
 
 **SYNTHETIC DATA ONLY.** Program Stage 8, B1 (plan `docs/program/25_Stage8_Plan.md`, S8-D2 and S8-D4 approved 19 Dec 2026). The register of
-figures is `figures.json`. Every figure in v3 is on the final code (engine code hash `1ede64bccd12ff2e`): the sealed-test
+figures is `figures.json`. Every figure in v3 is on the final commit `13c433f` (engine code hash `1ede64bccd12ff2e`): the sealed-test
 comparisons from 8 Dec were reproduced on it on 19 Dec (§4). Nothing here is a production-readiness or compliance claim.
 
 ## 1. What was audited
