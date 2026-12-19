@@ -1,0 +1,544 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image washeej-s7-setup Building 
+ Image washeej-s7-app Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.32kB done
+#1 DONE 0.0s
+
+#2 [app internal] load build definition from Dockerfile
+#2 transferring dockerfile: 959B done
+#2 DONE 0.0s
+
+#3 [app internal] load metadata for docker.io/library/python:3.11-slim
+#3 DONE 2.0s
+
+#4 [setup internal] load metadata for docker.io/library/node:22-slim
+#4 DONE 2.1s
+
+#5 [app internal] load .dockerignore
+#5 transferring context: 194B done
+#5 DONE 0.0s
+
+#6 [app web 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#6 resolve docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 0.0s done
+#6 ...
+
+#7 [app internal] load build context
+#7 transferring context: 3.93MB 0.0s done
+#7 DONE 0.1s
+
+#8 [setup stage-1  1/11] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#8 resolve docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 0.0s done
+#8 DONE 0.1s
+
+#9 [setup stage-1  2/11] WORKDIR /app
+#9 DONE 0.0s
+
+#10 [setup stage-1  3/11] COPY pyproject.toml README.md ./
+#10 DONE 0.0s
+
+#6 [setup web 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#6 ...
+
+#11 [setup stage-1  4/11] COPY washeej/ washeej/
+#11 DONE 0.0s
+
+#12 [app stage-1  5/11] COPY eval/ eval/
+#12 DONE 0.0s
+
+#13 [app stage-1  6/11] COPY data/team/ data/team/
+#13 DONE 0.0s
+
+#14 [app stage-1  7/11] COPY data/original/ data/original/
+#14 DONE 0.0s
+
+#6 [setup web 1/6] FROM docker.io/library/node:22-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070
+#6 sha256:71b5e3e9b03795687c571302d377aae0a55313ccb8323bcbb42a7ca27aeb070c 448B / 448B 0.2s done
+#6 sha256:6eed964225b62fcb4e68304a67925c25f0d7097b5bf171b966b7b4df3792b979 0B / 1.71MB 0.2s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 0B / 50.00MB 0.2s
+#6 sha256:113023ab6545606ccc0fcf29598f6665fa4aaa13b1aaecdb10e3fcdf9ac840d5 0B / 3.31kB 0.2s
+#6 sha256:71b5e3e9b03795687c571302d377aae0a55313ccb8323bcbb42a7ca27aeb070c 448B / 448B 0.2s done
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0B / 28.25MB 0.2s
+#6 sha256:6eed964225b62fcb4e68304a67925c25f0d7097b5bf171b966b7b4df3792b979 1.71MB / 1.71MB 0.7s done
+#6 sha256:113023ab6545606ccc0fcf29598f6665fa4aaa13b1aaecdb10e3fcdf9ac840d5 3.31kB / 3.31kB 0.7s done
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 2.10MB / 28.25MB 1.2s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 3.15MB / 50.00MB 1.5s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 4.19MB / 28.25MB 1.7s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 6.29MB / 50.00MB 2.1s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 6.29MB / 28.25MB 2.3s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 9.44MB / 50.00MB 2.7s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 8.39MB / 28.25MB 2.6s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 10.49MB / 28.25MB 3.0s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 12.58MB / 50.00MB 3.6s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 12.58MB / 28.25MB 3.5s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 14.68MB / 28.25MB 3.9s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 15.73MB / 50.00MB 4.2s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 16.78MB / 28.25MB 4.4s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 18.87MB / 28.25MB 4.7s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 18.87MB / 50.00MB 5.0s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 20.97MB / 28.25MB 5.1s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 22.02MB / 50.00MB 5.6s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 23.07MB / 28.25MB 5.4s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 25.17MB / 28.25MB 5.7s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 25.17MB / 50.00MB 6.2s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 27.26MB / 28.25MB 6.0s
+#6 sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 28.25MB / 28.25MB 6.2s done
+#6 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 28.31MB / 50.00MB 6.8s
+#6 extracting sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4 0.6s done
+#6 extracting sha256:113023ab6545606ccc0fcf29598f6665fa4aaa13b1aaecdb10e3fcdf9ac840d5 0.0s done
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 32.51MB / 50.00MB 7.2s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 36.70MB / 50.00MB 7.7s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 40.89MB / 50.00MB 8.1s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 45.09MB / 50.00MB 8.6s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 48.23MB / 50.00MB 8.9s
+#6 sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 50.00MB / 50.00MB 9.0s done
+#6 extracting sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d
+#6 extracting sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 0.8s done
+#6 extracting sha256:7b4a092553c14a2eae49a3208c5837b7ab0098e5972998e626cc438149f4f83d 0.8s done
+#6 extracting sha256:6eed964225b62fcb4e68304a67925c25f0d7097b5bf171b966b7b4df3792b979 0.0s done
+#6 extracting sha256:71b5e3e9b03795687c571302d377aae0a55313ccb8323bcbb42a7ca27aeb070c 0.0s done
+#6 DONE 10.0s
+
+#15 [setup web 2/6] WORKDIR /web
+#15 DONE 0.1s
+
+#16 [setup web 3/6] COPY web/package.json web/package-lock.json ./
+#16 DONE 0.0s
+
+#17 [app web 4/6] RUN npm ci
+#17 2.703 npm warn deprecated eslint@9.39.5: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+#17 7.208 
+#17 7.208 added 183 packages, and audited 184 packages in 7s
+#17 7.208 
+#17 7.208 49 packages are looking for funding
+#17 7.208   run `npm fund` for details
+#17 7.244 
+#17 7.244 5 vulnerabilities (1 low, 1 moderate, 2 high, 1 critical)
+#17 7.244 
+#17 7.244 To address issues that do not require attention, run:
+#17 7.244   npm audit fix
+#17 7.244 
+#17 7.244 To address all issues (including breaking changes), run:
+#17 7.244   npm audit fix --force
+#17 7.244 
+#17 7.244 Run `npm audit` for details.
+#17 7.244 npm notice
+#17 7.244 npm notice New major version of npm available! 10.9.9 -> 12.2.3
+#17 7.244 npm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3
+#17 7.244 npm notice To update run: npm install -g npm@12.2.3
+#17 7.244 npm notice
+#17 DONE 7.4s
+
+#18 [app web 5/6] COPY web/ ./
+#18 DONE 0.1s
+
+#19 [app web 6/6] RUN npm run build
+#19 0.233 
+#19 0.233 > web@0.0.0 build
+#19 0.233 > tsc -b && vite build
+#19 0.233 
+#19 3.568 vite v6.4.6 building for production...
+#19 3.610 transforming...
+#19 6.640 ✓ 2238 modules transformed.
+#19 6.981 rendering chunks...
+#19 7.000 computing gzip size...
+#19 7.025 dist/index.html                                                           0.72 kB │ gzip:   0.42 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-400-normal-Czeyzori.woff       5.12 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-500-normal-BJjW1k15.woff       5.13 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-600-normal-BKJ0BLFp.woff       5.14 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-400-normal-fK1oJ5dG.woff             6.39 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-700-normal-BV5B8Are.woff             6.42 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-600-normal-DgdngZtN.woff             6.58 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-500-normal-BEb3_waV.woff             6.59 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-400-normal-BBztdxSb.woff2      6.60 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-500-normal-C9xrqL7u.woff2      6.62 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-ext-600-normal-thxZlxNQ.woff2      6.70 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-400-normal-DG4YqDda.woff2            8.20 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-700-normal-CkEo6LDy.woff2            8.22 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-500-normal-e4dixQRQ.woff2            8.42 kB
+#19 7.025 dist/assets/ibm-plex-sans-vietnamese-600-normal-DpPYBSTl.woff2            8.46 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-700-normal-CkZN0sRy.woff                  8.74 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-400-normal-D9ESIMu3.woff                  8.76 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-500-normal-CuWXN6rf.woff                  9.15 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-600-normal-D-CqTdkO.woff                  9.22 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-700-normal-wyJ6jzdA.woff2                 9.93 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-400-normal-_efipK4i.woff2                 9.94 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-700-normal-DCQwxkRk.woff          10.16 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-400-normal-Dsrv2Tcn.woff          10.29 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-600-normal-DzTrcv_p.woff2                10.37 kB
+#19 7.025 dist/assets/ibm-plex-sans-greek-500-normal-JMMifIXV.woff2                10.38 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-500-normal-DB5PtV2g.woff          10.59 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-600-normal-Bz0x94Yp.woff          10.62 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-700-normal-BmRLXWpJ.woff2         12.06 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-400-normal-g30qAdWV.woff2         12.15 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-600-normal-DUMzJB7m.woff2         12.30 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-ext-500-normal-Cs5J6C77.woff2         12.31 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-700-normal-RFb1v-CK.woff              13.33 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-400-normal-BTotfTJu.woff              13.51 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-500-normal-ByOcLdNv.woff              13.86 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-600-normal-BGq0mW3O.woff              13.89 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-400-normal-RBey6euL.woff             14.36 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-700-normal-DZH6Xh-4.woff             14.42 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-700-normal-D_uavGvn.woff2             14.57 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-500-normal-D0aIdm-b.woff             14.74 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-600-normal-DIrixKbi.woff             14.77 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-400-normal-DZqxrq2p.woff2             14.80 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-500-normal-CocWQlwt.woff2             15.00 kB
+#19 7.025 dist/assets/ibm-plex-sans-cyrillic-600-normal-71GNu3SW.woff2             15.04 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-400-normal-C5H60-Va.woff2            15.98 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-700-normal-aMgXseD4.woff2            16.19 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-600-normal-DOrvGEcy.woff2            16.45 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-ext-500-normal-DakdToA3.woff2            16.46 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-400-normal-BbS7hP4A.woff          17.59 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-500-normal-B2V822h3.woff          18.67 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-600-normal-DI8kxR3v.woff          18.90 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-400-normal-B5r_Re2g.woff2         19.20 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-500-normal-Bg_w3V9S.woff2         20.12 kB
+#19 7.025 dist/assets/ibm-plex-sans-arabic-latin-600-normal-D2IuUTjp.woff2         20.56 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-400-normal-CYLoc0-x.woff                 22.10 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-700-normal-Bth3BMcD.woff                 22.28 kB
+#19 7.025 dist/assets/ibm-plex-sans-latin-400-normal-CDDApCn2.woff2                22.59 kB
+#19 7.026 dist/assets/ibm-plex-sans-latin-700-normal-Bxkt5Cjx.woff2                22.83 kB
+#19 7.026 dist/assets/ibm-plex-sans-latin-600-normal-Cu4Hd6ag.woff                 23.88 kB
+#19 7.026 dist/assets/ibm-plex-sans-latin-500-normal-BgVn5rGT.woff                 23.92 kB
+#19 7.026 dist/assets/ibm-plex-sans-latin-500-normal-6ng42L7E.woff2                24.18 kB
+#19 7.026 dist/assets/ibm-plex-sans-latin-600-normal-CuJfVYMP.woff2                24.25 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-400-normal-BM00HIL5.woff2        42.88 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-400-normal-D-ylXcdQ.woff         44.18 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-500-normal-CVSLUoBh.woff2        45.49 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-600-normal-a0NpOJIw.woff2        45.73 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-600-normal-BQ7tCLaK.woff         46.83 kB
+#19 7.026 dist/assets/ibm-plex-sans-arabic-arabic-500-normal-DCkCZrW1.woff         46.96 kB
+#19 7.026 dist/assets/index-Bo5zXMsk.css                                           94.15 kB │ gzip:  24.26 kB
+#19 7.026 dist/assets/index-BiDn1049.js                                         1,112.06 kB │ gzip: 358.99 kB
+#19 7.026 ✓ built in 3.44s
+#19 DONE 7.1s
+
+#20 [app stage-1  8/11] COPY --from=web /web/dist web/dist
+#20 DONE 0.0s
+
+#21 [setup stage-1  9/11] RUN pip install --no-cache-dir -e ".[platform]"
+#21 1.266 Obtaining file:///app
+#21 1.268   Installing build dependencies: started
+#21 4.201   Installing build dependencies: finished with status 'done'
+#21 4.202   Checking if build backend supports build_editable: started
+#21 4.484   Checking if build backend supports build_editable: finished with status 'done'
+#21 4.485   Getting requirements to build editable: started
+#21 4.799   Getting requirements to build editable: finished with status 'done'
+#21 4.800   Preparing editable metadata (pyproject.toml): started
+#21 5.118   Preparing editable metadata (pyproject.toml): finished with status 'done'
+#21 5.785 Collecting pandas>=2.2 (from washeej==0.1.0)
+#21 6.017   Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+#21 6.385 Collecting numpy>=1.26 (from washeej==0.1.0)
+#21 6.460   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#21 6.636 Collecting pyarrow>=15 (from washeej==0.1.0)
+#21 6.713   Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+#21 7.067 Collecting duckdb>=1.0 (from washeej==0.1.0)
+#21 7.144   Downloading duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (4.1 kB)
+#21 7.263 Collecting hijridate>=2.5 (from washeej==0.1.0)
+#21 7.341   Downloading hijridate-2.6.0-py3-none-any.whl.metadata (4.4 kB)
+#21 7.477 Collecting statsmodels>=0.14 (from washeej==0.1.0)
+#21 7.555   Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.6 kB)
+#21 7.739 Collecting scikit-learn>=1.4 (from washeej==0.1.0)
+#21 7.813   Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#21 8.028 Collecting pydantic>=2.6 (from washeej==0.1.0)
+#21 8.104   Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+#21 8.264      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 918.0 kB/s eta 0:00:00
+#21 8.407 Collecting streamlit>=1.35 (from washeej==0.1.0)
+#21 8.481   Downloading streamlit-1.68.0-py3-none-any.whl.metadata (14 kB)
+#21 8.613 Collecting plotly>=5.20 (from washeej==0.1.0)
+#21 8.688   Downloading plotly-7.2.0-py3-none-any.whl.metadata (9.2 kB)
+#21 8.859 Collecting fastapi>=0.115 (from washeej==0.1.0)
+#21 8.936   Downloading fastapi-0.168.3-py3-none-any.whl.metadata (27 kB)
+#21 9.057 Collecting uvicorn>=0.30 (from washeej==0.1.0)
+#21 9.138   Downloading uvicorn-0.58.0-py3-none-any.whl.metadata (6.8 kB)
+#21 9.273 Collecting openpyxl>=3.1 (from washeej==0.1.0)
+#21 9.352   Downloading openpyxl-3.1.5-py2.py3-none-any.whl.metadata (2.5 kB)
+#21 9.763 Collecting sqlalchemy>=2.0 (from washeej==0.1.0)
+#21 9.838   Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.7 kB)
+#21 9.994 Collecting alembic>=1.13 (from washeej==0.1.0)
+#21 10.07   Downloading alembic-1.20.1-py3-none-any.whl.metadata (7.3 kB)
+#21 10.18 Collecting psycopg>=3.2 (from psycopg[binary]>=3.2; extra == "platform"->washeej==0.1.0)
+#21 10.25   Downloading psycopg-3.3.10-py3-none-any.whl.metadata (4.3 kB)
+#21 10.36 Collecting Mako (from alembic>=1.13->washeej==0.1.0)
+#21 10.44   Downloading mako-1.4.3-py3-none-any.whl.metadata (2.9 kB)
+#21 10.55 Collecting typing-extensions>=4.12 (from alembic>=1.13->washeej==0.1.0)
+#21 10.63   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#21 10.77 Collecting starlette>=1.6.0 (from fastapi>=0.115->washeej==0.1.0)
+#21 10.85   Downloading starlette-1.11.1-py3-none-any.whl.metadata (6.8 kB)
+#21 10.96 Collecting anyio>=4.1.0 (from fastapi>=0.115->washeej==0.1.0)
+#21 11.04   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#21 11.15 Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->washeej==0.1.0)
+#21 11.23   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#21 11.33 Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->washeej==0.1.0)
+#21 11.40   Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+#21 11.51 Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->washeej==0.1.0)
+#21 11.59   Downloading opentelemetry_api-1.46.2-py3-none-any.whl.metadata (1.5 kB)
+#21 11.69 Collecting et-xmlfile (from openpyxl>=3.1->washeej==0.1.0)
+#21 11.76   Downloading et_xmlfile-2.0.0-py3-none-any.whl.metadata (2.7 kB)
+#21 11.89 Collecting python-dateutil>=2.9.0 (from pandas>=2.2->washeej==0.1.0)
+#21 11.96   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#21 12.12 Collecting narwhals>=1.15.1 (from plotly>=5.20->washeej==0.1.0)
+#21 12.20   Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+#21 12.20 Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from plotly>=5.20->washeej==0.1.0) (26.4)
+#21 12.47 Collecting psycopg-binary==3.3.10 (from psycopg[binary]>=3.2; extra == "platform"->washeej==0.1.0)
+#21 12.55   Downloading psycopg_binary-3.3.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.7 kB)
+#21 12.65 Collecting annotated-types>=0.6.0 (from pydantic>=2.6->washeej==0.1.0)
+#21 12.73   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#21 13.55 Collecting pydantic-core==2.50.5 (from pydantic>=2.6->washeej==0.1.0)
+#21 13.63   Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+#21 13.85 Collecting scipy>=1.10.0 (from scikit-learn>=1.4->washeej==0.1.0)
+#21 13.93   Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#21 13.94      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 4.4 MB/s eta 0:00:00
+#21 14.06 Collecting joblib>=1.4.0 (from scikit-learn>=1.4->washeej==0.1.0)
+#21 14.14   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#21 14.27 Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->washeej==0.1.0)
+#21 14.36   Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+#21 14.51 Collecting patsy>=0.5.6 (from statsmodels>=0.14->washeej==0.1.0)
+#21 14.58   Downloading patsy-1.0.3-py2.py3-none-any.whl.metadata (3.7 kB)
+#21 14.69 Collecting formulaic>=1.1.0 (from statsmodels>=0.14->washeej==0.1.0)
+#21 14.77   Downloading formulaic-1.2.2-py3-none-any.whl.metadata (7.0 kB)
+#21 14.90 Collecting altair!=5.4.0,!=5.4.1,<7,>=5.0.0 (from streamlit>=1.35->washeej==0.1.0)
+#21 14.98   Downloading altair-6.4.0-py3-none-any.whl.metadata (9.7 kB)
+#21 15.10 Collecting click<9,>=7.0 (from streamlit>=1.35->washeej==0.1.0)
+#21 15.17   Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+#21 15.44 Collecting pillow<14,>=9.2.0 (from streamlit>=1.35->washeej==0.1.0)
+#21 15.52   Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#21 15.63 Collecting pydeck<1,>=0.8.0b4 (from streamlit>=1.35->washeej==0.1.0)
+#21 15.72   Downloading pydeck-0.9.4-py2.py3-none-any.whl.metadata (4.2 kB)
+#21 16.03 Collecting protobuf<8,>=5.26.1 (from streamlit>=1.35->washeej==0.1.0)
+#21 16.10   Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl.metadata (587 bytes)
+#21 16.22 Collecting requests<3,>=2.27 (from streamlit>=1.35->washeej==0.1.0)
+#21 16.30   Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+#21 16.42 Collecting python-multipart<1,>=0.0.10 (from streamlit>=1.35->washeej==0.1.0)
+#21 16.50   Downloading python_multipart-0.0.37-py3-none-any.whl.metadata (6.5 kB)
+#21 16.71 Collecting websockets<18,>=12.0.0 (from streamlit>=1.35->washeej==0.1.0)
+#21 16.79   Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.3 kB)
+#21 16.90 Collecting itsdangerous<3,>=2.1.2 (from streamlit>=1.35->washeej==0.1.0)
+#21 16.98   Downloading itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+#21 17.12 Collecting watchdog<8,>=2.1.5 (from streamlit>=1.35->washeej==0.1.0)
+#21 17.19   Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl.metadata (69 kB)
+#21 17.22      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.5/69.5 kB 2.5 MB/s eta 0:00:00
+#21 17.34 Collecting h11>=0.8 (from uvicorn>=0.30->washeej==0.1.0)
+#21 17.43   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#21 17.57 Collecting jinja2 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 17.65   Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+#21 17.79 Collecting jsonschema>=4.18.0 (from altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 17.87   Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+#21 17.99 Collecting idna>=2.8 (from anyio>=4.1.0->fastapi>=0.115->washeej==0.1.0)
+#21 18.07   Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+#21 18.19 Collecting interface-meta>=1.2.0 (from formulaic>=1.1.0->statsmodels>=0.14->washeej==0.1.0)
+#21 18.26   Downloading interface_meta-2.0.1-py3-none-any.whl.metadata (6.4 kB)
+#21 18.70 Collecting wrapt>=1.0 (from formulaic>=1.1.0->statsmodels>=0.14->washeej==0.1.0)
+#21 18.78   Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+#21 18.90 Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->washeej==0.1.0)
+#21 18.98   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#21 19.16 Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.2->washeej==0.1.0)
+#21 19.25   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#21 19.56 Collecting charset_normalizer<4,>=2 (from requests<3,>=2.27->streamlit>=1.35->washeej==0.1.0)
+#21 19.63   Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#21 19.66      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 1.5 MB/s eta 0:00:00
+#21 19.79 Collecting urllib3<3,>=1.26 (from requests<3,>=2.27->streamlit>=1.35->washeej==0.1.0)
+#21 19.87   Downloading urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+#21 19.99 Collecting certifi>=2023.5.7 (from requests<3,>=2.27->streamlit>=1.35->washeej==0.1.0)
+#21 20.07   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#21 20.27 Collecting MarkupSafe>=2.0 (from Mako->alembic>=1.13->washeej==0.1.0)
+#21 20.36   Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+#21 20.50 Collecting attrs>=22.2.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 20.59   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#21 20.69 Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 20.78   Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+#21 20.89 Collecting referencing>=0.28.4 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 20.97   Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+#21 21.30 Collecting rpds-py>=0.25.0 (from jsonschema>=4.18.0->altair!=5.4.0,!=5.4.1,<7,>=5.0.0->streamlit>=1.35->washeej==0.1.0)
+#21 21.37   Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+#21 21.51 Downloading alembic-1.20.1-py3-none-any.whl (270 kB)
+#21 21.63    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 270.4/270.4 kB 2.2 MB/s eta 0:00:00
+#21 21.71 Downloading duckdb-2.0.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (24.9 MB)
+#21 26.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.9/24.9 MB 7.1 MB/s eta 0:00:00
+#21 26.58 Downloading fastapi-0.168.3-py3-none-any.whl (165 kB)
+#21 26.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 165.5/165.5 kB 15.6 MB/s eta 0:00:00
+#21 26.67 Downloading hijridate-2.6.0-py3-none-any.whl (14 kB)
+#21 26.75 Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+#21 28.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 9.2 MB/s eta 0:00:00
+#21 28.68 Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+#21 28.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 12.1 MB/s eta 0:00:00
+#21 28.78 Downloading pandas-3.1.2-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+#21 29.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 9.8 MB/s eta 0:00:00
+#21 30.08 Downloading plotly-7.2.0-py3-none-any.whl (9.7 MB)
+#21 30.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 10.9 MB/s eta 0:00:00
+#21 31.05 Downloading psycopg-3.3.10-py3-none-any.whl (228 kB)
+#21 31.07    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.3/228.3 kB 12.2 MB/s eta 0:00:00
+#21 31.16 Downloading psycopg_binary-3.3.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.0 MB)
+#21 31.48    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.0/4.0 MB 12.3 MB/s eta 0:00:00
+#21 31.58 Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+#21 36.59    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 11.4 MB/s eta 0:00:00
+#21 36.68 Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+#21 36.72    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 13.7 MB/s eta 0:00:00
+#21 36.82 Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+#21 37.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 13.3 MB/s eta 0:00:00
+#21 37.09 Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+#21 37.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 11.5 MB/s eta 0:00:00
+#21 37.98 Downloading sqlalchemy-2.1.10-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.7 MB)
+#21 38.36    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 12.3 MB/s eta 0:00:00
+#21 38.47 Downloading statsmodels-0.15.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (12.1 MB)
+#21 39.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 10.8 MB/s eta 0:00:00
+#21 39.68 Downloading streamlit-1.68.0-py3-none-any.whl (11.4 MB)
+#21 40.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.4/11.4 MB 11.1 MB/s eta 0:00:00
+#21 40.77 Downloading uvicorn-0.58.0-py3-none-any.whl (89 kB)
+#21 40.78    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.6/89.6 kB 14.7 MB/s eta 0:00:00
+#21 40.89 Downloading altair-6.4.0-py3-none-any.whl (799 kB)
+#21 40.95    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 799.0/799.0 kB 14.5 MB/s eta 0:00:00
+#21 41.03 Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+#21 41.11 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#21 41.19 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#21 41.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 18.0 MB/s eta 0:00:00
+#21 41.29 Downloading click-8.5.1-py3-none-any.whl (126 kB)
+#21 41.30    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 14.9 MB/s eta 0:00:00
+#21 41.38 Downloading formulaic-1.2.2-py3-none-any.whl (118 kB)
+#21 41.39    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.9/118.9 kB 13.5 MB/s eta 0:00:00
+#21 41.48 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#21 41.57 Downloading itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+#21 41.68 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#21 41.69    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 20.6 MB/s eta 0:00:00
+#21 41.77 Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+#21 41.82    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.6/510.6 kB 12.7 MB/s eta 0:00:00
+#21 41.89 Downloading opentelemetry_api-1.46.2-py3-none-any.whl (66 kB)
+#21 41.90    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.1/66.1 kB 13.9 MB/s eta 0:00:00
+#21 41.98 Downloading patsy-1.0.3-py2.py3-none-any.whl (233 kB)
+#21 42.00    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.3/233.3 kB 9.4 MB/s eta 0:00:00
+#21 42.08 Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#21 42.73    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 11.0 MB/s eta 0:00:00
+#21 42.81 Downloading protobuf-7.37.1-cp310-abi3-manylinux2014_x86_64.whl (360 kB)
+#21 42.85    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 360.7/360.7 kB 11.1 MB/s eta 0:00:00
+#21 42.94 Downloading pydeck-0.9.4-py2.py3-none-any.whl (13.1 MB)
+#21 44.20    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 10.0 MB/s eta 0:00:00
+#21 44.28 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#21 44.29    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 10.7 MB/s eta 0:00:00
+#21 44.38 Downloading python_multipart-0.0.37-py3-none-any.whl (33 kB)
+#21 44.47 Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+#21 44.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 16.9 MB/s eta 0:00:00
+#21 44.61 Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#21 47.71    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 11.4 MB/s eta 0:00:00
+#21 47.79 Downloading starlette-1.11.1-py3-none-any.whl (81 kB)
+#21 47.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 81.4/81.4 kB 11.5 MB/s eta 0:00:00
+#21 47.89 Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+#21 47.98 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#21 47.99    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 35.3 MB/s eta 0:00:00
+#21 48.07 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#21 48.15 Downloading watchdog-7.1.1-py3-none-manylinux_2_17_x86_64.whl (116 kB)
+#21 48.16    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.1/116.1 kB 15.5 MB/s eta 0:00:00
+#21 48.26 Downloading websockets-17.4-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (226 kB)
+#21 48.27    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 226.0/226.0 kB 13.5 MB/s eta 0:00:00
+#21 48.36 Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+#21 48.44 Downloading mako-1.4.3-py3-none-any.whl (80 kB)
+#21 48.44    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 16.8 MB/s eta 0:00:00
+#21 48.53 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#21 48.54    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 14.2 MB/s eta 0:00:00
+#21 48.62 Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#21 48.64    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 13.4 MB/s eta 0:00:00
+#21 48.72 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#21 48.80 Downloading idna-3.22-py3-none-any.whl (70 kB)
+#21 48.80    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 70.7/70.7 kB 43.5 MB/s eta 0:00:00
+#21 48.88 Downloading interface_meta-2.0.1-py3-none-any.whl (15 kB)
+#21 48.96 Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+#21 48.97    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 17.1 MB/s eta 0:00:00
+#21 49.05 Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+#21 49.06    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 6.7 MB/s eta 0:00:00
+#21 49.15 Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+#21 49.23 Downloading urllib3-2.8.1-py3-none-any.whl (137 kB)
+#21 49.24    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.4/137.4 kB 16.2 MB/s eta 0:00:00
+#21 49.32 Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+#21 49.34    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 14.8 MB/s eta 0:00:00
+#21 49.43 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#21 49.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 10.4 MB/s eta 0:00:00
+#21 49.54 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#21 49.55    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 15.5 MB/s eta 0:00:00
+#21 49.63 Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+#21 49.73 Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+#21 49.82 Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+#21 49.86    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.4/375.4 kB 10.3 MB/s eta 0:00:00
+#21 50.06 Checking if build backend supports build_editable: started
+#21 50.34 Checking if build backend supports build_editable: finished with status 'done'
+#21 50.34 Building wheels for collected packages: washeej
+#21 50.34   Building editable for washeej (pyproject.toml): started
+#21 50.66   Building editable for washeej (pyproject.toml): finished with status 'done'
+#21 50.66   Created wheel for washeej: filename=washeej-0.1.0-0.editable-py3-none-any.whl size=3016 sha256=04b8f4fd6165e209d6343d5030947c54e81bc4fbbe373467c9941284b86a43f2
+#21 50.66   Stored in directory: /tmp/pip-ephem-wheel-cache-pg3fma3i/wheels/57/0f/98/bb57b2b57b95807699b822a35c022f139d38a02c27922f27ce
+#21 50.66 Successfully built washeej
+#21 50.92 Installing collected packages: wrapt, websockets, watchdog, urllib3, tzdata, typing-extensions, threadpoolctl, rpds-py, python-multipart, pyarrow, psycopg-binary, protobuf, pillow, numpy, narwhals, MarkupSafe, itsdangerous, interface-meta, idna, hijridate, h11, et-xmlfile, duckdb, cloudpickle, click, charset_normalizer, certifi, attrs, annotated-types, annotated-doc, uvicorn, typing-inspection, sqlalchemy, scipy, requests, referencing, python-dateutil, pydantic-core, psycopg, plotly, patsy, opentelemetry-api, openpyxl, Mako, joblib, jinja2, anyio, starlette, scikit-learn, pydeck, pydantic, pandas, jsonschema-specifications, alembic, jsonschema, formulaic, fastapi, statsmodels, altair, streamlit, washeej
+#21 66.20 Successfully installed Mako-1.4.3 MarkupSafe-3.0.4 alembic-1.20.1 altair-6.4.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 duckdb-2.0.1 et-xmlfile-2.0.0 fastapi-0.168.3 formulaic-1.2.2 h11-0.16.0 hijridate-2.6.0 idna-3.22 interface-meta-2.0.1 itsdangerous-2.2.0 jinja2-3.1.6 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 narwhals-2.31.0 numpy-2.4.6 openpyxl-3.1.5 opentelemetry-api-1.46.2 pandas-3.1.2 patsy-1.0.3 pillow-13.0.0 plotly-7.2.0 protobuf-7.37.1 psycopg-3.3.10 psycopg-binary-3.3.10 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pydeck-0.9.4 python-dateutil-4.0.0 python-multipart-0.0.37 referencing-0.37.0 requests-2.34.2 rpds-py-2026.9.1 scikit-learn-1.9.1 scipy-1.17.1 sqlalchemy-2.1.10 starlette-1.11.1 statsmodels-0.15.0 streamlit-1.68.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.1 uvicorn-0.58.0 washeej-0.1.0 watchdog-7.1.1 websockets-17.4 wrapt-2.5.2
+#21 66.20 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#21 66.61 
+#21 66.61 [notice] A new release of pip is available: 24.0 -> 26.3.1
+#21 66.61 [notice] To update, run: pip install --upgrade pip
+#21 DONE 67.9s
+
+#22 [app stage-1 10/11] RUN python -m washeej.team.load
+#22 1.358 {
+#22 1.358  "dataset": "team_v1",
+#22 1.358  "source": "STC_Bank_Dataset_populated.xlsx",
+#22 1.358  "source_sha256": "6165c2affddc60674ee0deb05ec66989dd374b2a6784c9cdb1b74926f8bfaeb5",
+#22 1.358  "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+#22 1.358  "rows": {
+#22 1.358   "customers": 120,
+#22 1.358   "products": 542,
+#22 1.358   "monthly": 2880,
+#22 1.358   "events": 535,
+#22 1.358   "labels": 2249,
+#22 1.358   "alerts_sim": 71
+#22 1.358  },
+#22 1.358  "transforms": [
+#22 1.358   "Headers 'Arabic (english_id)' split; english_id mapped to an internal field (fieldmap.FIELDS). Arabic label kept in meta/field_map.csv.",
+#22 1.358   "Category values translated to English codes by position against the workbook's own lists sheet; original Arabic kept in <field>_ar.",
+#22 1.358   "Dates parsed to datetime64; month keys normalised to the first day of the month.",
+#22 1.358   "Blank numeric cells stay missing (NaN). Nothing is filled with 0.",
+#22 1.358   "products.close_reason and labels/alerts moved to hidden/: they are answers, not observations.",
+#22 1.358   "events.ai_sentiment renamed sentiment_workbook and marked restricted: it is a generator constant, not model output.",
+#22 1.358   "labels.decline_start_month renamed change_onset_month; onset_kind = 'distress' for S09, 'decline' for S01-S08.",
+#22 1.358   "monthly.utilization_pct renamed utilization; unit recorded as a 0-1 fraction.",
+#22 1.358   "Synthetic flag data_origin='SYNTHETIC' added to every public table."
+#22 1.358  ],
+#22 1.358  "status": "warn"
+#22 1.358 }
+#22 DONE 1.4s
+
+#23 [app stage-1 11/11] RUN useradd --system --no-create-home washeej && chown -R washeej /app/data
+#23 DONE 0.3s
+
+#24 [setup] exporting to image
+#24 exporting layers
+#24 ...
+
+#25 [app] exporting to image
+#25 ...
+
+#24 [setup] exporting to image
+#24 exporting layers 20.8s done
+#24 exporting manifest sha256:9ae3898f8ae144229d51d01b2f81f684ae14cd400ee0f319b8164ff13de7fd18 0.0s done
+#24 exporting config sha256:b829300a8e1496f33a6d50e1e721706a02d42764c3b6a9a4e14ea79692c017ee 0.0s done
+#24 exporting attestation manifest sha256:71100f8262b2d43c295032454a9788277bfb69f6f9e758a410824de318c627c9 0.0s done
+#24 exporting manifest list sha256:a189ec84c3ef354908241d9761b8990765142148f452dae680413af0b1c9260f 0.0s done
+#24 naming to docker.io/library/washeej-s7-setup:latest done
+#24 unpacking to docker.io/library/washeej-s7-setup:latest
+#24 unpacking to docker.io/library/washeej-s7-setup:latest 5.1s done
+#24 DONE 26.0s
+
+#25 [app] exporting to image
+#25 exporting layers 20.8s done
+#25 exporting manifest sha256:7260ceedd12d4631b71ced0ae6a63e20fefc7626670dcd5a95a7e55888b066f2 0.0s done
+#25 exporting config sha256:118faecefbede0808e2683c8e9290b49f34f88b83942aa91063284091d02944b 0.0s done
+#25 exporting attestation manifest sha256:58c88be2337796944456f9d20ab02e83e9357b64ed5b7bd0cdcdd1c07de57f07 0.0s done
+#25 exporting manifest list sha256:f9dbee49e94ee95d482fa468c7cd7c1fca1d6ecc19db9035f548818cc12fdbb4 0.0s done
+#25 naming to docker.io/library/washeej-s7-app:latest done
+#25 unpacking to docker.io/library/washeej-s7-app:latest 5.1s done
+#25 DONE 26.0s
+
+#26 [app] resolving provenance for metadata file
+#26 DONE 0.0s
+
+#27 [setup] resolving provenance for metadata file
+#27 DONE 0.0s
+ Image washeej-s7-app Built 
+ Image washeej-s7-setup Built 

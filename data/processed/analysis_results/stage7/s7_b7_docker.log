@@ -1,0 +1,62 @@
+# Stage 7 B7, 19 Dec 2026. Fresh clone of post-hackathon at f86684a (code as 4e6007e), new .env (values not shown). Docker Desktop 29.10.1.
+# build: docker compose build, exit 0 in 123 s; base images reused; pip packages ~226 MB and npm ci (183 packages) downloaded (user approved the rebuild).
+== check
+PASS health answers (0 s)
+PASS ready, database reachable
+PASS case list refused without sign-in
+PASS sign-in as rm008@washeej.example
+PASS case list after sign-in (12 cases)
+PASS work queue from the database (7 cases)
+PASS paging
+SMOKE TEST PASSED
+exit 0
+== write
+PASS health answers (0 s)
+PASS ready, database reachable
+PASS case list refused without sign-in
+PASS sign-in as rm008@washeej.example
+PASS case list after sign-in (12 cases)
+PASS work queue from the database (7 cases)
+PASS paging
+PASS sign-in as admin@washeej.example
+PASS administrator lists accounts
+PASS marker account written
+PASS sign-in as rm008@washeej.example
+PASS RM decision recorded on ALM-00026
+PASS sign-in as junior.food@washeej.example
+PASS a new case the junior may escalate
+PASS junior escalated ALM-00026
+PASS RM accepted ALM-00026
+PASS action recorded on ALM-00026
+SMOKE TEST PASSED
+exit 0
+== docker compose down (volume kept)
+ Container washeej-s7-db-1 Removing 
+ Container washeej-s7-db-1 Removed 
+ Network washeej-s7_default Removing 
+ Network washeej-s7_default Removed 
+washeej-s7_washeej-db
+== docker compose up -d
+ Container washeej-s7-app-1 Starting 
+ Container washeej-s7-app-1 Started 
+health ok after 15s
+== persist
+PASS health answers (0 s)
+PASS ready, database reachable
+PASS case list refused without sign-in
+PASS sign-in as rm008@washeej.example
+PASS case list after sign-in (12 cases)
+PASS work queue from the database (7 cases)
+PASS paging
+PASS sign-in as admin@washeej.example
+PASS administrator lists accounts
+PASS marker account survived down and up
+PASS stored cases survived down and up (7)
+PASS sign-in as rm008@washeej.example
+PASS RM decision on ALM-00026 survived down and up
+PASS action 1 on ALM-00026 survived down and up
+SMOKE TEST PASSED
+exit 0
+== switch check inside app
+WASHEEJ_MODEL_E2=[] WASHEEJ_AGENT_S4=[GE]
+lightgbm installed: False
