@@ -140,8 +140,9 @@ SQLite, migration 0002 could not rebuild the `users` table while other rows poin
 foreign keys off and check every link afterwards; the application's connections keep them on. Only `washeej/ops/db.py` and
 `washeej/ops/migrations/env.py` change. This changes the engine code hash, so check C2 is replaced by
 `test_engine_code_unchanged_since_final_commit`: the hashed code may differ from `13c433f` only in those two files, which no
-scoring path imports. The figures stay as verified on `13c433f` (hash `1ede64bccd12ff2e`). Per C5, the full suite and the
-PostgreSQL tests were rerun after the fix (full suite 1074 passed, 5 skipped, 0 failed; PostgreSQL 264 passed on 18 files, against
-269 on 19 in Stage 7, whose file list was not recorded); the other Stage 7 Part B checks were not, because the scoring path did
+scoring code uses (`make_engine`'s default is unchanged; the V2-G recording command uses it only to write prediction logs, and
+`env.py` runs only during migrations). The figures stay as verified on `13c433f` (hash `1ede64bccd12ff2e`). Per C5, the full suite and the
+PostgreSQL tests were rerun after the fix (full suite 1074 passed, 5 skipped, 0 failed; PostgreSQL 271 passed on 19 files, against
+269 in Stage 7, the difference being the new test on two databases); the other Stage 7 Part B checks were not, because the scoring code did
 not change.
 

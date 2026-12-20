@@ -370,7 +370,9 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   SQLite run with foreign keys off and check every link afterwards (`washeej/ops/db.py`, `washeej/ops/migrations/env.py`); the
   application's connections keep them on. New test `test_an_existing_database_with_data_upgrades_to_head` (failed before the
   fix). The engine code hash changes; the Stage 8 figures were verified on `13c433f` (`1ede64bccd12ff2e`), and a new check
-  allows only these two files to differ from it (no scoring path imports them). Demo script step 1 now runs that check.
+  allows only these two files to differ from it (no scoring code uses them; `make_engine`'s default is unchanged, and `env.py`
+  runs only during migrations). Demo script step 1 now runs that check.
   Rerun after the fix: full suite 1074 passed, 5 skipped, 0 failed (`stage8/s8_fix_suite.log`; Stage 7 B1 had 1060, plus the 12
-  Stage 8 material tests and the new test on two databases); PostgreSQL 264 passed on 18 files (`stage8/s8_fix_pg.log`; Stage 7
-  B2 had 269 on 19 files, and that exact file list was not recorded). The other Stage 7 Part B checks were not rerun.
+  Stage 8 material tests and the new test on two databases); PostgreSQL 271 passed on 19 files (`stage8/s8_fix_pg.log`, 264 on
+  18 files, plus `stage8/s8_fix_pg_refusals.log`, 7; Stage 7 B2 had 269, the difference being the new test on two databases).
+  The other Stage 7 Part B checks were not rerun.

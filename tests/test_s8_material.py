@@ -28,7 +28,8 @@ REGISTER = PREP / "figures.json"
 FINAL_HASH = "1ede64bccd12ff2e"      # code hash the figures were verified on (final commit 13c433f)
 FINAL_COMMIT = "13c433f"
 # Post-close amendment (user: "Fix it here", 20 Dec 2026): SQLite migrations run with foreign keys off and check every link
-# afterwards. These are the only hashed files allowed to differ from the final commit; no scoring path imports them.
+# afterwards. These are the only hashed files allowed to differ from the final commit. No scoring code uses them; the V2-G
+# recording command calls db.make_engine only to write prediction logs, with its default (foreign keys on) unchanged.
 POST_CLOSE_CHANGES = {"washeej/ops/db.py", "washeej/ops/migrations/env.py"}
 TEXT_SUFFIXES = {".md", ".mmd", ".svg"}
 AUDIT_FILE = "01_Deck_Audit.md"
