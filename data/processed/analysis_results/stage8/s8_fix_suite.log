@@ -1,0 +1,40 @@
+........................................................................ [  6%]
+........................................................................ [ 13%]
+....................s................................................... [ 20%]
+........................................................................ [ 26%]
+........................................................................ [ 33%]
+........................................................................ [ 40%]
+..................................s.........................s........... [ 46%]
+................................................................s....... [ 53%]
+.......................................................................s [ 60%]
+........................................................................ [ 66%]
+........................................................................ [ 73%]
+........................................................................ [ 80%]
+........................................................................ [ 86%]
+........................................................................ [ 93%]
+.......................................................................  [100%]
+============================== warnings summary ===============================
+tests/test_s6_harness.py::test_scorers_read_no_label_or_hidden_field
+tests/test_s6_harness.py::test_scorers_read_no_label_or_hidden_field
+tests/test_s6_harness.py::test_iforest_fill_values_come_from_training_rows_only
+tests/test_s6_harness.py::test_iforest_missing_is_flagged_and_filled_with_the_median_not_zero
+tests/test_s6_harness.py::test_a_row_with_no_data_gets_no_score_from_either_model
+tests/test_s6_harness.py::test_refits_give_identical_scores
+tests/test_s6_harness.py::test_refits_give_identical_scores
+  C:\Users\falgh\Washeej\WASHEEJ_HANDOVER\.venv\Lib\site-packages\sklearn\ensemble\_iforest.py:343: UserWarning: max_samples (256) is greater than the total number of samples (80). max_samples will be set to n_samples for estimation.
+    warn(
+
+tests/test_s7_v2g.py::test_a1_switch_off_live_lab_answers_are_unchanged[lab_healthy_s91001]
+tests/test_s7_v2g.py::test_a1_switch_off_live_lab_answers_are_unchanged[p7fr_p6v4_a_central_val7]
+tests/test_s7_v2g.py::test_a1_switch_off_live_lab_answers_are_unchanged[p7fr_p6v4_a_central_val7]
+tests/test_s7_v2g.py::test_a1_switch_off_live_lab_answers_are_unchanged[p7fr_p6v4_a_central_val7]
+tests/test_s7_v2g.py::test_a7_a8_a9_switch_on_in_domain_adds_only_the_label
+tests/test_s7_v2g.py::test_a7_a8_a9_switch_on_in_domain_adds_only_the_label
+tests/test_s7_v2g.py::test_a7_a8_a9_switch_on_in_domain_adds_only_the_label
+tests/test_s7_v2g.py::test_a6_a9_switch_on_outside_the_domain_changes_nothing_but_the_note[lab_healthy_s91001]
+  C:\Users\falgh\Washeej\WASHEEJ_PROGRAM\washeej\team\monthly.py:260: Pandas4Warning: 'str' is not supported as a fill value for float64 dtype. In a future version, calling fillna with an incompatible value will raise. Explicitly cast to a common dtype before filling.
+    df["kind"] = df.kind.fillna("product_dormancy")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1074 passed, 5 skipped, 15 warnings in 2552.03s (0:42:32)
+[s8_fix_suite] exit 0 in 2565s | peak tree working set 4588 MB, peak tree commit 6637 MB, max system commit 19879 MB, max pagefile used 495 MB, min disk free 13.66 GB, min RAM available 3920 MB, GPU VRAM peak 0 MB

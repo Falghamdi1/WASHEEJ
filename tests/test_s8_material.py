@@ -25,7 +25,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 PREP = ROOT / "deliverables" / "stc_bank_prep"
 REGISTER = PREP / "figures.json"
-FINAL_HASH = "1ede64bccd12ff2e"
+FINAL_HASH = "1ede64bccd12ff2e"      # code hash the figures were verified on (final commit 13c433f)
+FINAL_COMMIT = "13c433f"
+# Post-close amendment (user: "Fix it here", 20 Dec 2026): SQLite migrations run with foreign keys off and check every link
+# afterwards. These are the only hashed files allowed to differ from the final commit; no scoring path imports them.
+POST_CLOSE_CHANGES = {"washeej/ops/db.py", "washeej/ops/migrations/env.py"}
 TEXT_SUFFIXES = {".md", ".mmd", ".svg"}
 AUDIT_FILE = "01_Deck_Audit.md"
 EXPECTED = ["01_Deck_Audit.md", "02_Demo_Script.md", "03_Architecture.mmd", "03_Architecture.svg", "04_Technical_Document.md",
@@ -207,9 +211,11 @@ def test_arabic_style():
     assert not problems, "\n".join(problems)
 
 
-def test_engine_code_hash_unchanged():
-    from eval.early_eval import code_hash
-    assert code_hash() == FINAL_HASH
+def test_engine_code_unchanged_since_final_commit():
+    """The hashed engine code may differ from the final commit only in the approved post-close files."""
+    out = subprocess.run(["git", "diff", "--name-only", FINAL_COMMIT, "--", "washeej", "eval/benchmark.py", "eval/team_eval.py"],
+                         cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    assert set(out) <= POST_CLOSE_CHANGES, f"engine code changed since {FINAL_COMMIT}: {sorted(set(out) - POST_CLOSE_CHANGES)}"
 
 
 def test_sealed_s0_reproduced_on_final_code():

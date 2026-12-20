@@ -9,7 +9,9 @@ case figures quoted here are read from the case answer saved during the dry run
 
 ## 1. Before the meeting
 
-1. Check the engine: `python -c "from eval.early_eval import code_hash; print(code_hash())"` must print `1ede64bccd12ff2e`.
+1. Check the engine: `python -m pytest tests/test_s8_material.py -q` must pass. It checks that the engine code is the final
+   commit's, apart from the database-migration fix approved on 20 Dec 2026, which no scoring path uses. (The code hash also
+   depends on line endings, so it is not compared by hand.)
 2. Rebuild the screens from the final source: `cd web` then `npm run build` (offline; uses the installed packages). The built
    folder is not in git and can be older than the source.
 3. Start the app on a **fresh database file**, so the demo data you use every day is not touched and nothing needs resetting:

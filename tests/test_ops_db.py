@@ -55,6 +55,36 @@ def test_migrations_create_every_table_and_can_be_reversed(url):
     engine.dispose()
 
 
+def test_an_existing_database_with_data_upgrades_to_head(url):
+    """A database left at 0001 with linked rows must upgrade cleanly (20 Dec 2026: on SQLite, migration 0002 rebuilt
+    the users table with foreign keys on and failed on the demo's dev.db)."""
+    from alembic.script import ScriptDirectory
+    db.upgrade(url, "0001")
+    now = "2026-01-02 00:00:00"
+    engine = db.make_engine(url)
+    with engine.begin() as c:
+        c.execute(sa.text("INSERT INTO users (id, email, name, password_hash, role, active, updated_at, created_at) "
+                          "VALUES (1, 'sup@washeej.example', 'Synthetic supervisor', 'x', 'supervisor', :a, :t, :t)"),
+                  {"a": True, "t": now})
+        c.execute(sa.text("INSERT INTO teams (id, name, supervisor_id, created_at) VALUES (1, 'Synthetic team', 1, :t)"),
+                  {"t": now})
+    engine.dispose()
+    db.upgrade(url)
+    head = ScriptDirectory.from_config(db._config(url)).get_current_head()
+    engine = db.make_engine(url)
+    with engine.connect() as c:
+        assert c.execute(sa.text("SELECT version_num FROM alembic_version")).scalars().all() == [head]
+        assert c.execute(sa.text("SELECT supervisor_id FROM teams WHERE id = 1")).scalar() == 1
+        assert c.execute(sa.text("SELECT count(*) FROM users")).scalar() == 1
+        tables = sa.inspect(c).get_table_names()
+        assert not [t for t in tables if t.startswith("_alembic_tmp")]
+        assert set(Base.metadata.tables) <= set(tables)
+        if c.dialect.name == "sqlite":
+            assert c.exec_driver_sql("PRAGMA foreign_key_check").fetchall() == []
+            assert c.exec_driver_sql("PRAGMA foreign_keys").scalar() == 1     # the app's connections still check links
+    engine.dispose()
+
+
 @needs_data
 def test_seed_is_repeatable_and_data_survives_a_restart(url):
     engine, Session = seeded(url)

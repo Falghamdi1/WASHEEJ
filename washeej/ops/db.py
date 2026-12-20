@@ -21,10 +21,11 @@ def normalise(url: str) -> str:
     return "postgresql+psycopg://" + url[len("postgresql://"):] if url.startswith("postgresql://") else url
 
 
-def make_engine(url: str) -> Engine:
+def make_engine(url: str, foreign_keys: bool = True) -> Engine:
+    """foreign_keys=False is for migrations only (env.py), which check every link themselves afterwards."""
     url = normalise(url)
     engine = create_engine(url, pool_pre_ping=True)
-    if engine.dialect.name == "sqlite":                       # SQLite does not enforce foreign keys unless asked
+    if engine.dialect.name == "sqlite" and foreign_keys:      # SQLite does not enforce foreign keys unless asked
         event.listen(engine, "connect", lambda conn, _: conn.execute("PRAGMA foreign_keys=ON"))
     return engine
 

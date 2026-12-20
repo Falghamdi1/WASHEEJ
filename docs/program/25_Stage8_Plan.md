@@ -133,3 +133,15 @@ that is not switched on; today's engine's own detection stays in the technical d
 
 A1 and A2 first (about half a day), then B1 to B7 (complexity M in the roadmap), then C1 to C4. Each document is
 shown to the user before Stage 8 is closed. Push or merge stays a separate ask.
+## 7. Post-close amendment (20 Dec 2026)
+
+The user answered "Fix it here" to fixing a migration bug found when the demo was started on its existing `dev.db`: on
+SQLite, migration 0002 could not rebuild the `users` table while other rows pointed at users. Migrations on SQLite now run with
+foreign keys off and check every link afterwards; the application's connections keep them on. Only `washeej/ops/db.py` and
+`washeej/ops/migrations/env.py` change. This changes the engine code hash, so check C2 is replaced by
+`test_engine_code_unchanged_since_final_commit`: the hashed code may differ from `13c433f` only in those two files, which no
+scoring path imports. The figures stay as verified on `13c433f` (hash `1ede64bccd12ff2e`). Per C5, the full suite and the
+PostgreSQL tests were rerun after the fix (full suite 1074 passed, 5 skipped, 0 failed; PostgreSQL 264 passed on 18 files, against
+269 on 19 in Stage 7, whose file list was not recorded); the other Stage 7 Part B checks were not, because the scoring path did
+not change.
+

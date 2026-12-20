@@ -364,3 +364,13 @@ Docker touch different files), followed by Stages 4, 5, 6, 7 and 8 as the brief 
   became final after today's engine was re-scored on the 48 sealed datasets on 19 Dec, identical to 8 Dec
   (`stage8/s0_sealed_reproduction.json`). Checks C1 to C5 met (C5 full suite not rerun: no product change; engine code hash
   `1ede64bccd12ff2e`). Stages 2 to 8 are closed; Stage 1 was the baseline audit (`00_Baseline_Audit.md`) behind this roadmap, approved 5 Dec. Nothing pushed; push or merge is a separate ask.
+- **20 Dec 2026, post-close amendment to Stage 8 (user: "Fix it here"):** starting the demo on its existing `dev.db` failed.
+  On SQLite, migration 0002 rebuilds the `users` table, and with foreign keys on, dropping it fails once other rows point at
+  users; fresh databases and PostgreSQL were not affected, and the tests only migrated empty databases. Fix: migrations on
+  SQLite run with foreign keys off and check every link afterwards (`washeej/ops/db.py`, `washeej/ops/migrations/env.py`); the
+  application's connections keep them on. New test `test_an_existing_database_with_data_upgrades_to_head` (failed before the
+  fix). The engine code hash changes; the Stage 8 figures were verified on `13c433f` (`1ede64bccd12ff2e`), and a new check
+  allows only these two files to differ from it (no scoring path imports them). Demo script step 1 now runs that check.
+  Rerun after the fix: full suite 1074 passed, 5 skipped, 0 failed (`stage8/s8_fix_suite.log`; Stage 7 B1 had 1060, plus the 12
+  Stage 8 material tests and the new test on two databases); PostgreSQL 264 passed on 18 files (`stage8/s8_fix_pg.log`; Stage 7
+  B2 had 269 on 19 files, and that exact file list was not recorded). The other Stage 7 Part B checks were not rerun.
