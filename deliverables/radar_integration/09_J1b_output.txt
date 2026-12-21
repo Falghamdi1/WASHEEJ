@@ -1,0 +1,43 @@
+j4 {'alerts_now': 2102, 'alerts_saved': 2102, 'identical': True}
+j5 {'alerts_now': 2166, 'alerts_saved': 2166, 'identical': True}
+j6 {'alerts_now': 2511, 'alerts_saved': 2511, 'identical': True}
+j7 {'alerts_now': 2139, 'alerts_saved': 2139, 'identical': True}
+j8 {'alerts_now': 2064, 'alerts_saved': 2064, 'identical': True}
+j9 {'alerts_now': 2478, 'alerts_saved': 2478, 'identical': True}
+
+===== J1b pooled j4-j6: fires from 2026-01, onsets from 2026-04 =====
+W   pre90  27.5% [17-41] (14/51)  healthy flagged   1.1% [1-1] (61/5340)  precision 0.29  median lead 1.5
+WA  pre90  52.9% [40-66] (27/51)  healthy flagged   7.9% [7-9] (421/5340)  precision 0.08  median lead 2.0
+M   pre90  76.5% [63-86] (39/51)  healthy flagged   3.7% [3-4] (195/5340)  precision 0.18  median lead 2.0
+U   pre90  80.4% [68-89] (41/51)  healthy flagged   4.6% [4-5] (244/5340)  precision 0.16  median lead 2.0
+UA  pre90  84.3% [72-92] (43/51)  healthy flagged  10.5% [10-11] (563/5340)  precision 0.08  median lead 2.0
+Mx  pre90  45.1% [32-59] (23/51)  healthy flagged  13.1% [12-14] (699/5340)  precision 0.04  median lead 2.0
+Ux  pre90  54.9% [41-68] (28/51)  healthy flagged  13.8% [13-15] (735/5340)  precision 0.05  median lead 2.0
+
+per scenario pre-onset % (n):
+arm          W     WA      M      U     UA    Mx   n
+scenario                                            
+S01       50.0   62.0   88.0   88.0   88.0  62.0   8
+S02       25.0   88.0   88.0   88.0  100.0  75.0   8
+S03       20.0   60.0   50.0   60.0   60.0  40.0  10
+S04        0.0    0.0   83.0   83.0   83.0   0.0   6
+S05        0.0  100.0  100.0  100.0  100.0   0.0   1
+S06        0.0    0.0  100.0  100.0  100.0   0.0   2
+S07        0.0    0.0   60.0   60.0   60.0  80.0   5
+S08       67.0   67.0   67.0  100.0  100.0  33.0   3
+S15       33.0   67.0  100.0  100.0  100.0  33.0   3
+S16       60.0   80.0   80.0   80.0  100.0  40.0   5
+
+healthy/other flagged % by kind:
+arm             W    WA     M     U    UA    Mx     n
+kind                                                 
+S09          96.7  96.7   3.3  96.7  96.7   6.7   120
+S10           1.9   8.3  83.3  84.0  86.5  10.9   156
+S11           0.3   4.1   0.1   0.3   4.1  11.7  3540
+S14          48.3  61.7   8.3  50.0  61.7  18.3    60
+look-alikes   3.0  16.1   3.8   6.2  17.2  16.3  1644
+
+model alerts WASHEEJ had not raised (descriptive): n = 220 | investigation concern: {'inconclusive': 131, 'contextual_change': 56, 'monitor': 30, 'early_warning': 3}
+
+values: U pre90 0.804 vs W 0.275 | U hf 0.0457 vs W 0.0114 | M seasonal 0.833 | M on non-W healthy 0.0347
+DECISION RULE: {"r1_U_pre90_ge_W_plus_15pts": true, "r2_U_healthy_le_3pct_and_W_plus_2pts": false, "r3_M_seasonal_le_5pct": false, "r4_M_on_non_W_healthy_le_3pct": false, "r5_label_free_unchanged": true, "ADOPT_second_trigger": false}
