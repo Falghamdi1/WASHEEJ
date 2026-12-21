@@ -107,7 +107,7 @@ The monthly path reuses the weekly path's detection rule (`washeej.detect.breach
 | Current branch | `demo-video` at `be90529` ("Demo videos: build finals without the music bed") |
 | `main` | `521647b` ("UI v3 is now the default interface"), **3 commits ahead of `origin/main` (`9cadfc9`), not pushed** |
 | `ui-v3-redesign` | `521647b`, same as `main` (merged; can be deleted) |
-| `j1b-model-second-trigger` | `7bb0d5d`: J1b protocol, amendments and results. **Not merged, not pushed.** Holds `deliverables/radar_integration/08_J1b_Protocol.md`, `09_J1b_Results.md` and `tools/radar_compare/j1b/` |
+| `j1b-model-second-trigger` | `7bb0d5d`: J1b protocol, amendments and results. **Not merged, not pushed.** Holds `deliverables/radar_integration/08_J1b_Protocol.md`, `09_J1b_Results.md` and `tools/radar_compare/j1b/`. **Update 21 Dec 2026:** merged into `main` (`de054bd`) and pushed |
 | `demo-video` | 7 commits on top of `main` (`3f2a1e6` … `be90529`): the demo-video work only (`deliverables/demo_video/`). Not merged, not pushed |
 | Stashes | none |
 | Uncommitted tracked changes | **none** |
@@ -167,7 +167,7 @@ Commit identity used throughout: `Falghamdi1`. The commit trailer is set by the 
 | `team_v2s_dev1`, `dev2`, `team_v2s_c1`–`c3` | `--extended --stress` (c1–c3 seeds 8501–8503, c3 high noise) | 1,000 each | Early-detection implementation: development and confirmation; c1–c3 scored once for candidate A |
 | `team_v2x_n1`, `n2` | v2 extended | 1,000 each | Not scored in `early_detection_impl`; **scored afterwards** in Radar comparison report 03 (Result 2), and `n1` used for a J1 dry run |
 | `team_v2x_j1`–`j3` | 9101–9103 | 3,000 | J1 holdouts, scored once |
-| `team_v2x_j4`–`j9` | 9104–9109 | 6,000 | J1b holdouts, scored once (results on the unmerged branch) |
+| `team_v2x_j4`–`j9` | 9104–9109 | 6,000 | J1b holdouts, scored once (results in `deliverables/radar_integration/09_J1b_Results.md`, on `main` since 21 Dec 2026) |
 | `team_demo_workspace`, `live_runs`, `dev`, `holdout` | n/a | n/a | Demo workspace, decision logs, weekly-path dev and holdout |
 
 `team_v2x_h5001` [V]: 1,000 customers, 3,362 products, 24,000 customer-months, 5,691 events, 20,607 label rows. Validation status "warn": 34 checks, 0 failures, 2 warnings.
@@ -331,7 +331,7 @@ By scenario, warning tier, w90 / pre-onset [R]:
 ## 7. Models, rules, thresholds and evaluation scripts
 
 - **No trained model is in the product** [V]. All detection, diagnosis and concern logic is rule-based. The only model in the product path is the optional local LLM (`qwen3:8b`), which words the report. In local mode it also chooses which tools to read; the verdict stays deterministic.
-- **Supervised scoring was tested twice and not adopted** [R] (J1, J1b; Radar's LightGBM and logistic family under amendment D1). Scripts: `tools/radar_compare/` (`j1/` on `main`, `j1b/` on the unmerged branch).
+- **Supervised scoring was tested twice and not adopted** [R] (J1, J1b; Radar's LightGBM and logistic family under amendment D1). Scripts: `tools/radar_compare/` (`j1/` on `main`, `j1b/` on `main` since 21 Dec 2026).
 - **Thresholds** [V]: see 1.2. Diagnosis tau and delta are in `washeej/diagnose.py`. The concern rules are the `RULES` list in `washeej/team/concern.py`. The weekly path has its own `DetectConfig` (8-week window, 6 breaches, mean z ≤ −1.5, 15%; `docs/DETECTION.md`).
 - **Evaluation scripts (`eval/`) [V for existence]:**
 
