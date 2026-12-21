@@ -53,7 +53,12 @@ FOR_AT_MOST = {
     "service:complaints": {"deterioration": 0.1},
 }
 
-WITHHELD_LINE = "A source that did not arrive could have counted against this verdict, so no verdict is given."
+# Rule C2's AGAINST limits: rule C's table plus the one allowed revision (doc 27 amendment A1, approved by the user
+# 22 Dec 2026): without the product register the POS branch of the usage check (tools.py L329, L331 at 1e530ea) cannot
+# give its items, so usage:other could have counted against as much as usage:pos. Rule C's table above stays as it was.
+AGAINST_AT_MOST_C2 = {**AGAINST_AT_MOST, "usage:other": {"deterioration": 0.55, "contraction": 0.3}}
+
+WITHHELD_LINE ="A source that did not arrive could have counted against this verdict, so no verdict is given."
 
 
 def missing_kinds(evidence) -> set[str]:
@@ -76,7 +81,7 @@ def c2_holds(evidence, verdict: str, hypotheses, tau: float, delta: float, scale
         net = (sum(e.strength for e in evidence if e.hypothesis == h and e.direction == "for" and e.available)
                - sum(e.strength for e in evidence if e.hypothesis == h and e.direction == "against" and e.available))
         if h == verdict:
-            net -= sum(AGAINST_AT_MOST.get(k, {}).get(h, 0) for k in kinds)
+            net -= sum(AGAINST_AT_MOST_C2.get(k, {}).get(h, 0) for k in kinds)
         else:
             net += sum(FOR_AT_MOST.get(k, {}).get(h, 0) for k in kinds)
         alt.append((h, round(min(max(net / scale, 0.0), 1.0), 2)))

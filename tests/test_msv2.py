@@ -180,15 +180,35 @@ def test_v2_for_table_is_read_from_the_code():
     assert _same(MS().FOR_AT_MOST, FOR_FROM_CODE) == {}
 
 
-@pytest.mark.xfail(strict=True, reason="Part M's against table (unchanged by the protocol) has no entry for usage:other: "
-                                       "without the product register the POS branch (L329, L331) disappears. Brought to "
-                                       "the development check as the candidate for the one allowed revision.")
 def test_v2_against_table_is_a_true_limit():
-    assert _same(MS().AGAINST_AT_MOST, AGAINST_FROM_CODE) == {}
+    """C2's against table equals the code. Until the development check this test was xfail(strict): Part M's table has
+    no entry for usage:other (without the product register the POS branch, L329 and L331, disappears). The one allowed
+    revision added it to C2's table (doc 27 amendment A1, approved by the user 22 Dec 2026)."""
+    assert _same(MS().AGAINST_AT_MOST_C2, AGAINST_FROM_CODE) == {}
 
 
-def test_v2_against_table_differs_from_the_code_only_where_named():
-    assert set(_same(MS().AGAINST_AT_MOST, AGAINST_FROM_CODE)) <= {"usage:other"}
+def test_v2_rule_c_table_is_unchanged_and_differs_only_where_named():
+    """Rule C (Part M, WASHEEJ_AGENT_S4=M) keeps its own table; the revision is in C2's table only."""
+    ms = MS()
+    assert set(_same(ms.AGAINST_AT_MOST, AGAINST_FROM_CODE)) == {"usage:other"}
+    assert {k: v for k, v in ms.AGAINST_AT_MOST_C2.items() if k != "usage:other"} == ms.AGAINST_AT_MOST
+
+
+def test_v2_revision_c2_withholds_what_the_lost_pos_branch_could_have_overturned():
+    """Product register missing (usage:other marked): a deterioration (net 0.8) that the POS branch's against items (0.55)
+    could have erased is withheld by C2; the old table would have let it stand."""
+    ms = MS()
+    ev = [_ev(1, "inflow_outflow_compare", "deterioration", "for", 0.5), _ev(2, "engagement_check", "deterioration", "for", 0.3),
+          EvidenceItem(evidence_id="M1", tool="product_usage_check", hypothesis="none", direction="neutral", strength=0,
+                       values={ms.MARK: "usage:other"}, text="The product register was not received.", available=False)]
+    hyps = list(HYPOTHESES)
+    assert not ms.c2_holds(ev, "deterioration", hyps, tau=0.3, delta=0.2, scale=1.0)
+    old = ms.AGAINST_AT_MOST_C2
+    try:
+        ms.AGAINST_AT_MOST_C2 = ms.AGAINST_AT_MOST
+        assert ms.c2_holds(ev, "deterioration", hyps, tau=0.3, delta=0.2, scale=1.0)
+    finally:
+        ms.AGAINST_AT_MOST_C2 = old
 
 
 def test_v2_every_marked_check_has_a_table_row():
@@ -207,7 +227,7 @@ def test_v2_bounds_hold_on_every_development_alert():
     from eval import p8b_audit as B
     for ds, r in rec.items():
         assert r["checks"] > 0 and set(r["sources"]) == set(B.SOURCES) - {"coverage_table"}, ds
-        assert [v for v in r["violations"] if v["kinds"] != ["usage:other"]] == [], ds
+        assert r["violations"] == [], ds
 
 
 def _ev(i, tool, h, d, s, available=True, **values):
@@ -221,7 +241,7 @@ def test_v2_property_removing_marked_items_never_creates_a_verdict(env):
     env(v2="on")
     ms = MS()
     rng = random.Random(20261221)
-    kinds = sorted(set(ms.FOR_AT_MOST) | set(ms.AGAINST_AT_MOST))
+    kinds = sorted(set(ms.FOR_AT_MOST) | set(ms.AGAINST_AT_MOST_C2))
     a, watch = alert(), alert().model_copy(update={"tier": "watch"})
     verdicts = created = 0
     for case in range(4000):
@@ -231,7 +251,7 @@ def test_v2_property_removing_marked_items_never_creates_a_verdict(env):
         lost, marks = [], []
         for k in lost_kinds:
             for h in HYPOTHESES:
-                for d, table in (("for", ms.FOR_AT_MOST), ("against", ms.AGAINST_AT_MOST)):
+                for d, table in (("for", ms.FOR_AT_MOST), ("against", ms.AGAINST_AT_MOST_C2)):
                     cap = table.get(k, {}).get(h, 0)
                     if cap and rng.random() < 0.7:
                         total = rng.uniform(0, cap) if rng.random() < 0.6 else cap
@@ -387,7 +407,5 @@ def test_v7_missing_items_carry_no_figure_and_reports_pass_the_gate(kw, trig, s4
                                    missing_evidence=[i18n.tr(m) for m in en.missing_evidence],
                                    statements=[s.model_copy(update={"text": i18n.tr(s.text)}) for s in en.statements]))
     assert check(en, dx, a) == [] and apply_gate(en, dx, a).passed
-    if s4 is None:      # without Part G the Arabic template already fails on one word, on complete data too (fixed by G, T4)
-        assert [f for f in check(ar, dx, a) if not re.search(r"forbidden claim 'منافس'$", f)] == []
-    else:
+    if s4 == "GE":      # doc 27 amendment A2 (22 Dec 2026): Arabic is judged with Part G and E on, the deployed setting
         assert check(ar, dx, a) == []

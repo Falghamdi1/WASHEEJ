@@ -2,6 +2,8 @@
 
 **APPROVED by the user on 21 Dec 2026** ("Approve as recommended"): V-D1 to V-D7 as recommended in section 1, on the text of commit `f581b73`, unchanged. From here, sections 5, 6 and 7 are fixed; any change is a dated amendment with the user's approval. Next: tests first (section 8). Turning v2 on, pushing or merging are separate asks.
 
+**Amended 22 Dec 2026, at the development check (section 9), before any validation data exist:** A1 the one allowed revision (C2's against limit for `usage:other`), A2 Arabic text judged with Part G and E on, A3 the V4(c) wording matched to doc 30. Approved by the user ("Approve all three as recommended").
+
 **All data are SYNTHETIC.** Nothing here measures a bank, STC Bank or a real customer. Written 21 Dec 2026 on the local
 branch `missing-source-v2` (from `main` = 1e530ea). Audit behind it: `26_Missing_Source_V2_Audit.md`. **Nothing under
 `washeej/` has been written for v2, no test exists yet, no seed has been generated and no v2 case has been scored.**
@@ -107,10 +109,10 @@ freeze.
 | V1 | **Switch off identical.** With `WASHEEJ_MISSING_V2` unset: the Stage 4 T1 fingerprints (`team_v1`, `team_v41_central_val1`, weekly `dev`) are unchanged, and the same three datasets give byte-identical output with `WASHEEJ_AGENT_S4` unset **and** with `GE` against the branch start (1e530ea). Gate file pinned. Changed modules read nothing hidden |
 | V2 | **Bounds are true limits.** (i) Read from the code: each table entry is the sum of the largest strength of every item its check can give that hypothesis at once, with the source lines cited in the table. (ii) A test over every alert of dev1-3 and val1-3, with and without each source removed: for every alert, check and hypothesis, the **summed** for strengths and the **summed** against strengths are at most the table entries. (iii) A property test on generated evidence sets: removing marked items never makes C2 give a verdict other than the full one or inconclusive |
 | V3 | **Constructed cases** (unit tests, written before the code): ALM-02428's pattern (own measure removed, rival support lost) gives inconclusive; the 4 seasonal, 38 arrears and 11 own-transfer patterns of doc 30 give no created verdict; an alert-window month the coverage table marks not received (zeros in the raw table) gives no percentage and a marked item; a complete case gives the same verdict as off |
-| V4 | **Audit**, every dataset it runs on, all three modes: (a) control identical; (b) silent 0; (c) `states` only doc 30's named exception (interactions removed, the closed card item in product usage); (d) no tool failure except the card-sales calendar `KeyError` already present with full data and switches off (count reported); (e) gate failures 0; (f) **created verdicts 0**, except coverage table removed (V-D2: named, counted); (g) no case moves to seasonal |
+| V4 | **Audit**, every dataset it runs on, all three modes: (a) control identical; (b) silent 0; (c) `states` only doc 30's named exception (interactions removed, a product-usage closure item listing only non-lending products: payroll, card, POS) [A3]; (d) no tool failure except the card-sales calendar `KeyError` already present with full data and switches off (count reported); (e) gate failures 0; (f) **created verdicts 0**, except coverage table removed (V-D2: named, counted); (g) no case moves to seasonal |
 | V5 | **Complete data** (no source removed, v2 on against off): C2 withholds no verdict on an alert whose own months were all received; on alerts where the customer and every sector peer have all months received, verdict, concern, scope, primary explanation and template report (English and Arabic) are identical to off; the peer-flagged group (F2 drops a peer with a month not received from the sector median) is reported on its own: verdict, concern and RM-routing moves by role |
 | V6 | **Guardrails** 1 to 8 of `25_Phase8_Protocol.md` §5 and 9, 10 of `17a_Stage4_Freeze.md` §2, both units ("first" and "after"), v2 against off and GE+v2 against GE, unchanged limits. Guardrail 8 (gate failures, forbidden claims) is 0 |
-| V7 | **Text.** New sentences carry no figure not in their values; missing items carry none; no "0 X", "no X" or "not rising" claim comes from a missing source; every template report passes the gate in English and Arabic with v2 on (alone and with GE) |
+| V7 | **Text.** New sentences carry no figure not in their values; missing items carry none; no "0 X", "no X" or "not rising" claim comes from a missing source; every template report passes the gate in English with v2 on (alone and with GE), and in Arabic with v2 on and GE [A2] |
 | V8 | **Costs reported** (V-D5): verdicts withheld by C2 beside A and C, by role and source, on the audit rows; rule firings on complete data |
 
 ## 6. Data and seeds
@@ -155,5 +157,21 @@ to Ahmad). None is reused.
 
 **Machine:** one job at a time under `eval.guarded_run`, in the background; Docker's WSL VM off for the full suite.
 Part M's audit took about 31 minutes on 752 cases; with the stratum and the third mode, about one to one and a half hours per dataset (estimate).
+
+## 9. Amendments (22 Dec 2026, at the development check)
+
+Made at the section 8 step 3 stop point, before the freeze and before any validation or held-out data exist (seeds
+72027-72036 not generated). Approved by the user on 22 Dec 2026: "Approve all three as recommended". Development
+check results: SYNTHETIC; dev1-3 and val2 (`msv2_dev_check_report.md` in the session notes; raw outputs under
+`data/processed/analysis_results/msv2/`, untracked).
+
+| # | Was | Now | Why |
+|---|---|---|---|
+| A1 | C2 used rule C's against table, which has no `usage:other` row | C2 has its own against table: rule C's plus `usage:other` {deterioration 0.55, contraction 0.3}. Rule C's table (Part M, `WASHEEJ_AGENT_S4=M`) is unchanged | V2(i) read from the code: without the product register the POS branch of the usage check (tools.py L329, L331 at 1e530ea) cannot give its items, so the table was not a true limit. This is the one allowed revision; the numbers are the code's existing strengths, not tuned |
+| A2 | V7: every template report passes the gate in English and Arabic with v2 on, alone and with GE | Arabic is judged only with GE on, the deployed setting; English as before | With S4 unset the Arabic templates already fail the gate with v2 off on every development alert («منافس», and "stated in the opposite direction to the cited evidence" on about 1,900 to 2,100 alerts a dataset); Part G fixes both. **Stated plainly: with S4 unset, v2 adds 16 extra Arabic opposite-direction gate failures (dev1 4, dev2 10, dev3 2)**, on peer-flagged alerts whose sector figure changed when F2 dropped a peer with a month not received; no new failure type. With GE, Arabic passes on every development alert, v2 on and off |
+| A3 | V4(c): "the closed card item in product usage" | "a product-usage closure item listing only non-lending products: payroll, card, POS" | Doc 30 §2 names that exception; the short form was narrower than intended. All 19 `states` cases in the development audit (dev1 11, val2 8) are such items (payroll 11, card 5, POS 3) |
+
+Nothing else in sections 5, 6 or 7 changes. Still separate asks: the V2(ii) bounds run, the seed generation code, the
+freeze, validation, turning v2 on, pushing or merging.
 
 Nothing is pushed or merged without your separate approval.

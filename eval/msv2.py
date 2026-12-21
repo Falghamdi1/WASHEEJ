@@ -84,7 +84,7 @@ def check_alert(full_items, cut_items, source: str, alert) -> dict:
     """One alert, one removal. Per tool: the change in each hypothesis's for-minus-against balance (full minus reduced).
     A tool with a marked item is 'marked'; one that still states a value from the removed source is 'states' (audit
     item (c)); any other tool whose balance changed is 'unmarked'. The C2 property needs, summed over the marked tools,
-    full - reduced <= sum FOR_AT_MOST and reduced - full <= sum AGAINST_AT_MOST over the marked checks."""
+    full - reduced <= sum FOR_AT_MOST and reduced - full <= sum AGAINST_AT_MOST_C2 over the marked checks."""
     from eval import p8b_audit as B
     from washeej import missing_source as MS
     from washeej.schemas import HYPOTHESES
@@ -109,7 +109,7 @@ def check_alert(full_items, cut_items, source: str, alert) -> dict:
     viol = []
     for h in HYPOTHESES:
         b_for = sum(MS.FOR_AT_MOST.get(k, {}).get(h, 0) for k in kinds)
-        b_against = sum(MS.AGAINST_AT_MOST.get(k, {}).get(h, 0) for k in kinds)
+        b_against = sum(MS.AGAINST_AT_MOST_C2.get(k, {}).get(h, 0) for k in kinds)
         if up[h] > b_for + EPS:
             viol.append(dict(h=h, side="for", change=round(up[h], 4), limit=round(b_for, 4)))
         if -up[h] > b_against + EPS:
