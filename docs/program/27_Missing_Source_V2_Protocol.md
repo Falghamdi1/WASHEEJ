@@ -1,4 +1,6 @@
-# Missing source v2: protocol (DRAFT, not approved)
+# Missing source v2: protocol (APPROVED 21 Dec 2026)
+
+**APPROVED by the user on 21 Dec 2026** ("Approve as recommended"): V-D1 to V-D7 as recommended in section 1, on the text of commit `f581b73`, unchanged. From here, sections 5, 6 and 7 are fixed; any change is a dated amendment with the user's approval. Next: tests first (section 8). Turning v2 on, pushing or merging are separate asks.
 
 **All data are SYNTHETIC.** Nothing here measures a bank, STC Bank or a real customer. Written 21 Dec 2026 on the local
 branch `missing-source-v2` (from `main` = 1e530ea). Audit behind it: `26_Missing_Source_V2_Audit.md`. **Nothing under
