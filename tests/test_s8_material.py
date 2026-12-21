@@ -31,6 +31,10 @@ FINAL_COMMIT = "13c433f"
 # afterwards. These are the only hashed files allowed to differ from the final commit. No scoring code uses them; the V2-G
 # recording command calls db.make_engine only to write prediction logs, with its default (foreign keys on) unchanged.
 POST_CLOSE_CHANGES = {"washeej/ops/db.py", "washeej/ops/migrations/env.py"}
+# Missing source v2 (protocol docs/program/27_Missing_Source_V2_Protocol.md, V-D7, approved by the user 21 Dec 2026): these
+# files change only behind WASHEEJ_MISSING_V2, off by default; with it off every output is byte-identical to the
+# branch start (tests/test_msv2.py, V1). Turning v2 on is a separate decision.
+MISSING_V2_CHANGES = {"washeej/missing_v2.py", "washeej/missing_source.py", "washeej/diagnose.py", "washeej/team/tools.py"}
 TEXT_SUFFIXES = {".md", ".mmd", ".svg"}
 AUDIT_FILE = "01_Deck_Audit.md"
 EXPECTED = ["01_Deck_Audit.md", "02_Demo_Script.md", "03_Architecture.mmd", "03_Architecture.svg", "04_Technical_Document.md",
@@ -216,7 +220,8 @@ def test_engine_code_unchanged_since_final_commit():
     """The hashed engine code may differ from the final commit only in the approved post-close files."""
     out = subprocess.run(["git", "diff", "--name-only", FINAL_COMMIT, "--", "washeej", "eval/benchmark.py", "eval/team_eval.py"],
                          cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
-    assert set(out) <= POST_CLOSE_CHANGES, f"engine code changed since {FINAL_COMMIT}: {sorted(set(out) - POST_CLOSE_CHANGES)}"
+    allowed = POST_CLOSE_CHANGES | MISSING_V2_CHANGES
+    assert set(out) <= allowed, f"engine code changed since {FINAL_COMMIT}: {sorted(set(out) - allowed)}"
 
 
 def test_sealed_s0_reproduced_on_final_code():

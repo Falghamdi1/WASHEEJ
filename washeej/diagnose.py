@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from washeej import s4
+from washeej import missing_v2, s4
 from washeej.schemas import Alert, Diagnosis, EvidenceItem, HypothesisScore, HYPOTHESES, Verdict
 
 STANDARD_UNKNOWNS = ["The customer's activity at other banks (not visible to this bank)",
@@ -83,7 +83,12 @@ def diagnose(alert: Alert, evidence: list[EvidenceItem], cfg: DiagnoseConfig = D
     else:
         verdict, confidence = Verdict.INCONCLUSIVE, "n/a"
     withheld = False
-    if s4.on("M") and verdict != Verdict.INCONCLUSIVE:      # Stage 4 Part M, rule C: a missing source cannot create a verdict
+    if missing_v2.on():
+        if verdict != Verdict.INCONCLUSIVE:                 # missing source v2, rule C2 (two-sided worst case); replaces C
+            from washeej.missing_source import c2_holds
+            if not c2_holds(evidence, verdict.value, [s.name for s in scores], tau, delta, cfg.scale):
+                verdict, confidence, withheld = Verdict.INCONCLUSIVE, "n/a", True
+    elif s4.on("M") and verdict != Verdict.INCONCLUSIVE:      # Stage 4 Part M, rule C: a missing source cannot create a verdict
         from washeej.missing_source import bound
         b = bound(evidence, verdict.value)
         if b > 0:

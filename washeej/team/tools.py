@@ -16,7 +16,7 @@ from typing import Callable
 import numpy as np
 import pandas as pd
 
-from washeej import s4
+from washeej import missing_v2, s4
 from washeej.schemas import Alert, EvidenceItem
 from washeej.tools import _Ev, _clip, _r
 
@@ -71,7 +71,12 @@ def _pred_change(ctx, cid, meas, months, method):
 # Program Phase 8b (deliverables/data_intelligence/30_Phase8b_Build.md), off by default. A NaN in a received month means
 # the source did not arrive (complete data has none); it is marked, never read as zero.
 def _gaps_on() -> bool:
-    return os.environ.get("WASHEEJ_AGENT_P8") == "D" or s4.on("M")    # read on every call; Stage 4 Part M = F2 to F6
+    return os.environ.get("WASHEEJ_AGENT_P8") == "D" or _marks_on()   # read on every call; Stage 4 Part M = F2 to F6
+
+
+def _marks_on() -> bool:
+    """Stage 4 Part M, or missing source v2 (same marks and gates; v2 replaces rule C with C2 in diagnose)."""
+    return s4.on("M") or missing_v2.on()
 
 
 def _f1_on() -> bool:
@@ -80,7 +85,7 @@ def _f1_on() -> bool:
 
 def _lost_m(m: pd.DataFrame, cols, months) -> bool:
     """Stage 4 Part M only: a feed column with a month not received (NaN) among the months the tool reads."""
-    return s4.on("M") and bool(m[m.month.isin(months)][list(cols)].isna().any().any())
+    return _marks_on() and bool(m[m.month.isin(months)][list(cols)].isna().any().any())
 
 
 def _lost(m: pd.DataFrame, col: str, months) -> bool:
@@ -104,12 +109,12 @@ NO_REGISTER = "The product register was not received, so the expected level of t
 
 def _no_register(ctx) -> bool:
     """Stage 4 Part M only: no product register at all, so the expected levels (built from it) cannot exist."""
-    return s4.on("M") and len(ctx.products) == 0
+    return _marks_on() and len(ctx.products) == 0
 
 
 def _missing(ev, hypothesis: str, text: str, kind: str | None = None) -> None:
     """`kind`: the check whose feed did not arrive, marked only under Stage 4 Part M (washeej/missing_source.py)."""
-    ev.add(hypothesis, "neutral", 0, {"missing_source": kind} if kind and s4.on("M") else {}, text, available=False)
+    ev.add(hypothesis, "neutral", 0, {"missing_source": kind} if kind and _marks_on() else {}, text, available=False)
 
 
 def _gap_text(name: str) -> str:

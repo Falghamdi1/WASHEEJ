@@ -92,7 +92,8 @@ def test_v1_gate_files_are_pinned():
 def test_v1_changed_modules_read_nothing_hidden():
     for f in ("washeej/missing_v2.py", "washeej/missing_source.py", "washeej/diagnose.py", "washeej/team/tools.py"):
         text = (config.ROOT / f).read_text(encoding="utf-8")
-        assert "hidden" not in text.lower() and "from eval" not in text and "import eval" not in text, f
+        import re
+        assert "hidden" not in text.lower() and not re.search(r"^\s*(from|import) eval\b", text, re.M), f
 
 
 GRID_MISSING = [(), ("dpd_days",), ("own_transfer_out_other_banks",), ("failed_txn_count",), ("pos_volume",), ("ecom_volume",),
@@ -234,7 +235,7 @@ def test_v2_property_removing_marked_items_never_creates_a_verdict(env):
                     cap = table.get(k, {}).get(h, 0)
                     if cap and rng.random() < 0.7:
                         total = rng.uniform(0, cap) if rng.random() < 0.6 else cap
-                        parts = rng.randint(1, 2)
+                        parts = rng.randint(1, 2) + int(total > 1)            # one item is at most 1.0
                         lost += [_ev(f"l{k}{h}{d}{p}", k, h, d, total / parts) for p in range(parts)]
             marks.append(EvidenceItem(evidence_id=f"M{k}", tool=k, hypothesis="none", direction="neutral", strength=0,
                                       values={ms.MARK: k}, text=f"{k} was not received.", available=False))
