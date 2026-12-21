@@ -75,6 +75,17 @@ inconclusive → deterioration, one concern monitor → early warning); val1-3 c
 alerts, with **no** verdict or concern move; rule C withheld nothing on any of the four. The Stage 4 protocol had no
 acceptance line for this group, so the dev1 false alarm was argued after the fact.
 
+### 2.5 Months the coverage table marks not received
+
+In the raw monthly table these months hold zeros (dev1: 112 customer-months flagged "missing", every value column 0).
+They are not read as zero in most places: `TeamContext.upto()` drops them, the long panel makes them NaN, and outcome
+tracking drops them too (read from the code, 21 Dec). The one place a zero is counted is the window sum in
+`_pred_change` (calendar and sector checks): the expected value of a NaN month is kept and its actual value is skipped,
+so the stated change counts it as zero (doc 29 §4.1 item 2). The sector median has the same flaw through peers. F2
+fixes both and, under M, marks them, so C2 would act on them. The data-coverage check also counts 0.5 against every
+hypothesis when an own month is flagged. A feed that delivers zeros while the table says "received" cannot be told from
+real zeros; no rule can catch it, and the protocol names it as a limit.
+
 ## 3. What remains today
 
 Phase 8b audit (`eval/p8b_audit.py`, unchanged), dev1, 752 cases, 27 removals, run 21 Dec on this machine with

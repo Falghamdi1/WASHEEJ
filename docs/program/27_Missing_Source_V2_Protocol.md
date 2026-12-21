@@ -13,7 +13,8 @@ ALM-02428 (`18_Stage4_Results.md` §5). v2 is a new attempt with new seeds; Part
 **Scope of the claim, fixed now.** The monthly investigation path only (team datasets: tools, diagnosis, report, gate).
 Not covered, named in advance: the detector's product-stop rule, which reads a missing value as "not used"
 (`29_Phase8b_Audit.md` §4.3; frozen); the weekly ledger; a gap in the middle of the history outside the months a tool
-reads; an interaction feed that stops for one customer only (it cannot be told from a quiet customer). A pass would
+reads; an interaction feed that stops for one customer only (it cannot be told from a quiet customer); a feed that
+delivers zeros while the coverage table says "received" (nothing in the data can tell it from real zeros). A pass would
 let the item be called met **for the monthly investigation path, within these limits**, not for the whole product.
 
 ## 1. Decisions for the user (one recommendation each)
@@ -42,9 +43,14 @@ received month among the months the tool reads, an empty interaction feed, an em
 **Rule.** Let V be the verdict the existing rule gives (not inconclusive) and K the set of marked checks. For each check
 k there are two existing limits, read from the strength expressions in `washeej/team/tools.py` (with their `_clip`
 caps), as Part M's table was:
-- `AGAINST_AT_MOST[k][h]`: the most k can count against hypothesis h (Part M's table, unchanged);
-- `FOR_AT_MOST[k][h]`: the most k can count **for** h (new table, same method; for example the calendar check for
-  seasonal 0.7 + 0.45, the sector comparison for seasonal 0.5, the interactions check for seasonal 0.4).
+- `AGAINST_AT_MOST[k][h]`: the most k can count against hypothesis h **in total on one alert** (Part M's table,
+  unchanged; it already sums items that can occur together, for example the calendar check 0.9 + 0.35);
+- `FOR_AT_MOST[k][h]`: the most k can count **for** h in total on one alert, summing every item k can give h at once
+  (new table, same method; for example the calendar check for seasonal 0.7 + 0.45, the sector comparison for seasonal
+  0.5, the interactions check for deterioration 0.5 + 0.25 + 0.4 + 0.15).
+
+A bound on a single item is not enough: several checks give more than one item to the same hypothesis, and the property
+below needs the per-alert total.
 
 Recompute the scores with V's score lowered by the sum of `AGAINST_AT_MOST[k][V]` over K and every other hypothesis's
 score raised by the sum of `FOR_AT_MOST[k][h]` over K (same clip to 0..1, same tau and delta, same tier). V stands only
@@ -80,7 +86,7 @@ freeze.
 ## 4. The audit (the Phase 8b audit, extended)
 
 1. **Sample.** The doc 29 sample (seed 20261129, six alert months spread over the data, up to 135 alerts a month)
-   **plus a stratum**: every other alert in the dataset whose full-data verdict (v2 off) is seasonal, contraction or
+   **plus a stratum**: every other alert in the dataset whose full-data verdict (v2 off, `WASHEEJ_AGENT_S4` unset) is seasonal, contraction or
    deterioration, up to 300 drawn by the same seed, seasonal ones first. Lost rival support needs a full-data verdict to
    lose, and dev1's sample had one seasonal verdict against val2's 11 (audit §2.1); the random part already holds many
    inconclusive alerts and alerts on removable measures.
@@ -97,8 +103,8 @@ freeze.
 | # | Item |
 |---|---|
 | V1 | **Switch off identical.** With `WASHEEJ_MISSING_V2` unset: the Stage 4 T1 fingerprints (`team_v1`, `team_v41_central_val1`, weekly `dev`) are unchanged, and the same three datasets give byte-identical output with `WASHEEJ_AGENT_S4` unset **and** with `GE` against the branch start (1e530ea). Gate file pinned. Changed modules read nothing hidden |
-| V2 | **Bounds are true limits.** A test reads every evidence item of every alert of dev1-3 and val1-3, with and without each source removed, and no item's strength for or against a hypothesis exceeds the table entry of its check. A property test on generated evidence sets: removing marked items never makes C2 give a verdict other than the full one or inconclusive |
-| V3 | **Constructed cases** (unit tests, written before the code): ALM-02428's pattern (own measure removed, rival support lost) gives inconclusive; the 4 seasonal, 38 arrears and 11 own-transfer patterns of doc 30 give no created verdict; a complete case gives the same verdict as off |
+| V2 | **Bounds are true limits.** (i) Read from the code: each table entry is the sum of the largest strength of every item its check can give that hypothesis at once, with the source lines cited in the table. (ii) A test over every alert of dev1-3 and val1-3, with and without each source removed: for every alert, check and hypothesis, the **summed** for strengths and the **summed** against strengths are at most the table entries. (iii) A property test on generated evidence sets: removing marked items never makes C2 give a verdict other than the full one or inconclusive |
+| V3 | **Constructed cases** (unit tests, written before the code): ALM-02428's pattern (own measure removed, rival support lost) gives inconclusive; the 4 seasonal, 38 arrears and 11 own-transfer patterns of doc 30 give no created verdict; an alert-window month the coverage table marks not received (zeros in the raw table) gives no percentage and a marked item; a complete case gives the same verdict as off |
 | V4 | **Audit**, every dataset it runs on, all three modes: (a) control identical; (b) silent 0; (c) `states` only doc 30's named exception (interactions removed, the closed card item in product usage); (d) no tool failure except the card-sales calendar `KeyError` already present with full data and switches off (count reported); (e) gate failures 0; (f) **created verdicts 0**, except coverage table removed (V-D2: named, counted); (g) no case moves to seasonal |
 | V5 | **Complete data** (no source removed, v2 on against off): C2 withholds no verdict on an alert whose own months were all received; on alerts where the customer and every sector peer have all months received, verdict, concern, scope, primary explanation and template report (English and Arabic) are identical to off; the peer-flagged group (F2 drops a peer with a month not received from the sector median) is reported on its own: verdict, concern and RM-routing moves by role |
 | V6 | **Guardrails** 1 to 8 of `25_Phase8_Protocol.md` §5 and 9, 10 of `17a_Stage4_Freeze.md` §2, both units ("first" and "after"), v2 against off and GE+v2 against GE, unchanged limits. Guardrail 8 (gate failures, forbidden claims) is 0 |
