@@ -16,15 +16,34 @@ assert not H.VALIDATION_GO.exists(), "the validation go / no-go is recorded once
 git = lambda *a: subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout.strip()
 assert not git("diff", "--name-only", FROZEN, "HEAD", "--", "washeej", "eval") and not git("status", "--porcelain", "--", "washeej", "eval")
 rd = lambda p: json.loads(p.read_text(encoding="utf-8"))
-exit0 = lambda label: bool(re.search(rf"\[{label}\] exit 0 in", (LOGS / f"{label}.log").read_text(encoding="utf-8", errors="replace")))
+exit0 = lambda label: (LOGS / f"{label}.log").exists() and bool(re.search(rf"\[{label}\] exit 0 in", (LOGS / f"{label}.log").read_text(encoding="utf-8", errors="replace")))
 items, report = {}, {}
 
 # V1, V2, V3 and V7's text tests: the acceptance test files on the frozen code
 tests_ok = exit0("val_tests")
-items["V1"] = dict(passed=tests_ok, detail="tests/test_msv2.py V1 tests on the frozen code (fingerprints on team_v1, val1, weekly dev; S4 unset and GE; gate pinned; nothing hidden read)")
-b = rd(H.FIXTURES / "msv2_bounds_dev.json")["datasets"]
-items["V2"] = dict(passed=tests_ok and all(r["violations"] == [] for r in b.values()),
-                   detail=dict(tests="V2 (i) and (iii) tests on the frozen code", bounds_ii={k: len(v["violations"]) for k, v in b.items()}))
+rd_opt = lambda p: rd(p) if p.exists() else None
+
+# V1 on validation (user: "Measure both"): branch-start fingerprints equal frozen-code fingerprints with v2 unset
+v1s, v1f = rd_opt(OUT / "v1_val_start.json"), rd_opt(OUT / "v1_val_frozen.json")
+v1 = {}
+for ds in VALIDATION:
+    for s4 in ("unset", "GE"):
+        st_, fr_ = (v1s or {}).get(s4, {}).get(ds), (v1f or {}).get(s4, {}).get(ds)
+        v1[f"{ds} s4{s4}"] = dict(start=st_, frozen=fr_, identical=st_ is not None and st_ == fr_ and st_["alerts"] > 0)
+v1_jobs = dict(start=exit0("val_v1_start") and v1s is not None and v1s["code"] == "start" and v1s["source"].startswith("1e530ea"),
+               frozen=exit0("val_v1_frozen") and v1f is not None and v1f["code"] == "frozen")
+items["V1"] = dict(passed=tests_ok and all(v1_jobs.values()) and all(x["identical"] for x in v1.values()),
+                   detail=dict(tests="tests/test_msv2.py V1 tests on the frozen code", jobs=v1_jobs, fingerprints=v1))
+
+# V2 on validation (user: "Measure both"): (i) and (iii) as tests, (ii) the bounds check on every validation alert
+bnd = {ds: rd_opt(OUT / f"bounds_{ds}.json") for ds in VALIDATION}
+v2 = {ds: (dict(finished=False) if b is None else
+           dict(finished=exit0(f"val_bounds_{ds[-1]}"), alerts=b["alerts"], checks=b["checks"], violations=b["violations"],
+                tools_changed_without_a_mark_reported=b["tools_changed_without_a_mark"], dataset=b["dataset"],
+                sources=sorted({x["source"] for x in b["runs"]})))
+      for ds, b in bnd.items()}
+items["V2"] = dict(passed=tests_ok and all(r["finished"] and r["dataset"] == ds and r["checks"] > 0 and r["violations"] == [] for ds, r in v2.items()),
+                   detail=dict(tests="V2 (i) and (iii) tests on the frozen code", bounds_ii=v2))
 items["V3"] = dict(passed=tests_ok, detail="V3 constructed-case tests on the frozen code")
 
 # V4: audit on every validation dataset, all three modes
