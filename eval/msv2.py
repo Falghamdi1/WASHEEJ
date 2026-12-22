@@ -11,6 +11,7 @@
                                                   V6: guardrails 1-10, both units, v2 on against off (same S4 setting)
   python -m eval.msv2 audit --dataset NAME        V4 and V8: the Phase 8b audit with the stratum and the customer-only
                                                   mode, v2 on; A, C and C2 on the same rows
+  python -m eval.msv2 freeze                      section 8 step 4, once: freeze commit and file hashes
   python -m eval.msv2 idcheck                     generator identity check at the freeze commit (after the freeze)
   python -m eval.msv2 generate --split val|heldout
                                                   validation data after the freeze and an identical check; held-out
@@ -519,7 +520,9 @@ def audit_variant(base, sample, origin, full, source: str, mode: str) -> dict:
 # Validation data (72027-72029) are generated only after the freeze and an identical generator check made at the freeze
 # commit; held-out data (72030-72036) only after a validation go. The freeze and the go / no-go write their records in
 # separate steps (each a separate approval); these commands only read them. Nothing here scores or reads the new data.
-FREEZE = OUT / "msv2_freeze.json"                 # section 8 step 4: {"commit": ..., "files": {path: sha256}, ...}, once
+FREEZE = FIXTURES / "msv2_freeze.json"            # section 8 step 4: {"commit": ..., "files": {path: sha256}, ...}, once
+FIXED_DOCUMENTS = ("docs/program/27_Missing_Source_V2_Protocol.md", "tests/test_msv2.py",
+                   "tests/fixtures/msv2_off_fingerprints.json", "tests/fixtures/msv2_bounds_dev.json")
 IDCHECK = OUT / "msv2_idcheck.json"               # section 6: val1 regenerated under ID_NAME, compared table by table
 VALIDATION_GO = OUT / "msv2_validation_go.json"   # section 7: {"go": true | false, ...}, written by the go / no-go
 ID_SOURCE, ID_NAME = "team_v41_central_val1", "team_v41_central_val1_msv2id"
@@ -540,6 +543,42 @@ def code_since_freeze(freeze: dict | None) -> tuple[bool, bool]:
         return False, False
     changed = bool(_git("diff", "--name-only", freeze["commit"], "HEAD", "--", "washeej", "eval"))
     return changed, bool(_git("status", "--porcelain", "--", "washeej", "eval"))
+
+
+def frozen_files() -> list[str]:
+    """Every tracked file under washeej/ and eval/ (the code the validation and held-out commands require unchanged)."""
+    return sorted(f for f in _git("ls-files", "--", "washeej", "eval").splitlines() if f)
+
+
+def file_sha(path: str) -> str:
+    import hashlib
+    return hashlib.sha256((config.ROOT / path).read_bytes()).hexdigest()
+
+
+def main_freeze(args) -> None:
+    """Section 8 step 4, once: the freeze commit, the SHA-256 of every file under washeej/ and eval/, the protocol and
+    acceptance-test files (recorded, not guarded), seeds and library versions. No data are generated here."""
+    import platform
+    from importlib.metadata import version
+    from eval.msv2_seeds import HELD_OUT, SEED_OF, VALIDATION
+    assert not FREEZE.exists(), "the freeze is recorded once"
+    assert not _git("status", "--porcelain", "--", "washeej", "eval", "tests", "docs"), "commit everything before the freeze"
+    assert not any((config.SYNTH / n).exists() for n in VALIDATION + HELD_OUT), "validation or held-out data exist at the freeze"
+    libs = {}
+    for p in ("numpy", "pandas", "pyarrow", "scipy", "statsmodels", "scikit-learn", "hijridate", "pydantic", "openpyxl"):
+        try:
+            libs[p] = version(p)
+        except Exception:
+            libs[p] = None
+    res = dict(label=config.SYNTHETIC_LABEL, commit=_git("rev-parse", "HEAD"), branch=_git("rev-parse", "--abbrev-ref", "HEAD"),
+               protocol="docs/program/27_Missing_Source_V2_Protocol.md (approved 21 Dec 2026, amended A1-A3 22 Dec 2026)",
+               approval="user, 22 Dec 2026: \"Approve freeze\" (relayed from the main session)", switch=SWITCH,
+               files={f: file_sha(f) for f in frozen_files()},
+               fixed_documents={f: file_sha(f) for f in FIXED_DOCUMENTS},
+               seeds=dict(SEED_OF), python=platform.python_version(), libraries=libs,
+               recorded=time.strftime("%Y-%m-%d %H:%M:%S"))
+    FREEZE.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(res["commit"], len(res["files"]), "files", libs)
 
 
 def generation_plan(split: str, freeze: dict | None, code_changed: bool, dirty: bool, idcheck: dict | None,
@@ -636,13 +675,14 @@ def main() -> None:
     u = sub.add_parser("audit")
     u.add_argument("--dataset", required=True)
     u.add_argument("--sources", nargs="+")
+    sub.add_parser("freeze")
     sub.add_parser("idcheck")
     g = sub.add_parser("generate")
     g.add_argument("--split", choices=("val", "heldout"), required=True)
     args = ap.parse_args()
     {"record": main_record, "bounds": main_bounds, "bounds-summary": main_summary, "cases": main_cases,
      "complete": main_complete, "judge": main_judge, "audit": main_audit,
-     "idcheck": main_idcheck, "generate": main_generate}[args.cmd](args)
+     "freeze": main_freeze, "idcheck": main_idcheck, "generate": main_generate}[args.cmd](args)
 
 
 if __name__ == "__main__":
