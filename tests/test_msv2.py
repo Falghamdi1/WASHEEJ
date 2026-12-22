@@ -487,3 +487,31 @@ def test_no_validation_or_held_out_data_exist_before_their_records():
     assert H.FREEZE.exists() or not any((config.SYNTH / n).exists() for n in VALIDATION + HELD_OUT), "data exist before the freeze"
     go = json.loads(H.VALIDATION_GO.read_text(encoding="utf-8")) if H.VALIDATION_GO.exists() else {}
     assert go.get("go") is True or not any((config.SYNTH / n).exists() for n in HELD_OUT), "held-out data exist without a go"
+
+
+# ===================================================================================== freeze (section 8 step 4)
+def test_freeze_is_recorded_once(tmp_path, monkeypatch):
+    p = tmp_path / "msv2_freeze.json"
+    p.write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(H, "FREEZE", p)
+    with pytest.raises(AssertionError, match="once"):
+        H.main_freeze(None)
+
+
+def test_freeze_refuses_uncommitted_changes(tmp_path, monkeypatch):
+    monkeypatch.setattr(H, "FREEZE", tmp_path / "msv2_freeze.json")
+    monkeypatch.setattr(H, "_git", lambda *a: " M eval/msv2.py" if a[0] == "status" else "abc")
+    with pytest.raises(AssertionError, match="commit everything"):
+        H.main_freeze(None)
+    assert not (tmp_path / "msv2_freeze.json").exists()
+
+
+def test_frozen_code_is_unchanged_since_the_freeze():
+    """Once recorded: every file under washeej/ and eval/ is the one hashed at the freeze, and none was added or removed."""
+    if not H.FREEZE.exists():
+        pytest.skip("not frozen yet")
+    rec = json.loads(H.FREEZE.read_text(encoding="utf-8"))
+    assert rec["label"] == config.SYNTHETIC_LABEL and rec["commit"]
+    files = H.frozen_files()
+    assert set(files) == set(rec["files"])
+    assert {f: H.file_sha(f) for f in files if H.file_sha(f) != rec["files"][f]} == {}
