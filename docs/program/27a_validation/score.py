@@ -1,5 +1,8 @@
 """Missing source v2 validation go / no-go (doc 27 section 7; reading rules in 27a_Missing_Source_V2_Validation_Reading.md,
 committed before any validation job ran). Reads the outputs only; writes the record once. SYNTHETIC DATA ONLY."""
+import pincheck
+pincheck.check()            # refuse to run if doc 27a or 27a_validation/ differs from the pins
+
 import json, re, subprocess, sys, time
 from collections import Counter
 import pandas as pd

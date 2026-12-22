@@ -1,4 +1,7 @@
 """V4(d) on validation: tool failures with full data and every switch off, on the same audit rows. SYNTHETIC DATA ONLY."""
+import pincheck
+pincheck.check()            # refuse to run if doc 27a or 27a_validation/ differs from the pins
+
 import json, os, sys
 from collections import Counter
 for k in ("WASHEEJ_MISSING_V2", "WASHEEJ_AGENT_S4", "WASHEEJ_AGENT_P8"):

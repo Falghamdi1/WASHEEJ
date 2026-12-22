@@ -1,6 +1,9 @@
 """V4(c) on validation, eval-side analysis (no hidden label). SYNTHETIC DATA ONLY.
 For every audit case with interactions removed (modes never and stopped, as the audit runs them), list the text of every
 `states` item (B.classify == "states") and the products it names. Frozen code only (82ff7e7); writes one JSON."""
+import pincheck
+pincheck.check()            # refuse to run if doc 27a or 27a_validation/ differs from the pins
+
 import json, os, re, sys
 from collections import Counter
 for k in ("WASHEEJ_AGENT_S4", "WASHEEJ_AGENT_P8"):
@@ -33,7 +36,7 @@ for ds in sys.argv[1:]:
                     counts[tool] += 1
                     for e in ci:
                         if e.available and B.depends(e, "interactions", a):
-                            prods = sorted({p.strip() for g in re.findall(r"\(([^)]*)\)", e.text) for p in g.split(",") if p.strip()})
+                            prods = sorted({p.strip() for g in re.findall(r"\(([A-Z][A-Z_]*(?:\s*,\s*[A-Z][A-Z_]*)*)\)", e.text) for p in g.split(",") if p.strip()})
                             ok = tool == "product_usage_check" and "closed" in e.text and bool(prods) and set(prods) <= ALLOWED
                             items.append(dict(alert_id=a.alert_id, tool=tool, text=e.text, products=prods, ok=ok))
         res[mode] = dict(states_by_tool=dict(counts), items=items, all_ok=all(i["ok"] for i in items))
