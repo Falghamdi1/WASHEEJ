@@ -162,7 +162,9 @@ def test_fresh_seeds_are_in_no_dataset_manifest():
         for p in glob.glob(str(config.ROOT.parent / wt / "data" / "**" / "meta" / "*.json"), recursive=True):
             seen |= {int(x) for x in re.findall(r'"seed"\s*:\s*(\d+)', open(p, encoding="utf-8").read())}
     assert {71001, 81001, 82009, 83008} <= seen, "the sweep found too few manifests"
-    assert seen <= S.USED, f"seeds in use but not guarded: {sorted(seen - S.USED)}"
+    from eval import msv2_seeds as MV2      # missing source v2 seeds 72027-72036 (protocol 27 section 6, approved 21 Dec 2026);
+    allowed = S.USED | set(MV2.ALL)         # s6_seeds.py stays unchanged; allowed here instead (guard-test change approved 22 Dec 2026)
+    assert seen <= allowed, f"seeds in use but not guarded: {sorted(seen - allowed)}"
     assert not seen & (set(S.FRESH["val"]) | set(S.FRESH["test"]))
 
 
