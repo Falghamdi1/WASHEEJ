@@ -2,11 +2,11 @@
  "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
  "note": "doc 27a and its scripts; never edited once a validation output exists",
  "files": {
-  "docs/program/27a_Missing_Source_V2_Validation_Reading.md": "cbf21a40155149fa350d2f3a6d9e767cfb9071ffb30d8ee2dbd7ed1ed27155a5",
+  "docs/program/27a_Missing_Source_V2_Validation_Reading.md": "1eca2b9fa101f404fbf308da4be98ac822210ce8ad5e85cdafd513e4f024a712",
   "docs/program/27a_validation/bounds_val.py": "eb2719b67f6c4166d693e37de2c58e1e2635df79c78d1dfd9664367f06671cab",
   "docs/program/27a_validation/keyerr_check.py": "cdd415916738d2384b679a549e12518bddc00447936307f77ec96f51f44ed4b5",
   "docs/program/27a_validation/pincheck.py": "b2791b4aa7c42d27543c0e62b8ad1359bdfe93870508db486cbb042fb931e8e9",
-  "docs/program/27a_validation/score.py": "ace1e3bd1778fa5b8c8192e087ac41e53a79f6a091bd5566d7c1292888c30483",
+  "docs/program/27a_validation/score.py": "d331950581b5cf07c1df660790d39e7d6d11dd29ced403fee695d6fbedb88afa",
   "docs/program/27a_validation/states_check.py": "9623404084d231510ee71d069953614da7a7d5b8661d3e9c3a352fd6a5aa23f0",
   "docs/program/27a_validation/v1_val.py": "06dcbe77b0d6be9f091374fa5849c52dfe46c49e96fcb464a8b896c753bc1034"
  }
