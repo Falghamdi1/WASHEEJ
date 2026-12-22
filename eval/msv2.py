@@ -11,6 +11,10 @@
                                                   V6: guardrails 1-10, both units, v2 on against off (same S4 setting)
   python -m eval.msv2 audit --dataset NAME        V4 and V8: the Phase 8b audit with the stratum and the customer-only
                                                   mode, v2 on; A, C and C2 on the same rows
+  python -m eval.msv2 idcheck                     generator identity check at the freeze commit (after the freeze)
+  python -m eval.msv2 generate --split val|heldout
+                                                  validation data after the freeze and an identical check; held-out
+                                                  data after a validation go; never regenerates
 
 Reads no hidden label. Run under eval.guarded_run, one job at a time.
 """
@@ -511,6 +515,108 @@ def audit_variant(base, sample, origin, full, source: str, mode: str) -> dict:
                 failures=dict(failures))
 
 
+# ===================================================================================== data (section 6, section 8 steps 4-6)
+# Validation data (72027-72029) are generated only after the freeze and an identical generator check made at the freeze
+# commit; held-out data (72030-72036) only after a validation go. The freeze and the go / no-go write their records in
+# separate steps (each a separate approval); these commands only read them. Nothing here scores or reads the new data.
+FREEZE = OUT / "msv2_freeze.json"                 # section 8 step 4: {"commit": ..., "files": {path: sha256}, ...}, once
+IDCHECK = OUT / "msv2_idcheck.json"               # section 6: val1 regenerated under ID_NAME, compared table by table
+VALIDATION_GO = OUT / "msv2_validation_go.json"   # section 7: {"go": true | false, ...}, written by the go / no-go
+ID_SOURCE, ID_NAME = "team_v41_central_val1", "team_v41_central_val1_msv2id"
+GENERATOR = "washeej.sim.team_generator_v3"
+
+
+def _git(*a: str) -> str:
+    return subprocess.run(["git", *a], cwd=config.ROOT, capture_output=True, text=True, check=True).stdout.strip()
+
+
+def _read(path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def code_since_freeze(freeze: dict | None) -> tuple[bool, bool]:
+    """(washeej/ or eval/ differs from the freeze commit, uncommitted changes under washeej/ or eval/)."""
+    if freeze is None:
+        return False, False
+    changed = bool(_git("diff", "--name-only", freeze["commit"], "HEAD", "--", "washeej", "eval"))
+    return changed, bool(_git("status", "--porcelain", "--", "washeej", "eval"))
+
+
+def generation_plan(split: str, freeze: dict | None, code_changed: bool, dirty: bool, idcheck: dict | None,
+                    go: dict | None, exists) -> list[tuple[str, int]]:
+    """The (name, seed) pairs still to generate for a split, after every precondition of section 8 steps 4-6."""
+    from eval.msv2_seeds import HELD_OUT, SEED_OF, VALIDATION
+    assert split in ("val", "heldout"), split
+    assert freeze is not None, "no freeze record: validation and held-out data are generated only after the freeze"
+    assert not code_changed, "code under washeej/ or eval/ differs from the freeze commit"
+    assert not dirty, "there are uncommitted changes under washeej/ or eval/"
+    assert idcheck is not None and idcheck.get("identical") is True and idcheck.get("frozen_commit") == freeze["commit"], \
+        "no identical generator identity check at the freeze commit"
+    if split == "heldout":
+        assert go is not None and go.get("go") is True, "held-out data are generated only after a validation go"
+    names = VALIDATION if split == "val" else HELD_OUT
+    return [(n, SEED_OF[n]) for n in names if not exists(n)]
+
+
+def generator_command(name: str, seed: int) -> list[str]:
+    """The frozen v3.1 generator with its defaults (val2's settings, checked by a test); only name and seed are given."""
+    return [sys.executable, "-m", GENERATOR, name, "--seed", str(seed)]
+
+
+def main_idcheck(args) -> None:
+    """Generator identity check at the freeze commit: val1 regenerated under ID_NAME with its own seed, every table and
+    meta file compared with val1's (each folder's name masked). Recorded once."""
+    from eval import s4_agent as S
+    freeze = _read(FREEZE)
+    assert freeze is not None, "the identity check runs only after the freeze"
+    changed, dirty = code_since_freeze(freeze)
+    assert not changed and not dirty, "code under washeej/ or eval/ differs from the freeze commit"
+    assert not IDCHECK.exists(), "the identity check is recorded once"
+    root = config.SYNTH
+    assert not (root / ID_NAME).exists(), f"{ID_NAME} exists: the check regenerates it now"
+    seed = json.loads((root / ID_SOURCE / "meta" / "v3_config.json").read_text(encoding="utf-8"))["seed"]
+    subprocess.run(generator_command(ID_NAME, seed), cwd=config.ROOT, check=True)
+    res = dict(label=config.SYNTHETIC_LABEL, frozen_commit=freeze["commit"], source=ID_SOURCE, regenerated=ID_NAME, seed=seed,
+               **S.compare_tables(root / ID_SOURCE, root / ID_NAME, ID_SOURCE, ID_NAME))
+    meta = {}
+    for p in sorted((root / ID_SOURCE / "meta").glob("*.json")):
+        x = json.loads(p.read_text(encoding="utf-8").replace(ID_SOURCE, "<NAME>"))
+        y = json.loads((root / ID_NAME / "meta" / p.name).read_text(encoding="utf-8").replace(ID_NAME, "<NAME>"))
+        meta[p.name] = sorted(k for k in set(x) | set(y) if x.get(k) != y.get(k)) if isinstance(x, dict) else (x != y)
+    res["meta_fields_that_differ"] = meta
+    res["identical"] = not res["differ"] and not res["only_in_one"]
+    IDCHECK.write_text(json.dumps(res, indent=1), encoding="utf-8")
+    print(json.dumps({k: v for k, v in res.items() if k != "label"}, indent=1))
+
+
+def main_generate(args) -> None:
+    """Generate one split's datasets (an existing one is never regenerated), then record each one's seed, settings check
+    against val2 and file hashes. Prints names and counts only; no content of the new data is read or shown."""
+    import hashlib
+    freeze = _read(FREEZE)
+    changed, dirty = code_since_freeze(freeze)
+    plan = generation_plan(args.split, freeze, changed, dirty, _read(IDCHECK), _read(VALIDATION_GO),
+                           lambda n: (config.SYNTH / n).exists())
+    for name, seed in plan:
+        subprocess.run(generator_command(name, seed), cwd=config.ROOT, check=True)
+        print("generated", name, seed, flush=True)
+    from eval.msv2_seeds import HELD_OUT, SEED_OF, VALIDATION
+    names = VALIDATION if args.split == "val" else HELD_OUT
+    ref = json.loads((config.SYNTH / "team_v41_central_val2" / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+    res = dict(label=config.SYNTHETIC_LABEL, split=args.split, frozen_commit=freeze["commit"], generated_now=[n for n, _ in plan],
+               datasets={})
+    for name in names:
+        d = config.SYNTH / name
+        cfg = json.loads((d / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+        assert cfg.get("seed") == SEED_OF[name], (name, cfg.get("seed"))
+        files = {str(f.relative_to(d)).replace("\\", "/"): hashlib.sha256(f.read_bytes()).hexdigest()
+                 for f in sorted(d.rglob("*")) if f.is_file()}
+        res["datasets"][name] = dict(seed=SEED_OF[name], settings_differ_from_val2=sorted(
+            k for k in set(cfg) | set(ref) if cfg.get(k) != ref.get(k)), files=files)
+        print(name, SEED_OF[name], "differs from val2 in:", res["datasets"][name]["settings_differ_from_val2"], len(files), "files")
+    (OUT / f"msv2_data_{args.split}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -530,9 +636,13 @@ def main() -> None:
     u = sub.add_parser("audit")
     u.add_argument("--dataset", required=True)
     u.add_argument("--sources", nargs="+")
+    sub.add_parser("idcheck")
+    g = sub.add_parser("generate")
+    g.add_argument("--split", choices=("val", "heldout"), required=True)
     args = ap.parse_args()
     {"record": main_record, "bounds": main_bounds, "bounds-summary": main_summary, "cases": main_cases,
-     "complete": main_complete, "judge": main_judge, "audit": main_audit}[args.cmd](args)
+     "complete": main_complete, "judge": main_judge, "audit": main_audit,
+     "idcheck": main_idcheck, "generate": main_generate}[args.cmd](args)
 
 
 if __name__ == "__main__":

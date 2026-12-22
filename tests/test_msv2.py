@@ -473,11 +473,12 @@ def test_new_seeds_are_free_everywhere_and_in_the_generators_validation_split():
 
 
 def test_generator_settings_match_the_development_validation_datasets():
-    """The generator's command-line defaults give val2's settings; only the seed (and the start it draws) may differ."""
+    """The generator's command-line defaults (team_generator_v3 __main__: --n 1000, --months 48, central, 0.08, external
+    credit) give val2's settings; only the seed and the start month the seed draws may differ."""
     from washeej.sim.team_generator_v3 import V3Config
     ref = json.loads((config.SYNTH / VAL2 / "meta" / "v3_config.json").read_text(encoding="utf-8"))
-    cfg = dict(V3Config(split="val").__dict__)
-    assert {k: (cfg[k], ref.get(k)) for k in cfg if cfg[k] != ref.get(k)} == {}
+    cfg = dict(V3Config(n_customers=1000, months=48, regime="central", decline_share=0.08, external_credit=True, split="val").__dict__)
+    assert {k: (cfg[k], ref.get(k)) for k in cfg if k != "start" and cfg[k] != ref.get(k)} == {}
     assert H.generator_command("team_msv2_val_1", 72027)[-4:] == ["washeej.sim.team_generator_v3", "team_msv2_val_1", "--seed", "72027"]
 
 
