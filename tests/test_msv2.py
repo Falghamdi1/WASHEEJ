@@ -409,3 +409,80 @@ def test_v7_missing_items_carry_no_figure_and_reports_pass_the_gate(kw, trig, s4
     assert check(en, dx, a) == [] and apply_gate(en, dx, a).passed
     if s4 == "GE":      # doc 27 amendment A2 (22 Dec 2026): Arabic is judged with Part G and E on, the deployed setting
         assert check(ar, dx, a) == []
+
+
+# ===================================================================================== data: validation and held-out seeds
+# Protocol section 6 and section 8 steps 4-6: validation data (72027-72029) only after the freeze and an identical generator
+# check at the freeze commit; held-out data (72030-72036) only after a validation go; an existing dataset is never regenerated.
+def _freeze():
+    return dict(commit="abc123")
+
+
+def _idc(identical=True, commit="abc123"):
+    return dict(identical=identical, frozen_commit=commit)
+
+
+def _never(name):
+    return False
+
+
+def test_data_generation_refuses_before_the_freeze():
+    with pytest.raises(AssertionError, match="freeze"):
+        H.generation_plan("val", None, False, False, _idc(), None, _never)
+    with pytest.raises(AssertionError, match="freeze"):
+        H.generation_plan("heldout", None, False, False, _idc(), dict(go=True), _never)
+
+
+@pytest.mark.parametrize("changed,dirty", [(True, False), (False, True)])
+def test_data_generation_refuses_on_code_changed_since_the_freeze(changed, dirty):
+    with pytest.raises(AssertionError):
+        H.generation_plan("val", _freeze(), changed, dirty, _idc(), None, _never)
+
+
+@pytest.mark.parametrize("idc", [None, _idc(identical=False), _idc(commit="older")])
+def test_data_generation_needs_an_identical_generator_check_at_the_freeze_commit(idc):
+    with pytest.raises(AssertionError, match="identity"):
+        H.generation_plan("val", _freeze(), False, False, idc, None, _never)
+
+
+@pytest.mark.parametrize("go", [None, dict(go=False), dict()])
+def test_held_out_data_need_a_validation_go(go):
+    with pytest.raises(AssertionError, match="validation go"):
+        H.generation_plan("heldout", _freeze(), False, False, _idc(), go, _never)
+
+
+def test_generation_plan_gives_the_registered_names_and_seeds_and_never_regenerates():
+    from eval.msv2_seeds import HELD_OUT
+    assert H.generation_plan("val", _freeze(), False, False, _idc(), None, lambda n: n == "team_msv2_val_2") == [
+        ("team_msv2_val_1", 72027), ("team_msv2_val_3", 72029)]
+    assert H.generation_plan("heldout", _freeze(), False, False, _idc(), dict(go=True), _never) == list(
+        zip(HELD_OUT, range(72030, 72037)))
+    with pytest.raises(AssertionError):
+        H.generation_plan("test", _freeze(), False, False, _idc(), dict(go=True), _never)
+
+
+def test_new_seeds_are_free_everywhere_and_in_the_generators_validation_split():
+    from eval import msv2_seeds as MV2
+    from eval import s2_seeds, s4_agent, s6_seeds
+    from washeej.sim.team_generator_v3 import SPLIT_OF_SEEDS
+    new = set(MV2.ALL)
+    assert len(new) == len(MV2.ALL) == 10 and new == set(range(72027, 72037))
+    assert not new & MV2.USED_ELSEWHERE
+    assert not new & set(s2_seeds.USED) and not new & set(s6_seeds.USED) and not new & set(s4_agent.HELD_OUT_SEEDS)
+    assert {SPLIT_OF_SEEDS.get(s // 1000) for s in new} == {"val"}
+
+
+def test_generator_settings_match_the_development_validation_datasets():
+    """The generator's command-line defaults give val2's settings; only the seed (and the start it draws) may differ."""
+    from washeej.sim.team_generator_v3 import V3Config
+    ref = json.loads((config.SYNTH / VAL2 / "meta" / "v3_config.json").read_text(encoding="utf-8"))
+    cfg = dict(V3Config(split="val").__dict__)
+    assert {k: (cfg[k], ref.get(k)) for k in cfg if cfg[k] != ref.get(k)} == {}
+    assert H.generator_command("team_msv2_val_1", 72027)[-4:] == ["washeej.sim.team_generator_v3", "team_msv2_val_1", "--seed", "72027"]
+
+
+def test_no_validation_or_held_out_data_exist_before_their_records():
+    from eval.msv2_seeds import HELD_OUT, VALIDATION
+    assert H.FREEZE.exists() or not any((config.SYNTH / n).exists() for n in VALIDATION + HELD_OUT), "data exist before the freeze"
+    go = json.loads(H.VALIDATION_GO.read_text(encoding="utf-8")) if H.VALIDATION_GO.exists() else {}
+    assert go.get("go") is True or not any((config.SYNTH / n).exists() for n in HELD_OUT), "held-out data exist without a go"
