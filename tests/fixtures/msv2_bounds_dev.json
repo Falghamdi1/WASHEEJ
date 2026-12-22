@@ -1,0 +1,141 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "datasets": {
+  "team_v41_central_dev1": {
+   "alerts": 5600,
+   "checks": 87424,
+   "violations": [],
+   "tools_changed_without_a_mark": {
+    "states": 1
+   },
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  },
+  "team_v41_central_dev2": {
+   "alerts": 5440,
+   "checks": 85112,
+   "violations": [],
+   "tools_changed_without_a_mark": {},
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  },
+  "team_v41_central_dev3": {
+   "alerts": 5531,
+   "checks": 86350,
+   "violations": [],
+   "tools_changed_without_a_mark": {},
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  },
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "checks": 88464,
+   "violations": [],
+   "tools_changed_without_a_mark": {},
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  },
+  "team_v41_central_val2": {
+   "alerts": 5510,
+   "checks": 86680,
+   "violations": [],
+   "tools_changed_without_a_mark": {
+    "states": 2
+   },
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  },
+  "team_v41_central_val3": {
+   "alerts": 5624,
+   "checks": 87868,
+   "violations": [],
+   "tools_changed_without_a_mark": {},
+   "sources": [
+    "arrears",
+    "avg_balance",
+    "credit_use",
+    "digital",
+    "ecommerce",
+    "failed_txns",
+    "interactions",
+    "loan_balances",
+    "outflows",
+    "own_transfers",
+    "payroll",
+    "pos",
+    "product_register",
+    "recorded_headcount"
+   ]
+  }
+ }
+}
