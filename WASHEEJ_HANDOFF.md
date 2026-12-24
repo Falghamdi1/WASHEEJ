@@ -12,6 +12,7 @@
 
 **Read first, in this order:** `CLAUDE.md` (non-negotiables, binding), this file, `deliverables/detection_loop/01_Final_Report.md` (the current headline metrics), `deliverables/early_detection_research/01_Research_Report.md`, `deliverables/early_detection_impl/01_Results.md`, `deliverables/radar_integration/04_Integration_Proposal.md` and `06_J1_Results.md`.
 **Update 28 Nov 2026:** sections 0 to 13 describe the state on 24 Nov. **Section 14** adds the Program Phase 7 results and the current git state. Work done between them (the data-intelligence program, generator v4 and Program Phase 6) is recorded in `deliverables/data_intelligence/01` to `19`, not in this file. Phase 7 changed nothing in the detection engine, the application or the demo.
+**Update 25 Dec 2026:** **section 15** gives the git state and the open items as of 25 Dec; the list in §11 and the steps in §12 are from 24 Nov. Work after 28 Nov (the post-hackathon program, Stages 2 to 8, closed 19 Dec, and the missing-source v2 attempt, NO-GO on 25 Dec) is recorded in `docs/program/01_Roadmap.md`, not in this file.
 **Stale document:** `IMPLEMENTATION_STATUS.md` was last updated 17 Nov 2026 [V] and describes the older weekly path. Trust this file and the dated reports over it.
 
 ---
@@ -450,7 +451,7 @@ From `CLAUDE.md` [V]:
 - Radar audit and comparison; J1 and J1b (negative).
 - Demo videos: final Arabic and English MP4s in `deliverables/demo_video/`. MP4s are not tracked in Git; rebuild with `deliverables/demo_video/tools/build_mix.py` and Remotion (`03_Production_Notes.md`).
 
-**Remaining or open:**
+**Remaining or open (24 Nov; the current list is in section 15):**
 1. **Push decision:** `main` is 3 commits ahead of `origin/main`; `demo-video` and `j1b-model-second-trigger` are unmerged. Nothing pushes without the user's instruction.
 2. **Untracked research outputs** (19 files): commit them, ignore them, or delete them. The user decides.
 3. **Blind review by people outside the team** (E6). Never run; recommended by every report.
@@ -569,3 +570,39 @@ From `CLAUDE.md` [V]:
   - no probability on the RM screen (D-2);
   - the user's approval.
 - **Running the engine.** Scoring the engine on new datasets needs at most 3 workers on this machine: 6 ran out of memory. The 60 test datasets took about 5 hours.
+
+---
+
+## 15. Current state and open items, 25 Dec 2026
+
+### 15.1 Git state [V]
+
+Every local branch is on GitHub (`origin`); none has unpushed commits.
+
+| Branch | Head | What it holds |
+|---|---|---|
+| `main` | `24f6dd8` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code) |
+| `post-hackathon` | `2b09c06` | The program branch; merged into `main` |
+| `demo-ui` | `0ae91ef` | The branch the demo runs from |
+| `missing-source-v2` | `60b29ca` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts and record. Not merged: validation NO-GO |
+| `demo-video` | `55770cd` | Remotion project, scripts, narration clips, font licence. Not merged; based on `521647b`. MP4s are not tracked |
+| `washeej-next-phases`, `p8-agent`, `live-simulation`, `platform-evolution` | `c850193`, `c4c8d03`, `f5a6da4`, `5b6db31` | Older work branches |
+
+Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G and E; the user's decision of 16 Dec). `WASHEEJ_MODEL_E2` (on only when `V2G`) and `WASHEEJ_AGENT_P8` (on only when `D`) are off unless set. `WASHEEJ_MISSING_V2` exists only on `missing-source-v2`.
+
+### 15.2 Open items
+
+1. **Failing test [V, 22 Dec]:** `tests/test_s2_harness.py::test_frozen_model_scores_equal_a_refit_free_reload` crashes inside LightGBM, also when run alone (seen on `missing-source-v2`; not yet rerun on `main`). Not diagnosed.
+2. **Arabic local-model report [R]:** avoid the "In Arabic" local-model button in a live demo. In a recheck on 20 Dec (Stage 4 parts G and E on), the 28 Nov symptoms no longer reached the screen: repeated statements and wrong-direction percentages were blocked. Drafts that pass can still state counter-evidence one-sidedly. A gate rule for it (G4) was tried on 20 Dec and reverted on 21 Dec by the user's decision; it stays a known limitation.
+3. **Native-speaker review of the Arabic UI wording.** Pending since 21 Nov.
+4. **Demo video [V]:** the narration clips on `demo-video` are Microsoft neural voices made with edge-tts. `deliverables/demo_video/03_Production_Notes.md` says to check Microsoft's terms before public release or to switch to the offline Piper voices. The branch was pushed on 25 Dec on the user's instruction with that check still open. The notes also still list a human listening pass.
+5. **Untracked research outputs [V]** in the `WASHEEJ_HANDOVER` folder (the early-research case and feature tables, and the `early_impl/`, `early_v3/` and `data_intelligence/` result folders): commit them, ignore them or delete them. The user decides.
+6. **Independent review [R]:** a banking-domain reviewer and pilot data are not available (D-6 and D-7, `deliverables/data_intelligence/13_Architecture_Review.md`). The blind review (E6) has not been run, so every result stays labelled synthetic and not reviewed by a banking expert.
+7. **Independent Arabic labels and notes** (Phase E, E3). Not done.
+8. **Generator [R]:** v4 (frozen 27 Nov, `deliverables/data_intelligence/15` to `17`) added payer-level migration and late or backfilled feeds. Quiet exits with a partial footprint (E4) were not added: v4 kept the v3.1 footprint regimes unchanged on purpose.
+9. **Platform brief of 29 Nov [R]:** the digital engagement experiment and the model evaluation have not started (`docs/platform/04_Status.md`).
+10. **Missing-source handling [V]:** v2 failed validation item V4 and is dropped under its protocol (`docs/program/27_Missing_Source_V2_Protocol.md`). A new attempt needs a new protocol, fresh seeds and the user's approval. Seeds 72030–72036 are registered in `eval/msv2_seeds.py` and unused.
+11. **Old, low priority:** the weekly-path open issues (`docs/DETECTION.md` §5) and the per-sector Hijri retest on the remaining 13 sectors.
+12. **Stale document:** `IMPLEMENTATION_STATUS.md`, last changed on 17 Nov.
+
+Nothing is pushed or merged without the user's instruction.
