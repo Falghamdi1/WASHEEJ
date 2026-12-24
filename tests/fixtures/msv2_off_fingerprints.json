@@ -1,0 +1,42 @@
+{
+ "start_commit": "1e530ea",
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "unset": {
+  "team_v1": {
+   "alerts": 200,
+   "sha256": "7cdf311d237ee8d6eae0e71a6c4a58081af51d1bd9436b0a6963ebb8bfdcc58a",
+   "gate_passed": 200,
+   "questions_checked": 200
+  },
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "sha256": "72b7ab1b8b0c5369b0e898448d807df0fd8439fa5851ec98b401f84af1b949da",
+   "gate_passed": 5652,
+   "questions_checked": 5652
+  },
+  "dev": {
+   "alerts": 324,
+   "sha256": "c3032e0c6843083944ed610ddf75623411730f8cf2fd9b79785b03c25cdc6e0b",
+   "gate_passed": 324
+  }
+ },
+ "GE": {
+  "team_v1": {
+   "alerts": 200,
+   "sha256": "afab649389f791b5297c2a510fc50202eff34b7258e6bd8c215d23df005135dd",
+   "gate_passed": 200,
+   "questions_checked": 200
+  },
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "sha256": "ea88c4042b6ffc7b8c1dd2fe003f24702842091eb5790d1423c31d014682feef",
+   "gate_passed": 5652,
+   "questions_checked": 5652
+  },
+  "dev": {
+   "alerts": 324,
+   "sha256": "7192884e64d8c174392c375aa60292789c0c39a4e20eba95f17ade0387400892",
+   "gate_passed": 324
+  }
+ }
+}
