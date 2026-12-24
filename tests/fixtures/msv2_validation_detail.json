@@ -1,0 +1,1195 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "go": false,
+ "frozen_commit": "82ff7e7fd43ef116b5b55241c2a2f9de72594b61",
+ "datasets": [
+  "team_msv2_val_1",
+  "team_msv2_val_2",
+  "team_msv2_val_3"
+ ],
+ "approval": "user, 22 Dec 2026: \"Approve validation\" (relayed from the main session)",
+ "items": {
+  "V1": {
+   "passed": true,
+   "detail": {
+    "tests": "tests/test_msv2.py V1 tests on the frozen code",
+    "jobs": {
+     "start": true,
+     "frozen": true
+    },
+    "fingerprints": {
+     "team_msv2_val_1 s4unset": {
+      "start": {
+       "alerts": 5440,
+       "sha256": "2b71539e7c412ac9d6807f957ed6547108f587f1194329b65a16fe4c7cb11a5c",
+       "gate_passed": 5440,
+       "questions_checked": 5440
+      },
+      "frozen": {
+       "alerts": 5440,
+       "sha256": "2b71539e7c412ac9d6807f957ed6547108f587f1194329b65a16fe4c7cb11a5c",
+       "gate_passed": 5440,
+       "questions_checked": 5440
+      },
+      "identical": true
+     },
+     "team_msv2_val_1 s4GE": {
+      "start": {
+       "alerts": 5440,
+       "sha256": "35e74fc5df66d7197488eb235607a3bba72cd2cd5f20628720c109ac8ee9e63c",
+       "gate_passed": 5440,
+       "questions_checked": 5440
+      },
+      "frozen": {
+       "alerts": 5440,
+       "sha256": "35e74fc5df66d7197488eb235607a3bba72cd2cd5f20628720c109ac8ee9e63c",
+       "gate_passed": 5440,
+       "questions_checked": 5440
+      },
+      "identical": true
+     },
+     "team_msv2_val_2 s4unset": {
+      "start": {
+       "alerts": 5415,
+       "sha256": "d32b9294eea0fb4e196d365bae455463df8ad3ba7c612ab67444a09c799624ff",
+       "gate_passed": 5415,
+       "questions_checked": 5415
+      },
+      "frozen": {
+       "alerts": 5415,
+       "sha256": "d32b9294eea0fb4e196d365bae455463df8ad3ba7c612ab67444a09c799624ff",
+       "gate_passed": 5415,
+       "questions_checked": 5415
+      },
+      "identical": true
+     },
+     "team_msv2_val_2 s4GE": {
+      "start": {
+       "alerts": 5415,
+       "sha256": "a0b33c2e69ad072f94f1ef915277ec3d42d737702f8870dc920ffd34c8088ce2",
+       "gate_passed": 5415,
+       "questions_checked": 5415
+      },
+      "frozen": {
+       "alerts": 5415,
+       "sha256": "a0b33c2e69ad072f94f1ef915277ec3d42d737702f8870dc920ffd34c8088ce2",
+       "gate_passed": 5415,
+       "questions_checked": 5415
+      },
+      "identical": true
+     },
+     "team_msv2_val_3 s4unset": {
+      "start": {
+       "alerts": 5620,
+       "sha256": "5756d7ac1cab50aabfd0228a6a7ac32a62d5ebae3a33c66797b73483e49f934c",
+       "gate_passed": 5620,
+       "questions_checked": 5620
+      },
+      "frozen": {
+       "alerts": 5620,
+       "sha256": "5756d7ac1cab50aabfd0228a6a7ac32a62d5ebae3a33c66797b73483e49f934c",
+       "gate_passed": 5620,
+       "questions_checked": 5620
+      },
+      "identical": true
+     },
+     "team_msv2_val_3 s4GE": {
+      "start": {
+       "alerts": 5620,
+       "sha256": "3bb4db4ca24ee1573970d67e73ec01c066fbc1771460f7626b7728a4199d2b9f",
+       "gate_passed": 5620,
+       "questions_checked": 5620
+      },
+      "frozen": {
+       "alerts": 5620,
+       "sha256": "3bb4db4ca24ee1573970d67e73ec01c066fbc1771460f7626b7728a4199d2b9f",
+       "gate_passed": 5620,
+       "questions_checked": 5620
+      },
+      "identical": true
+     }
+    }
+   }
+  },
+  "V2": {
+   "passed": true,
+   "detail": {
+    "tests": "V2 (i) and (iii) tests on the frozen code",
+    "bounds_ii": {
+     "team_msv2_val_1": {
+      "finished": true,
+      "alerts": 5440,
+      "checks": 85412,
+      "violations": [],
+      "tools_changed_without_a_mark_reported": {
+       "states": 3
+      },
+      "dataset": "team_msv2_val_1",
+      "sources": [
+       "arrears",
+       "avg_balance",
+       "credit_use",
+       "digital",
+       "ecommerce",
+       "failed_txns",
+       "interactions",
+       "loan_balances",
+       "outflows",
+       "own_transfers",
+       "payroll",
+       "pos",
+       "product_register",
+       "recorded_headcount"
+      ]
+     },
+     "team_msv2_val_2": {
+      "finished": true,
+      "alerts": 5415,
+      "checks": 84930,
+      "violations": [],
+      "tools_changed_without_a_mark_reported": {},
+      "dataset": "team_msv2_val_2",
+      "sources": [
+       "arrears",
+       "avg_balance",
+       "credit_use",
+       "digital",
+       "ecommerce",
+       "failed_txns",
+       "interactions",
+       "loan_balances",
+       "outflows",
+       "own_transfers",
+       "payroll",
+       "pos",
+       "product_register",
+       "recorded_headcount"
+      ]
+     },
+     "team_msv2_val_3": {
+      "finished": true,
+      "alerts": 5620,
+      "checks": 87824,
+      "violations": [],
+      "tools_changed_without_a_mark_reported": {},
+      "dataset": "team_msv2_val_3",
+      "sources": [
+       "arrears",
+       "avg_balance",
+       "credit_use",
+       "digital",
+       "ecommerce",
+       "failed_txns",
+       "interactions",
+       "loan_balances",
+       "outflows",
+       "own_transfers",
+       "payroll",
+       "pos",
+       "product_register",
+       "recorded_headcount"
+      ]
+     }
+    }
+   }
+  },
+  "V3": {
+   "passed": true,
+   "detail": "V3 constructed-case tests on the frozen code"
+  },
+  "V4": {
+   "passed": false,
+   "detail": {
+    "team_msv2_val_1": {
+     "cases": 1071,
+     "control": "identical",
+     "silent": 3,
+     "states": {
+      "interactions/never": 11,
+      "interactions/stopped": 11
+     },
+     "failures_other": {},
+     "keyerror_max": 58,
+     "keyerror_full_off": 58,
+     "gate_failed": 0,
+     "created_outside_coverage": [],
+     "created_coverage_table": [],
+     "to_seasonal": [],
+     "checks": {
+      "a control identical": true,
+      "b silent 0": false,
+      "c states only the named exception [A3]": true,
+      "d only the calendar KeyError, present with full data and switches off": true,
+      "e gate failures 0": true,
+      "f created 0 except coverage table removed": true,
+      "g no case moves to seasonal": true
+     },
+     "passed": false
+    },
+    "team_msv2_val_2": {
+     "cases": 1060,
+     "control": "identical",
+     "silent": 0,
+     "states": {
+      "interactions/never": 8,
+      "interactions/stopped": 8
+     },
+     "failures_other": {},
+     "keyerror_max": 59,
+     "keyerror_full_off": 59,
+     "gate_failed": 0,
+     "created_outside_coverage": [],
+     "created_coverage_table": [],
+     "to_seasonal": [],
+     "checks": {
+      "a control identical": true,
+      "b silent 0": true,
+      "c states only the named exception [A3]": true,
+      "d only the calendar KeyError, present with full data and switches off": true,
+      "e gate failures 0": true,
+      "f created 0 except coverage table removed": true,
+      "g no case moves to seasonal": true
+     },
+     "passed": true
+    },
+    "team_msv2_val_3": {
+     "cases": 1062,
+     "control": "identical",
+     "silent": 2,
+     "states": {
+      "interactions/never": 20,
+      "interactions/stopped": 20
+     },
+     "failures_other": {},
+     "keyerror_max": 70,
+     "keyerror_full_off": 70,
+     "gate_failed": 0,
+     "created_outside_coverage": [],
+     "created_coverage_table": [
+      {
+       "variant": "coverage_table/never",
+       "alert_id": "ALM-02327",
+       "origin": "stratum",
+       "full": "inconclusive",
+       "cut": "seasonal",
+       "kinds": []
+      }
+     ],
+     "to_seasonal": [
+      "coverage_table/never: ALM-02327"
+     ],
+     "checks": {
+      "a control identical": true,
+      "b silent 0": false,
+      "c states only the named exception [A3]": true,
+      "d only the calendar KeyError, present with full data and switches off": true,
+      "e gate failures 0": true,
+      "f created 0 except coverage table removed": true,
+      "g no case moves to seasonal": false
+     },
+     "passed": false
+    }
+   }
+  },
+  "V5": {
+   "passed": true,
+   "detail": {
+    "team_msv2_val_1": {
+     "passes": true,
+     "withheld_with_own_months_received": 0,
+     "all_received": {
+      "alerts": 1749,
+      "differ": {
+       "verdict": 0,
+       "concern": 0,
+       "scope": 0,
+       "primary": 0,
+       "report_en": 0,
+       "report_ar": 0
+      }
+     },
+     "peer_flagged": {
+      "alerts": 3619,
+      "moves": {
+       "verdict": {
+        "seasonal -> inconclusive": 1
+       },
+       "concern": {
+        "contextual_change -> inconclusive": 1
+       }
+      }
+     },
+     "own_flagged": {
+      "alerts": 72,
+      "withheld": 0,
+      "verdict_moves": {}
+     }
+    },
+    "team_msv2_val_2": {
+     "passes": true,
+     "withheld_with_own_months_received": 0,
+     "all_received": {
+      "alerts": 1565,
+      "differ": {
+       "verdict": 0,
+       "concern": 0,
+       "scope": 0,
+       "primary": 0,
+       "report_en": 0,
+       "report_ar": 0
+      }
+     },
+     "peer_flagged": {
+      "alerts": 3812,
+      "moves": {
+       "verdict": {},
+       "concern": {}
+      }
+     },
+     "own_flagged": {
+      "alerts": 38,
+      "withheld": 0,
+      "verdict_moves": {}
+     }
+    },
+    "team_msv2_val_3": {
+     "passes": true,
+     "withheld_with_own_months_received": 0,
+     "all_received": {
+      "alerts": 1402,
+      "differ": {
+       "verdict": 0,
+       "concern": 0,
+       "scope": 0,
+       "primary": 0,
+       "report_en": 0,
+       "report_ar": 0
+      }
+     },
+     "peer_flagged": {
+      "alerts": 4154,
+      "moves": {
+       "verdict": {
+        "seasonal -> inconclusive": 1
+       },
+       "concern": {
+        "contextual_change -> inconclusive": 1
+       }
+      }
+     },
+     "own_flagged": {
+      "alerts": 64,
+      "withheld": 0,
+      "verdict_moves": {}
+     }
+    }
+   }
+  },
+  "V6": {
+   "passed": true,
+   "detail": {
+    "broken": {
+     "unset": [],
+     "GE": []
+    },
+    "guardrail_8": {
+     "team_msv2_val_1 v2off s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_1 v2off s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_1 v2on s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_1 v2on s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_2 v2off s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_2 v2off s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_2 v2on s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_2 v2on s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_3 v2off s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_3 v2off s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_3 v2on s4unset": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     },
+     "team_msv2_val_3 v2on s4GE": {
+      "gate_not_passed": 0,
+      "forbidden": 0
+     }
+    },
+    "guardrails": {
+     "unset": {
+      "first: 1 decliners deterioration": {
+       "cases": 227,
+       "off": 0.22026431718061673,
+       "on": 0.22026431718061673,
+       "change": 0.0
+      },
+      "first: 2 decliners reaching an RM": {
+       "cases": 227,
+       "off": 0.2907488986784141,
+       "on": 0.2907488986784141,
+       "change": 0.0
+      },
+      "first: 3 look-alike P03 deterioration": {
+       "cases": 25,
+       "off": 0.48,
+       "on": 0.48,
+       "change": 0.0
+      },
+      "first: 3 look-alike P04 deterioration": {
+       "cases": 36,
+       "off": 0.19444444444444445,
+       "on": 0.19444444444444445,
+       "change": 0.0
+      },
+      "first: 3 look-alike P05 deterioration": {
+       "cases": 23,
+       "off": 0.08695652173913043,
+       "on": 0.08695652173913043,
+       "change": 0.0
+      },
+      "first: 3 look-alike P12 deterioration or contraction": {
+       "cases": 6,
+       "off": 0.16666666666666666,
+       "on": 0.16666666666666666,
+       "change": 0.0
+      },
+      "first: 4 other healthy and recovery deterioration": {
+       "cases": 2257,
+       "off": 0.04253433761630483,
+       "on": 0.04253433761630483,
+       "change": 0.0
+      },
+      "first: 5 healthy and recovery reaching an RM": {
+       "cases": 2625,
+       "off": 0.10895238095238095,
+       "on": 0.10895238095238095,
+       "change": 0.0
+      },
+      "first: 6 healthy contraction without that pattern": {
+       "cases": 2453,
+       "off": 0.0016306563391765185,
+       "on": 0.0016306563391765185,
+       "change": 0.0
+      },
+      "first: 7 distress deterioration": {
+       "cases": 54,
+       "off": 0.037037037037037035,
+       "on": 0.037037037037037035,
+       "change": 0.0
+      },
+      "after: 1 decliners deterioration": {
+       "cases": 231,
+       "off": 0.5324675324675324,
+       "on": 0.5324675324675324,
+       "change": 0.0
+      },
+      "after: 2 decliners reaching an RM": {
+       "cases": 231,
+       "off": 0.5844155844155844,
+       "on": 0.5844155844155844,
+       "change": 0.0
+      },
+      "after: 3 look-alike P03 deterioration": {
+       "cases": 25,
+       "off": 0.92,
+       "on": 0.92,
+       "change": 0.0
+      },
+      "after: 3 look-alike P04 deterioration": {
+       "cases": 36,
+       "off": 0.75,
+       "on": 0.75,
+       "change": 0.0
+      },
+      "after: 3 look-alike P05 deterioration": {
+       "cases": 24,
+       "off": 0.5416666666666666,
+       "on": 0.5416666666666666,
+       "change": 0.0
+      },
+      "after: 3 look-alike P12 deterioration or contraction": {
+       "cases": 6,
+       "off": 0.6666666666666666,
+       "on": 0.6666666666666666,
+       "change": 0.0
+      },
+      "after: 4 other healthy and recovery deterioration": {
+       "cases": 679,
+       "off": 0.11487481590574374,
+       "on": 0.11487481590574374,
+       "change": 0.0
+      },
+      "after: 5 healthy and recovery reaching an RM": {
+       "cases": 994,
+       "off": 0.317907444668008,
+       "on": 0.317907444668008,
+       "change": 0.0
+      },
+      "after: 6 healthy contraction without that pattern": {
+       "cases": 869,
+       "off": 0.0011507479861910242,
+       "on": 0.0011507479861910242,
+       "change": 0.0
+      },
+      "after: 7 distress deterioration": {
+       "cases": 56,
+       "off": 0.017857142857142856,
+       "on": 0.017857142857142856,
+       "change": 0.0
+      },
+      "first: 9 decliners with a non-deterioration primary": {
+       "cases": 227,
+       "off": 0.42731277533039647,
+       "on": 0.42731277533039647,
+       "change": 0.0
+      },
+      "first: 10 decliners at the two highest levels": {
+       "cases": 227,
+       "off": 0.13215859030837004,
+       "on": 0.13215859030837004,
+       "change": 0.0
+      },
+      "after: 9 decliners with a non-deterioration primary": {
+       "cases": 231,
+       "off": 0.19480519480519481,
+       "on": 0.19480519480519481,
+       "change": 0.0
+      },
+      "after: 10 decliners at the two highest levels": {
+       "cases": 231,
+       "off": 0.3333333333333333,
+       "on": 0.3333333333333333,
+       "change": 0.0
+      }
+     },
+     "GE": {
+      "first: 1 decliners deterioration": {
+       "cases": 227,
+       "off": 0.22026431718061673,
+       "on": 0.22026431718061673,
+       "change": 0.0
+      },
+      "first: 2 decliners reaching an RM": {
+       "cases": 227,
+       "off": 0.2907488986784141,
+       "on": 0.2907488986784141,
+       "change": 0.0
+      },
+      "first: 3 look-alike P03 deterioration": {
+       "cases": 25,
+       "off": 0.48,
+       "on": 0.48,
+       "change": 0.0
+      },
+      "first: 3 look-alike P04 deterioration": {
+       "cases": 36,
+       "off": 0.19444444444444445,
+       "on": 0.19444444444444445,
+       "change": 0.0
+      },
+      "first: 3 look-alike P05 deterioration": {
+       "cases": 23,
+       "off": 0.08695652173913043,
+       "on": 0.08695652173913043,
+       "change": 0.0
+      },
+      "first: 3 look-alike P12 deterioration or contraction": {
+       "cases": 6,
+       "off": 0.16666666666666666,
+       "on": 0.16666666666666666,
+       "change": 0.0
+      },
+      "first: 4 other healthy and recovery deterioration": {
+       "cases": 2257,
+       "off": 0.04253433761630483,
+       "on": 0.04253433761630483,
+       "change": 0.0
+      },
+      "first: 5 healthy and recovery reaching an RM": {
+       "cases": 2625,
+       "off": 0.10895238095238095,
+       "on": 0.10895238095238095,
+       "change": 0.0
+      },
+      "first: 6 healthy contraction without that pattern": {
+       "cases": 2453,
+       "off": 0.0016306563391765185,
+       "on": 0.0016306563391765185,
+       "change": 0.0
+      },
+      "first: 7 distress deterioration": {
+       "cases": 54,
+       "off": 0.037037037037037035,
+       "on": 0.037037037037037035,
+       "change": 0.0
+      },
+      "after: 1 decliners deterioration": {
+       "cases": 231,
+       "off": 0.5324675324675324,
+       "on": 0.5324675324675324,
+       "change": 0.0
+      },
+      "after: 2 decliners reaching an RM": {
+       "cases": 231,
+       "off": 0.5844155844155844,
+       "on": 0.5844155844155844,
+       "change": 0.0
+      },
+      "after: 3 look-alike P03 deterioration": {
+       "cases": 25,
+       "off": 0.92,
+       "on": 0.92,
+       "change": 0.0
+      },
+      "after: 3 look-alike P04 deterioration": {
+       "cases": 36,
+       "off": 0.75,
+       "on": 0.75,
+       "change": 0.0
+      },
+      "after: 3 look-alike P05 deterioration": {
+       "cases": 24,
+       "off": 0.5416666666666666,
+       "on": 0.5416666666666666,
+       "change": 0.0
+      },
+      "after: 3 look-alike P12 deterioration or contraction": {
+       "cases": 6,
+       "off": 0.6666666666666666,
+       "on": 0.6666666666666666,
+       "change": 0.0
+      },
+      "after: 4 other healthy and recovery deterioration": {
+       "cases": 679,
+       "off": 0.11487481590574374,
+       "on": 0.11487481590574374,
+       "change": 0.0
+      },
+      "after: 5 healthy and recovery reaching an RM": {
+       "cases": 994,
+       "off": 0.317907444668008,
+       "on": 0.317907444668008,
+       "change": 0.0
+      },
+      "after: 6 healthy contraction without that pattern": {
+       "cases": 869,
+       "off": 0.0011507479861910242,
+       "on": 0.0011507479861910242,
+       "change": 0.0
+      },
+      "after: 7 distress deterioration": {
+       "cases": 56,
+       "off": 0.017857142857142856,
+       "on": 0.017857142857142856,
+       "change": 0.0
+      },
+      "first: 9 decliners with a non-deterioration primary": {
+       "cases": 227,
+       "off": 0.42731277533039647,
+       "on": 0.42731277533039647,
+       "change": 0.0
+      },
+      "first: 10 decliners at the two highest levels": {
+       "cases": 227,
+       "off": 0.13215859030837004,
+       "on": 0.13215859030837004,
+       "change": 0.0
+      },
+      "after: 9 decliners with a non-deterioration primary": {
+       "cases": 231,
+       "off": 0.19480519480519481,
+       "on": 0.19480519480519481,
+       "change": 0.0
+      },
+      "after: 10 decliners at the two highest levels": {
+       "cases": 231,
+       "off": 0.3333333333333333,
+       "on": 0.3333333333333333,
+       "change": 0.0
+      }
+     }
+    },
+    "moves": {
+     "unset": {
+      "seasonal->inconclusive": 2
+     },
+     "GE": {
+      "seasonal->inconclusive": 2
+     }
+    }
+   }
+  },
+  "V7": {
+   "passed": true,
+   "detail": {
+    "tests": "V7 text tests on the frozen code",
+    "english_gate_failures_v2_on": {
+     "team_msv2_val_1 s4unset": 0,
+     "team_msv2_val_1 s4GE": 0,
+     "team_msv2_val_2 s4unset": 0,
+     "team_msv2_val_2 s4GE": 0,
+     "team_msv2_val_3 s4unset": 0,
+     "team_msv2_val_3 s4GE": 0
+    },
+    "arabic_gate_failures_v2_on_GE": {
+     "team_msv2_val_1": 0,
+     "team_msv2_val_2": 0,
+     "team_msv2_val_3": 0
+    },
+    "arabic_s4_unset_reported_not_judged_A2": {
+     "team_msv2_val_1": {
+      "failing_off": 5440,
+      "failing_on": 5440,
+      "new_opposite_direction_with_v2": 13,
+      "new_opposite_direction_alerts": [
+       "ALM-01077",
+       "ALM-02318",
+       "ALM-02584",
+       "ALM-02663",
+       "ALM-02910",
+       "ALM-03602",
+       "ALM-03633",
+       "ALM-03652",
+       "ALM-03653",
+       "ALM-03701",
+       "ALM-03942",
+       "ALM-03953",
+       "ALM-04057"
+      ]
+     },
+     "team_msv2_val_2": {
+      "failing_off": 5415,
+      "failing_on": 5415,
+      "new_opposite_direction_with_v2": 11,
+      "new_opposite_direction_alerts": [
+       "ALM-00895",
+       "ALM-01063",
+       "ALM-01193",
+       "ALM-01451",
+       "ALM-02501",
+       "ALM-02645",
+       "ALM-02777",
+       "ALM-03132",
+       "ALM-03859",
+       "ALM-04231",
+       "ALM-04366"
+      ]
+     },
+     "team_msv2_val_3": {
+      "failing_off": 5620,
+      "failing_on": 5620,
+      "new_opposite_direction_with_v2": 10,
+      "new_opposite_direction_alerts": [
+       "ALM-02137",
+       "ALM-02183",
+       "ALM-02240",
+       "ALM-02454",
+       "ALM-02762",
+       "ALM-04467",
+       "ALM-04537",
+       "ALM-04596",
+       "ALM-04615",
+       "ALM-04719"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "V8_costs": {
+  "team_msv2_val_1": {
+   "payroll|plain: created": 9,
+   "payroll|plain: withheld": 0,
+   "payroll|A: created": 0,
+   "payroll|A: withheld": 909,
+   "payroll|C: created": 0,
+   "payroll|C: withheld": 102,
+   "payroll|C2: created": 0,
+   "payroll|C2: withheld": 522,
+   "pos|plain: created": 3,
+   "pos|plain: withheld": 0,
+   "pos|A: created": 0,
+   "pos|A: withheld": 387,
+   "pos|C: created": 0,
+   "pos|C: withheld": 231,
+   "pos|C2: created": 0,
+   "pos|C2: withheld": 270,
+   "ecommerce|plain: created": 3,
+   "ecommerce|plain: withheld": 0,
+   "ecommerce|A: created": 0,
+   "ecommerce|A: withheld": 93,
+   "ecommerce|C: created": 0,
+   "ecommerce|C: withheld": 51,
+   "ecommerce|C2: created": 0,
+   "ecommerce|C2: withheld": 60,
+   "loan_balances|plain: created": 0,
+   "loan_balances|plain: withheld": 0,
+   "loan_balances|A: created": 0,
+   "loan_balances|A: withheld": 1077,
+   "loan_balances|C: created": 0,
+   "loan_balances|C: withheld": 0,
+   "loan_balances|C2: created": 0,
+   "loan_balances|C2: withheld": 957,
+   "credit_use|plain: created": 0,
+   "credit_use|plain: withheld": 0,
+   "credit_use|A: created": 0,
+   "credit_use|A: withheld": 1101,
+   "credit_use|C: created": 0,
+   "credit_use|C: withheld": 0,
+   "credit_use|C2: created": 0,
+   "credit_use|C2: withheld": 369,
+   "arrears|plain: created": 165,
+   "arrears|plain: withheld": 0,
+   "arrears|A: created": 0,
+   "arrears|A: withheld": 834,
+   "arrears|C: created": 0,
+   "arrears|C: withheld": 588,
+   "arrears|C2: created": 0,
+   "arrears|C2: withheld": 834,
+   "digital|plain: created": 30,
+   "digital|plain: withheld": 0,
+   "digital|A: created": 0,
+   "digital|A: withheld": 1122,
+   "digital|C: created": 0,
+   "digital|C: withheld": 225,
+   "digital|C2: created": 0,
+   "digital|C2: withheld": 315,
+   "failed_txns|plain: created": 30,
+   "failed_txns|plain: withheld": 0,
+   "failed_txns|A: created": 0,
+   "failed_txns|A: withheld": 1089,
+   "failed_txns|C: created": 0,
+   "failed_txns|C: withheld": 201,
+   "failed_txns|C2: created": 0,
+   "failed_txns|C2: withheld": 297,
+   "own_transfers|plain: created": 45,
+   "own_transfers|plain: withheld": 0,
+   "own_transfers|A: created": 0,
+   "own_transfers|A: withheld": 825,
+   "own_transfers|C: created": 0,
+   "own_transfers|C: withheld": 498,
+   "own_transfers|C2: created": 0,
+   "own_transfers|C2: withheld": 720,
+   "outflows|plain: created": 15,
+   "outflows|plain: withheld": 0,
+   "outflows|A: created": 0,
+   "outflows|A: withheld": 957,
+   "outflows|C: created": 0,
+   "outflows|C: withheld": 426,
+   "outflows|C2: created": 0,
+   "outflows|C2: withheld": 609,
+   "avg_balance|plain: created": 6,
+   "avg_balance|plain: withheld": 0,
+   "avg_balance|A: created": 0,
+   "avg_balance|A: withheld": 144,
+   "avg_balance|C: created": 0,
+   "avg_balance|C: withheld": 90,
+   "avg_balance|C2: created": 0,
+   "avg_balance|C2: withheld": 144,
+   "interactions|plain: created": 4,
+   "interactions|plain: withheld": 0,
+   "interactions|A: created": 0,
+   "interactions|A: withheld": 602,
+   "interactions|C: created": 0,
+   "interactions|C: withheld": 380,
+   "interactions|C2: created": 0,
+   "interactions|C2: withheld": 556,
+   "product_register|plain: created": 1,
+   "product_register|plain: withheld": 0,
+   "product_register|A: created": 0,
+   "product_register|A: withheld": 314,
+   "product_register|C: created": 0,
+   "product_register|C: withheld": 62,
+   "product_register|C2: created": 0,
+   "product_register|C2: withheld": 295,
+   "recorded_headcount|plain: created": 0,
+   "recorded_headcount|plain: withheld": 0,
+   "recorded_headcount|A: created": 0,
+   "recorded_headcount|A: withheld": 88,
+   "recorded_headcount|C: created": 0,
+   "recorded_headcount|C: withheld": 0,
+   "recorded_headcount|C2: created": 0,
+   "recorded_headcount|C2: withheld": 67,
+   "coverage_table|plain: created": 0,
+   "coverage_table|plain: withheld": 0,
+   "coverage_table|A: created": 0,
+   "coverage_table|A: withheld": 0,
+   "coverage_table|C: created": 0,
+   "coverage_table|C: withheld": 0,
+   "coverage_table|C2: created": 0,
+   "coverage_table|C2: withheld": 0
+  },
+  "team_msv2_val_2": {
+   "payroll|plain: created": 3,
+   "payroll|plain: withheld": 0,
+   "payroll|A: created": 0,
+   "payroll|A: withheld": 900,
+   "payroll|C: created": 0,
+   "payroll|C: withheld": 105,
+   "payroll|C2: created": 0,
+   "payroll|C2: withheld": 561,
+   "pos|plain: created": 3,
+   "pos|plain: withheld": 0,
+   "pos|A: created": 0,
+   "pos|A: withheld": 372,
+   "pos|C: created": 0,
+   "pos|C: withheld": 204,
+   "pos|C2: created": 0,
+   "pos|C2: withheld": 261,
+   "ecommerce|plain: created": 3,
+   "ecommerce|plain: withheld": 0,
+   "ecommerce|A: created": 0,
+   "ecommerce|A: withheld": 108,
+   "ecommerce|C: created": 0,
+   "ecommerce|C: withheld": 63,
+   "ecommerce|C2: created": 0,
+   "ecommerce|C2: withheld": 72,
+   "loan_balances|plain: created": 0,
+   "loan_balances|plain: withheld": 0,
+   "loan_balances|A: created": 0,
+   "loan_balances|A: withheld": 1071,
+   "loan_balances|C: created": 0,
+   "loan_balances|C: withheld": 0,
+   "loan_balances|C2: created": 0,
+   "loan_balances|C2: withheld": 969,
+   "credit_use|plain: created": 0,
+   "credit_use|plain: withheld": 0,
+   "credit_use|A: created": 0,
+   "credit_use|A: withheld": 1098,
+   "credit_use|C: created": 0,
+   "credit_use|C: withheld": 0,
+   "credit_use|C2: created": 0,
+   "credit_use|C2: withheld": 381,
+   "arrears|plain: created": 117,
+   "arrears|plain: withheld": 0,
+   "arrears|A: created": 0,
+   "arrears|A: withheld": 810,
+   "arrears|C: created": 0,
+   "arrears|C: withheld": 615,
+   "arrears|C2: created": 0,
+   "arrears|C2: withheld": 810,
+   "digital|plain: created": 21,
+   "digital|plain: withheld": 0,
+   "digital|A: created": 0,
+   "digital|A: withheld": 1107,
+   "digital|C: created": 0,
+   "digital|C: withheld": 228,
+   "digital|C2: created": 0,
+   "digital|C2: withheld": 366,
+   "failed_txns|plain: created": 30,
+   "failed_txns|plain: withheld": 0,
+   "failed_txns|A: created": 0,
+   "failed_txns|A: withheld": 1077,
+   "failed_txns|C: created": 0,
+   "failed_txns|C: withheld": 195,
+   "failed_txns|C2: created": 0,
+   "failed_txns|C2: withheld": 327,
+   "own_transfers|plain: created": 57,
+   "own_transfers|plain: withheld": 0,
+   "own_transfers|A: created": 0,
+   "own_transfers|A: withheld": 768,
+   "own_transfers|C: created": 9,
+   "own_transfers|C: withheld": 501,
+   "own_transfers|C2: created": 0,
+   "own_transfers|C2: withheld": 687,
+   "outflows|plain: created": 33,
+   "outflows|plain: withheld": 0,
+   "outflows|A: created": 0,
+   "outflows|A: withheld": 930,
+   "outflows|C: created": 6,
+   "outflows|C: withheld": 423,
+   "outflows|C2: created": 0,
+   "outflows|C2: withheld": 645,
+   "avg_balance|plain: created": 6,
+   "avg_balance|plain: withheld": 0,
+   "avg_balance|A: created": 0,
+   "avg_balance|A: withheld": 162,
+   "avg_balance|C: created": 0,
+   "avg_balance|C: withheld": 99,
+   "avg_balance|C2: created": 0,
+   "avg_balance|C2: withheld": 162,
+   "interactions|plain: created": 4,
+   "interactions|plain: withheld": 0,
+   "interactions|A: created": 0,
+   "interactions|A: withheld": 594,
+   "interactions|C: created": 2,
+   "interactions|C: withheld": 418,
+   "interactions|C2: created": 0,
+   "interactions|C2: withheld": 564,
+   "product_register|plain: created": 1,
+   "product_register|plain: withheld": 0,
+   "product_register|A: created": 0,
+   "product_register|A: withheld": 320,
+   "product_register|C: created": 0,
+   "product_register|C: withheld": 64,
+   "product_register|C2: created": 0,
+   "product_register|C2: withheld": 305,
+   "recorded_headcount|plain: created": 0,
+   "recorded_headcount|plain: withheld": 0,
+   "recorded_headcount|A: created": 0,
+   "recorded_headcount|A: withheld": 84,
+   "recorded_headcount|C: created": 0,
+   "recorded_headcount|C: withheld": 0,
+   "recorded_headcount|C2: created": 0,
+   "recorded_headcount|C2: withheld": 65,
+   "coverage_table|plain: created": 0,
+   "coverage_table|plain: withheld": 0,
+   "coverage_table|A: created": 0,
+   "coverage_table|A: withheld": 0,
+   "coverage_table|C: created": 0,
+   "coverage_table|C: withheld": 0,
+   "coverage_table|C2: created": 0,
+   "coverage_table|C2: withheld": 0
+  },
+  "team_msv2_val_3": {
+   "payroll|plain: created": 3,
+   "payroll|plain: withheld": 0,
+   "payroll|A: created": 0,
+   "payroll|A: withheld": 864,
+   "payroll|C: created": 0,
+   "payroll|C: withheld": 102,
+   "payroll|C2: created": 0,
+   "payroll|C2: withheld": 495,
+   "pos|plain: created": 12,
+   "pos|plain: withheld": 0,
+   "pos|A: created": 0,
+   "pos|A: withheld": 330,
+   "pos|C: created": 0,
+   "pos|C: withheld": 228,
+   "pos|C2: created": 0,
+   "pos|C2: withheld": 252,
+   "ecommerce|plain: created": 12,
+   "ecommerce|plain: withheld": 0,
+   "ecommerce|A: created": 0,
+   "ecommerce|A: withheld": 90,
+   "ecommerce|C: created": 0,
+   "ecommerce|C: withheld": 54,
+   "ecommerce|C2: created": 0,
+   "ecommerce|C2: withheld": 66,
+   "loan_balances|plain: created": 0,
+   "loan_balances|plain: withheld": 0,
+   "loan_balances|A: created": 0,
+   "loan_balances|A: withheld": 1068,
+   "loan_balances|C: created": 0,
+   "loan_balances|C: withheld": 0,
+   "loan_balances|C2: created": 0,
+   "loan_balances|C2: withheld": 936,
+   "credit_use|plain: created": 0,
+   "credit_use|plain: withheld": 0,
+   "credit_use|A: created": 0,
+   "credit_use|A: withheld": 1122,
+   "credit_use|C: created": 0,
+   "credit_use|C: withheld": 0,
+   "credit_use|C2: created": 0,
+   "credit_use|C2: withheld": 366,
+   "arrears|plain: created": 126,
+   "arrears|plain: withheld": 0,
+   "arrears|A: created": 0,
+   "arrears|A: withheld": 783,
+   "arrears|C: created": 0,
+   "arrears|C: withheld": 558,
+   "arrears|C2: created": 0,
+   "arrears|C2: withheld": 783,
+   "digital|plain: created": 33,
+   "digital|plain: withheld": 0,
+   "digital|A: created": 0,
+   "digital|A: withheld": 1137,
+   "digital|C: created": 3,
+   "digital|C: withheld": 264,
+   "digital|C2: created": 0,
+   "digital|C2: withheld": 363,
+   "failed_txns|plain: created": 21,
+   "failed_txns|plain: withheld": 0,
+   "failed_txns|A: created": 0,
+   "failed_txns|A: withheld": 1104,
+   "failed_txns|C: created": 3,
+   "failed_txns|C: withheld": 204,
+   "failed_txns|C2: created": 0,
+   "failed_txns|C2: withheld": 294,
+   "own_transfers|plain: created": 54,
+   "own_transfers|plain: withheld": 0,
+   "own_transfers|A: created": 0,
+   "own_transfers|A: withheld": 843,
+   "own_transfers|C: created": 3,
+   "own_transfers|C: withheld": 567,
+   "own_transfers|C2: created": 0,
+   "own_transfers|C2: withheld": 738,
+   "outflows|plain: created": 18,
+   "outflows|plain: withheld": 0,
+   "outflows|A: created": 0,
+   "outflows|A: withheld": 1008,
+   "outflows|C: created": 0,
+   "outflows|C: withheld": 471,
+   "outflows|C2: created": 0,
+   "outflows|C2: withheld": 633,
+   "avg_balance|plain: created": 12,
+   "avg_balance|plain: withheld": 0,
+   "avg_balance|A: created": 0,
+   "avg_balance|A: withheld": 186,
+   "avg_balance|C: created": 0,
+   "avg_balance|C: withheld": 81,
+   "avg_balance|C2: created": 0,
+   "avg_balance|C2: withheld": 186,
+   "interactions|plain: created": 2,
+   "interactions|plain: withheld": 0,
+   "interactions|A: created": 0,
+   "interactions|A: withheld": 602,
+   "interactions|C: created": 0,
+   "interactions|C: withheld": 422,
+   "interactions|C2: created": 0,
+   "interactions|C2: withheld": 572,
+   "product_register|plain: created": 4,
+   "product_register|plain: withheld": 0,
+   "product_register|A: created": 0,
+   "product_register|A: withheld": 318,
+   "product_register|C: created": 0,
+   "product_register|C: withheld": 94,
+   "product_register|C2: created": 0,
+   "product_register|C2: withheld": 299,
+   "recorded_headcount|plain: created": 0,
+   "recorded_headcount|plain: withheld": 0,
+   "recorded_headcount|A: created": 0,
+   "recorded_headcount|A: withheld": 99,
+   "recorded_headcount|C: created": 0,
+   "recorded_headcount|C: withheld": 0,
+   "recorded_headcount|C2: created": 0,
+   "recorded_headcount|C2: withheld": 81,
+   "coverage_table|plain: created": 1,
+   "coverage_table|plain: withheld": 0,
+   "coverage_table|A: created": 1,
+   "coverage_table|A: withheld": 0,
+   "coverage_table|C: created": 1,
+   "coverage_table|C: withheld": 0,
+   "coverage_table|C2: created": 1,
+   "coverage_table|C2: withheld": 0
+  }
+ },
+ "recorded": "2026-12-25 00:29:14"
+}
