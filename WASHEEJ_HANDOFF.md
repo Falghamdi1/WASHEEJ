@@ -581,7 +581,7 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 | Branch | Head | What it holds |
 |---|---|---|
-| `main` | `a469657` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code), the Stage 4 to 8 result files and both review packs (25 Dec) |
+| `main` | `400ba9e` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code), the Stage 4 to 8 result files and both review packs (25 Dec) |
 | `post-hackathon` | `9e447a7` | The program branch; merged into `main` |
 | `demo-ui` | `5211836` | The branch the demo runs from |
 | `missing-source-v2` | `ff02533` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts, record and result summaries. Not merged: validation NO-GO |
@@ -590,7 +590,7 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G and E; the user's decision of 16 Dec). `WASHEEJ_MODEL_E2` (on only when `V2G`) and `WASHEEJ_AGENT_P8` (on only when `D`) are off unless set. `WASHEEJ_MISSING_V2` exists only on `missing-source-v2`.
 
-Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 skipped, 1 failed. The failure was a Stage 4 test whose dataset is not in that folder; it now skips there (`d96edb7`) and passes in `WASHEEJ_PROGRAM`. The full suite has not been rerun since.
+Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 skipped, 1 failed. The failure was a Stage 4 test whose dataset is not in that folder; it now skips there (`d96edb7`) and passes in `WASHEEJ_PROGRAM`. Rerun the same day on `post-hackathon` (`9e447a7`) in `WASHEEJ_PROGRAM`, after the file review: 1086 passed, 5 skipped, 0 failed (43 minutes). The full suite has not been rerun on `demo-ui` since its first run.
 
 ### 15.2 Open items
 
