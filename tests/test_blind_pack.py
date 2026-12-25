@@ -3,6 +3,9 @@
 The pack is what teammates who did not build the generator review without seeing the answers. It must not leak
 the scenario, the strength, the customer id or the company name, and the scorer must handle partial responses.
 """
+import inspect
+import subprocess
+
 import numpy as np
 import pandas as pd
 import pytest
@@ -66,3 +69,45 @@ def test_pack_html_does_not_leak_scenario_strength_or_id(tmp_path):
     assert "R07" in html and "نص تجريبي" in html
     for bad in ("CL-", "S01", "decline", "subtle", "strong", "lookalike"):
         assert bad not in html
+
+
+# ---- 25 Dec 2026: the first pack's key was public, and its fixed seed could rebuild it from the public code
+def _pool():
+    return pd.DataFrame({
+        "customer_id": [f"C{i}" for i in range(300)],
+        "group": ["decline"] * 60 + ["lookalike"] * 90 + ["normal"] * 150,
+        "scenario_id": ["S01"] * 60 + [f"L{i % 9 + 1:02d}" for i in range(90)] + ["S11"] * 150,
+        "strength": ["subtle", "medium", "strong"] * 20 + [""] * 240})
+
+
+def test_select_never_picks_an_excluded_customer():
+    extra = _pool()
+    old = BP.select(extra, seed=1)
+    new = BP.select(extra, seed=1, exclude=old)
+    assert len(new) == len(set(new)) == 24 and not set(new) & set(old)
+    assert extra.set_index("customer_id").group[new].value_counts().to_dict() == {"decline": 8, "lookalike": 8, "normal": 8}
+
+
+def test_the_default_seed_is_drawn_at_random_not_fixed_in_the_code():
+    assert len({BP.new_seed() for _ in range(5)}) == 5
+    assert inspect.signature(BP.build).parameters["seed"].default is None
+
+
+def test_the_key_folder_is_ignored_by_git_and_apart_from_the_pack():
+    assert BP.PACK_DIR not in (BP.KEY_DIR, *BP.KEY_DIR.parents)
+    for name in (BP.KEY_NAME, BP.SEED_NAME):
+        assert "_DO_NOT_SHARE" in name
+        r = subprocess.run(["git", "check-ignore", "-q", str(BP.KEY_DIR / name)], cwd=BP.config.ROOT)
+        assert r.returncode == 0, name
+
+
+def test_build_refuses_to_overwrite_a_key(tmp_path):
+    (tmp_path / BP.KEY_NAME).write_text("x", encoding="utf-8")
+    with pytest.raises(SystemExit, match="already exists"):
+        BP.build("no_such_dataset", tmp_path / "pack", tmp_path)
+    assert (tmp_path / BP.KEY_NAME).read_text(encoding="utf-8") == "x"
+
+
+def test_page_names_the_pack():
+    html = BP.page("<section>c</section>", "Pack 2, 25 Dec 2026")
+    assert "Pack 2, 25 Dec 2026" in html and "<section>c</section>" in html and "{" + "cards}" not in html

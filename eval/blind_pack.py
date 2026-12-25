@@ -1,7 +1,7 @@
 """Blind-review pack: independent human check of the synthetic data and of WASHEEJ. SYNTHETIC DATA.
 
-  python -m eval.blind_pack build  [--dataset team_v2_dev] [--out deliverables/phase_c/blind_review]
-  python -m eval.blind_pack score  --responses deliverables/phase_c/blind_review/responses [--key ...answer_key...csv]
+  python -m eval.blind_pack build  [--dataset team_v2_dev] [--label "Pack 2, 25 Dec 2026"] [--exclude-key <key CSV of an earlier pack>]
+  python -m eval.blind_pack score  --responses deliverables/phase_c/blind_review/responses
 
 What it is for
   A teammate who did not build the generator (and ideally has seen real corporate accounts) reviews 24 anonymous
@@ -14,13 +14,15 @@ The pack (what reviewers receive: blind_review_pack.html + response_sheet.csv + 
   24 customers: 8 declining (subtle, medium and strong), 8 harmless look-alikes, 8 ordinary. Shuffled, renamed R01..R24.
   Each card shows sector, size and headcount, eight 24-month charts, the product history and the dated customer
   messages (Arabic, as an RM would see them). It never shows scenario, strength, customer id, company name or any label.
-The answer key (answer_key_DO_NOT_SHARE.csv) stays with the team, outside the pack folder shared with reviewers.
+The answer key and the seed (*_DO_NOT_SHARE*, in KEY_DIR) stay with the team, outside Git and outside the pack folder.
+The seed is drawn at random: this code is public, so a fixed seed would let anyone rebuild the key.
 """
 from __future__ import annotations
 
 import argparse
 import html as H
 import json
+import secrets
 import sys
 from itertools import combinations
 from pathlib import Path
@@ -40,6 +42,9 @@ CAUSES = ["payroll moved to another bank", "money moving to other banks", "card 
           "service problems", "price or fee pressure", "silent withdrawal", "management change", "financial distress",
           "seasonal or calendar", "ordinary business variation", "data problem", "do not know"]
 N_DECLINE, N_LOOKALIKE, N_NORMAL = 8, 8, 8
+PACK_DIR = config.ROOT / "deliverables" / "phase_c" / "blind_review"
+KEY_DIR = config.ROOT / "data" / "processed" / "analysis_results" / "blind_review"      # never in Git
+KEY_NAME, SEED_NAME = "answer_key_DO_NOT_SHARE.csv", "seed_DO_NOT_SHARE.txt"
 
 
 # ================================================================================================ building blocks
@@ -61,8 +66,11 @@ def sparkline(values, label: str, fmt=_fmt, w: int = 280, h: int = 64) -> str:
             f'<text x="{w - 2}" y="{h - 1}" font-size="8" fill="#6b7a8f" text-anchor="end">{H.escape(fmt(lo))}</text></g></svg>')
 
 
-def select(extra: pd.DataFrame, n_decline: int = N_DECLINE, n_lookalike: int = N_LOOKALIKE, n_normal: int = N_NORMAL, seed: int = 1) -> list[str]:
-    """Stratified, deterministic choice: declines across strengths, look-alikes across distinct mechanisms, plain customers."""
+def select(extra: pd.DataFrame, n_decline: int = N_DECLINE, n_lookalike: int = N_LOOKALIKE, n_normal: int = N_NORMAL, seed: int = 1,
+           exclude=()) -> list[str]:
+    """Stratified, deterministic choice: declines across strengths, look-alikes across distinct mechanisms, plain customers.
+    `exclude`: customers an earlier pack already used."""
+    extra = extra[~extra.customer_id.isin(list(exclude))]
     rng = np.random.default_rng(seed)
     pick: list[str] = []
     d = extra[extra.group == "decline"]
@@ -125,13 +133,26 @@ ol li{{margin:3px 0}}@media(max-width:760px){{.two{{grid-template-columns:1fr}}}
 
 
 # ================================================================================================ build
-def build(dataset: str, out_dir: Path, key_dir: Path, seed: int = 1) -> dict:
+def new_seed() -> int:
+    return secrets.randbits(32)                                                                 # the largest pandas' sample() accepts
+
+
+def page(cards: str, label: str = "") -> str:
+    """The reviewer's page. The label tells one pack from another: every pack uses R01..R24."""
+    h1 = "<h1>Blind review: 24 corporate customers</h1>"
+    return PAGE.format(causes="; ".join(CAUSES), cards=cards).replace(h1, h1 + (f'<p class="facts">{H.escape(label)}</p>' if label else ""), 1)
+
+
+def build(dataset: str, out_dir: Path, key_dir: Path, seed: int | None = None, exclude=(), label: str = "") -> dict:
+    if (key_dir / KEY_NAME).exists():
+        raise SystemExit(f"{key_dir / KEY_NAME} already exists: a key cannot be rebuilt, so move it away first")
+    seed = new_seed() if seed is None else seed
     from eval import benchmark as B
     from washeej.team.context import TeamContext
     d = config.SYNTH / dataset
     ctx = TeamContext.load(dataset)
     extra = pd.read_parquet(d / "hidden" / "v2_extra_hidden.parquet")
-    chosen = select(extra, seed=seed)
+    chosen = select(extra, seed=seed, exclude=exclude)
     rid = review_ids(chosen, seed=seed + 2)
     mo = ctx.monthly.sort_values(["customer_id", "month"])
     months = pd.DatetimeIndex(sorted(mo.month.unique()))
@@ -161,12 +182,13 @@ def build(dataset: str, out_dir: Path, key_dir: Path, seed: int = 1) -> dict:
                              washeej_first_case_month=None if cid not in first_case.index else str(first_case[cid].date())))
     out_dir.mkdir(parents=True, exist_ok=True)
     key_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "blind_review_pack.html").write_text(PAGE.format(causes="; ".join(CAUSES), cards="\n".join(cards)), encoding="utf-8")
+    (out_dir / "blind_review_pack.html").write_text(page("\n".join(cards), label), encoding="utf-8")
     pd.DataFrame({"reviewer": "", "review_id": sorted(rid.values()), "is_declining": "", "first_month_you_would_worry": "", "main_cause": "",
                   "confidence_1_5": "", "looks_realistic_1_5": "", "comment": ""}).to_csv(out_dir / "response_sheet.csv", index=False, encoding="utf-8-sig")
     key = pd.DataFrame(key_rows)
-    key.to_csv(key_dir / "answer_key_DO_NOT_SHARE.csv", index=False, encoding="utf-8-sig")
-    return dict(dataset=dataset, customers=len(chosen), pack=str(out_dir / "blind_review_pack.html"), key=str(key_dir / "answer_key_DO_NOT_SHARE.csv"),
+    key.to_csv(key_dir / KEY_NAME, index=False, encoding="utf-8-sig")
+    (key_dir / SEED_NAME).write_text(f"{seed}\n", encoding="utf-8")
+    return dict(dataset=dataset, customers=len(chosen), pack=str(out_dir / "blind_review_pack.html"), key=str(key_dir / KEY_NAME),
                 groups=key.group.value_counts().to_dict())
 
 
@@ -233,11 +255,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("cmd", choices=["build", "score"])
     ap.add_argument("--dataset", default="team_v2_dev")
-    ap.add_argument("--out", default=str(config.ROOT / "deliverables" / "phase_c" / "blind_review"))
-    ap.add_argument("--key-dir", default=str(config.ROOT / "deliverables" / "phase_c" / "_team_only"))
+    ap.add_argument("--out", default=str(PACK_DIR))
+    ap.add_argument("--key-dir", default=str(KEY_DIR))
+    ap.add_argument("--label", default="")
+    ap.add_argument("--exclude-key", default=None, help="key CSV of an earlier pack: its customers are not used again")
     ap.add_argument("--responses", default=None)
     a = ap.parse_args()
     if a.cmd == "build":
-        print(json.dumps(build(a.dataset, Path(a.out), Path(a.key_dir)), indent=1))
+        old = pd.read_csv(a.exclude_key, encoding="utf-8-sig").customer_id.tolist() if a.exclude_key else ()
+        print(json.dumps(build(a.dataset, Path(a.out), Path(a.key_dir), exclude=old, label=a.label), indent=1))
     else:
-        print(json.dumps(run_score(Path(a.responses or Path(a.out) / "responses"), Path(a.key_dir) / "answer_key_DO_NOT_SHARE.csv"), indent=1))
+        print(json.dumps(run_score(Path(a.responses or Path(a.out) / "responses"), Path(a.key_dir) / KEY_NAME), indent=1))
