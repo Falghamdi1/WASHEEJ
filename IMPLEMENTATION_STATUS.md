@@ -1,5 +1,7 @@
 # WASHEEJ — Implementation status
 
+> **Outdated (note added 25 Dec 2026).** This file was last updated on 17 Nov 2026 and describes the older weekly version. For the current state and open items, see section 15 of [WASHEEJ_HANDOFF.md](WASHEEJ_HANDOFF.md); for the work since 28 Nov, see [docs/program/01_Roadmap.md](docs/program/01_Roadmap.md). Everything below is kept unchanged as a record.
+
 > **Current status (17 Nov 2026): phases 0 to 7 complete; see the dated updates at the end of this file and docs/VALIDATION.md.** Sections 6.1 to 6.5 below are the 16 Nov handover snapshot, kept for the record; their "not started" items have since been built.
 
 What is done, partial, not started, known issues, and what was deliberately rejected. Status as of 16 Nov 2026.
