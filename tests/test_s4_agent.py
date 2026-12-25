@@ -6,11 +6,14 @@ import pandas as pd
 import pytest
 
 from eval import s4_agent as S
+from washeej import config
 
 
 # ------------------------------------------------------------------ T1: switch off, output identical to the start commit
 @pytest.mark.parametrize("name", S.FINGERPRINTED)
 def test_t1_switch_off_output_is_unchanged(name, monkeypatch):
+    if not (config.SYNTH / name).exists():
+        pytest.skip(f"dataset {name} is not on this machine")
     monkeypatch.delenv(S.SWITCH, raising=False)
     monkeypatch.delenv("WASHEEJ_AGENT_P8", raising=False)
     ref = json.loads(S.FINGERPRINTS.read_text(encoding="utf-8"))
