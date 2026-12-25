@@ -1,0 +1,26 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "datasets": {
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "flagged": 373,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_v41_central_val2": {
+   "alerts": 5510,
+   "flagged": 316,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_v41_central_val3": {
+   "alerts": 5624,
+   "flagged": 321,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  }
+ }
+}

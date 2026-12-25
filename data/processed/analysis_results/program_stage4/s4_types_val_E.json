@@ -1,0 +1,57 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "E",
+ "datasets": {
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "items_by_type": {
+    "neutral": 20975,
+    "missing": 1187,
+    "supporting": 5622,
+    "contradicting": 29105,
+    "unavailable: tool error": 302,
+    "unreliable": 409
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 72,
+    "tool_error": 302
+   }
+  },
+  "team_v41_central_val2": {
+   "alerts": 5510,
+   "items_by_type": {
+    "neutral": 20780,
+    "missing": 1069,
+    "supporting": 5514,
+    "contradicting": 28172,
+    "unavailable: tool error": 272,
+    "unreliable": 233
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 44,
+    "tool_error": 272
+   }
+  },
+  "team_v41_central_val3": {
+   "alerts": 5624,
+   "items_by_type": {
+    "neutral": 21069,
+    "missing": 1251,
+    "supporting": 5678,
+    "contradicting": 29010,
+    "unavailable: tool error": 300,
+    "unreliable": 117
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 23,
+    "tool_error": 300
+   }
+  }
+ }
+}

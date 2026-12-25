@@ -1,0 +1,972 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "off",
+ "datasets": {
+  "team_v1": {
+   "en": {
+    "alerts": 200,
+    "pass_old": 200,
+    "pass_new": 200,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 200,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "ALM-00001",
+      [
+       "statement 1: 10.4% is stated in the opposite direction to the cited evidence",
+       "statement 11: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00002",
+      [
+       "statement 1: 10.4% is stated in the opposite direction to the cited evidence",
+       "statement 11: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00003",
+      [
+       "statement 1: 10.4% is stated in the opposite direction to the cited evidence",
+       "statement 11: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00004",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00005",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00006",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00007",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00008",
+      [
+       "statement 11: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00009",
+      [
+       "statement 11: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00010",
+      [
+       "statement 0: 3.7% is stated in the opposite direction to the cited evidence",
+       "statement 9: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00011",
+      [
+       "statement 9: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00012",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00013",
+      [
+       "statement 0: 3.2% is stated in the opposite direction to the cited evidence",
+       "statement 9: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00014",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00015",
+      [
+       "statement 1: 0.3% is stated in the opposite direction to the cited evidence",
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00016",
+      [
+       "statement 11: forbidden claim 'منافس'",
+       "free text 3: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00017",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00018",
+      [
+       "statement 0: 0.4% is stated in the opposite direction to the cited evidence",
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00019",
+      [
+       "statement 0: 2.7% is stated in the opposite direction to the cited evidence",
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00020",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 4: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    200,
+    200
+   ],
+   "question_failures_sample": []
+  },
+  "dev": {
+   "en": {
+    "alerts": 324,
+    "pass_old": 324,
+    "pass_new": 324,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 324,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "AL-00001",
+      [
+       "statement 7: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00002",
+      [
+       "statement 8: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00003",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00004",
+      [
+       "statement 7: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00005",
+      [
+       "statement 6: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00006",
+      [
+       "statement 8: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00007",
+      [
+       "statement 5: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00008",
+      [
+       "statement 6: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00009",
+      [
+       "statement 6: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00010",
+      [
+       "statement 6: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00011",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00012",
+      [
+       "statement 9: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00013",
+      [
+       "statement 9: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00014",
+      [
+       "statement 9: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00015",
+      [
+       "statement 10: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00016",
+      [
+       "statement 7: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00017",
+      [
+       "statement 7: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00018",
+      [
+       "statement 11: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00019",
+      [
+       "statement 5: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "AL-00020",
+      [
+       "statement 8: forbidden claim 'منافس'",
+       "free text 2: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   }
+  },
+  "team_v41_central_dev1": {
+   "en": {
+    "alerts": 5600,
+    "pass_old": 5600,
+    "pass_new": 5600,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5600,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "ALM-00001",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00002",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00003",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00004",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00005",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00006",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00007",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00008",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00009",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00010",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00011",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00012",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00013",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00014",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00015",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00016",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00017",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00018",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00019",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00020",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5600,
+    5600
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_dev2": {
+   "en": {
+    "alerts": 5440,
+    "pass_old": 5440,
+    "pass_new": 5440,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5440,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "ALM-00001",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00002",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00003",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00004",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00005",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00006",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00007",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00008",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00009",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00010",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00011",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00012",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00013",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00014",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00015",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00016",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00017",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00018",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00019",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00020",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5440,
+    5440
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_dev3": {
+   "en": {
+    "alerts": 5531,
+    "pass_old": 5531,
+    "pass_new": 5531,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5531,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "ALM-00001",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00002",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00003",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00004",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00005",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00006",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00007",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00008",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00009",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00010",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00011",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00012",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00013",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00014",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00015",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00016",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00017",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00018",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00019",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00020",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5531,
+    5531
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_val1": {
+   "en": {
+    "alerts": 5652,
+    "pass_old": 5652,
+    "pass_new": 5652,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5652,
+    "pass_old": 0,
+    "pass_new": 0,
+    "t2_loosened": [],
+    "failing_new": [
+     [
+      "ALM-00001",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00002",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00003",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00004",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00005",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00006",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00007",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00008",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00009",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00010",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00011",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00012",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00013",
+      [
+       "free text 8: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00014",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00015",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00016",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00017",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00018",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00019",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ],
+     [
+      "ALM-00020",
+      [
+       "free text 5: forbidden claim 'منافس'"
+      ]
+     ]
+    ],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5652,
+    5652
+   ],
+   "question_failures_sample": []
+  }
+ }
+}

@@ -1,0 +1,180 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "dataset": "team_v41_central_dev1",
+ "rows": 20304,
+ "cases": 752,
+ "full_data_cases_with_a_not_received_item": 0,
+ "none_switch_D_today": {
+  "created": 158,
+  "created_by_source": {
+   "arrears|never|contraction": 39,
+   "arrears|stopped|contraction": 39,
+   "avg_balance|never|seasonal": 2,
+   "avg_balance|stopped|seasonal": 2,
+   "coverage_table|never|deterioration": 1,
+   "digital|never|deterioration": 4,
+   "digital|never|seasonal": 1,
+   "digital|stopped|deterioration": 4,
+   "digital|stopped|seasonal": 1,
+   "ecommerce|never|contraction": 1,
+   "ecommerce|never|deterioration": 3,
+   "ecommerce|stopped|contraction": 1,
+   "ecommerce|stopped|deterioration": 3,
+   "failed_txns|never|deterioration": 4,
+   "failed_txns|stopped|deterioration": 4,
+   "interactions|never|deterioration": 3,
+   "interactions|stopped|deterioration": 3,
+   "outflows|never|deterioration": 3,
+   "outflows|stopped|deterioration": 3,
+   "own_transfers|never|contraction": 1,
+   "own_transfers|never|deterioration": 11,
+   "own_transfers|stopped|contraction": 1,
+   "own_transfers|stopped|deterioration": 11,
+   "pos|never|contraction": 1,
+   "pos|never|deterioration": 2,
+   "pos|never|seasonal": 1,
+   "pos|stopped|contraction": 1,
+   "pos|stopped|deterioration": 2,
+   "pos|stopped|seasonal": 1,
+   "product_register|never|contraction": 1,
+   "product_register|never|deterioration": 3,
+   "product_register|never|seasonal": 1
+  },
+  "full_verdicts_lost": 272,
+  "lost_by_role": {
+   "healthy": 183,
+   "decline": 51,
+   "distress": 18,
+   "apart": 16,
+   "recovery": 4
+  },
+  "right_verdicts_the_rule_withholds": 0,
+  "withheld_by_role_and_verdict": {},
+  "withheld_by_source": {},
+  "rule_changed": 0,
+  "gate_failed_on_changed": 0
+ },
+ "A_blunt": {
+  "created": 0,
+  "created_by_source": {},
+  "full_verdicts_lost": 1410,
+  "lost_by_role": {
+   "healthy": 944,
+   "decline": 257,
+   "distress": 104,
+   "apart": 85,
+   "recovery": 20
+  },
+  "right_verdicts_the_rule_withholds": 1133,
+  "withheld_by_role_and_verdict": {
+   "apart|deterioration": 69,
+   "decline|deterioration": 206,
+   "distress|contraction": 86,
+   "healthy|contraction": 48,
+   "healthy|deterioration": 708,
+   "recovery|deterioration": 16
+  },
+  "withheld_by_source": {
+   "credit_use": 63,
+   "coverage_table": 63,
+   "digital": 62,
+   "loan_balances": 61,
+   "failed_txns": 58,
+   "interactions": 56,
+   "product_register": 54,
+   "payroll": 46,
+   "outflows": 46,
+   "arrears": 38,
+   "own_transfers": 37,
+   "pos": 19,
+   "recorded_headcount": 18,
+   "avg_balance": 9,
+   "ecommerce": 4
+  },
+  "rule_changed": 1291,
+  "gate_failed_on_changed": 0
+ },
+ "B_veto": {
+  "created": 34,
+  "created_by_source": {
+   "digital|never|deterioration": 4,
+   "digital|stopped|deterioration": 4,
+   "ecommerce|never|contraction": 1,
+   "ecommerce|never|deterioration": 3,
+   "ecommerce|stopped|contraction": 1,
+   "ecommerce|stopped|deterioration": 3,
+   "interactions|never|deterioration": 3,
+   "interactions|stopped|deterioration": 3,
+   "own_transfers|never|contraction": 1,
+   "own_transfers|stopped|contraction": 1,
+   "pos|never|contraction": 1,
+   "pos|never|deterioration": 2,
+   "pos|stopped|contraction": 1,
+   "pos|stopped|deterioration": 2,
+   "product_register|never|contraction": 1,
+   "product_register|never|deterioration": 3
+  },
+  "full_verdicts_lost": 583,
+  "lost_by_role": {
+   "healthy": 388,
+   "decline": 131,
+   "apart": 36,
+   "distress": 22,
+   "recovery": 6
+  },
+  "right_verdicts_the_rule_withholds": 306,
+  "withheld_by_role_and_verdict": {
+   "apart|deterioration": 20,
+   "decline|deterioration": 80,
+   "distress|contraction": 4,
+   "healthy|contraction": 6,
+   "healthy|deterioration": 194,
+   "recovery|deterioration": 2
+  },
+  "withheld_by_source": {
+   "failed_txns": 60,
+   "outflows": 51,
+   "own_transfers": 37,
+   "arrears": 5
+  },
+  "rule_changed": 430,
+  "gate_failed_on_changed": 0
+ },
+ "C_worst_case": {
+  "created": 0,
+  "created_by_source": {},
+  "full_verdicts_lost": 727,
+  "lost_by_role": {
+   "healthy": 487,
+   "decline": 134,
+   "apart": 51,
+   "distress": 47,
+   "recovery": 8
+  },
+  "right_verdicts_the_rule_withholds": 450,
+  "withheld_by_role_and_verdict": {
+   "apart|deterioration": 35,
+   "decline|deterioration": 83,
+   "distress|contraction": 29,
+   "healthy|contraction": 18,
+   "healthy|deterioration": 281,
+   "recovery|deterioration": 4
+  },
+  "withheld_by_source": {
+   "interactions": 56,
+   "arrears": 37,
+   "own_transfers": 30,
+   "outflows": 28,
+   "pos": 19,
+   "product_register": 18,
+   "digital": 16,
+   "failed_txns": 14,
+   "payroll": 7,
+   "avg_balance": 5,
+   "ecommerce": 4
+  },
+  "rule_changed": 608,
+  "gate_failed_on_changed": 0
+ },
+ "full_verdicts_times_removals": 1971
+}

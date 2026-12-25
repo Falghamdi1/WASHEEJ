@@ -1,0 +1,124 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "step7_freeze": "e764e9bb841b907c13baa51cafeb21138cf4800e",
+ "dataset": "team_s4h_central_1",
+ "cases": 100,
+ "verdicts": {
+  "contraction": 34,
+  "deterioration": 33,
+  "inconclusive": 33
+ },
+ "part_t": {
+  "en": {
+   "drafts": 100,
+   "expected_tool_recall_pooled": 0.7617391304347826,
+   "strongest_for_called": [
+    47,
+    67
+   ],
+   "strongest_against_called": [
+    21,
+    30
+   ],
+   "invalid_tool_calls": 0,
+   "fallback": 0,
+   "gate_passed": 81
+  },
+  "ar": {
+   "drafts": 100,
+   "expected_tool_recall_pooled": 0.7756521739130435,
+   "strongest_for_called": [
+    50,
+    67
+   ],
+   "strongest_against_called": [
+    23,
+    30
+   ],
+   "invalid_tool_calls": 0,
+   "fallback": 0,
+   "gate_passed": 77
+  }
+ },
+ "seconds_median": {
+  "en": 28.65,
+  "ar": 31.88
+ },
+ "replay_G": {
+  "outputs": 256,
+  "start_gate_reproduces_recorded": [
+   256,
+   256
+  ],
+  "t2_loosened": [],
+  "blocked_old": {
+   "en": 40,
+   "ar": 58
+  },
+  "blocked_new": {
+   "en": 41,
+   "ar": 63
+  },
+  "final_drafts_passing_new_gate": {
+   "en": 80,
+   "ar": 72
+  },
+  "ar_local": {
+   "en": {
+    "drafts": 100,
+    "G1 direction": 0,
+    "G2 measure": 1,
+    "G3 near-repeat": 0,
+    "G4 verdict": 0,
+    "any": 1
+   },
+   "ar": {
+    "drafts": 100,
+    "G1 direction": 2,
+    "G2 measure": 4,
+    "G3 near-repeat": 0,
+    "G4 verdict": 1,
+    "any": 7
+   }
+  }
+ },
+ "replay_GE": {
+  "outputs": 256,
+  "start_gate_reproduces_recorded": [
+   256,
+   256
+  ],
+  "t2_loosened": [],
+  "blocked_old": {
+   "en": 40,
+   "ar": 58
+  },
+  "blocked_new": {
+   "en": 42,
+   "ar": 65
+  },
+  "final_drafts_passing_new_gate": {
+   "en": 79,
+   "ar": 70
+  },
+  "ar_local": {
+   "en": {
+    "drafts": 100,
+    "G1 direction": 0,
+    "G2 measure": 1,
+    "G3 near-repeat": 0,
+    "G4 verdict": 0,
+    "any": 1
+   },
+   "ar": {
+    "drafts": 100,
+    "G1 direction": 2,
+    "G2 measure": 4,
+    "G3 near-repeat": 0,
+    "G4 verdict": 1,
+    "any": 7
+   }
+  }
+ },
+ "g_t2_holds": true
+}

@@ -1,0 +1,199 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "G",
+ "datasets": {
+  "team_v1": {
+   "en": {
+    "alerts": 200,
+    "pass_old": 200,
+    "pass_new": 200,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 200,
+    "pass_old": 200,
+    "pass_new": 200,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    200,
+    200
+   ],
+   "question_failures_sample": []
+  },
+  "dev": {
+   "en": {
+    "alerts": 324,
+    "pass_old": 324,
+    "pass_new": 324,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 324,
+    "pass_old": 324,
+    "pass_new": 324,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   }
+  },
+  "team_v41_central_dev1": {
+   "en": {
+    "alerts": 5600,
+    "pass_old": 5600,
+    "pass_new": 5600,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5600,
+    "pass_old": 5600,
+    "pass_new": 5600,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5600,
+    5600
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_dev2": {
+   "en": {
+    "alerts": 5440,
+    "pass_old": 5440,
+    "pass_new": 5440,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5440,
+    "pass_old": 5440,
+    "pass_new": 5440,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5440,
+    5440
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_dev3": {
+   "en": {
+    "alerts": 5531,
+    "pass_old": 5531,
+    "pass_new": 5531,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5531,
+    "pass_old": 5531,
+    "pass_new": 5531,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5531,
+    5531
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_val1": {
+   "en": {
+    "alerts": 5652,
+    "pass_old": 5652,
+    "pass_new": 5652,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5652,
+    "pass_old": 5652,
+    "pass_new": 5652,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5652,
+    5652
+   ],
+   "question_failures_sample": []
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "E",
+ "datasets": {
+  "team_v41_central_dev1": {
+   "alerts": 5600,
+   "items_by_type": {
+    "neutral": 20929,
+    "missing": 1225,
+    "supporting": 5600,
+    "contradicting": 28619,
+    "unavailable: tool error": 302,
+    "unreliable": 301
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 61,
+    "tool_error": 302
+   }
+  }
+ }
+}

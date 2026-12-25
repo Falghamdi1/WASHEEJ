@@ -1,0 +1,50 @@
+{
+ "product_specific_decline": {
+  "real_gain": 0.38636363636363635,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.20454545454545456,
+  "shuffled_gain_max": 0.29545454545454547,
+  "shuffles_reaching_the_need": 20,
+  "real_above_every_shuffle": true
+ },
+ "payment_channel_change": {
+  "real_gain": 0.20512820512820512,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.08974358974358974,
+  "shuffled_gain_max": 0.14102564102564102,
+  "shuffles_reaching_the_need": 0,
+  "real_above_every_shuffle": true
+ },
+ "payer_migration": {
+  "real_gain": 0.20408163265306123,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.10204081632653061,
+  "shuffled_gain_max": 0.12244897959183673,
+  "shuffles_reaching_the_need": 0,
+  "real_above_every_shuffle": true
+ },
+ "payroll_change": {
+  "real_gain": 0.42857142857142855,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.22857142857142856,
+  "shuffled_gain_max": 0.3142857142857143,
+  "shuffles_reaching_the_need": 20,
+  "real_above_every_shuffle": true
+ },
+ "refinancing": {
+  "real_gain": 0.25769230769230766,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.1076923076923077,
+  "shuffled_gain_max": 0.13846153846153847,
+  "shuffles_reaching_the_need": 0,
+  "real_above_every_shuffle": true
+ },
+ "recovery": {
+  "real_gain": 0.46153846153846156,
+  "shuffles": 20,
+  "shuffled_gain_median": 0.3076923076923077,
+  "shuffled_gain_max": 0.38461538461538464,
+  "shuffles_reaching_the_need": 20,
+  "real_above_every_shuffle": true
+ }
+}

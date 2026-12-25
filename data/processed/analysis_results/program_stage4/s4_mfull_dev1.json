@@ -1,0 +1,33 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "datasets": {
+  "team_v41_central_dev1": {
+   "alerts": 5600,
+   "alerts_with_items_changed": 2024,
+   "by_group": {
+    "peer only (sector_compare)": 2007,
+    "own month not received": 40
+   },
+   "tools_changed": {
+    "sector_compare": 2024,
+    "baseline_calendar_check": 3,
+    "persistence_check": 1
+   },
+   "rule_c_withheld": 0,
+   "rule_c_withheld_without_own_month": 0,
+   "alerts_with_a_marker": 3,
+   "markers": {
+    "baseline_calendar_check": 3,
+    "persistence_check": 1,
+    "sector_compare": 3
+   },
+   "gate_failed_on": 0,
+   "gate_failed_off": 0,
+   "moves": {
+    "peer only (sector_compare) | healthy | verdict deterioration->deterioration | concern monitor->early_warning": 1,
+    "peer only (sector_compare) | healthy | verdict inconclusive->deterioration | concern monitor->monitor": 1
+   },
+   "decliners_newly_seasonal": 0
+  }
+ }
+}

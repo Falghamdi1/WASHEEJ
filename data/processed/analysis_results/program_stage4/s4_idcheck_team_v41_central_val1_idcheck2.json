@@ -1,0 +1,17 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "source": "team_v41_central_val1",
+ "regenerated": "team_v41_central_val1_idcheck2",
+ "tables": 18,
+ "differ": [],
+ "only_in_one": [],
+ "meta_fields_that_differ": {
+  "source_manifest.json": [
+   "source_sha256"
+  ],
+  "v3_config.json": [],
+  "validation_report.json": []
+ },
+ "identical": true,
+ "regenerated_now": true
+}

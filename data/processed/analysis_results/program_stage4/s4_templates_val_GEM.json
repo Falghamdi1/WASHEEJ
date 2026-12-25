@@ -1,0 +1,105 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "GEM",
+ "datasets": {
+  "team_v41_central_val1": {
+   "en": {
+    "alerts": 5652,
+    "pass_old": 5652,
+    "pass_new": 5652,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5652,
+    "pass_old": 5652,
+    "pass_new": 5652,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5652,
+    5652
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_val2": {
+   "en": {
+    "alerts": 5510,
+    "pass_old": 5510,
+    "pass_new": 5510,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5510,
+    "pass_old": 5510,
+    "pass_new": 5510,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5510,
+    5510
+   ],
+   "question_failures_sample": []
+  },
+  "team_v41_central_val3": {
+   "en": {
+    "alerts": 5624,
+    "pass_old": 5624,
+    "pass_new": 5624,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5624,
+    "pass_old": 5624,
+    "pass_new": 5624,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "questions_checked": [
+    5624,
+    5624
+   ],
+   "question_failures_sample": []
+  }
+ }
+}

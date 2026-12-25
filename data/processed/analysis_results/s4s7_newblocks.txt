@@ -1,0 +1,20 @@
+### ALM-03504 ar att 1 verdict deterioration
+{"text": "البيانات تشير إلى تدهور في الأداء المالي للعميل، حيث انخفضت المدفوعات عبر البنك بنسبة -30.8% مقارنة بالمستوى المعتاد.", "kind": "fact", "evidence_ids": ["PRO-1"]}
+### ALM-02817 ar att 1 verdict contraction
+{"text": "التحفيز على تقلص النشاط التجاري يدعمه أيضًا تأخير السداد حتى 94 يومًا واستخدام الحد الائتماني بنسبة 78.0% (عادة 73.9%)، مما يدل على ضغوط مالية.", "kind": "fact", "evidence_ids": ["DIS-1"]}
+### ALM-03374 ar att 2 verdict contraction
+{"text": "الدفعات النقدية انخفضت بنسبة -4.1%، بينما انخفضت المدفوعات التشغيلية بنسبة -8.2%.", "kind": "fact", "evidence_ids": ["INF-1"]}
+### ALM-05134 ar att 1 verdict deterioration
+{"text": "الحسابات المُحولة إلى حسابات العميل في البنوك الأخرى تُظهر تحسنًا مقارنة بالحسابات المُحولة في الأشهر السابقة.", "kind": "assumption", "evidence_ids": []}
+### ALM-04523 ar att 1 verdict deterioration
+{"text": "العميل لا يُظهر أي علامات على ضغوط مالية، حيث لم تكن هناك مهلة تجاوزها (أقصى 0 أيام متأخرة) وانخفضت المدفوعات بنسبة -27.6%.", "kind": "fact", "evidence_ids": ["DIS-1"]}
+### ALM-01962 en att 1 verdict contraction
+{"text": "The customer's POS sales and e-commerce sales have both decreased by -26.6% and -28.1%, respectively.", "kind": "fact", "evidence_ids": ["PRO-1"]}
+### ALM-01960 ar att 2 verdict deterioration
+{"text": "الدفعات المرتبطة بالراتب تراجعت بنسبة -14.3% و -18.7% في الدخل والدفعات التشغيلية على التوالي، مما يشير إلى تراجع في حجم العمل.", "kind": "fact", "evidence_ids": ["INF-1"]}
+### ALM-04147 ar att 2 verdict contraction
+{"text": "العميل يُظهر تقلصًا في الأنشطة المصرفية، حيث تشير البيانات إلى تراجع في استخدام الحد الائتماني (70.1% مقارنة بالمستوى العادي 79.2%) وتأخير في السداد (100 يومًا).", "kind": "fact", "evidence_ids": ["DIS-1"]}
+### ALM-04241 en att 1 verdict deterioration
+{"text": "Digital logins decreased by -37.6% against sector peers in the same months, with a further -51.4% drop compared to the same period last year.", "kind": "fact", "evidence_ids": ["BAS-1", "BAS-2"]}
+### ALM-00134 ar att 1 verdict contraction
+{"text": "فشل أداة التحقق من الجدول الزمني الأساسية.", "kind": "fact", "evidence_ids": ["BAS-ERR"]}

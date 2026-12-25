@@ -1,0 +1,48 @@
+{
+ "team_v1": {
+  "until": "2026-11-01",
+  "open_cases_in_engine": 164,
+  "stored": 164,
+  "added": 164,
+  "incomplete": [],
+  "evidence_rule": {
+   "items for and against the verdict": 141,
+   "strongest item for and against each possible cause": 23
+  },
+  "priority": {
+   "medium": 72,
+   "low": 34,
+   "high": 58
+  },
+  "status": {
+   "open": 164
+  },
+  "owner_source": {
+   "manager": 164
+  },
+  "seconds": 23
+ },
+ "team_gen_dev": {
+  "until": "2026-11-01",
+  "open_cases_in_engine": 213,
+  "stored": 213,
+  "added": 213,
+  "incomplete": [],
+  "evidence_rule": {
+   "strongest item for and against each possible cause": 16,
+   "items for and against the verdict": 197
+  },
+  "priority": {
+   "low": 53,
+   "medium": 87,
+   "high": 73
+  },
+  "status": {
+   "open": 213
+  },
+  "owner_source": {
+   "manager": 213
+  },
+  "seconds": 31
+ }
+}

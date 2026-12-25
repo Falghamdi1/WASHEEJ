@@ -59,14 +59,6 @@ deploy/backups/
 /data/processed/analysis_results/early_research/*.parquet
 /data/processed/analysis_results/early_v3/
 /data/processed/analysis_results/data_intelligence/*
-!/data/processed/analysis_results/data_intelligence/p7_sealed.json
-!/data/processed/analysis_results/data_intelligence/p7_sealed_baselines.json
-!/data/processed/analysis_results/data_intelligence/p7_validation.json
-!/data/processed/analysis_results/data_intelligence/p7_validation_baselines.json
-!/data/processed/analysis_results/data_intelligence/phase4_after_onset_sealed_test.json
-!/data/processed/analysis_results/data_intelligence/phase4_after_onset_sealed_test_context.json
-!/data/processed/analysis_results/data_intelligence/phase4_after_onset_validation.json
-!/data/processed/analysis_results/data_intelligence/phase4_after_onset_validation_context.json
 !/data/processed/analysis_results/data_intelligence/p8b_rule_judge.json
 !/data/processed/analysis_results/data_intelligence/p8b_rule_run.json
 !/data/processed/analysis_results/data_intelligence/s4_m_agree.json

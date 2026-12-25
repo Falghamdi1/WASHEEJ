@@ -1,0 +1,190 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "start_commit": "90dfedf",
+ "datasets": [
+  "team_v41_central_dev1",
+  "team_v41_central_dev2",
+  "team_v41_central_dev3"
+ ],
+ "x_map": {
+  "product_specific_decline": {
+   "cases": [
+    "P05",
+    "P06"
+   ],
+   "look_alikes": [
+    "T_renewal",
+    "T_channel"
+   ]
+  },
+  "payment_channel_change": {
+   "cases": [
+    "T_channel"
+   ],
+   "look_alikes": [
+    "P06",
+    "P08"
+   ]
+  },
+  "payer_migration": {
+   "cases": [
+    "P01",
+    "P02"
+   ],
+   "look_alikes": [
+    "T_contraction",
+    "T_season"
+   ]
+  },
+  "payroll_change": {
+   "cases": [
+    "P04"
+   ],
+   "look_alikes": [
+    "T_restructure",
+    "T_contraction"
+   ]
+  },
+  "refinancing": {
+   "cases": [
+    "T_renewal",
+    "T_restructure"
+   ],
+   "look_alikes": [
+    "P04",
+    "P05"
+   ]
+  },
+  "recovery": {
+   "cases": [
+    "R14"
+   ],
+   "look_alikes": [
+    "T_shock"
+   ]
+  }
+ },
+ "dev_cases": {
+  "product_specific_decline": 44,
+  "payment_channel_change": 78,
+  "payer_migration": 49,
+  "payroll_change": 35,
+  "refinancing": 260,
+  "recovery": 13
+ },
+ "dev_look_alike_cases": {
+  "product_specific_decline": 207,
+  "payment_channel_change": 37,
+  "payer_migration": 128,
+  "payroll_change": 259,
+  "refinancing": 58,
+  "recovery": 86
+ },
+ "starting_values": {
+  "product_specific_decline": {
+   "primary": {
+    "migration_to_other_provider": 33,
+    "insufficient_evidence": 5,
+    "temporary_disruption": 4,
+    "business_contraction": 1,
+    "financial_distress": 1
+   },
+   "verdicts": {
+    "deterioration": 27,
+    "inconclusive": 17
+   }
+  },
+  "payment_channel_change": {
+   "primary": {
+    "channel_migration": 40,
+    "migration_to_other_provider": 12,
+    "business_contraction": 7,
+    "insufficient_evidence": 6,
+    "incomplete_data": 5,
+    "temporary_disruption": 5,
+    "operational_problem": 2,
+    "seasonal": 1
+   },
+   "verdicts": {
+    "inconclusive": 74,
+    "deterioration": 3,
+    "seasonal": 1
+   }
+  },
+  "payer_migration": {
+   "primary": {
+    "business_contraction": 22,
+    "insufficient_evidence": 18,
+    "migration_to_other_provider": 7,
+    "temporary_disruption": 1,
+    "seasonal": 1
+   },
+   "verdicts": {
+    "inconclusive": 45,
+    "deterioration": 4
+   }
+  },
+  "payroll_change": {
+   "primary": {
+    "migration_to_other_provider": 26,
+    "business_contraction": 4,
+    "temporary_disruption": 3,
+    "insufficient_evidence": 2
+   },
+   "verdicts": {
+    "deterioration": 21,
+    "inconclusive": 14
+   }
+  },
+  "refinancing": {
+   "primary": {
+    "migration_to_other_provider": 126,
+    "insufficient_evidence": 48,
+    "temporary_disruption": 35,
+    "business_contraction": 29,
+    "incomplete_data": 9,
+    "operational_problem": 7,
+    "seasonal": 4,
+    "financial_distress": 2
+   },
+   "verdicts": {
+    "inconclusive": 145,
+    "deterioration": 109,
+    "seasonal": 5,
+    "contraction": 1
+   }
+  },
+  "recovery": {
+   "primary": {
+    "business_contraction": 5,
+    "migration_to_other_provider": 4,
+    "temporary_disruption": 3,
+    "insufficient_evidence": 1
+   },
+   "verdicts": {
+    "inconclusive": 10,
+    "deterioration": 3
+   }
+  }
+ },
+ "not_judgeable": [],
+ "held_out_seeds": 7,
+ "held_out_seed_list": [
+  72020,
+  72021,
+  72022,
+  72023,
+  72024,
+  72025,
+  72026
+ ],
+ "expected_held_out_cases": {
+  "product_specific_decline": 102.7,
+  "payment_channel_change": 182.0,
+  "payer_migration": 114.3,
+  "payroll_change": 81.7,
+  "refinancing": 606.7,
+  "recovery": 30.3
+ },
+ "all_alerts": 16571
+}

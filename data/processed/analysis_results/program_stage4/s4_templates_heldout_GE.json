@@ -1,0 +1,307 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "GE",
+ "datasets": {
+  "team_s4h_central_1": {
+   "en": {
+    "alerts": 5577,
+    "pass_old": 5577,
+    "pass_new": 5577,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5577,
+    "pass_old": 5577,
+    "pass_new": 5577,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5577,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5504,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5577,
+    5577
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_2": {
+   "en": {
+    "alerts": 5604,
+    "pass_old": 5604,
+    "pass_new": 5604,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5604,
+    "pass_old": 5604,
+    "pass_new": 5604,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5604,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5527,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5604,
+    5604
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_3": {
+   "en": {
+    "alerts": 5670,
+    "pass_old": 5670,
+    "pass_new": 5670,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5670,
+    "pass_old": 5670,
+    "pass_new": 5670,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5670,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5611,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5670,
+    5670
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_4": {
+   "en": {
+    "alerts": 5455,
+    "pass_old": 5455,
+    "pass_new": 5455,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5455,
+    "pass_old": 5455,
+    "pass_new": 5455,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5455,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5402,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5455,
+    5455
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_5": {
+   "en": {
+    "alerts": 5394,
+    "pass_old": 5394,
+    "pass_new": 5394,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5394,
+    "pass_old": 5394,
+    "pass_new": 5394,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5394,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5319,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5394,
+    5394
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_6": {
+   "en": {
+    "alerts": 5429,
+    "pass_old": 5429,
+    "pass_new": 5429,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5429,
+    "pass_old": 5429,
+    "pass_new": 5429,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5429,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5351,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5429,
+    5429
+   ],
+   "question_failures_sample": []
+  },
+  "team_s4h_central_7": {
+   "en": {
+    "alerts": 5511,
+    "pass_old": 5511,
+    "pass_new": 5511,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 5511,
+    "pass_old": 5511,
+    "pass_new": 5511,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 5511,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 5438,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    5511,
+    5511
+   ],
+   "question_failures_sample": []
+  }
+ }
+}

@@ -1,0 +1,154 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "split": "heldout",
+ "switch": "GE",
+ "frozen_commit": "66400e7beb3a895faa43d41830c71181c56703e8",
+ "moves": {},
+ "guardrails": {
+  "first: 1 decliners deterioration": {
+   "cases": 532,
+   "off": 0.19172932330827067,
+   "on": 0.19172932330827067,
+   "change": 0.0
+  },
+  "first: 2 decliners reaching an RM": {
+   "cases": 532,
+   "off": 0.2857142857142857,
+   "on": 0.2857142857142857,
+   "change": 0.0
+  },
+  "first: 3 look-alike P03 deterioration": {
+   "cases": 60,
+   "off": 0.3,
+   "on": 0.3,
+   "change": 0.0
+  },
+  "first: 3 look-alike P04 deterioration": {
+   "cases": 82,
+   "off": 0.2073170731707317,
+   "on": 0.2073170731707317,
+   "change": 0.0
+  },
+  "first: 3 look-alike P05 deterioration": {
+   "cases": 50,
+   "off": 0.14,
+   "on": 0.14,
+   "change": 0.0
+  },
+  "first: 3 look-alike P12 deterioration or contraction": {
+   "cases": 14,
+   "off": 0.35714285714285715,
+   "on": 0.35714285714285715,
+   "change": 0.0
+  },
+  "first: 4 other healthy and recovery deterioration": {
+   "cases": 5220,
+   "off": 0.04386973180076628,
+   "on": 0.04386973180076628,
+   "change": 0.0
+  },
+  "first: 5 healthy and recovery reaching an RM": {
+   "cases": 6118,
+   "off": 0.10640732265446225,
+   "on": 0.10640732265446225,
+   "change": 0.0
+  },
+  "first: 6 healthy contraction without that pattern": {
+   "cases": 5735,
+   "off": 0.0036617262423714035,
+   "on": 0.0036617262423714035,
+   "change": 0.0
+  },
+  "first: 7 distress deterioration": {
+   "cases": 130,
+   "off": 0.015384615384615385,
+   "on": 0.015384615384615385,
+   "change": 0.0
+  },
+  "after: 1 decliners deterioration": {
+   "cases": 545,
+   "off": 0.5302752293577981,
+   "on": 0.5302752293577981,
+   "change": 0.0
+  },
+  "after: 2 decliners reaching an RM": {
+   "cases": 545,
+   "off": 0.5926605504587156,
+   "on": 0.5926605504587156,
+   "change": 0.0
+  },
+  "after: 3 look-alike P03 deterioration": {
+   "cases": 59,
+   "off": 0.7796610169491526,
+   "on": 0.7796610169491526,
+   "change": 0.0
+  },
+  "after: 3 look-alike P04 deterioration": {
+   "cases": 84,
+   "off": 0.6547619047619048,
+   "on": 0.6547619047619048,
+   "change": 0.0
+  },
+  "after: 3 look-alike P05 deterioration": {
+   "cases": 54,
+   "off": 0.5185185185185185,
+   "on": 0.5185185185185185,
+   "change": 0.0
+  },
+  "after: 3 look-alike P12 deterioration or contraction": {
+   "cases": 14,
+   "off": 0.9285714285714286,
+   "on": 0.9285714285714286,
+   "change": 0.0
+  },
+  "after: 4 other healthy and recovery deterioration": {
+   "cases": 1542,
+   "off": 0.11932555123216602,
+   "on": 0.11932555123216602,
+   "change": 0.0
+  },
+  "after: 5 healthy and recovery reaching an RM": {
+   "cases": 2335,
+   "off": 0.3473233404710921,
+   "on": 0.3473233404710921,
+   "change": 0.0
+  },
+  "after: 6 healthy contraction without that pattern": {
+   "cases": 2045,
+   "off": 0.0009779951100244498,
+   "on": 0.0009779951100244498,
+   "change": 0.0
+  },
+  "after: 7 distress deterioration": {
+   "cases": 138,
+   "off": 0.0,
+   "on": 0.0,
+   "change": 0.0
+  },
+  "first: 9 decliners with a non-deterioration primary": {
+   "cases": 532,
+   "off": 0.4191729323308271,
+   "on": 0.4191729323308271,
+   "change": 0.0
+  },
+  "first: 10 decliners at the two highest levels": {
+   "cases": 532,
+   "off": 0.11654135338345864,
+   "on": 0.11654135338345864,
+   "change": 0.0
+  },
+  "after: 9 decliners with a non-deterioration primary": {
+   "cases": 545,
+   "off": 0.21467889908256882,
+   "on": 0.21467889908256882,
+   "change": 0.0
+  },
+  "after: 10 decliners at the two highest levels": {
+   "cases": 545,
+   "off": 0.3724770642201835,
+   "on": 0.3724770642201835,
+   "change": 0.0
+  }
+ },
+ "broken_guardrails": []
+}

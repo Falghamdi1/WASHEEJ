@@ -1,0 +1,356 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "note": "detection only; unchanged by every Stage 4 switch",
+ "datasets": {
+  "team_s4h_central_1": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 47,
+     "by_onset_3m": 71
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 11,
+     "by_onset_3m": 17
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 757
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 58,
+     "by_onset_3m": 74
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 12,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 796
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 58,
+     "by_onset_3m": 75
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 804
+    }
+   }
+  },
+  "team_s4h_central_2": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 50,
+     "by_onset_3m": 70
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 11,
+     "by_onset_3m": 17
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 735
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 58,
+     "by_onset_3m": 72
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 16,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 787
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 57,
+     "by_onset_3m": 74
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 16,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 788
+    }
+   }
+  },
+  "team_s4h_central_3": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 47,
+     "by_onset_3m": 70
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 12,
+     "by_onset_3m": 18
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 743
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 56,
+     "by_onset_3m": 73
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 13,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 796
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 65,
+     "by_onset_3m": 76
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 14,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 807
+    }
+   }
+  },
+  "team_s4h_central_4": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 51,
+     "by_onset_3m": 70
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 13,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 738
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 61,
+     "by_onset_3m": 75
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 785
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 65,
+     "by_onset_3m": 78
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 14,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 783
+    }
+   }
+  },
+  "team_s4h_central_5": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 52,
+     "by_onset_3m": 72
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 14,
+     "by_onset_3m": 18
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 707
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 51,
+     "by_onset_3m": 73
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 16,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 783
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 61,
+     "by_onset_3m": 75
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 777
+    }
+   }
+  },
+  "team_s4h_central_6": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 46,
+     "by_onset_3m": 69
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 17
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 749
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 60,
+     "by_onset_3m": 72
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 798
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 60,
+     "by_onset_3m": 72
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 15,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 805
+    }
+   }
+  },
+  "team_s4h_central_7": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 56,
+     "by_onset_3m": 71
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 10,
+     "by_onset_3m": 18
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 743
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 62,
+     "by_onset_3m": 74
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 12,
+     "by_onset_3m": 19
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 794
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 65,
+     "by_onset_3m": 75
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 11,
+     "by_onset_3m": 18
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 786
+    }
+   }
+  }
+ }
+}
