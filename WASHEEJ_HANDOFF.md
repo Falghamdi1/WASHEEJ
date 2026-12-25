@@ -581,9 +581,9 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 | Branch | Head | What it holds |
 |---|---|---|
-| `main` | `24f6dd8` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code) |
-| `post-hackathon` | `2b09c06` | The program branch; merged into `main` |
-| `demo-ui` | `0ae91ef` | The branch the demo runs from |
+| `main` | `b2662ef` plus this correction | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code) |
+| `post-hackathon` | `87c0585` | The program branch; merged into `main` |
+| `demo-ui` | `a8f1506` | The branch the demo runs from |
 | `missing-source-v2` | `60b29ca` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts and record. Not merged: validation NO-GO |
 | `demo-video` | `55770cd` | Remotion project, scripts, narration clips, font licence. Not merged; based on `521647b`. MP4s are not tracked |
 | `washeej-next-phases`, `p8-agent`, `live-simulation`, `platform-evolution` | `c850193`, `c4c8d03`, `f5a6da4`, `5b6db31` | Older work branches |
@@ -592,7 +592,7 @@ Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G 
 
 ### 15.2 Open items
 
-1. **Failing test [V, 22 Dec]:** `tests/test_s2_harness.py::test_frozen_model_scores_equal_a_refit_free_reload` crashes inside LightGBM, also when run alone (seen on `missing-source-v2`; not yet rerun on `main`). Not diagnosed.
+1. **Failing test, fixed 25 Dec [V]:** `tests/test_s2_harness.py::test_frozen_model_scores_equal_a_refit_free_reload` aborted the whole Python process on Windows checkouts. With `core.autocrlf=true`, git wrote the 8 frozen LightGBM models (`deliverables/program_stage2/frozen/*.txt`) with CRLF line endings, which breaks the byte offsets in their `tree_sizes=` header; the model hash checks normalise line endings, so they did not notice. Fixed by `.gitattributes` (those 8 files always LF) and the guard test `tests/test_frozen_model_line_endings.py`, which stops a pytest run with a message instead (`87c0585`; on `main`, `post-hackathon` and `demo-ui`). A working copy checked out before the fix keeps its CRLF files until they are written again: done in `WASHEEJ_PLATFORM`; the `WASHEEJ_MSV2` copies were left as they are (v2 dropped). No change under `washeej/` or `eval/`.
 2. **Arabic local-model report [R]:** avoid the "In Arabic" local-model button in a live demo. In a recheck on 20 Dec (Stage 4 parts G and E on), the 28 Nov symptoms no longer reached the screen: repeated statements and wrong-direction percentages were blocked. Drafts that pass can still state counter-evidence one-sidedly. A gate rule for it (G4) was tried on 20 Dec and reverted on 21 Dec by the user's decision; it stays a known limitation.
 3. **Native-speaker review of the Arabic UI wording.** Pending since 21 Nov.
 4. **Demo video [V]:** the narration clips on `demo-video` are Microsoft neural voices made with edge-tts. `deliverables/demo_video/03_Production_Notes.md` says to check Microsoft's terms before public release or to switch to the offline Piper voices. The branch was pushed on 25 Dec on the user's instruction with that check still open. The notes also still list a human listening pass.
