@@ -1,0 +1,36 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "dataset": "team_msv2_val_1",
+ "alerts": 5440,
+ "withheld_with_own_months_received": 0,
+ "withheld_with_own_months_received_ids": [],
+ "marks_with_own_months_received": {},
+ "all_received": {
+  "alerts": 1749,
+  "differ": {
+   "verdict": 0,
+   "concern": 0,
+   "scope": 0,
+   "primary": 0,
+   "report_en": 0,
+   "report_ar": 0
+  }
+ },
+ "peer_flagged": {
+  "alerts": 3619,
+  "moves": {
+   "verdict": {
+    "seasonal -> inconclusive": 1
+   },
+   "concern": {
+    "contextual_change -> inconclusive": 1
+   }
+  }
+ },
+ "own_flagged": {
+  "alerts": 72,
+  "withheld": 0,
+  "verdict_moves": {}
+ },
+ "passes": true
+}

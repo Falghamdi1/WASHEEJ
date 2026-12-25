@@ -1,0 +1,222 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "rule": "each states item: source interactions, a closure item ('closed'), products named only PAYROLL, CARD, POS",
+ "datasets": {
+  "team_v41_central_dev1": {
+   "never": {
+    "states_by_tool": {
+     "product_usage_check": 11
+    },
+    "items": [
+     {
+      "alert_id": "ALM-02528",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "CARD"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-02852",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (POS); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "POS"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-03454",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "CARD"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04079",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04111",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04292",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04445",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04478",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04530",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04608",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04676",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     }
+    ],
+    "all_ok": true
+   },
+   "stopped": {
+    "states_by_tool": {
+     "product_usage_check": 11
+    },
+    "items": [
+     {
+      "alert_id": "ALM-02528",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "CARD"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-02852",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (POS); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "POS"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-03454",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "CARD"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04079",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04111",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04292",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04445",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04478",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04530",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04608",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     },
+     {
+      "alert_id": "ALM-04676",
+      "tool": "product_usage_check",
+      "text": "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ.",
+      "products": [
+       "PAYROLL"
+      ],
+      "ok": true
+     }
+    ],
+    "all_ok": true
+   }
+  }
+ }
+}

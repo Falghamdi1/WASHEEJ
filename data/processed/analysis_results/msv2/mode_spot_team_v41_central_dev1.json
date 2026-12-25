@@ -1,0 +1,180 @@
+{
+ "dataset": "team_v41_central_dev1",
+ "modes": {
+  "payroll": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "pos": {
+   "alert": "ALM-00007",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "ecommerce": {
+   "alert": "ALM-00048",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "loan_balances": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "credit_use": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "arrears": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "digital": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "failed_txns": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "own_transfers": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "outflows": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "avg_balance": {
+   "alert": "ALM-00040",
+   "modes": [
+    "never",
+    "stopped",
+    "customer"
+   ],
+   "identical": true
+  },
+  "interactions": {
+   "alert": "ALM-00002",
+   "modes": [
+    "never",
+    "stopped"
+   ],
+   "identical": true
+  }
+ },
+ "states": [
+  {
+   "alert": "ALM-02528",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-02852",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (POS); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-03454",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04079",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04111",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04292",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04445",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04478",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04530",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04608",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  },
+  {
+   "alert": "ALM-04676",
+   "texts": [
+    "1 operating product(s) closed in the last 6 months (PAYROLL); the closure reason is not used by WASHEEJ."
+   ]
+  }
+ ]
+}

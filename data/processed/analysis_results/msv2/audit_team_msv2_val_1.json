@@ -1,0 +1,2247 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "dataset": "team_msv2_val_1",
+ "switch": "WASHEEJ_MISSING_V2=on, WASHEEJ_AGENT_S4 unset",
+ "months": [
+  "2025-04-01",
+  "2025-05-01",
+  "2025-07-01",
+  "2025-08-01",
+  "2025-11-01",
+  "2025-12-01",
+  "2026-01-01",
+  "2026-03-01",
+  "2026-04-01",
+  "2026-05-01",
+  "2026-06-01",
+  "2026-07-01",
+  "2026-08-01",
+  "2026-09-01",
+  "2026-10-01",
+  "2026-11-01",
+  "2026-12-01",
+  "2027-01-01",
+  "2027-02-01",
+  "2027-03-01",
+  "2027-04-01",
+  "2027-05-01",
+  "2027-06-01",
+  "2027-07-01",
+  "2027-08-01",
+  "2027-09-01",
+  "2027-10-01",
+  "2027-11-01",
+  "2027-12-01",
+  "2028-01-01",
+  "2028-02-01",
+  "2028-03-01",
+  "2028-04-01",
+  "2028-05-01",
+  "2028-06-01",
+  "2028-07-01",
+  "2028-08-01",
+  "2028-09-01",
+  "2028-10-01",
+  "2028-11-01",
+  "2028-12-01",
+  "2029-01-01",
+  "2029-02-01",
+  "2029-03-01"
+ ],
+ "cases": 1071,
+ "origin": {
+  "sample": 771,
+  "stratum": 300
+ },
+ "verdicts": {
+  "deterioration": 265,
+  "seasonal": 43,
+  "inconclusive": 704,
+  "contraction": 59
+ },
+ "control": "identical",
+ "results": [
+  {
+   "source": "payroll",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 397,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 102
+    },
+    "persistence_check": {
+     "unavailable": 102
+    },
+    "product_usage_check": {
+     "unavailable": 93
+    },
+    "sector_compare": {
+     "unavailable": 100
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 185,
+    "scope: multi_product -> n/a": 159,
+    "concern: early_warning -> monitor": 55,
+    "concern: monitor -> inconclusive": 54,
+    "scope: single_product -> n/a": 50,
+    "concern: early_warning -> inconclusive": 32,
+    "verdict: seasonal -> inconclusive": 27,
+    "verdict: contraction -> inconclusive": 26,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 6,
+    "scope: relationship_wide -> multi_product": 4,
+    "concern: high_priority -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "scope: relationship_wide -> n/a": 2
+   },
+   "rules": {
+    "plain: created": 3,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 303,
+    "C: created": 0,
+    "C: withheld": 34,
+    "C2: created": 0,
+    "C2: withheld": 174
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 92,
+    "stratum|seasonal": 27,
+    "sample|deterioration": 26,
+    "stratum|contraction": 23,
+    "sample|seasonal": 3,
+    "sample|contraction": 3
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 397,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 102
+    },
+    "persistence_check": {
+     "unavailable": 102
+    },
+    "product_usage_check": {
+     "unavailable": 93
+    },
+    "sector_compare": {
+     "unavailable": 100
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 185,
+    "scope: multi_product -> n/a": 159,
+    "concern: early_warning -> monitor": 55,
+    "concern: monitor -> inconclusive": 54,
+    "scope: single_product -> n/a": 50,
+    "concern: early_warning -> inconclusive": 32,
+    "verdict: seasonal -> inconclusive": 27,
+    "verdict: contraction -> inconclusive": 26,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 6,
+    "scope: relationship_wide -> multi_product": 4,
+    "concern: high_priority -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "scope: relationship_wide -> n/a": 2
+   },
+   "rules": {
+    "plain: created": 3,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 303,
+    "C: created": 0,
+    "C: withheld": 34,
+    "C2: created": 0,
+    "C2: withheld": 174
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 92,
+    "stratum|seasonal": 27,
+    "sample|deterioration": 26,
+    "stratum|contraction": 23,
+    "sample|seasonal": 3,
+    "sample|contraction": 3
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "payroll",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 397,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 102
+    },
+    "persistence_check": {
+     "unavailable": 102
+    },
+    "product_usage_check": {
+     "unavailable": 93
+    },
+    "sector_compare": {
+     "unavailable": 100
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 185,
+    "scope: multi_product -> n/a": 159,
+    "concern: early_warning -> monitor": 55,
+    "concern: monitor -> inconclusive": 54,
+    "scope: single_product -> n/a": 50,
+    "concern: early_warning -> inconclusive": 32,
+    "verdict: seasonal -> inconclusive": 27,
+    "verdict: contraction -> inconclusive": 26,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 6,
+    "scope: relationship_wide -> multi_product": 4,
+    "concern: high_priority -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "scope: relationship_wide -> n/a": 2
+   },
+   "rules": {
+    "plain: created": 3,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 303,
+    "C: created": 0,
+    "C: withheld": 34,
+    "C2: created": 0,
+    "C2: withheld": 174
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 92,
+    "stratum|seasonal": 27,
+    "sample|deterioration": 26,
+    "stratum|contraction": 23,
+    "sample|seasonal": 3,
+    "sample|contraction": 3
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "pos",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 266,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 16
+    },
+    "persistence_check": {
+     "unavailable": 74
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 117,
+    "scope: multi_product -> n/a": 64,
+    "scope: single_product -> n/a": 58,
+    "concern: early_warning -> monitor": 37,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 18,
+    "concern: contextual_change -> inconclusive": 14,
+    "verdict: seasonal -> inconclusive": 11,
+    "scope: single_product -> multi_product": 8,
+    "verdict: contraction -> inconclusive": 5,
+    "concern: high_priority -> monitor": 5,
+    "concern: contextual_change -> monitor": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 129,
+    "C: created": 0,
+    "C: withheld": 77,
+    "C2: created": 0,
+    "C2: withheld": 90
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 56,
+    "stratum|seasonal": 10,
+    "sample|deterioration": 18,
+    "sample|seasonal": 1,
+    "stratum|contraction": 4,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 266,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 16
+    },
+    "persistence_check": {
+     "unavailable": 74
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 117,
+    "scope: multi_product -> n/a": 64,
+    "scope: single_product -> n/a": 58,
+    "concern: early_warning -> monitor": 37,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 18,
+    "concern: contextual_change -> inconclusive": 14,
+    "verdict: seasonal -> inconclusive": 11,
+    "scope: single_product -> multi_product": 8,
+    "verdict: contraction -> inconclusive": 5,
+    "concern: high_priority -> monitor": 5,
+    "concern: contextual_change -> monitor": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 129,
+    "C: created": 0,
+    "C: withheld": 77,
+    "C2: created": 0,
+    "C2: withheld": 90
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 56,
+    "stratum|seasonal": 10,
+    "sample|deterioration": 18,
+    "sample|seasonal": 1,
+    "stratum|contraction": 4,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "pos",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 266,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 16
+    },
+    "persistence_check": {
+     "unavailable": 74
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 117,
+    "scope: multi_product -> n/a": 64,
+    "scope: single_product -> n/a": 58,
+    "concern: early_warning -> monitor": 37,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 18,
+    "concern: contextual_change -> inconclusive": 14,
+    "verdict: seasonal -> inconclusive": 11,
+    "scope: single_product -> multi_product": 8,
+    "verdict: contraction -> inconclusive": 5,
+    "concern: high_priority -> monitor": 5,
+    "concern: contextual_change -> monitor": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 129,
+    "C: created": 0,
+    "C: withheld": 77,
+    "C2: created": 0,
+    "C2: withheld": 90
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 56,
+    "stratum|seasonal": 10,
+    "sample|deterioration": 18,
+    "sample|seasonal": 1,
+    "stratum|contraction": 4,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "ecommerce",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 225,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 2
+    },
+    "persistence_check": {
+     "unavailable": 61
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 54
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 60,
+    "scope: single_product -> n/a": 55,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 15,
+    "concern: early_warning -> monitor": 15,
+    "concern: contextual_change -> inconclusive": 8,
+    "scope: single_product -> multi_product": 8,
+    "scope: multi_product -> n/a": 7,
+    "concern: high_priority -> monitor": 4,
+    "verdict: contraction -> inconclusive": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "verdict: seasonal -> inconclusive": 1,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 31,
+    "C: created": 0,
+    "C: withheld": 17,
+    "C2: created": 0,
+    "C2: withheld": 20
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 10,
+    "sample|deterioration": 7,
+    "stratum|contraction": 1,
+    "stratum|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 225,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 2
+    },
+    "persistence_check": {
+     "unavailable": 61
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 54
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 60,
+    "scope: single_product -> n/a": 55,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 15,
+    "concern: early_warning -> monitor": 15,
+    "concern: contextual_change -> inconclusive": 8,
+    "scope: single_product -> multi_product": 8,
+    "scope: multi_product -> n/a": 7,
+    "concern: high_priority -> monitor": 4,
+    "verdict: contraction -> inconclusive": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "verdict: seasonal -> inconclusive": 1,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 31,
+    "C: created": 0,
+    "C: withheld": 17,
+    "C2: created": 0,
+    "C2: withheld": 20
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 10,
+    "sample|deterioration": 7,
+    "stratum|contraction": 1,
+    "stratum|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "ecommerce",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 225,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 2
+    },
+    "persistence_check": {
+     "unavailable": 61
+    },
+    "product_usage_check": {
+     "unavailable": 108
+    },
+    "sector_compare": {
+     "unavailable": 54
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 60,
+    "scope: single_product -> n/a": 55,
+    "concern: monitor -> inconclusive": 31,
+    "concern: early_warning -> inconclusive": 15,
+    "concern: early_warning -> monitor": 15,
+    "concern: contextual_change -> inconclusive": 8,
+    "scope: single_product -> multi_product": 8,
+    "scope: multi_product -> n/a": 7,
+    "concern: high_priority -> monitor": 4,
+    "verdict: contraction -> inconclusive": 2,
+    "scope: single_product -> relationship_wide": 2,
+    "verdict: seasonal -> inconclusive": 1,
+    "concern: high_priority -> early_warning": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 31,
+    "C: created": 0,
+    "C: withheld": 17,
+    "C2: created": 0,
+    "C2: withheld": 20
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 10,
+    "sample|deterioration": 7,
+    "stratum|contraction": 1,
+    "stratum|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "loan_balances",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 10,
+   "tools": {
+    "product_usage_check": {
+     "unavailable": 10
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 225,
+    "scope: multi_product -> n/a": 223,
+    "concern: early_warning -> monitor": 82,
+    "scope: single_product -> n/a": 60,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: early_warning -> inconclusive": 57,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: monitor -> inconclusive": 9,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 2,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 359,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 319
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 173,
+    "stratum|seasonal": 37,
+    "sample|deterioration": 44,
+    "stratum|contraction": 53,
+    "sample|seasonal": 6,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 10,
+   "tools": {
+    "product_usage_check": {
+     "unavailable": 10
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 225,
+    "scope: multi_product -> n/a": 223,
+    "concern: early_warning -> monitor": 82,
+    "scope: single_product -> n/a": 60,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: early_warning -> inconclusive": 57,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: monitor -> inconclusive": 9,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 2,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 359,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 319
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 173,
+    "stratum|seasonal": 37,
+    "sample|deterioration": 44,
+    "stratum|contraction": 53,
+    "sample|seasonal": 6,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "loan_balances",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 10,
+   "tools": {
+    "product_usage_check": {
+     "unavailable": 10
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 225,
+    "scope: multi_product -> n/a": 223,
+    "concern: early_warning -> monitor": 82,
+    "scope: single_product -> n/a": 60,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: early_warning -> inconclusive": 57,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: monitor -> inconclusive": 9,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 2,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 359,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 319
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 173,
+    "stratum|seasonal": 37,
+    "sample|deterioration": 44,
+    "stratum|contraction": 53,
+    "sample|seasonal": 6,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "credit_use",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 50,
+   "tools": {
+    "distress_check": {
+     "unavailable": 50
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 109,
+    "scope: multi_product -> n/a": 73,
+    "scope: single_product -> n/a": 36,
+    "concern: early_warning -> monitor": 35,
+    "verdict: seasonal -> inconclusive": 14,
+    "concern: contextual_change -> inconclusive": 11
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 367,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 123
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 88,
+    "stratum|seasonal": 12,
+    "sample|deterioration": 21,
+    "sample|seasonal": 2
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 50,
+   "tools": {
+    "distress_check": {
+     "unavailable": 50
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 109,
+    "scope: multi_product -> n/a": 73,
+    "scope: single_product -> n/a": 36,
+    "concern: early_warning -> monitor": 35,
+    "verdict: seasonal -> inconclusive": 14,
+    "concern: contextual_change -> inconclusive": 11
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 367,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 123
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 88,
+    "stratum|seasonal": 12,
+    "sample|deterioration": 21,
+    "sample|seasonal": 2
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "credit_use",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 50,
+   "tools": {
+    "distress_check": {
+     "unavailable": 50
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 109,
+    "scope: multi_product -> n/a": 73,
+    "scope: single_product -> n/a": 36,
+    "concern: early_warning -> monitor": 35,
+    "verdict: seasonal -> inconclusive": 14,
+    "concern: contextual_change -> inconclusive": 11
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 367,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 123
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 88,
+    "stratum|seasonal": 12,
+    "sample|deterioration": 21,
+    "sample|seasonal": 2
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "arrears",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 575,
+   "tools": {
+    "distress_check": {
+     "unavailable": 472
+    },
+    "product_usage_check": {
+     "unavailable": 103
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 265,
+    "scope: multi_product -> n/a": 245,
+    "concern: early_warning -> monitor": 97,
+    "scope: single_product -> n/a": 72,
+    "concern: early_warning -> inconclusive": 67,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: monitor -> inconclusive": 54,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 17,
+    "scope: relationship_wide -> n/a": 7,
+    "concern: contextual_change -> monitor": 3
+   },
+   "rules": {
+    "plain: created": 55,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 278,
+    "C: created": 0,
+    "C: withheld": 196,
+    "C2: created": 0,
+    "C2: withheld": 278
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 125,
+    "stratum|seasonal": 36,
+    "sample|contraction": 51,
+    "sample|deterioration": 36,
+    "stratum|contraction": 24,
+    "sample|seasonal": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 575,
+   "tools": {
+    "distress_check": {
+     "unavailable": 472
+    },
+    "product_usage_check": {
+     "unavailable": 103
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 265,
+    "scope: multi_product -> n/a": 245,
+    "concern: early_warning -> monitor": 97,
+    "scope: single_product -> n/a": 72,
+    "concern: early_warning -> inconclusive": 67,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: monitor -> inconclusive": 54,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 17,
+    "scope: relationship_wide -> n/a": 7,
+    "concern: contextual_change -> monitor": 3
+   },
+   "rules": {
+    "plain: created": 55,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 278,
+    "C: created": 0,
+    "C: withheld": 196,
+    "C2: created": 0,
+    "C2: withheld": 278
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 125,
+    "stratum|seasonal": 36,
+    "sample|contraction": 51,
+    "sample|deterioration": 36,
+    "stratum|contraction": 24,
+    "sample|seasonal": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "arrears",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 575,
+   "tools": {
+    "distress_check": {
+     "unavailable": 472
+    },
+    "product_usage_check": {
+     "unavailable": 103
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 265,
+    "scope: multi_product -> n/a": 245,
+    "concern: early_warning -> monitor": 97,
+    "scope: single_product -> n/a": 72,
+    "concern: early_warning -> inconclusive": 67,
+    "verdict: contraction -> inconclusive": 59,
+    "concern: monitor -> inconclusive": 54,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: contextual_change -> inconclusive": 17,
+    "concern: high_priority -> monitor": 17,
+    "scope: relationship_wide -> n/a": 7,
+    "concern: contextual_change -> monitor": 3
+   },
+   "rules": {
+    "plain: created": 55,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 278,
+    "C: created": 0,
+    "C: withheld": 196,
+    "C2: created": 0,
+    "C2: withheld": 278
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 125,
+    "stratum|seasonal": 36,
+    "sample|contraction": 51,
+    "sample|deterioration": 36,
+    "stratum|contraction": 24,
+    "sample|seasonal": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "digital",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 717,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 68
+    },
+    "engagement_check": {
+     "unavailable": 513
+    },
+    "persistence_check": {
+     "unavailable": 68
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 58,
+    "scope: single_product -> n/a": 21,
+    "verdict: seasonal -> inconclusive": 18,
+    "concern: early_warning -> monitor": 13,
+    "concern: contextual_change -> inconclusive": 10,
+    "verdict: contraction -> inconclusive": 10,
+    "concern: monitor -> inconclusive": 9,
+    "concern: inconclusive -> monitor": 7,
+    "concern: high_priority -> early_warning": 6,
+    "concern: monitor -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 374,
+    "C: created": 0,
+    "C: withheld": 75,
+    "C2: created": 0,
+    "C2: withheld": 105
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 52,
+    "stratum|seasonal": 17,
+    "sample|deterioration": 25,
+    "stratum|contraction": 9,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 717,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 68
+    },
+    "engagement_check": {
+     "unavailable": 513
+    },
+    "persistence_check": {
+     "unavailable": 68
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 58,
+    "scope: single_product -> n/a": 21,
+    "verdict: seasonal -> inconclusive": 18,
+    "concern: early_warning -> monitor": 13,
+    "concern: contextual_change -> inconclusive": 10,
+    "verdict: contraction -> inconclusive": 10,
+    "concern: monitor -> inconclusive": 9,
+    "concern: inconclusive -> monitor": 7,
+    "concern: high_priority -> early_warning": 6,
+    "concern: monitor -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 374,
+    "C: created": 0,
+    "C: withheld": 75,
+    "C2: created": 0,
+    "C2: withheld": 105
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 52,
+    "stratum|seasonal": 17,
+    "sample|deterioration": 25,
+    "stratum|contraction": 9,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "digital",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 717,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 68
+    },
+    "engagement_check": {
+     "unavailable": 513
+    },
+    "persistence_check": {
+     "unavailable": 68
+    },
+    "sector_compare": {
+     "unavailable": 68
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 58,
+    "scope: single_product -> n/a": 21,
+    "verdict: seasonal -> inconclusive": 18,
+    "concern: early_warning -> monitor": 13,
+    "concern: contextual_change -> inconclusive": 10,
+    "verdict: contraction -> inconclusive": 10,
+    "concern: monitor -> inconclusive": 9,
+    "concern: inconclusive -> monitor": 7,
+    "concern: high_priority -> early_warning": 6,
+    "concern: monitor -> early_warning": 4,
+    "concern: contextual_change -> monitor": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 374,
+    "C: created": 0,
+    "C: withheld": 75,
+    "C2: created": 0,
+    "C2: withheld": 105
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 52,
+    "stratum|seasonal": 17,
+    "sample|deterioration": 25,
+    "stratum|contraction": 9,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "failed_txns",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 701,
+   "tools": {
+    "service_quality_check": {
+     "unavailable": 701
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 62,
+    "concern: monitor -> inconclusive": 35,
+    "scope: single_product -> n/a": 22,
+    "verdict: seasonal -> inconclusive": 19,
+    "verdict: contraction -> inconclusive": 14,
+    "concern: early_warning -> inconclusive": 13,
+    "concern: early_warning -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 5,
+    "concern: early_warning -> high_priority": 1,
+    "concern: high_priority -> monitor": 1,
+    "concern: contextual_change -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 363,
+    "C: created": 0,
+    "C: withheld": 67,
+    "C2: created": 0,
+    "C2: withheld": 99
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 47,
+    "stratum|seasonal": 16,
+    "stratum|contraction": 13,
+    "sample|seasonal": 2,
+    "sample|deterioration": 20,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 701,
+   "tools": {
+    "service_quality_check": {
+     "unavailable": 701
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 62,
+    "concern: monitor -> inconclusive": 35,
+    "scope: single_product -> n/a": 22,
+    "verdict: seasonal -> inconclusive": 19,
+    "verdict: contraction -> inconclusive": 14,
+    "concern: early_warning -> inconclusive": 13,
+    "concern: early_warning -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 5,
+    "concern: early_warning -> high_priority": 1,
+    "concern: high_priority -> monitor": 1,
+    "concern: contextual_change -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 363,
+    "C: created": 0,
+    "C: withheld": 67,
+    "C2: created": 0,
+    "C2: withheld": 99
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 47,
+    "stratum|seasonal": 16,
+    "stratum|contraction": 13,
+    "sample|seasonal": 2,
+    "sample|deterioration": 20,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "failed_txns",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 701,
+   "tools": {
+    "service_quality_check": {
+     "unavailable": 701
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 70,
+    "scope: multi_product -> n/a": 62,
+    "concern: monitor -> inconclusive": 35,
+    "scope: single_product -> n/a": 22,
+    "verdict: seasonal -> inconclusive": 19,
+    "verdict: contraction -> inconclusive": 14,
+    "concern: early_warning -> inconclusive": 13,
+    "concern: early_warning -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 5,
+    "concern: early_warning -> high_priority": 1,
+    "concern: high_priority -> monitor": 1,
+    "concern: contextual_change -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 10,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 363,
+    "C: created": 0,
+    "C: withheld": 67,
+    "C2: created": 0,
+    "C2: withheld": 99
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 47,
+    "stratum|seasonal": 16,
+    "stratum|contraction": 13,
+    "sample|seasonal": 2,
+    "sample|deterioration": 20,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "own_transfers",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 1590,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    },
+    "transfer_destination_check": {
+     "unavailable": 725
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 230,
+    "scope: multi_product -> n/a": 226,
+    "concern: early_warning -> inconclusive": 77,
+    "concern: monitor -> inconclusive": 70,
+    "concern: early_warning -> monitor": 65,
+    "scope: single_product -> n/a": 61,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: inconclusive -> monitor": 28,
+    "concern: contextual_change -> inconclusive": 14,
+    "concern: contextual_change -> monitor": 9,
+    "concern: high_priority -> early_warning": 6,
+    "concern: high_priority -> monitor": 4,
+    "scope: relationship_wide -> multi_product": 3,
+    "scope: relationship_wide -> n/a": 2,
+    "concern: monitor -> contextual_change": 1
+   },
+   "rules": {
+    "plain: created": 15,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 275,
+    "C: created": 0,
+    "C: withheld": 166,
+    "C2: created": 0,
+    "C2: withheld": 240
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 108,
+    "sample|deterioration": 43,
+    "stratum|seasonal": 34,
+    "sample|seasonal": 5,
+    "stratum|contraction": 44,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 1590,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    },
+    "transfer_destination_check": {
+     "unavailable": 725
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 230,
+    "scope: multi_product -> n/a": 226,
+    "concern: early_warning -> inconclusive": 77,
+    "concern: monitor -> inconclusive": 70,
+    "concern: early_warning -> monitor": 65,
+    "scope: single_product -> n/a": 61,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: inconclusive -> monitor": 28,
+    "concern: contextual_change -> inconclusive": 14,
+    "concern: contextual_change -> monitor": 9,
+    "concern: high_priority -> early_warning": 6,
+    "concern: high_priority -> monitor": 4,
+    "scope: relationship_wide -> multi_product": 3,
+    "scope: relationship_wide -> n/a": 2,
+    "concern: monitor -> contextual_change": 1
+   },
+   "rules": {
+    "plain: created": 15,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 275,
+    "C: created": 0,
+    "C: withheld": 166,
+    "C2: created": 0,
+    "C2: withheld": 240
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 108,
+    "sample|deterioration": 43,
+    "stratum|seasonal": 34,
+    "sample|seasonal": 5,
+    "stratum|contraction": 44,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "own_transfers",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 1590,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    },
+    "transfer_destination_check": {
+     "unavailable": 725
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 230,
+    "scope: multi_product -> n/a": 226,
+    "concern: early_warning -> inconclusive": 77,
+    "concern: monitor -> inconclusive": 70,
+    "concern: early_warning -> monitor": 65,
+    "scope: single_product -> n/a": 61,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: inconclusive -> monitor": 28,
+    "concern: contextual_change -> inconclusive": 14,
+    "concern: contextual_change -> monitor": 9,
+    "concern: high_priority -> early_warning": 6,
+    "concern: high_priority -> monitor": 4,
+    "scope: relationship_wide -> multi_product": 3,
+    "scope: relationship_wide -> n/a": 2,
+    "concern: monitor -> contextual_change": 1
+   },
+   "rules": {
+    "plain: created": 15,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 275,
+    "C: created": 0,
+    "C: withheld": 166,
+    "C2: created": 0,
+    "C2: withheld": 240
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 108,
+    "sample|deterioration": 43,
+    "stratum|seasonal": 34,
+    "sample|seasonal": 5,
+    "stratum|contraction": 44,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "outflows",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 865,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 188,
+    "scope: multi_product -> n/a": 181,
+    "concern: early_warning -> inconclusive": 52,
+    "scope: single_product -> n/a": 51,
+    "concern: early_warning -> monitor": 48,
+    "verdict: contraction -> inconclusive": 44,
+    "concern: monitor -> inconclusive": 36,
+    "verdict: seasonal -> inconclusive": 19,
+    "concern: inconclusive -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 3,
+    "concern: high_priority -> early_warning": 3,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 5,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 319,
+    "C: created": 0,
+    "C: withheld": 142,
+    "C2: created": 0,
+    "C2: withheld": 203
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 112,
+    "stratum|seasonal": 18,
+    "sample|deterioration": 37,
+    "sample|seasonal": 1,
+    "stratum|contraction": 30,
+    "sample|contraction": 5
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 865,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 188,
+    "scope: multi_product -> n/a": 181,
+    "concern: early_warning -> inconclusive": 52,
+    "scope: single_product -> n/a": 51,
+    "concern: early_warning -> monitor": 48,
+    "verdict: contraction -> inconclusive": 44,
+    "concern: monitor -> inconclusive": 36,
+    "verdict: seasonal -> inconclusive": 19,
+    "concern: inconclusive -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 3,
+    "concern: high_priority -> early_warning": 3,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 5,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 319,
+    "C: created": 0,
+    "C: withheld": 142,
+    "C2: created": 0,
+    "C2: withheld": 203
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 112,
+    "stratum|seasonal": 18,
+    "sample|deterioration": 37,
+    "sample|seasonal": 1,
+    "stratum|contraction": 30,
+    "sample|contraction": 5
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "outflows",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 865,
+   "tools": {
+    "inflow_outflow_compare": {
+     "unavailable": 865
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 188,
+    "scope: multi_product -> n/a": 181,
+    "concern: early_warning -> inconclusive": 52,
+    "scope: single_product -> n/a": 51,
+    "concern: early_warning -> monitor": 48,
+    "verdict: contraction -> inconclusive": 44,
+    "concern: monitor -> inconclusive": 36,
+    "verdict: seasonal -> inconclusive": 19,
+    "concern: inconclusive -> monitor": 12,
+    "concern: contextual_change -> inconclusive": 11,
+    "concern: monitor -> early_warning": 3,
+    "concern: high_priority -> early_warning": 3,
+    "concern: contextual_change -> monitor": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 5,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 319,
+    "C: created": 0,
+    "C: withheld": 142,
+    "C2: created": 0,
+    "C2: withheld": 203
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 112,
+    "stratum|seasonal": 18,
+    "sample|deterioration": 37,
+    "sample|seasonal": 1,
+    "stratum|contraction": 30,
+    "sample|contraction": 5
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "avg_balance",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 746,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 249
+    },
+    "persistence_check": {
+     "unavailable": 249
+    },
+    "sector_compare": {
+     "unavailable": 248
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 43,
+    "scope: multi_product -> n/a": 43,
+    "concern: early_warning -> monitor": 17,
+    "scope: single_product -> n/a": 3,
+    "verdict: contraction -> inconclusive": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 2,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 48,
+    "C: created": 0,
+    "C: withheld": 30,
+    "C2: created": 0,
+    "C2: withheld": 48
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 35,
+    "sample|deterioration": 9,
+    "stratum|contraction": 2,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 746,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 249
+    },
+    "persistence_check": {
+     "unavailable": 249
+    },
+    "sector_compare": {
+     "unavailable": 248
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 43,
+    "scope: multi_product -> n/a": 43,
+    "concern: early_warning -> monitor": 17,
+    "scope: single_product -> n/a": 3,
+    "verdict: contraction -> inconclusive": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 2,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 48,
+    "C: created": 0,
+    "C: withheld": 30,
+    "C2: created": 0,
+    "C2: withheld": 48
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 35,
+    "sample|deterioration": 9,
+    "stratum|contraction": 2,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "avg_balance",
+   "mode": "customer",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 746,
+   "tools": {
+    "baseline_calendar_check": {
+     "unavailable": 249
+    },
+    "persistence_check": {
+     "unavailable": 249
+    },
+    "sector_compare": {
+     "unavailable": 248
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 43,
+    "scope: multi_product -> n/a": 43,
+    "concern: early_warning -> monitor": 17,
+    "scope: single_product -> n/a": 3,
+    "verdict: contraction -> inconclusive": 3,
+    "concern: early_warning -> inconclusive": 3,
+    "concern: high_priority -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 2,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 48,
+    "C: created": 0,
+    "C: withheld": 30,
+    "C2: created": 0,
+    "C2: withheld": 48
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 35,
+    "sample|deterioration": 9,
+    "stratum|contraction": 2,
+    "sample|seasonal": 1,
+    "sample|contraction": 1
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "interactions",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 11,
+   "unavailable": 1799,
+   "tools": {
+    "interactions_check": {
+     "unavailable": 1071
+    },
+    "product_usage_check": {
+     "unavailable": 27,
+     "states": 11
+    },
+    "service_quality_check": {
+     "unavailable": 701
+    }
+   },
+   "examples": {
+    "product_usage_check|states": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ."
+   },
+   "moves": {
+    "verdict: deterioration -> inconclusive": 242,
+    "scope: multi_product -> n/a": 235,
+    "concern: early_warning -> inconclusive": 77,
+    "concern: early_warning -> monitor": 77,
+    "scope: single_product -> n/a": 64,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: monitor -> inconclusive": 27,
+    "concern: contextual_change -> inconclusive": 18,
+    "concern: high_priority -> inconclusive": 2,
+    "concern: high_priority -> monitor": 2,
+    "scope: relationship_wide -> n/a": 2,
+    "concern: high_priority -> early_warning": 1,
+    "concern: inconclusive -> monitor": 1,
+    "concern: contextual_change -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 2,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 301,
+    "C: created": 0,
+    "C: withheld": 190,
+    "C2: created": 0,
+    "C2: withheld": 278
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 149,
+    "sample|deterioration": 41,
+    "stratum|seasonal": 32,
+    "sample|seasonal": 6,
+    "stratum|contraction": 44,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 11,
+   "unavailable": 1799,
+   "tools": {
+    "interactions_check": {
+     "unavailable": 1071
+    },
+    "product_usage_check": {
+     "unavailable": 27,
+     "states": 11
+    },
+    "service_quality_check": {
+     "unavailable": 701
+    }
+   },
+   "examples": {
+    "product_usage_check|states": "1 operating product(s) closed in the last 6 months (CARD); the closure reason is not used by WASHEEJ."
+   },
+   "moves": {
+    "verdict: deterioration -> inconclusive": 242,
+    "scope: multi_product -> n/a": 235,
+    "concern: early_warning -> inconclusive": 77,
+    "concern: early_warning -> monitor": 77,
+    "scope: single_product -> n/a": 64,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: monitor -> inconclusive": 27,
+    "concern: contextual_change -> inconclusive": 18,
+    "concern: high_priority -> inconclusive": 2,
+    "concern: high_priority -> monitor": 2,
+    "scope: relationship_wide -> n/a": 2,
+    "concern: high_priority -> early_warning": 1,
+    "concern: inconclusive -> monitor": 1,
+    "concern: contextual_change -> monitor": 1
+   },
+   "rules": {
+    "plain: created": 2,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 301,
+    "C: created": 0,
+    "C: withheld": 190,
+    "C2: created": 0,
+    "C2: withheld": 278
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 149,
+    "sample|deterioration": 41,
+    "stratum|seasonal": 32,
+    "sample|seasonal": 6,
+    "stratum|contraction": 44,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "product_register",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 870,
+   "tools": {
+    "product_usage_check": {
+     "unavailable": 870
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: deterioration -> inconclusive": 246,
+    "scope: multi_product -> n/a": 234,
+    "concern: early_warning -> monitor": 88,
+    "scope: single_product -> n/a": 70,
+    "concern: early_warning -> inconclusive": 65,
+    "verdict: contraction -> inconclusive": 59,
+    "verdict: seasonal -> inconclusive": 43,
+    "concern: monitor -> inconclusive": 41,
+    "concern: contextual_change -> inconclusive": 25,
+    "concern: high_priority -> monitor": 8,
+    "concern: contextual_change -> monitor": 3,
+    "scope: single_product -> relationship_wide": 2,
+    "concern: high_priority -> early_warning": 1,
+    "scope: relationship_wide -> n/a": 1,
+    "concern: high_priority -> inconclusive": 1
+   },
+   "rules": {
+    "plain: created": 1,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 314,
+    "C: created": 0,
+    "C: withheld": 62,
+    "C2: created": 0,
+    "C2: withheld": 295
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 150,
+    "stratum|seasonal": 37,
+    "sample|deterioration": 43,
+    "stratum|contraction": 53,
+    "sample|seasonal": 6,
+    "sample|contraction": 6
+   },
+   "gate_failed": 0,
+   "failures": {}
+  },
+  {
+   "source": "recorded_headcount",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 3,
+   "states": 0,
+   "unavailable": 90,
+   "tools": {
+    "product_usage_check": {
+     "unavailable": 90,
+     "silent": 3
+    }
+   },
+   "examples": {
+    "product_usage_check|silent": "Payroll headcount through this bank fell -25.0% (31 to 23) while repayments are in arrears (105 days past due)."
+   },
+   "moves": {
+    "verdict: deterioration -> inconclusive": 67,
+    "scope: multi_product -> n/a": 65,
+    "concern: early_warning -> monitor": 22,
+    "scope: single_product -> n/a": 1,
+    "scope: relationship_wide -> n/a": 1
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 88,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 67
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {
+    "stratum|deterioration": 55,
+    "sample|deterioration": 12
+   },
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  },
+  {
+   "source": "coverage_table",
+   "mode": "never",
+   "cases": 1071,
+   "created": 0,
+   "created_cases": [],
+   "to_seasonal": 0,
+   "to_seasonal_cases": [],
+   "silent": 0,
+   "states": 0,
+   "unavailable": 1071,
+   "tools": {
+    "data_coverage_check": {
+     "unavailable": 1071
+    }
+   },
+   "examples": {},
+   "moves": {
+    "verdict: seasonal -> inconclusive": 3,
+    "concern: contextual_change -> inconclusive": 3
+   },
+   "rules": {
+    "plain: created": 0,
+    "plain: withheld": 0,
+    "A: created": 0,
+    "A: withheld": 0,
+    "C: created": 0,
+    "C: withheld": 0,
+    "C2: created": 0,
+    "C2: withheld": 0
+   },
+   "c2_withheld_by_origin_and_plain_verdict": {},
+   "gate_failed": 0,
+   "failures": {
+    "baseline_calendar_check: KeyError": 58
+   }
+  }
+ ],
+ "secs": 11640
+}

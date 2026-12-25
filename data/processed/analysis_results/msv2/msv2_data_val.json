@@ -1,0 +1,107 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "split": "val",
+ "frozen_commit": "82ff7e7fd43ef116b5b55241c2a2f9de72594b61",
+ "generated_now": [
+  "team_msv2_val_1",
+  "team_msv2_val_2",
+  "team_msv2_val_3"
+ ],
+ "datasets": {
+  "team_msv2_val_1": {
+   "seed": 72027,
+   "settings_differ_from_val2": [
+    "seed"
+   ],
+   "files": {
+    "_work/team_msv2_val_1.xlsx": "1400123b8abf56da46dac7973e92e72b98077a7e73e735d5db00dc1d205cc97a",
+    "events/balances.parquet": "1d80cc63b1ef6dfb2b0146b5a15c75bc5cf28227bad066ee9170850f596f70a6",
+    "events/coverage.parquet": "1dbc40be74b9ae4147bea8a17908dc2f7440366e9ecd0cedb3adadcc80549c5b",
+    "events/facility_events.parquet": "6f4f83fe6d32f77553270ae1d8bf2db9ce6993e761c3abfe9e764ffc22be9d00",
+    "events/interactions.parquet": "bc03510af57a3d9b0cee6d59de2d6a8a2901a639df127f292fa4d805bae4c5fb",
+    "events/payroll_files.parquet": "bd2a43bbb36397afcdb67d6364e37994697da605493f9117f043239980a4ad85",
+    "events/transactions.parquet": "0e9c6e53fbd2a6f2bbf06cd951889ac0e0f7cdd83d3059a7a0c3df2c98670694",
+    "hidden/alerts_sim_hidden.parquet": "0a54d90a614e3c3964efa7d62a620e221a171b162461f179bd0aa44ed9d86207",
+    "hidden/labels_hidden.parquet": "c45db2c77adfd62203ea81497d2080b0f4fd5927716b6b42e8d9860a9ec9934d",
+    "hidden/product_close_reasons_hidden.parquet": "075e8895c953f3d30c03e7df0789ee72c016a5604899854cf19ed660e14866b3",
+    "hidden/scenario_catalogue_hidden.parquet": "b96bda832bf56e4284ae84e8ad2c69d0e7fdbb0e9283a7d878c922c8ef0fe71b",
+    "hidden/truth_hidden.parquet": "ab8eaab0bc5fa9d3269e4b8f1abaa4994d9a7d4f9c53db7133811300ca20f57b",
+    "hidden/v3_note_kinds_hidden.parquet": "3b7883da8654bf08f88a6993cf25fed8cd7c0f38f3f5e053445b88d3bd5eae0f",
+    "hidden/v3_truth_hidden.parquet": "02db101b88b6586a99127b6d3c596d70351117afe59c36228078425c014391a5",
+    "meta/field_map.csv": "3847b96f248af12463a40e9785d7bb9aeab53bd824cfc84f2387b13edc418bd7",
+    "meta/source_manifest.json": "d3c04135713a47c6a6b06b63c9d86f5258febeccf1a898b6260747213df42b09",
+    "meta/v3_config.json": "4efcf3956c169bdf1476fe3fde59659147e14d61b1e3f9e9889a365a3d9f718a",
+    "meta/validation_report.json": "303efba7198c17ae5166fae936ed869d4e32347c132dc2e37f971611f94be07f",
+    "public/customers.parquet": "fa2f7382db7473e2aae4cdbd58034d9fb014645014f44952ff8d418ff710d9bf",
+    "public/data_coverage.parquet": "1dbc40be74b9ae4147bea8a17908dc2f7440366e9ecd0cedb3adadcc80549c5b",
+    "public/events.parquet": "3de2c2fbdf5ebaea508ebd9f373491c64affc5a079637f492d148479fb659c98",
+    "public/monthly.parquet": "9386228a73569b4a5ce2d0220a39b1d84239fc39da8a816be439207611e228a0",
+    "public/products.parquet": "25a78a247b540579601230034c4aca352c3a2f99054a05ef93e6ce72f741f849"
+   }
+  },
+  "team_msv2_val_2": {
+   "seed": 72028,
+   "settings_differ_from_val2": [
+    "seed",
+    "start"
+   ],
+   "files": {
+    "_work/team_msv2_val_2.xlsx": "29ec405ed78b2cc1abcb28f024f9ba6850d008cc6745120939f456f52022c163",
+    "events/balances.parquet": "64013e88a7c85a2ffa6718beb05184773c30fe8567d4e127678d66938fd74c90",
+    "events/coverage.parquet": "f00e0dfe406291d1def448be8a170be4686e72582788c61eb46caab5ded7101b",
+    "events/facility_events.parquet": "5a01003997ed00d6dbf366bed450a7c3f81dd40435ec4a20a0d56ff2c14703fa",
+    "events/interactions.parquet": "bb53e199eb1ef17a7191eabe2c1d03971ac07e0773ef62909a1cf648212b9e81",
+    "events/payroll_files.parquet": "f24ab9006c8f0cfc75c19214a79fec10bf9bb9d2e3f6a56f10306a59e27593d2",
+    "events/transactions.parquet": "df89f5cae84901ac2d80c5b7df2c37bfdc22aa47a4e950feb66192b304a879d1",
+    "hidden/alerts_sim_hidden.parquet": "0a54d90a614e3c3964efa7d62a620e221a171b162461f179bd0aa44ed9d86207",
+    "hidden/labels_hidden.parquet": "d277b9ebe66f1895c0a398bfb94307c5182b696e74f8d4a593a25466e75d9190",
+    "hidden/product_close_reasons_hidden.parquet": "eeead6d1bf241164f608c02c3af53f8f4e37ff96918bb4ffe5ecba574512d1a5",
+    "hidden/scenario_catalogue_hidden.parquet": "b96bda832bf56e4284ae84e8ad2c69d0e7fdbb0e9283a7d878c922c8ef0fe71b",
+    "hidden/truth_hidden.parquet": "5983e44cbf84c1c46d77bb07ba1919002ab05443801bd34f36b0e9faf6106915",
+    "hidden/v3_note_kinds_hidden.parquet": "1988353cb25a6ad8485ea6a0e570f3128a04b18e364f4b1561306756262e3e92",
+    "hidden/v3_truth_hidden.parquet": "bef80b18dd4162d8a4e1d8f1bc37e3857fbb79b144c60609b7acd759b846e62d",
+    "meta/field_map.csv": "3847b96f248af12463a40e9785d7bb9aeab53bd824cfc84f2387b13edc418bd7",
+    "meta/source_manifest.json": "f624bfe737726abfc27b386ecf70c8257a99ea2db476fed7184d947157903aeb",
+    "meta/v3_config.json": "16155dfa0d9c28d97b56fac2df0577a48bb66d5ddddd89d072344f1a1dde3f2d",
+    "meta/validation_report.json": "16eaa2b21977561a2c0e1bdbe2b685aceb2c0604ea7819cea51e5e9b10101ee9",
+    "public/customers.parquet": "2b91f2815593eff40796cf1cb18b70e9f57d4aa6876344f16c0dca4c7319c539",
+    "public/data_coverage.parquet": "f00e0dfe406291d1def448be8a170be4686e72582788c61eb46caab5ded7101b",
+    "public/events.parquet": "4d1f7fbf22619030e5a8bd237c6b82a9183a0f5edc2fd576fbb8da4593cbe16d",
+    "public/monthly.parquet": "3efc75195b9dbe466b8efe7e2637d09577dc1258a7e3fdcdac3b424b7f3a503c",
+    "public/products.parquet": "4dd1529769ddfd5e5853eedaa65fe39363a69604b03894a5ee6702c203601251"
+   }
+  },
+  "team_msv2_val_3": {
+   "seed": 72029,
+   "settings_differ_from_val2": [
+    "seed",
+    "start"
+   ],
+   "files": {
+    "_work/team_msv2_val_3.xlsx": "f7b248187bfdb66071ffbc716773d6712e1e5f6dcab4db3ea65cb28305a92b07",
+    "events/balances.parquet": "5e318f07d1b81edd7888c53abc320f5a01de7f02824f521f31f0dc5bde14b61e",
+    "events/coverage.parquet": "29421324bacbb02575ad3f2296e436daf3969bc707ec67e6c602614d2766f8e9",
+    "events/facility_events.parquet": "6d3efd20523eb989d17f1257cc4ac47b3cf3308a9805caf4fc24df51802025ba",
+    "events/interactions.parquet": "d269647e127b09689fe10a183aa47b7e7a78c3753ec1cc84c2ed291485a9dff4",
+    "events/payroll_files.parquet": "69edc3b44b4b89f298591c24f0174d5ef91a8ea35458c4268c998c66bbc19839",
+    "events/transactions.parquet": "d51d69ba1066b779c91a1a7f06fd33f2e2155ac77ad261fdef460551743a25f3",
+    "hidden/alerts_sim_hidden.parquet": "0a54d90a614e3c3964efa7d62a620e221a171b162461f179bd0aa44ed9d86207",
+    "hidden/labels_hidden.parquet": "5ba8d77868f4fa8005ca31b72432feb0248b28a2eba3d82980bfc5b5177f1bed",
+    "hidden/product_close_reasons_hidden.parquet": "6f2ab9bcaeccec0df5092ebcfa3a75fb2d68bd3c9648d7c3c2497b1ad08cd317",
+    "hidden/scenario_catalogue_hidden.parquet": "b96bda832bf56e4284ae84e8ad2c69d0e7fdbb0e9283a7d878c922c8ef0fe71b",
+    "hidden/truth_hidden.parquet": "c7774be7b8bbe6b4917fec1df747d56338b4b71a7c212581c7bb9b1fab2f6eec",
+    "hidden/v3_note_kinds_hidden.parquet": "cbecee78942b04a54c2f1ad4ccfd15bc04a85f6ce1792d6e8886b3384d2843a5",
+    "hidden/v3_truth_hidden.parquet": "43b9ff8a4acef2d7b49e5aaada33770187076fc16ac4cd609e574a53a40063d7",
+    "meta/field_map.csv": "3847b96f248af12463a40e9785d7bb9aeab53bd824cfc84f2387b13edc418bd7",
+    "meta/source_manifest.json": "3557298b3243e6f06ae6847a626d1f64b01b931e2830158774ffed9dd20a1260",
+    "meta/v3_config.json": "b58b6444744495806b84a1660f8d38468a380bd241651df87d530357f14e23fb",
+    "meta/validation_report.json": "31e952ee9940ed30fa3606fe872053400357e88834f236141ae1209a6003e5f0",
+    "public/customers.parquet": "268f5e89e9aa89c813e3f94a28c4c8337b383495154f19c5d273005103342629",
+    "public/data_coverage.parquet": "29421324bacbb02575ad3f2296e436daf3969bc707ec67e6c602614d2766f8e9",
+    "public/events.parquet": "0f678a996e9a20f031d127e95e86366b8b57b4a61d12ce8f2f5b947c28fe37f5",
+    "public/monthly.parquet": "f0053a6ae9e3162771f9e86cca9a83ea522a870aaba9d14c20945ed809558481",
+    "public/products.parquet": "76bbcbdc9d9331547a48dc3e20d2f517855e42d9660e90130916c6832a72b288"
+   }
+  }
+ }
+}

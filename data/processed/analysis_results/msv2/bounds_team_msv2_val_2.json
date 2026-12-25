@@ -1,0 +1,614 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "dataset": "team_msv2_val_2",
+ "alerts": 5415,
+ "checks": 84930,
+ "runs": [
+  {
+   "source": "payroll",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "payroll",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "pos",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "ecommerce",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "loan_balances",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "credit_use",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "arrears",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "digital",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "failed_txns",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "own_transfers",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "outflows",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "avg_balance",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2026-01-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2026-09-01",
+   "alerts": 111,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2027-05-01",
+   "alerts": 126,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2027-12-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2028-08-01",
+   "alerts": 135,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "interactions",
+   "mode": "stopped",
+   "month": "2029-04-01",
+   "alerts": 118,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "product_register",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  },
+  {
+   "source": "recorded_headcount",
+   "mode": "never",
+   "month": null,
+   "alerts": 5415,
+   "alerts_with_a_violation": 0
+  }
+ ],
+ "violations": [],
+ "tools_changed_without_a_mark": {},
+ "note": "never: every alert; stopped: the doc 29 sample months (seed 20261129); coverage table excluded (V-D2)",
+ "secs": 6169
+}
