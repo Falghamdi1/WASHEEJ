@@ -60,8 +60,10 @@ A gradient-boosted classifier tries to tell real series from synthetic ones (AUC
 `blind_review/` holds a pack of 24 anonymous customers: 8 declining (subtle, medium, strong), 8 harmless look-alikes and 8 ordinary ones. Reviewers who did not build the generator answer, for each: declining or not, from which month they would worry, why, and how realistic it looks (1–5, with what looks artificial).
 
 - **Send** `blind_review_pack.html` and `response_sheet.csv` only.
-- **Keep** `_team_only/answer_key_DO_NOT_SHARE.csv` private.
+- **Keep** the answer key private. It is on the team's computer only, in `data/processed/analysis_results/blind_review/`, and Git ignores it.
 - **Score** with `python -m eval.blind_pack score --responses <folder of returned CSVs>`. It reports reviewer accuracy, agreement, realism ratings, and how WASHEEJ did on the same 24.
+- **This is pack 2 (25 Dec 2026).** Pack 1's answer key was in the public repository from 20 Nov 2026, so pack 1 was retired before anyone reviewed it. Pack 2 uses 24 other customers from the same dataset and the same questions. Do not send pack 1 or score answers to it.
+- **Limit:** the generator is public too, so someone who rebuilt the dataset could match the charts to its labels. The pack relies on reviewers not looking anything up.
 - **Better still:** ask someone who has seen real corporate accounts. Their "looks artificial because…" comments are the most useful result.
 
 ## 5. What v2 still is not
