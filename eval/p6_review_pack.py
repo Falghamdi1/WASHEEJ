@@ -1,15 +1,17 @@
 """Program Phase 6: banking-domain review pack for generator v4 (deliverable 7). SYNTHETIC DATA ONLY.
 
-  python -m eval.p6_review_pack build
+  python -m eval.p6_review_pack build [--label "Pack 2, 25 Dec 2026"] [--exclude-key <key CSV of an earlier pack>]
 
 40 blinded customer histories from v4 development data (bank A, central): 14 decliners across pathways (including abrupt
 exits and decliners with no precursor), 4 distress or recovery, 12 look-alikes (one per benign pattern), 10 ordinary.
 The pack reuses the card layout of eval/blind_pack.py. It never shows scenario, role, onset or company name.
 NO REVIEWER IS AVAILABLE (decision D-6): the pack is prepared for later use; nothing has been reviewed.
-The answer key is written outside the repository folder that is shared (analysis_results), never into the pack.
+The answer key and the seed (*_DO_NOT_SHARE*) go to BP.KEY_DIR: outside Git, never into the pack. The seed is drawn at random:
+this code is public, so a fixed seed would let anyone rebuild the key.
 """
 from __future__ import annotations
 
+import argparse
 import sys
 
 import numpy as np
@@ -20,12 +22,14 @@ from washeej import config
 
 DATASET = "p6v4_a_central_dev1"
 PACK = config.ROOT / "deliverables" / "data_intelligence" / "p6_review_pack"
-KEY = config.ROOT / "data" / "processed" / "analysis_results" / "data_intelligence" / "p6_review_key_DO_NOT_SHARE.csv"
+KEY = BP.KEY_DIR / "p6_review_key_DO_NOT_SHARE.csv"
+SEED = BP.KEY_DIR / "p6_review_seed_DO_NOT_SHARE.txt"
 QUESTIONS = ("is_declining (yes/no)", "first_month_you_would_worry", "main_cause", "confidence_1_5", "looks_realistic_1_5",
              "what_looks_unrealistic", "what_is_missing")
 
 
-def select(t: pd.DataFrame, seed: int = 7) -> list[str]:
+def select(t: pd.DataFrame, seed: int, exclude=()) -> list[str]:
+    t = t[~t.customer_id.isin(list(exclude))]
     rng = np.random.default_rng(seed)
     pick: list[str] = []
     d = t[t.role == "decline"]
@@ -44,13 +48,29 @@ def select(t: pd.DataFrame, seed: int = 7) -> list[str]:
     return pick
 
 
-def build() -> dict:
+def page(cards: str, customers: int, months: int, label: str = "") -> str:
+    """The Phase C page with this pack's own counts and its own two comment columns."""
+    html = BP.page(cards, label)
+    for old, new in (("Blind review: 24 corporate", f"Blind review: {customers} corporate"), ("looking at 24 months of", f"looking at {months} months of"),
+                     ("R01 to R24", f"R01 to R{customers}"),
+                     (" <b>Say what looks artificial in <code>comment</code>.</b></li>",
+                      "</li>\n<li><code>what_looks_unrealistic</code>: what looks artificial, and why.</li>\n"
+                      "<li><code>what_is_missing</code>: what you would expect to see for a real customer and do not.</li>")):
+        assert html.count(old) == 1, old
+        html = html.replace(old, new)
+    return html
+
+
+def build(seed: int | None = None, exclude=(), label: str = "") -> dict:
+    if KEY.exists():
+        raise SystemExit(f"{KEY} already exists: a key cannot be rebuilt, so move it away first")
+    seed = BP.new_seed() if seed is None else seed
     from washeej.team.context import TeamContext
     d = config.SYNTH / DATASET
     ctx = TeamContext.load(DATASET)
     t = pd.read_parquet(d / "hidden" / "v3_truth_hidden.parquet")
-    chosen = select(t)
-    rid = BP.review_ids(chosen, seed=11)
+    chosen = select(t, seed, exclude)
+    rid = BP.review_ids(chosen, seed=seed + 2)
     mo = ctx.monthly.sort_values(["customer_id", "month"])
     months = pd.DatetimeIndex(sorted(mo.month.unique()))
     last = months[-1]
@@ -70,15 +90,22 @@ def build() -> dict:
         key.append(dict(review_id=rid[cid], customer_id=cid, role=x.role, scenario_id=x.scenario_id, secondary=x.scenario_secondary,
                         has_footprint=bool(x.has_footprint), onset=None if pd.isna(x.onset_at) else str(x.onset_at.date())))
     PACK.mkdir(parents=True, exist_ok=True)
-    (PACK / "review_pack.html").write_text(BP.PAGE.format(causes="; ".join(BP.CAUSES), cards="\n".join(cards)), encoding="utf-8")
+    (PACK / "review_pack.html").write_text(page("\n".join(cards), len(cards), len(months), label), encoding="utf-8")
     pd.DataFrame({"reviewer": "", "review_id": sorted(rid.values())} | {q: "" for q in QUESTIONS}).to_csv(
         PACK / "response_sheet.csv", index=False, encoding="utf-8-sig")
     KEY.parent.mkdir(parents=True, exist_ok=True)
     k = pd.DataFrame(key)
     k.to_csv(KEY, index=False, encoding="utf-8-sig")
+    SEED.write_text(f"{seed}\n", encoding="utf-8")
     return dict(customers=len(k), roles=k.role.value_counts().to_dict(), pack=str(PACK), key=str(KEY))
 
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    print({"build": build}[sys.argv[1]]())
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["build"])
+    ap.add_argument("--label", default="")
+    ap.add_argument("--exclude-key", default=None, help="key CSV of an earlier pack: its customers are not used again")
+    a = ap.parse_args()
+    old = pd.read_csv(a.exclude_key, encoding="utf-8-sig").customer_id.tolist() if a.exclude_key else ()
+    print(build(exclude=old, label=a.label))

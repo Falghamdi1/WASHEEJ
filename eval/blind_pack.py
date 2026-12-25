@@ -96,7 +96,7 @@ def review_ids(customer_ids: list[str], seed: int = 3) -> dict[str, str]:
 
 def render_card(rid: str, facts: dict, series: dict[str, list[float]], products: list[tuple], events: list[tuple], months) -> str:
     charts = "".join(f'<div class="ch">{sparkline(v, k)}</div>' for k, v in series.items())
-    axis = f'<div class="axis">{months[0]:%b %Y} to {months[-1]:%b %Y} (24 months)</div>'
+    axis = f'<div class="axis">{months[0]:%b %Y} to {months[-1]:%b %Y} ({len(months)} months)</div>'
     prod = "".join(f"<tr><td>{H.escape(p)}</td><td>{o}</td><td>{c or 'active'}</td></tr>" for p, o, c in products)
     ev = "".join(f'<tr><td class="n">{d}</td><td>{H.escape(t)}</td><td dir="rtl" lang="ar" class="ar">{H.escape(x)}</td></tr>' for d, t, x in events) \
         or '<tr><td colspan="3" class="muted">No messages recorded.</td></tr>'
