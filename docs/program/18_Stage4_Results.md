@@ -194,7 +194,7 @@ The sector rule catches the most declines and fires on the most healthy customer
 - Commits: protocol approval 90dfedf; G b2f7e3e; E 5d0c304 and the gap fixes; M 0161c0b, 8722880; Part X script f70b69d;
   freeze 932c19e; fix efbf9a0; validation ab8a9fe; held-out freeze 66400e7, results 649628d, 7da51fd; step 7 freeze
   e764e9b, results bea3a76, 4b6e9b7.
-- Result files (untracked data, `data/processed/analysis_results/program_stage4/`): `s4_judge_heldout_{G,E,GE}.json`,
+- Result files (`data/processed/analysis_results/program_stage4/`; the JSON, JSONL and MD files are in Git since 25 Dec 2026, the parquet tables stay local): `s4_judge_heldout_{G,E,GE}.json`,
   `s4_templates_heldout_GE.json`, `s4_types_heldout_E.json`, `s4_eident_heldout.json`, `s4_baselines_heldout.json`,
   `s4_cases_heldout_{off,G,E,GE}.parquet`, `s4_replay_heldout_{G,GE}.json`, `s4_step7_heldout.json`,
   `s4_sample_drafts_heldout.jsonl`, `s4_step7_ar_reading.md`; freeze records `s4_freeze.json`, `s4_freeze_heldout.json`,

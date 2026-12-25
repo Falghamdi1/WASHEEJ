@@ -1,0 +1,56 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "note": "detection only; unchanged by every Stage 4 switch",
+ "datasets": {
+  "team_v41_central_dev1": {
+   "lag12 (same months last year)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 53,
+     "by_onset_3m": 67
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 12,
+     "by_onset_3m": 16
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 748
+    }
+   },
+   "level6 (own recent level, no calendar)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 60,
+     "by_onset_3m": 73
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 17,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 803
+    }
+   },
+   "level6_sector (WASHEEJ primary)": {
+    "decline": {
+     "customers": 80,
+     "by_onset": 61,
+     "by_onset_3m": 75
+    },
+    "distress": {
+     "customers": 20,
+     "by_onset": 17,
+     "by_onset_3m": 20
+    },
+    "healthy": {
+     "customers": 870,
+     "with_a_fire": 803
+    }
+   }
+  }
+ }
+}

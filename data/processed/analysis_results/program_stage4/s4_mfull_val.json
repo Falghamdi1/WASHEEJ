@@ -1,0 +1,74 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "datasets": {
+  "team_v41_central_val1": {
+   "alerts": 5652,
+   "alerts_with_items_changed": 2191,
+   "by_group": {
+    "peer only (sector_compare)": 2164,
+    "own month not received": 49
+   },
+   "tools_changed": {
+    "sector_compare": 2191,
+    "baseline_calendar_check": 2
+   },
+   "rule_c_withheld": 0,
+   "rule_c_withheld_without_own_month": 0,
+   "alerts_with_a_marker": 2,
+   "markers": {
+    "baseline_calendar_check": 2,
+    "sector_compare": 2
+   },
+   "gate_failed_on": 0,
+   "gate_failed_off": 0,
+   "moves": {},
+   "decliners_newly_seasonal": 0
+  },
+  "team_v41_central_val2": {
+   "alerts": 5510,
+   "alerts_with_items_changed": 1801,
+   "by_group": {
+    "peer only (sector_compare)": 1788,
+    "own month not received": 26
+   },
+   "tools_changed": {
+    "sector_compare": 1801,
+    "baseline_calendar_check": 2
+   },
+   "rule_c_withheld": 0,
+   "rule_c_withheld_without_own_month": 0,
+   "alerts_with_a_marker": 2,
+   "markers": {
+    "baseline_calendar_check": 2,
+    "sector_compare": 2
+   },
+   "gate_failed_on": 0,
+   "gate_failed_off": 0,
+   "moves": {},
+   "decliners_newly_seasonal": 0
+  },
+  "team_v41_central_val3": {
+   "alerts": 5624,
+   "alerts_with_items_changed": 1685,
+   "by_group": {
+    "peer only (sector_compare)": 1677,
+    "own month not received": 14
+   },
+   "tools_changed": {
+    "sector_compare": 1685,
+    "baseline_calendar_check": 1
+   },
+   "rule_c_withheld": 0,
+   "rule_c_withheld_without_own_month": 0,
+   "alerts_with_a_marker": 1,
+   "markers": {
+    "baseline_calendar_check": 1,
+    "sector_compare": 1
+   },
+   "gate_failed_on": 0,
+   "gate_failed_off": 0,
+   "moves": {},
+   "decliners_newly_seasonal": 0
+  }
+ }
+}

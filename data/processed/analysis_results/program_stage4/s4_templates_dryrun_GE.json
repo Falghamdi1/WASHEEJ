@@ -1,0 +1,49 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "GE",
+ "datasets": {
+  "team_v1": {
+   "en": {
+    "alerts": 200,
+    "pass_old": 200,
+    "pass_new": 200,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar": {
+    "alerts": 200,
+    "pass_old": 200,
+    "pass_new": 200,
+    "t2_loosened": [],
+    "failing_new": [],
+    "rule_hits": {
+     "G1 direction": 0,
+     "G2 measure": 0,
+     "G3 near-repeat": 0,
+     "G4 verdict": 0
+    }
+   },
+   "ar_checks": {
+    "reports": 200,
+    "en_dash_range": 0,
+    "figures_differ": 0,
+    "ids_or_verdict_differ": 0,
+    "reports_with_pct_after_number": 200,
+    "reports_with_pct_before_number": 0,
+    "reports_with_both": 0,
+    "first_differ": []
+   },
+   "questions_checked": [
+    200,
+    200
+   ],
+   "question_failures_sample": []
+  }
+ }
+}

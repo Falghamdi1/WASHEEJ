@@ -1,0 +1,51 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "off",
+ "drafts": "start",
+ "outputs": 255,
+ "start_gate_reproduces_recorded": [
+  255,
+  255
+ ],
+ "t2_loosened": [],
+ "blocked_old": {
+  "en": 34,
+  "ar": 64
+ },
+ "blocked_new": {
+  "en": 34,
+  "ar": 64
+ },
+ "newly_blocked": {
+  "en": 0,
+  "ar": 0
+ },
+ "rule_hits_all": {
+  "en": {
+   "G1 direction": 0,
+   "G2 measure": 0,
+   "G3 near-repeat": 0,
+   "G4 verdict": 0
+  },
+  "ar": {
+   "G1 direction": 0,
+   "G2 measure": 0,
+   "G3 near-repeat": 0,
+   "G4 verdict": 0
+  }
+ },
+ "rule_hits_newly": {
+  "en": {
+   "G1 direction": 0,
+   "G2 measure": 0,
+   "G3 near-repeat": 0,
+   "G4 verdict": 0
+  },
+  "ar": {
+   "G1 direction": 0,
+   "G2 measure": 0,
+   "G3 near-repeat": 0,
+   "G4 verdict": 0
+  }
+ }
+}

@@ -1,0 +1,287 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "G",
+ "templates": {
+  "team_v1": {
+   "reports": 400,
+   "deterioration": 246,
+   "failing_new": 0,
+   "new_rule_hits": []
+  },
+  "team_v41_central_dev1": {
+   "reports": 11200,
+   "deterioration": 990,
+   "failing_new": 0,
+   "new_rule_hits": []
+  },
+  "team_v41_central_dev2": {
+   "reports": 10880,
+   "deterioration": 1066,
+   "failing_new": 0,
+   "new_rule_hits": []
+  },
+  "team_v41_central_dev3": {
+   "reports": 11062,
+   "deterioration": 954,
+   "failing_new": 0,
+   "new_rule_hits": []
+  }
+ },
+ "drafts": {
+  "file": "program_stage4/s4_sample_drafts_start.jsonl (dev)",
+  "outputs": 255,
+  "deterioration_outputs": 88,
+  "blocked_by_G": 111,
+  "new_rule_hits": 23,
+  "newly_blocked_by_new_rule_only": 10,
+  "hits": [
+   {
+    "case": "ALM-00605",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-00605",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "free text 0: forbidden claim 'منافس'",
+     "statement 0: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-00605",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "free text 0: forbidden claim 'منافس'",
+     "statement 0: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-05067",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03125",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 2: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03125",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 0: G2 measure: 15% is attached to payments but the cited value is money_in_change_pct",
+     "statement 0: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-05143",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 60 not found in cited evidence",
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-05143",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 60 not found in cited evidence",
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03943",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 0: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03686",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 1: G4 verdict: 'shrinking' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03686",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 1: G2 measure: 34.4% is attached to payments but the cited value is money_in_change_pct",
+     "statement 2: mentions another bank without transfer-destination evidence",
+     "statement 1: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03686",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "statement 1: G2 measure: 34.4% is attached to payments but the cited value is money_in_change_pct",
+     "statement 2: mentions another bank without transfer-destination evidence",
+     "statement 1: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-00066",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-04911",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 2: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-04911",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 0: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-01758",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 2: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-01758",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 1: G2 measure: 13.5% is attached to payments but the cited value is money_in_change_pct",
+     "statement 2: 0.3% is stated in the opposite direction to the cited evidence",
+     "statement 1: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-01758",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "statement 1: G2 measure: 13.5% is attached to payments but the cited value is money_in_change_pct",
+     "statement 2: 0.3% is stated in the opposite direction to the cited evidence",
+     "statement 1: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-05138",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 56 not found in cited evidence",
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-05138",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 56 not found in cited evidence",
+     "statement 1: G4 verdict: 'contraction' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-03239",
+    "language": "ar",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": true,
+    "failures": [
+     "statement 1: G4 verdict: 'تقلص' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-00574",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 1,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 47 not found in cited evidence",
+     "statement 0: G4 verdict: 'shrinking' states the business is shrinking against the deterioration verdict"
+    ]
+   },
+   {
+    "case": "ALM-00574",
+    "language": "en",
+    "verdict": "deterioration",
+    "attempt": 2,
+    "only_new_rule": false,
+    "failures": [
+     "statement 2: number 47 not found in cited evidence",
+     "statement 0: G4 verdict: 'shrinking' states the business is shrinking against the deterioration verdict"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,6 @@
+team_v1 {'reports': 400, 'deterioration': 246, 'failing_new': 0, 'new_rule_hits': []}
+team_v41_central_dev1 {'reports': 11200, 'deterioration': 990, 'failing_new': 0, 'new_rule_hits': []}
+team_v41_central_dev2 {'reports': 10880, 'deterioration': 1066, 'failing_new': 0, 'new_rule_hits': []}
+team_v41_central_dev3 {'reports': 11062, 'deterioration': 954, 'failing_new': 0, 'new_rule_hits': []}
+{"file": "program_stage4/s4_sample_drafts_start.jsonl (dev)", "outputs": 255, "deterioration_outputs": 88, "blocked_by_G": 111, "new_rule_hits": 23, "newly_blocked_by_new_rule_only": 10}
+[s8_g4_check] exit 0 in 1141s | peak tree working set 678 MB, peak tree commit 2237 MB, max system commit 25166 MB, max pagefile used 484 MB, min disk free 14.56 GB, min RAM available 3768 MB, GPU VRAM peak 6085 MB

@@ -1,0 +1,54 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "datasets": {
+  "team_s4h_central_1": {
+   "alerts": 5577,
+   "flagged": 351,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_2": {
+   "alerts": 5604,
+   "flagged": 351,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_3": {
+   "alerts": 5670,
+   "flagged": 333,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_4": {
+   "alerts": 5455,
+   "flagged": 343,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_5": {
+   "alerts": 5394,
+   "flagged": 370,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_6": {
+   "alerts": 5429,
+   "flagged": 336,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  },
+  "team_s4h_central_7": {
+   "alerts": 5511,
+   "flagged": 351,
+   "unflagged_report_differs": [],
+   "verdict_or_concern_differs": [],
+   "passes": true
+  }
+ }
+}

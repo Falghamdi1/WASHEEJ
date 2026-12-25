@@ -1,0 +1,20 @@
+{
+ "label": "SYNTHETIC DATA \u2014 fictional customers, not STC Bank data",
+ "rows": 20304,
+ "not_card_sales": {
+  "rows": 19116,
+  "differ": 1,
+  "by_source_and_verdicts": {
+   "coverage_table|never|sim inconclusive|built deterioration": 1
+  },
+  "created_built": 1,
+  "created_simulated_c": 0
+ },
+ "card_sales": {
+  "rows": 1188,
+  "differ": 0,
+  "by_source_and_verdicts": {},
+  "created_built": 0,
+  "created_simulated_c": 0
+ }
+}

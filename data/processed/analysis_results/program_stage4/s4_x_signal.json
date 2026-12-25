@@ -1,0 +1,1333 @@
+{
+ "label": "SYNTHETIC DATA",
+ "units": 4300,
+ "atoms": 2099,
+ "look_alike_scenarios_with_no_after_case": {
+  "product_specific_decline": [],
+  "payment_channel_change": [],
+  "payer_migration": [
+   "T_season"
+  ],
+  "payroll_change": [],
+  "refinancing": [],
+  "recovery": []
+ },
+ "start_primary": {
+  "product_specific_decline": {
+   "migration_to_other_provider": 33,
+   "insufficient_evidence": 5,
+   "temporary_disruption": 4,
+   "business_contraction": 1,
+   "financial_distress": 1
+  },
+  "payment_channel_change": {
+   "channel_migration": 40,
+   "migration_to_other_provider": 12,
+   "business_contraction": 7,
+   "insufficient_evidence": 6,
+   "incomplete_data": 5,
+   "temporary_disruption": 5,
+   "operational_problem": 2,
+   "seasonal": 1
+  },
+  "payer_migration": {
+   "business_contraction": 22,
+   "insufficient_evidence": 18,
+   "migration_to_other_provider": 7,
+   "temporary_disruption": 1,
+   "seasonal": 1
+  },
+  "payroll_change": {
+   "migration_to_other_provider": 26,
+   "business_contraction": 4,
+   "temporary_disruption": 3,
+   "insufficient_evidence": 2
+  },
+  "refinancing": {
+   "migration_to_other_provider": 126,
+   "insufficient_evidence": 48,
+   "temporary_disruption": 35,
+   "business_contraction": 29,
+   "incomplete_data": 9,
+   "operational_problem": 7,
+   "seasonal": 4,
+   "financial_distress": 2
+  },
+  "recovery": {
+   "business_contraction": 5,
+   "migration_to_other_provider": 4,
+   "temporary_disruption": 3,
+   "insufficient_evidence": 1
+  }
+ },
+ "candidates": {
+  "product_specific_decline": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike T_renewal": 0.05,
+    "after: look-alike T_channel": 0.05,
+    "after: healthy and recovery newly reaching an RM (g5)": 0.005,
+    "first: healthy and recovery newly reaching an RM (g5)": 0.005
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": false,
+    "best_within_limits": {
+     "condition": "type_service_outage_365 >= 3",
+     "gain": 0.022727272727272728,
+     "costs": {
+      "after: look-alike T_renewal": 0.0,
+      "after: look-alike T_channel": 0.0,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.0019065776930409914,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.0007642338555598013
+     },
+     "meets": false
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0028089887640449437,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.07142857142857142,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0027247956403269754,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001142857142857143
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "type_service_outage_365 >= 3",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0028089887640449437,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "ev:service_quality_check|deterioration|for >= 0.25",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0027247956403269754,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.002285714285714286
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "type_service_outage_365 >= 3",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "trigger=product_dormancy <= 0 AND verdict=deterioration >= 1",
+     "gain": 0.38636363636363635,
+     "costs": {
+      "after: look-alike T_renewal": 0.046511627906976744,
+      "after: look-alike T_channel": 0.038461538461538464,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.0009532888465204957,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.0
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.043478260869565216
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_renewal": 0.043478260869565216,
+       "after: look-alike T_channel": 0.08,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.35714285714285715,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.04,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0027247956403269754,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.4666666666666667,
+      "costs": {
+       "after: look-alike T_renewal": 0.0851063829787234,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "margin >= 0.22 AND yoy_pos_volume <= -10.79",
+      "gain": 0.2,
+      "costs": {
+       "after: look-alike T_renewal": 0.08695652173913043,
+       "after: look-alike T_channel": 0.2,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0056179775280898875,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "score_deterioration >= 0.4 AND trigger=product_dormancy <= 0",
+      "gain": 0.21428571428571427,
+      "costs": {
+       "after: look-alike T_renewal": 0.0,
+       "after: look-alike T_channel": 0.04,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "condition": "ev:sector_compare|seasonal|against >= 0.44 AND verdict=deterioration >= 1",
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_renewal": 0.1276595744680851,
+       "after: look-alike T_channel": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  },
+  "payment_channel_change": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike P06": 0.05,
+    "after: look-alike P08": 0.05,
+    "after: decliners to a non-deterioration primary (g9)": 0.02,
+    "after: decliners reaching an RM (g2)": 0.02,
+    "after: decliners at the two highest levels (g10)": 0.02,
+    "first: decliners to a non-deterioration primary (g9)": 0.02,
+    "first: decliners reaching an RM (g2)": 0.02,
+    "first: decliners at the two highest levels (g10)": 0.02
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "trigger=pos_volume >= 1",
+     "gain": 0.20512820512820512,
+     "costs": {
+      "after: look-alike P06": 0.0,
+      "after: look-alike P08": 0.0,
+      "after: decliners to a non-deterioration primary (g9)": 0.0,
+      "after: decliners reaching an RM (g2)": 0.0,
+      "after: decliners at the two highest levels (g10)": 0.0,
+      "first: decliners to a non-deterioration primary (g9)": 0.0,
+      "first: decliners reaching an RM (g2)": 0.0,
+      "first: decliners at the two highest levels (g10)": 0.0
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.0
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.14285714285714285,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "trigger=pos_volume >= 1",
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "condition": "trigger=pos_volume >= 1",
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "condition": "trigger=pos_volume >= 1",
+      "gain": 0.14285714285714285,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "margin <= 0.65 AND trigger=pos_volume >= 1",
+     "gain": 0.20512820512820512,
+     "costs": {
+      "after: look-alike P06": 0.0,
+      "after: look-alike P08": 0.0,
+      "after: decliners to a non-deterioration primary (g9)": 0.0,
+      "after: decliners reaching an RM (g2)": 0.0,
+      "after: decliners at the two highest levels (g10)": 0.0,
+      "first: decliners to a non-deterioration primary (g9)": 0.0,
+      "first: decliners reaching an RM (g2)": 0.0,
+      "first: decliners at the two highest levels (g10)": 0.0
+     },
+     "meets": true
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.14285714285714285,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "score_deterioration <= 0.15 AND chg_pos_volume <= -20.06",
+      "gain": 0.12,
+      "costs": {
+       "after: look-alike P06": 0.14285714285714285,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.02531645569620253,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.025974025974025976,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "yoy_pos_volume <= -22.46 AND chg_active_pos_terminals >= 0",
+      "gain": 0.24,
+      "costs": {
+       "after: look-alike P06": 0.2857142857142857,
+       "after: look-alike P08": 0.25,
+       "after: decliners to a non-deterioration primary (g9)": 0.07792207792207792,
+       "after: decliners reaching an RM (g2)": 0.06493506493506493,
+       "after: decliners at the two highest levels (g10)": 0.025974025974025976,
+       "first: decliners to a non-deterioration primary (g9)": 0.039473684210526314,
+       "first: decliners reaching an RM (g2)": 0.06578947368421052,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "margin <= 0.65 AND trigger=pos_volume >= 1",
+      "gain": 0.14285714285714285,
+      "costs": {
+       "after: look-alike P06": 0.0,
+       "after: look-alike P08": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  },
+  "payer_migration": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike T_contraction": 0.05,
+    "after: healthy and recovery newly reaching an RM (g5)": 0.005,
+    "first: healthy and recovery newly reaching an RM (g5)": 0.005
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": false,
+    "best_within_limits": {
+     "condition": "dpd_months_12 >= 1",
+     "gain": 0.08163265306122448,
+     "costs": {
+      "after: look-alike T_contraction": 0.0078125,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.004766444232602479,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.0038211692777990066
+     },
+     "meets": false
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.058823529411764705,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0028089887640449437,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.11764705882352941,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.005449591280653951,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.005714285714285714
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.06666666666666667,
+      "costs": {
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.006134969325153374,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.004602991944764097
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "dpd_months_6 >= 1",
+      "gain": 0.058823529411764705,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "type_long_statement_request_365 >= 2",
+      "gain": 0.058823529411764705,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.008174386920980926,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.008
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "dpd_months_12 >= 1",
+      "gain": 0.06666666666666667,
+      "costs": {
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.006134969325153374,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.004602991944764097
+      },
+      "meets": false
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "chg_inflow_amount <= -36.08 AND type_long_statement_request_120 >= 1",
+     "gain": 0.20408163265306123,
+     "costs": {
+      "after: look-alike T_contraction": 0.0078125,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.0038131553860819827,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.0015284677111196026
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.0078125
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.058823529411764705,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0028089887640449437,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.29411764705882354,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.005449591280653951,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001142857142857143
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.26666666666666666,
+      "costs": {
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.003067484662576687,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0023014959723820483
+      },
+      "meets": true
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "chg_inflow_amount <= -36.08 AND type_long_statement_request_120 >= 1",
+      "gain": 0.058823529411764705,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0028089887640449437,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "yoy_failed_txn_count <= -33.33 AND type_long_statement_request_120 >= 1",
+      "gain": 0.23529411764705882,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.01634877384196185,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.004571428571428572
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "chg_inflow_count <= -22.79 AND chg_outflow_amount >= -12.65",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.003067484662576687,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.004602991944764097
+      },
+      "meets": false
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  },
+  "payroll_change": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike T_restructure": 0.05,
+    "after: look-alike T_contraction": 0.05,
+    "after: healthy and recovery newly reaching an RM (g5)": 0.005,
+    "first: healthy and recovery newly reaching an RM (g5)": 0.005
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "score_deterioration >= 0.6",
+     "gain": 0.37142857142857144,
+     "costs": {
+      "after: look-alike T_restructure": 0.03816793893129771,
+      "after: look-alike T_contraction": 0.0390625,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.0009532888465204957,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.00038211692777990065
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.03861003861003861
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.36363636363636365,
+      "costs": {
+       "after: look-alike T_restructure": 0.02631578947368421,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.4166666666666667,
+      "costs": {
+       "after: look-alike T_restructure": 0.04081632653061224,
+       "after: look-alike T_contraction": 0.08888888888888889,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_restructure": 0.045454545454545456,
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.003067484662576687,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0011507479861910242
+      },
+      "meets": true
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "other_bank_ref_120 >= 2",
+      "gain": 0.09090909090909091,
+      "costs": {
+       "after: look-alike T_restructure": 0.0,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.003436426116838488
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "score_deterioration >= 0.6",
+      "gain": 0.4166666666666667,
+      "costs": {
+       "after: look-alike T_restructure": 0.04081632653061224,
+       "after: look-alike T_contraction": 0.08888888888888889,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "score_deterioration >= 0.6",
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_restructure": 0.045454545454545456,
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.003067484662576687,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0011507479861910242
+      },
+      "meets": true
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "last_payroll_amount <= -14.7 AND other_bank_ref_120 >= 1",
+     "gain": 0.42857142857142855,
+     "costs": {
+      "after: look-alike T_restructure": 0.022900763358778626,
+      "after: look-alike T_contraction": 0.0,
+      "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+      "first: healthy and recovery newly reaching an RM (g5)": 0.0
+     },
+     "meets": true
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.2727272727272727,
+      "costs": {
+       "after: look-alike T_restructure": 0.0,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.5,
+      "costs": {
+       "after: look-alike T_restructure": 0.02040816326530612,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.5,
+      "costs": {
+       "after: look-alike T_restructure": 0.045454545454545456,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0
+      },
+      "meets": true
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "chg_payroll_amount <= -8.488 AND other_bank_ref_120 >= 1",
+      "gain": 0.18181818181818182,
+      "costs": {
+       "after: look-alike T_restructure": 0.0,
+       "after: look-alike T_contraction": 0.0,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.0,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.001145475372279496
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "condition": "type_meeting_120 <= 1 AND ev:product_usage_check|deterioration|for >= 0.44",
+      "gain": 0.16666666666666666,
+      "costs": {
+       "after: look-alike T_restructure": 0.08163265306122448,
+       "after: look-alike T_contraction": 0.044444444444444446,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.005449591280653951,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.002285714285714286
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "chg12_outflow_count <= -1.919 AND type_competitor_offer_mentioned_365 >= 1",
+      "gain": 0.4166666666666667,
+      "costs": {
+       "after: look-alike T_restructure": 0.022727272727272728,
+       "after: look-alike T_contraction": 0.024390243902439025,
+       "after: healthy and recovery newly reaching an RM (g5)": 0.02147239263803681,
+       "first: healthy and recovery newly reaching an RM (g5)": 0.0023014959723820483
+      },
+      "meets": false
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  },
+  "refinancing": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike P04": 0.05,
+    "after: look-alike P05": 0.05,
+    "after: decliners to a non-deterioration primary (g9)": 0.02,
+    "after: decliners reaching an RM (g2)": 0.02,
+    "after: decliners at the two highest levels (g10)": 0.02,
+    "first: decliners to a non-deterioration primary (g9)": 0.02,
+    "first: decliners reaching an RM (g2)": 0.02,
+    "first: decliners at the two highest levels (g10)": 0.02
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "renewal_ref_120 >= 1",
+     "gain": 0.23461538461538461,
+     "costs": {
+      "after: look-alike P04": 0.02857142857142857,
+      "after: look-alike P05": 0.0,
+      "after: decliners to a non-deterioration primary (g9)": 0.017167381974248927,
+      "after: decliners reaching an RM (g2)": 0.0,
+      "after: decliners at the two highest levels (g10)": 0.0,
+      "first: decliners to a non-deterioration primary (g9)": 0.008888888888888889,
+      "first: decliners reaching an RM (g2)": 0.0,
+      "first: decliners at the two highest levels (g10)": 0.0
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.017241379310344827
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.25,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.02531645569620253,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.21176470588235294,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.013157894736842105,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.24175824175824176,
+      "costs": {
+       "after: look-alike P04": 0.08333333333333333,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "renewal_ref_120 >= 1",
+      "gain": 0.25,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.02531645569620253,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "renewal_ref_120 >= 1",
+      "gain": 0.21176470588235294,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.013157894736842105,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "condition": "renewal_ref_120 >= 1",
+      "gain": 0.24175824175824176,
+      "costs": {
+       "after: look-alike P04": 0.08333333333333333,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "chg12_loan_outstanding <= 15 AND renewal_ref_365 >= 1",
+     "gain": 0.25769230769230766,
+     "costs": {
+      "after: look-alike P04": 0.0,
+      "after: look-alike P05": 0.0,
+      "after: decliners to a non-deterioration primary (g9)": 0.012875536480686695,
+      "after: decliners reaching an RM (g2)": 0.012875536480686695,
+      "after: decliners at the two highest levels (g10)": 0.008583690987124463,
+      "first: decliners to a non-deterioration primary (g9)": 0.017777777777777778,
+      "first: decliners reaching an RM (g2)": 0.017777777777777778,
+      "first: decliners at the two highest levels (g10)": 0.0044444444444444444
+     },
+     "meets": true
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.2619047619047619,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.24705882352941178,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.013157894736842105,
+       "first: decliners reaching an RM (g2)": 0.013157894736842105,
+       "first: decliners at the two highest levels (g10)": 0.013157894736842105
+      },
+      "meets": true
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.26373626373626374,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.025974025974025976,
+       "after: decliners reaching an RM (g2)": 0.025974025974025976,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.041666666666666664,
+       "first: decliners reaching an RM (g2)": 0.041666666666666664,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "yoy_inflow_amount >= -8.903 AND trigger=product_dormancy >= 1",
+      "gain": 0.30952380952380953,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.25,
+       "after: decliners to a non-deterioration primary (g9)": 0.0379746835443038,
+       "after: decliners reaching an RM (g2)": 0.0379746835443038,
+       "after: decliners at the two highest levels (g10)": 0.0379746835443038,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "yoy_loan_outstanding >= -36.98 AND closed_6_WCF >= 1",
+      "gain": 0.25882352941176473,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.2857142857142857,
+       "after: decliners to a non-deterioration primary (g9)": 0.025974025974025976,
+       "after: decliners reaching an RM (g2)": 0.025974025974025976,
+       "after: decliners at the two highest levels (g10)": 0.025974025974025976,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "score_deterioration <= 0.15 AND closed_6_WCF >= 1",
+      "gain": 0.24175824175824176,
+      "costs": {
+       "after: look-alike P04": 0.0,
+       "after: look-alike P05": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  },
+  "recovery": {
+   "need": 0.15,
+   "limits": {
+    "after: look-alike T_shock": 0.05,
+    "after: decliners to a non-deterioration primary (g9)": 0.02,
+    "after: decliners reaching an RM (g2)": 0.02,
+    "after: decliners at the two highest levels (g10)": 0.02,
+    "first: decliners to a non-deterioration primary (g9)": 0.02,
+    "first: decliners reaching an RM (g2)": 0.02,
+    "first: decliners at the two highest levels (g10)": 0.02
+   },
+   "candidates": 2099,
+   "one": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "type_clearance_letter_request_120 >= 1",
+     "gain": 0.15384615384615385,
+     "costs": {
+      "after: look-alike T_shock": 0.011627906976744186,
+      "after: decliners to a non-deterioration primary (g9)": 0.012875536480686695,
+      "after: decliners reaching an RM (g2)": 0.017167381974248927,
+      "after: decliners at the two highest levels (g10)": 0.012875536480686695,
+      "first: decliners to a non-deterioration primary (g9)": 0.0044444444444444444,
+      "first: decliners reaching an RM (g2)": 0.0044444444444444444,
+      "first: decliners at the two highest levels (g10)": 0.0
+     },
+     "meets": true,
+     "look_alikes_pooled": 0.011627906976744186
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.02531645569620253,
+       "after: decliners reaching an RM (g2)": 0.02531645569620253,
+       "after: decliners at the two highest levels (g10)": 0.02531645569620253,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.013157894736842105,
+       "first: decliners reaching an RM (g2)": 0.013157894736842105,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.25,
+      "costs": {
+       "after: look-alike T_shock": 0.05,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": true
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "own_share <= 0.005472",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.037037037037037035,
+       "after: decliners to a non-deterioration primary (g9)": 0.0379746835443038,
+       "after: decliners reaching an RM (g2)": 0.0379746835443038,
+       "after: decliners at the two highest levels (g10)": 0.02531645569620253,
+       "first: decliners to a non-deterioration primary (g9)": 0.03896103896103896,
+       "first: decliners reaching an RM (g2)": 0.025974025974025976,
+       "first: decliners at the two highest levels (g10)": 0.012987012987012988
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "trigger=interaction_signal:EXIT_OR_OFFER >= 1",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.025974025974025976,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.02631578947368421,
+       "first: decliners reaching an RM (g2)": 0.02631578947368421,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "ev:interactions_check|deterioration|for >= 0.55",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.027777777777777776,
+       "first: decliners reaching an RM (g2)": 0.013888888888888888,
+       "first: decliners at the two highest levels (g10)": 0.013888888888888888
+      },
+      "meets": false
+     }
+    }
+   },
+   "two": {
+    "meets_bar": true,
+    "best_within_limits": {
+     "condition": "chg_outflow_count >= 0 AND other_bank_ref_120 >= 1",
+     "gain": 0.46153846153846156,
+     "costs": {
+      "after: look-alike T_shock": 0.011627906976744186,
+      "after: decliners to a non-deterioration primary (g9)": 0.017167381974248927,
+      "after: decliners reaching an RM (g2)": 0.012875536480686695,
+      "after: decliners at the two highest levels (g10)": 0.012875536480686695,
+      "first: decliners to a non-deterioration primary (g9)": 0.013333333333333334,
+      "first: decliners reaching an RM (g2)": 0.013333333333333334,
+      "first: decliners at the two highest levels (g10)": 0.008888888888888889
+     },
+     "meets": true
+    },
+    "per_dataset": {
+     "team_v41_central_dev1": {
+      "gain": 0.6666666666666666,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.02531645569620253,
+       "after: decliners reaching an RM (g2)": 0.012658227848101266,
+       "after: decliners at the two highest levels (g10)": 0.012658227848101266,
+       "first: decliners to a non-deterioration primary (g9)": 0.0,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "gain": 0.3333333333333333,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.02631578947368421,
+       "first: decliners reaching an RM (g2)": 0.02631578947368421,
+       "first: decliners at the two highest levels (g10)": 0.013157894736842105
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "gain": 0.5,
+      "costs": {
+       "after: look-alike T_shock": 0.05,
+       "after: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "after: decliners reaching an RM (g2)": 0.012987012987012988,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.013888888888888888,
+       "first: decliners reaching an RM (g2)": 0.013888888888888888,
+       "first: decliners at the two highest levels (g10)": 0.013888888888888888
+      },
+      "meets": true
+     }
+    },
+    "chosen_on_two_measured_on_third": {
+     "team_v41_central_dev1": {
+      "condition": "chg_loan_outstanding <= -0.4798 AND own_share <= 0.007444",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.012658227848101266,
+       "after: decliners reaching an RM (g2)": 0.012658227848101266,
+       "after: decliners at the two highest levels (g10)": 0.012658227848101266,
+       "first: decliners to a non-deterioration primary (g9)": 0.012987012987012988,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev2": {
+      "condition": "yoy_loan_outstanding >= -5.414 AND ev:interactions_check|deterioration|for >= 0.3",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.0,
+       "after: decliners to a non-deterioration primary (g9)": 0.025974025974025976,
+       "after: decliners reaching an RM (g2)": 0.03896103896103896,
+       "after: decliners at the two highest levels (g10)": 0.012987012987012988,
+       "first: decliners to a non-deterioration primary (g9)": 0.02631578947368421,
+       "first: decliners reaching an RM (g2)": 0.02631578947368421,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     },
+     "team_v41_central_dev3": {
+      "condition": "own_share <= 0.007444 AND events_365 >= 6",
+      "gain": 0.0,
+      "costs": {
+       "after: look-alike T_shock": 0.05,
+       "after: decliners to a non-deterioration primary (g9)": 0.0,
+       "after: decliners reaching an RM (g2)": 0.0,
+       "after: decliners at the two highest levels (g10)": 0.0,
+       "first: decliners to a non-deterioration primary (g9)": 0.027777777777777776,
+       "first: decliners reaching an RM (g2)": 0.0,
+       "first: decliners at the two highest levels (g10)": 0.0
+      },
+      "meets": false
+     }
+    }
+   },
+   "in_sample_meets": true,
+   "all_three_folds_meet": {
+    "one": false,
+    "two": false
+   }
+  }
+ },
+ "overlap": {
+  "product_specific_decline": {
+   "product_specific_decline": 0.386,
+   "payment_channel_change": 0.038,
+   "payer_migration": 0.082,
+   "payroll_change": 0.6,
+   "refinancing": 0.208,
+   "recovery": 0.231
+  },
+  "payment_channel_change": {
+   "product_specific_decline": 0.0,
+   "payment_channel_change": 0.692,
+   "payer_migration": 0.0,
+   "payroll_change": 0.0,
+   "refinancing": 0.0,
+   "recovery": 0.0
+  },
+  "payer_migration": {
+   "product_specific_decline": 0.0,
+   "payment_channel_change": 0.0,
+   "payer_migration": 0.204,
+   "payroll_change": 0.0,
+   "refinancing": 0.0,
+   "recovery": 0.0
+  },
+  "payroll_change": {
+   "product_specific_decline": 0.273,
+   "payment_channel_change": 0.0,
+   "payer_migration": 0.041,
+   "payroll_change": 0.371,
+   "refinancing": 0.108,
+   "recovery": 0.231
+  },
+  "refinancing": {
+   "product_specific_decline": 0.0,
+   "payment_channel_change": 0.0,
+   "payer_migration": 0.061,
+   "payroll_change": 0.029,
+   "refinancing": 0.235,
+   "recovery": 0.0
+  },
+  "recovery": {
+   "product_specific_decline": 0.136,
+   "payment_channel_change": 0.013,
+   "payer_migration": 0.0,
+   "payroll_change": 0.0,
+   "refinancing": 0.008,
+   "recovery": 0.154
+  }
+ }
+}

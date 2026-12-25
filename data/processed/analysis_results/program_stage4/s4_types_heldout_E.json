@@ -1,0 +1,125 @@
+{
+ "label": "SYNTHETIC DATA — fictional customers, not STC Bank data",
+ "switch": "E",
+ "datasets": {
+  "team_s4h_central_1": {
+   "alerts": 5577,
+   "items_by_type": {
+    "neutral": 20852,
+    "missing": 1161,
+    "supporting": 5714,
+    "contradicting": 28704,
+    "unavailable: tool error": 293,
+    "unreliable": 328
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 59,
+    "tool_error": 293
+   }
+  },
+  "team_s4h_central_2": {
+   "alerts": 5604,
+   "items_by_type": {
+    "neutral": 20931,
+    "missing": 1230,
+    "supporting": 5677,
+    "contradicting": 28834,
+    "unavailable: tool error": 291,
+    "unreliable": 350
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 60,
+    "tool_error": 291
+   }
+  },
+  "team_s4h_central_3": {
+   "alerts": 5670,
+   "items_by_type": {
+    "neutral": 21165,
+    "missing": 1257,
+    "supporting": 5717,
+    "contradicting": 29327,
+    "unavailable: tool error": 293,
+    "unreliable": 191
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 40,
+    "tool_error": 293
+   }
+  },
+  "team_s4h_central_4": {
+   "alerts": 5455,
+   "items_by_type": {
+    "neutral": 20411,
+    "missing": 1215,
+    "supporting": 5374,
+    "contradicting": 27944,
+    "unavailable: tool error": 306,
+    "unreliable": 182
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 37,
+    "tool_error": 306
+   }
+  },
+  "team_s4h_central_5": {
+   "alerts": 5394,
+   "items_by_type": {
+    "neutral": 20187,
+    "missing": 1095,
+    "supporting": 5473,
+    "contradicting": 27749,
+    "unavailable: tool error": 310,
+    "unreliable": 349
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 61,
+    "tool_error": 310
+   }
+  },
+  "team_s4h_central_6": {
+   "alerts": 5429,
+   "items_by_type": {
+    "neutral": 20354,
+    "missing": 1179,
+    "supporting": 5378,
+    "contradicting": 27906,
+    "unavailable: tool error": 288,
+    "unreliable": 301
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 50,
+    "tool_error": 288
+   }
+  },
+  "team_s4h_central_7": {
+   "alerts": 5511,
+   "items_by_type": {
+    "neutral": 20670,
+    "missing": 1131,
+    "supporting": 5458,
+    "contradicting": 28212,
+    "unavailable: tool error": 294,
+    "unreliable": 325
+   },
+   "mismatches": 0,
+   "first_mismatches": [],
+   "alerts_with": {
+    "unreliable": 60,
+    "tool_error": 294
+   }
+  }
+ }
+}
