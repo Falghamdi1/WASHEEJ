@@ -37,3 +37,36 @@ data/processed/analysis_results/live_lab/
 data/processed/analysis_results/stage2/
 deploy/.smoke_state.json
 deploy/backups/
+
+# blind-review answer keys: never commit
+*_DO_NOT_SHARE*
+
+# local handoff package (kept off GitHub by decision, 29 Nov 2026)
+/handoff/
+
+# demo videos and their build output (large; notes in 03_Production_Notes.md)
+/deliverables/demo_video/**/*.mp4
+/deliverables/demo_video/audio_review/after/*.wav
+/deliverables/demo_video/remotion/out/
+/deliverables/demo_video/remotion/public/music/
+/deliverables/demo_video/remotion/public/sfx/
+/deliverables/rm_product_demo/*.mp4
+
+# result tables, caches and logs of closed studies (local; run-once ones are backed up outside git).
+# A result to publish needs its own "!" line here, as below.
+/data/processed/analysis_results/*.log
+/data/processed/analysis_results/early_impl/
+/data/processed/analysis_results/early_research/*.parquet
+/data/processed/analysis_results/early_v3/
+/data/processed/analysis_results/data_intelligence/*
+!/data/processed/analysis_results/data_intelligence/p8b_rule_judge.json
+!/data/processed/analysis_results/data_intelligence/p8b_rule_run.json
+!/data/processed/analysis_results/data_intelligence/s4_m_agree.json
+/data/processed/analysis_results/program_stage4/*.parquet
+/data/processed/analysis_results/stage6/dev/*.parquet
+/data/processed/analysis_results/stage6/dev/*.pkl
+/data/processed/analysis_results/stage6/dev/cusum/
+/data/processed/analysis_results/stage7/s7_b2_pg_partial_list.log
+/data/processed/analysis_results/msv2/cases/
+/data/processed/analysis_results/msv2/logs/
+/data/processed/analysis_results/msv2/v1_val_*.json
