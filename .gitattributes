@@ -1,0 +1,3 @@
+# Frozen LightGBM text models: LightGBM jumps between trees by the byte lengths in tree_sizes=,
+# so a CRLF checkout (Git for Windows default, core.autocrlf=true) makes it abort the process on load.
+deliverables/program_stage2/frozen/*.txt text eol=lf
