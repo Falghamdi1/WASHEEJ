@@ -366,7 +366,7 @@ By scenario, warning tier, w90 / pre-onset [R]:
 
 **Methodology limits [R]**
 - The generator, the look-alikes, the Arabic notes and the reader's lexicon were all written by the same team, so every specificity estimate is optimistic.
-- No independent or blind review has been run. The pack is ready in `deliverables/phase_c/blind_review/`.
+- No independent or blind review has been run. Two packs are ready, both replaced on 25 Dec 2026 (section 15.2, item 6).
 - No real corporate banking data and no bank-provided outcome label exist.
 
 **Failed experiments, all reverted or not built:**
@@ -511,7 +511,7 @@ From `CLAUDE.md` [V]:
 | Validation (version 1 of 3) | `23_Phase7_Validation_Results.md` (`eval/p7_validate.py`) |
 | Sealed test | `24_Phase7_Sealed_Test_Results.md` and `24_Phase7_sealed_fingerprint.json` (`eval/p7_sealed.py`) |
 | Data | Generator v4 (frozen, `17_Generator_v4_Freeze.md`). Datasets `p6v4_{bank}_{regime}_{split}{i}` in `data/processed/synthetic/`; first-release copies `p7fr_*`. Seeds: development 81001–3, validation 82001–3, test 83001–4. Banks A–D, plus bank E (unseen layout) in the test split only |
-| Result JSON (not in git) | `data/processed/analysis_results/data_intelligence/p7_dev.json`, `p7_weekly.json`, `p7_validation.json`, `p7_sealed.json`, plus the two `*_baselines.json` files |
+| Result JSON (not in git; the once-only files stay local by the user's decision, 25 Dec 2026) | `data/processed/analysis_results/data_intelligence/p7_dev.json`, `p7_weekly.json`, `p7_validation.json`, `p7_sealed.json`, plus the two `*_baselines.json` files |
 
 ### 14.2 Setup [R: protocol 20]
 
@@ -581,14 +581,16 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 | Branch | Head | What it holds |
 |---|---|---|
-| `main` | `b2662ef` plus this correction | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code) |
-| `post-hackathon` | `87c0585` | The program branch; merged into `main` |
-| `demo-ui` | `a8f1506` | The branch the demo runs from |
-| `missing-source-v2` | `60b29ca` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts and record. Not merged: validation NO-GO |
+| `main` | `a469657` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code), the Stage 4 to 8 result files and both review packs (25 Dec) |
+| `post-hackathon` | `9e447a7` | The program branch; merged into `main` |
+| `demo-ui` | `5211836` | The branch the demo runs from |
+| `missing-source-v2` | `ff02533` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts, record and result summaries. Not merged: validation NO-GO |
 | `demo-video` | `55770cd` | Remotion project, scripts, narration clips, font licence. Not merged; based on `521647b`. MP4s are not tracked |
-| `washeej-next-phases`, `p8-agent`, `live-simulation`, `platform-evolution` | `c850193`, `c4c8d03`, `f5a6da4`, `5b6db31` | Older work branches |
+| `washeej-next-phases`, `p8-agent`, `live-simulation`, `platform-evolution` | `c850193`, `e2f8b67`, `f5a6da4`, `5b6db31` | Older work branches |
 
 Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G and E; the user's decision of 16 Dec). `WASHEEJ_MODEL_E2` (on only when `V2G`) and `WASHEEJ_AGENT_P8` (on only when `D`) are off unless set. `WASHEEJ_MISSING_V2` exists only on `missing-source-v2`.
+
+Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 skipped, 1 failed. The failure was a Stage 4 test whose dataset is not in that folder; it now skips there (`d96edb7`) and passes in `WASHEEJ_PROGRAM`. The full suite has not been rerun since.
 
 ### 15.2 Open items
 
@@ -596,13 +598,21 @@ Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G 
 2. **Arabic local-model report [R]:** avoid the "In Arabic" local-model button in a live demo. In a recheck on 20 Dec (Stage 4 parts G and E on), the 28 Nov symptoms no longer reached the screen: repeated statements and wrong-direction percentages were blocked. Drafts that pass can still state counter-evidence one-sidedly. A gate rule for it (G4) was tried on 20 Dec and reverted on 21 Dec by the user's decision; it stays a known limitation.
 3. **Native-speaker review of the Arabic UI wording.** Pending since 21 Nov.
 4. **Demo video [V]:** the narration clips on `demo-video` are Microsoft neural voices made with edge-tts. `deliverables/demo_video/03_Production_Notes.md` says to check Microsoft's terms before public release or to switch to the offline Piper voices. The branch was pushed on 25 Dec on the user's instruction with that check still open. The notes also still list a human listening pass.
-5. **Untracked research outputs [V]** in the `WASHEEJ_HANDOVER` folder (the early-research case and feature tables, and the `early_impl/`, `early_v3/` and `data_intelligence/` result folders): commit them, ignore them or delete them. The user decides.
+5. **Untracked research outputs, settled 25 Dec [V]:** the user decided on all 806 untracked files.
+   - In Git: 55 Stage 4 to 8 result files (`f7201b7`, on `main`) and 36 missing-source v2 summaries (`2be8d7b`, on `missing-source-v2`).
+   - Local only, ignored by Git: case tables, logs, videos, the `handoff/` folder and the eight once-only Phase 4 and Phase 7 score files (decision P7, `docs/program/01_Roadmap.md`).
+   - Deleted: 232 files (Phase 7 caches, duplicate videos, old renders, temporary audio).
+   - The `backups/` folder beside the worktrees holds the only copies of the Phase 7 caches and second copies of the once-only results. It is on the same disk: do not delete it, and copy it to another drive.
+   - `.gitignore` hides new files in `analysis_results/data_intelligence/` and new `.log` files in `analysis_results/`. To publish one, add a `!` line.
 6. **Independent review [R]:** a banking-domain reviewer and pilot data are not available (D-6 and D-7, `deliverables/data_intelligence/13_Architecture_Review.md`). The blind review (E6) has not been run, so every result stays labelled synthetic and not reviewed by a banking expert.
+   - Both review packs were replaced on 25 Dec: `deliverables/phase_c/blind_review/` (24 customers) and `deliverables/data_intelligence/p6_review_pack/` (40 customers). The first Phase C key was public on GitHub, and fixed seeds in public code could rebuild both keys. Nobody had reviewed either pack.
+   - The new keys and seeds are only on the team's computer (`data/processed/analysis_results/blind_review/` in `WASHEEJ_PROGRAM`, and `backups/`). They cannot be rebuilt if lost. Never commit them.
+   - Send a reviewer the page and the response sheet directly, not a link to the repository: the generator is public, so the charts could be matched to the labels.
 7. **Independent Arabic labels and notes** (Phase E, E3). Not done.
 8. **Generator [R]:** v4 (frozen 27 Nov, `deliverables/data_intelligence/15` to `17`) added payer-level migration and late or backfilled feeds. Quiet exits with a partial footprint (E4) were not added: v4 kept the v3.1 footprint regimes unchanged on purpose.
 9. **Platform brief of 29 Nov [R]:** the digital engagement experiment and the model evaluation have not started (`docs/platform/04_Status.md`).
 10. **Missing-source handling [V]:** v2 failed validation item V4 and is dropped under its protocol (`docs/program/27_Missing_Source_V2_Protocol.md`). A new attempt needs a new protocol, fresh seeds and the user's approval. Seeds 72030–72036 are registered in `eval/msv2_seeds.py` and unused.
 11. **Old, low priority:** the weekly-path open issues (`docs/DETECTION.md` §5) and the per-sector Hijri retest on the remaining 13 sectors.
-12. **Stale document:** `IMPLEMENTATION_STATUS.md`, last changed on 17 Nov.
+12. **Stale document:** `IMPLEMENTATION_STATUS.md` describes the 17 Nov state. Since 25 Dec a note at its top says so.
 
 Nothing is pushed or merged without the user's instruction.
