@@ -1,0 +1,6 @@
+SYNTHETIC DATA. Output of quarter_end_compare.py: B against A without the quarter-end term
+allowance 0.1
+B|central -0.32 [-1.03, 0.4] 530 / 534 worst 0.22 {'a': 0.12, 'c': 0.1, 'd': 0.05}
+B|null -0.48 [-1.19, 0.24] 528 / 534 worst 0.37 {'a': 0.15, 'c': 0.08, 'd': 0.08}
+B|poor_feed -0.24 [-0.95, 0.48] 531 / 534 worst 0.3 {'a': 0.12, 'c': 0.1, 'd': 0.05}
+B|more_harmless -0.08 [-0.79, 0.63] 533 / 534 worst 0.3 {'a': 0.15, 'c': 0.1, 'd': 0.05}
