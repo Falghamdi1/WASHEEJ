@@ -12,7 +12,7 @@
 
 **Read first, in this order:** `CLAUDE.md` (non-negotiables, binding), this file, `deliverables/detection_loop/01_Final_Report.md` (the current headline metrics), `deliverables/early_detection_research/01_Research_Report.md`, `deliverables/early_detection_impl/01_Results.md`, `deliverables/radar_integration/04_Integration_Proposal.md` and `06_J1_Results.md`.
 **Update 28 Nov 2026:** sections 0 to 13 describe the state on 24 Nov. **Section 14** adds the Program Phase 7 results and the current git state. Work done between them (the data-intelligence program, generator v4 and Program Phase 6) is recorded in `deliverables/data_intelligence/01` to `19`, not in this file. Phase 7 changed nothing in the detection engine, the application or the demo.
-**Update 25 Dec 2026:** **section 15** gives the git state and the open items as of 25 Dec; the list in §11 and the steps in §12 are from 24 Nov. Work after 28 Nov (the post-hackathon program, Stages 2 to 8, closed 19 Dec, and the missing-source v2 attempt, NO-GO on 25 Dec) is recorded in `docs/program/01_Roadmap.md`, not in this file.
+**Update 26 Dec 2026:** **section 15** gives the git state and the open items as of 26 Dec; the list in §11 and the steps in §12 are from 24 Nov. Work after 28 Nov (the post-hackathon program, Stages 2 to 8, closed 19 Dec, and the missing-source v2 attempt, NO-GO on 25 Dec) is recorded in `docs/program/01_Roadmap.md`, not in this file.
 **Stale document:** `IMPLEMENTATION_STATUS.md` was last updated 17 Nov 2026 [V] and describes the older weekly path. Trust this file and the dated reports over it.
 
 ---
@@ -573,7 +573,7 @@ From `CLAUDE.md` [V]:
 
 ---
 
-## 15. Current state and open items, 25 Dec 2026
+## 15. Current state and open items, 26 Dec 2026
 
 ### 15.1 Git state [V]
 
@@ -581,8 +581,8 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 | Branch | Head | What it holds |
 |---|---|---|
-| `main` | `400ba9e` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code), the Stage 4 to 8 result files and both review packs (25 Dec) |
-| `post-hackathon` | `9e447a7` | The program branch; merged into `main` |
+| `main` | `b301f02` plus this update | Default branch: the post-hackathon program (merged 20 Dec), J1b (merged 21 Dec) and the missing-source v2 record (docs `26`, `27`, `27a`, roadmap, fixtures; no v2 code), the Stage 4 to 8 result files and both review packs (25 Dec), and the digital engagement experiment (26 Dec, not passed) |
+| `post-hackathon` | `f560c0a` | The program branch; merged into `main` |
 | `demo-ui` | `5211836` | The branch the demo runs from |
 | `missing-source-v2` | `ff02533` | Rule C2 behind `WASHEEJ_MISSING_V2` (off), its tests, the validation scripts, record and result summaries. Not merged: validation NO-GO |
 | `demo-video` | `55770cd` | Remotion project, scripts, narration clips, font licence. Not merged; based on `521647b`. MP4s are not tracked |
@@ -590,7 +590,7 @@ Every local branch is on GitHub (`origin`); none has unpushed commits.
 
 Switches [V]: `deploy/run_local.py` sets `WASHEEJ_AGENT_S4=GE` (Stage 4 parts G and E; the user's decision of 16 Dec). `WASHEEJ_MODEL_E2` (on only when `V2G`) and `WASHEEJ_AGENT_P8` (on only when `D`) are off unless set. `WASHEEJ_MISSING_V2` exists only on `missing-source-v2`.
 
-Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 skipped, 1 failed. The failure was a Stage 4 test whose dataset is not in that folder; it now skips there (`d96edb7`) and passes in `WASHEEJ_PROGRAM`. Rerun the same day on `post-hackathon` (`9e447a7`) in `WASHEEJ_PROGRAM`, after the file review: 1086 passed, 5 skipped, 0 failed (43 minutes). The full suite has not been rerun on `demo-ui` since its first run.
+Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 skipped, 1 failed. The failure was a Stage 4 test whose dataset is not in that folder; it now skips there (`d96edb7`) and passes in `WASHEEJ_PROGRAM`. Rerun the same day on `post-hackathon` (`9e447a7`) in `WASHEEJ_PROGRAM`, after the file review: 1086 passed, 5 skipped, 0 failed (43 minutes). Rerun on 26 Dec on `post-hackathon` (`f560c0a`), with the engagement experiment: 1107 passed, 5 skipped, 0 failed (43 minutes). The full suite has not been rerun on `demo-ui` since its first run.
 
 ### 15.2 Open items
 
@@ -610,7 +610,9 @@ Full test suite [V]: run on 25 Dec on `demo-ui` (`a8f1506`): 1045 passed, 34 ski
    - Send a reviewer the page and the response sheet directly, not a link to the repository: the generator is public, so the charts could be matched to the labels.
 7. **Independent Arabic labels and notes** (Phase E, E3). Not done.
 8. **Generator [R]:** v4 (frozen 27 Nov, `deliverables/data_intelligence/15` to `17`) added payer-level migration and late or backfilled feeds. Quiet exits with a partial footprint (E4) were not added: v4 kept the v3.1 footprint regimes unchanged on purpose.
-9. **Platform brief of 29 Nov [R]:** the digital engagement experiment and the model evaluation have not started (`docs/platform/04_Status.md`).
+9. **Platform brief of 29 Nov [V]:**
+   - **Digital engagement experiment: run on 26 Dec on synthetic development data, not passed.** Adding session records to the banking figures detected 537 of 1,260 decliners, against 534 without them (+0.24 points; 3 were needed). It ended there: no validation data, seeds 82013 to 82015 unused, nothing added to the product. The assumptions were not reviewed by a banker. Plan and report: `docs/platform/07_Engagement_Experiment_Protocol.md` and `08_Engagement_Experiment_Development_Result.md`.
+   - **Model evaluation (Qwen3, HUMAIN-M3, LightGBM, Jev): not started** (`docs/platform/04_Status.md`).
 10. **Missing-source handling [V]:** v2 failed validation item V4 and is dropped under its protocol (`docs/program/27_Missing_Source_V2_Protocol.md`). A new attempt needs a new protocol, fresh seeds and the user's approval. Seeds 72030–72036 are registered in `eval/msv2_seeds.py` and unused.
 11. **Old, low priority:** the weekly-path open issues (`docs/DETECTION.md` §5) and the per-sector Hijri retest on the remaining 13 sectors.
 12. **Stale document:** `IMPLEMENTATION_STATUS.md` describes the 17 Nov state. Since 25 Dec a note at its top says so.
