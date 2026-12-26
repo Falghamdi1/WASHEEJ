@@ -70,3 +70,7 @@ deploy/backups/
 /data/processed/analysis_results/msv2/cases/
 /data/processed/analysis_results/msv2/logs/
 /data/processed/analysis_results/msv2/v1_val_*.json
+# digital engagement experiment (docs/platform/07): bulky intermediates; dev_results.json stays visible
+/data/processed/analysis_results/engagement/features/
+/data/processed/analysis_results/engagement/labels/
+/data/processed/analysis_results/engagement/*.parquet

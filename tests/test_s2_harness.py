@@ -38,6 +38,8 @@ def test_every_seed_in_a_local_manifest_is_in_the_used_list():
     allowed |= set(SD2.FRESH_V2) if (SD2.FROZEN_V2.exists() and SD2.APPROVAL.exists()) else set()
     from eval import s4_agent as S4         # Stage 4 held-out seeds 72020-72026 (step 6 amendment, 15 Dec 2026, docs/program/17_Stage4_Protocol.md);
     allowed |= set(S4.HELD_OUT_SEEDS)       # kept out of the frozen USED list on purpose (s2_seeds.py is hash-frozen; S4 asserts they are not in it)
+    from eval import eng_seeds as EN        # digital engagement experiment validation 82013-82015 (docs/platform/07, EN-D5,
+    allowed |= set(EN.VALIDATION_SEEDS)     # approved 26 Dec 2026); generated only after the freeze and a separate approval
     from eval import msv2_seeds as MV2      # missing source v2 validation 72027-72029 and held-out 72030-72036 (protocol 27
     allowed |= set(MV2.ALL)                 # section 6, approved 21 Dec 2026); generated only after the freeze / a validation go
     assert seen <= allowed, sorted(seen - allowed)

@@ -7,7 +7,7 @@
 
 - Download SQLAlchemy, Alembic, psycopg, pgserver, LightGBM (into this worktree's `.venv` only).
 - Write the Docker files now, test later.
-- Core platform first; the engagement experiment and model evaluation after.
+- Core platform first; the engagement experiment and model evaluation after. (Update 26 Dec 2026: the engagement experiment is done, see section 5.)
 - RM task types (contact, schedule review, request information, refer, escalate, monitor, close) are added as a closed
   list alongside the playbook. This extends CLAUDE.md rule 5 ("actions come only from the fixed playbook"); the
   playbook still gives the recommended step and the "never" list, and nothing contacts a customer.
@@ -77,7 +77,8 @@ new database (rows and application-role rights identical). See `03_Setup_and_Ope
 
 ## 5. Not done
 
-- Workstream A (digital engagement data and experiment). The `login_sessions` table exists and is empty.
+- Workstream A (digital engagement): the experiment ran on synthetic development data on 26 Dec 2026 and **did not pass** (+0.24 points against 3 needed;
+  `08_Engagement_Experiment_Development_Result.md`). Nothing was added to the product, and the `login_sessions` table is still empty.
 - Model evaluation (Qwen3, HUMAIN-M3, LightGBM, Jev).
 - Raising a new alert by hand (a junior can escalate existing cases only).
 - Managing teams and system settings on screen (one team comes from the seed).

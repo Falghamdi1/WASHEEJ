@@ -1,0 +1,31 @@
+SYNTHETIC DATA. Output of login_signal_check.py (after the result; decides nothing)
+a central login ratio median: 30-120 days after a real fall 0.8 | others 1.0 | others below 0.6: 7.82 % | fallers below 0.6: 30.3 %
+   AUC all A 0.808 B 0.81 positives 543
+   AUC disengagers' positives vs all negatives A 0.79 B 0.826 positives 114
+a strong login ratio median: 30-120 days after a real fall 0.72 | others 1.0 | others below 0.6: 7.81 % | fallers below 0.6: 34.7 %
+   AUC all A 0.808 B 0.836 positives 543
+   AUC disengagers' positives vs all negatives A 0.798 B 0.866 positives 215
+a few_strong login ratio median: 30-120 days after a real fall 0.73 | others 1.0 | others below 0.6: 5.5 % | fallers below 0.6: 33.4 %
+   AUC all A 0.808 B 0.838 positives 543
+   AUC disengagers' positives vs all negatives A 0.798 B 0.882 positives 215
+a strong: trees 1000 session share of gain % 19.2 {'own_out_ratio': 8.0, 'payer_count_ratio': 7.7, 'headcount_ratio': 6.2, 'own_out_excess_share': 5.8, 'pay_benef_ratio': 5.3, 'payer_lost_n': 4.7, 'm_own_ratio': 4.1, 'inflow_slope_6m': 3.7}
+c central login ratio median: 30-120 days after a real fall 0.77 | others 1.0 | others below 0.6: 7.84 % | fallers below 0.6: 30.3 %
+   AUC all A 0.82 B 0.818 positives 906
+   AUC disengagers' positives vs all negatives A 0.799 B 0.805 positives 204
+c strong login ratio median: 30-120 days after a real fall 0.75 | others 1.0 | others below 0.6: 7.82 % | fallers below 0.6: 33.6 %
+   AUC all A 0.82 B 0.842 positives 906
+   AUC disengagers' positives vs all negatives A 0.815 B 0.881 positives 370
+c few_strong login ratio median: 30-120 days after a real fall 0.76 | others 1.0 | others below 0.6: 5.49 % | fallers below 0.6: 31.2 %
+   AUC all A 0.82 B 0.846 positives 906
+   AUC disengagers' positives vs all negatives A 0.815 B 0.889 positives 370
+c strong: trees 1000 session share of gain % 19.2 {'payer_count_ratio': 8.3, 'own_out_ratio': 7.5, 'own_out_excess_share': 6.9, 'pay_benef_ratio': 6.2, 'payer_lost_n': 6.1, 'ses_logins_ratio': 5.0, 'headcount_ratio': 3.9, 'm_own_ratio': 3.9}
+d central login ratio median: 30-120 days after a real fall 0.72 | others 1.0 | others below 0.6: 8.12 % | fallers below 0.6: 36.9 %
+   AUC all A 0.826 B 0.827 positives 1080
+   AUC disengagers' positives vs all negatives A 0.809 B 0.831 positives 216
+d strong login ratio median: 30-120 days after a real fall 0.72 | others 1.0 | others below 0.6: 8.11 % | fallers below 0.6: 35.6 %
+   AUC all A 0.826 B 0.851 positives 1080
+   AUC disengagers' positives vs all negatives A 0.822 B 0.893 positives 422
+d few_strong login ratio median: 30-120 days after a real fall 0.73 | others 1.0 | others below 0.6: 5.75 % | fallers below 0.6: 33.3 %
+   AUC all A 0.826 B 0.86 positives 1080
+   AUC disengagers' positives vs all negatives A 0.822 B 0.912 positives 422
+d strong: trees 993 session share of gain % 20.7 {'own_out_ratio': 10.8, 'headcount_ratio': 10.2, 'payer_count_ratio': 9.5, 'own_out_excess_share': 7.4, 'payer_lost_n': 4.1, 'inflow_vol_12m': 4.0, 'ses_logins_ratio': 3.7, 'payroll_amt_ratio': 3.6}
